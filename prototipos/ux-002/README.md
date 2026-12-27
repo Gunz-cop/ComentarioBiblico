@@ -1,4 +1,54 @@
-# UX-002 · Versículo Interlineal
+# UX-002 · Ronda final
+
+Decisión del propietario. El capítulo reúne los enlaces a los artículos. La lectura conserva Sierra y el botón «Hebreo» abre la ficha de Ramo en la paleta de Sierra. Las alternativas A, B y C siguen disponibles más abajo.
+
+| Página local | Ruta prevista | 360 px cerrado / abierto | 1280 px cerrado / abierto |
+|---|---|---:|---:|
+| [Capítulo](final-capitulo.html) | `/genesis/1/` | 175 253 / 249 461 B | 175 253 / 249 461 B |
+| [Artículo](final-comentario.html) | `/genesis/1/1/` | 203 619 / 203 619 B | 206 098 / 206 098 B |
+
+Peso acumulado en bytes locales, sin compresión HTTP ni caché previa, incluido cada recurso solicitado una vez en Chromium. En el artículo ya hay hebreo y transliteración en la prosa. Por eso abrir la ficha no añade fuentes. En móvil se omite el paisaje del artículo.
+
+El único enlace «Comentario» está en 1:1. El artículo vuelve a `#v1` y el siguiente lleva a `#v2`. Para capítulos 2–5 se reutilizan las páginas de A, incluida la referencia a Génesis 2:1, por lo que sus enlaces de regreso siguen dentro de A. La miga «Génesis» queda como texto hasta que exista la página de libro. No hay despliegue ni páginas de producción.
+
+El [borrador local](comentario.html) proporciona la explicación, las notas y las tres referencias. Cada llamada enlaza con su fuente y permite volver. La fecha de revisión queda pendiente. El resumen del capítulo y los bloques de [relleno neutro](muestra.txt) se identifican como «Texto de muestra». No se atribuye ninguna interpretación a una fuente nueva. La sección de otras lecturas sirve únicamente para evaluar el diseño.
+
+## Propuestas para requisitos v0.1
+
+Texto propuesto para [docs/requisitos.md](../../docs/requisitos.md), pendiente de aprobación. No se ha editado ese archivo.
+
+| Apartado | Motivo | Redacción propuesta |
+|---|---|---|
+| Perfil de lector general, §3 | Hoy presupone desplegar la explicación. | Leer el capítulo de corrido, abrir un comentario desde el versículo y volver al mismo punto. |
+| Jerarquía, §4.1 | Distinguir un rango de su artículo. | Las perícopas pueden marcarse como rangos del capítulo. Cada comentario publicado tiene página editorial propia. El capítulo enlaza los artículos desde los pasajes correspondientes. |
+| RF-025 | Exige introducir la estructura y mostrar comentarios de perícopa dentro del capítulo. | Bajo el título DEBE aparecer un resumen de una frase. El capítulo DEBE reunir los enlaces a los artículos disponibles, sin incluir su cuerpo. |
+| RF-026 | Obliga a desplegar el comentario en línea. | Cuando haya interlineal, «Hebreo» DEBE abrir sin JavaScript una ficha con el versículo en español, el original completo, las palabras y el análisis desplegable. No se mostrarán acciones sin contenido. |
+| RF-027 | Actualizar la etiqueta del enlace. | Solo los versículos con artículo publicado DEBEN mostrar el enlace «Comentario» a su página propia. |
+| RF-030 | El orden actual sitúa el interlineal completo antes de la explicación. | El artículo DEBE incluir migas, titular, entradilla, versículo destacado con acceso a la misma ficha de hebreo e índice breve. Seguirán explicación, notas lingüísticas, otras lecturas, referencias cruzadas con las inversas calculadas, fuentes y ficha editorial con estado, fecha de revisión, uso de IA y procedencia. Se omitirán secciones vacías. Las llamadas numeradas DEBEN remitir a las fuentes conservando la clasificación de cada afirmación. |
+
+RF-032 es compatible si se conserva el enlace al rango de la perícopa. Si existe comentario sobre el rango, se propone añadir «El rango DEBE enlazar a su artículo cuando esté publicado». La URL de un eventual artículo de perícopa queda por definir. RF-014, RF-024, RF-028, RF-029 y RF-031 se mantienen. Al ser el primer versículo no hay anterior. El borrador es solo para revisión privada y no cambia RE-030 ni RE-050.
+
+## Pruebas y capturas de la ronda final
+
+Con las dependencias descritas al final del documento, ejecutar desde la raíz:
+
+```sh
+node prototipos/ux-002/generar.mjs
+node prototipos/ux-002/verificar-final.mjs
+```
+
+El generador conserva las 15 páginas anteriores y añade dos. El verificador comprueba los cuatro anchos en ambos temas sin JavaScript en Chromium y Firefox, las fichas, el teclado, los enlaces de las llamadas, la navegación, los controles de 44 px y el desbordamiento. Axe se inyecta aparte en Chromium a 360 y 1280 px. Se midieron 66 caracteres de media por línea completa en los párrafos de muestra a 1280 px. El ancho se adapta en móvil. No se probó en un iPhone físico.
+
+| Página | Ancho | Claro | Oscuro |
+|---|---:|---|---|
+| Capítulo | 360 | [cerrado](capturas/final-capitulo-360-claro-cerrado.png) · [abierto](capturas/final-capitulo-360-claro-abierto.png) | [cerrado](capturas/final-capitulo-360-oscuro-cerrado.png) · [abierto](capturas/final-capitulo-360-oscuro-abierto.png) |
+| Capítulo | 1280 | [cerrado](capturas/final-capitulo-1280-claro-cerrado.png) · [abierto](capturas/final-capitulo-1280-claro-abierto.png) | [cerrado](capturas/final-capitulo-1280-oscuro-cerrado.png) · [abierto](capturas/final-capitulo-1280-oscuro-abierto.png) |
+| Artículo | 360 | [cerrado](capturas/final-comentario-360-claro-cerrado.png) · [abierto](capturas/final-comentario-360-claro-abierto.png) · [completo](capturas/final-comentario-360-claro-completo.png) | [cerrado](capturas/final-comentario-360-oscuro-cerrado.png) · [abierto](capturas/final-comentario-360-oscuro-abierto.png) · [completo](capturas/final-comentario-360-oscuro-completo.png) |
+| Artículo | 1280 | [cerrado](capturas/final-comentario-1280-claro-cerrado.png) · [abierto](capturas/final-comentario-1280-claro-abierto.png) · [completo](capturas/final-comentario-1280-claro-completo.png) | [cerrado](capturas/final-comentario-1280-oscuro-cerrado.png) · [abierto](capturas/final-comentario-1280-oscuro-abierto.png) · [completo](capturas/final-comentario-1280-oscuro-completo.png) |
+
+---
+
+# UX-002 · Primera ronda de alternativas
 
 **Recomiendo A para la primera visita desde el teléfono.** Al encontrar el número 3, por ejemplo, se ve «Hebreo» justo debajo del versículo. Un toque muestra el original y las glosas. Otro en la fila de una palabra revela su análisis sin saltar a otra tabla. La contrapartida es que el despliegue desplaza hacia abajo el versículo siguiente.
 

@@ -64,7 +64,7 @@ function interlineal(osis) {
  <ol dir="rtl" aria-label="Palabras de Génesis ${osis.slice(4).replace(".", ":")}">${filas}</ol>
  </div>`;
 }
-function estudio(d, n, osis) {
+function estudio(d, n, osis, texto) {
   const contenido = interlineal(osis);
   const ref = "1:" + n;
   if (d === "a")
@@ -74,49 +74,67 @@ function estudio(d, n, osis) {
  <section popover id="f${n}" aria-labelledby="titulo${n}">
  <div class="barra"><h2 id="titulo${n}">Hebreo · Génesis ${ref}</h2>
  <button autofocus popovertarget="f${n}" popovertargetaction="hide" aria-label="Cerrar hebreo">${icono("cerrar")}</button></div>
- ${contenido}</section>`;
+ ${d === "final" ? `<p class="espanol">${texto}</p>` : ""}${contenido}</section>`;
 }
 function versiculo(d, cap, n) {
   const osis = "Gen." + cap + "." + n;
   const original = datos("data/ediciones/rv1909/texto/" + osis);
   const texto = esc(textoVisible(original, edicion.politicaOrtografica));
   const numero = `<a class="numero" href="#v${n}" aria-label="Versículo ${n}">${n}</a>`;
-  const extra = cap === 1 && n <= 5 ? estudio(d, n, osis) : "";
-  const comentario = cap === 1 && n === 1 ? nota : "";
+  const extra = cap === 1 && n <= 5 ? estudio(d, n, osis, texto) : "";
+  const comentario =
+    cap === 1 && n === 1
+      ? d === "final"
+        ? `<a class="comentar" href="final-comentario.html">${icono("nota")} Comentario ${icono("salir")}</a>`
+        : nota
+      : "";
   return `<article id="v${n}" data-osis="${osis}" aria-label="Génesis ${cap}:${n}">
  ${numero}<p class="verso">${texto}</p>
  ${extra || comentario ? `<div class="acciones">${extra}${comentario}</div>` : ""}
  </article>`;
 }
-const destino = (d, c) => d + (c === 1 ? "" : "-" + c) + ".html";
+const destino = (d, c) =>
+  d === "final"
+    ? c === 1
+      ? "final-capitulo.html"
+      : destino("a", c)
+    : d + (c === 1 ? "" : "-" + c) + ".html";
 const capitulos = [31, 25, 24, 26, 32];
 const selector = `<div class="selector" role="radiogroup" aria-label="Vista de los versículos 1 a 5">
 <input class="sr" type="radio" id="lectura" name="vista" checked><label for="lectura">${icono("libro")} Lectura</label>
 <input class="sr" type="radio" id="doble" name="vista"><label for="doble">${icono("capas")} Hebreo <span>1–5</span></label></div>`;
-function pagina(d, cap, total) {
+function pagina(d, cap, total, articulo = "") {
+  const sierra = d === "a" || d === "final";
   const nav = `<nav aria-label="Capítulos de Génesis">${capitulos.map((_, i) => `<a href="${destino(d, i + 1)}" aria-label="Capítulo ${i + 1}" ${i + 1 === cap ? 'aria-current="page"' : ""}>${i + 1}</a>`).join("")}</nav>`;
   const marca = `<div class="marca">${icono(d === "b" ? "capas" : "libro")}Versículo Interlineal</div>`;
   const tema = `<label class="tema"><input type="checkbox" class="sr" aria-label="Invertir tema del sistema">${icono("luna")}${icono("sol")}</label>`;
   const portada = `<div class="portada">
  <div class="titulo"><h1>Génesis ${cap}</h1><details class="edicion"><summary><span>${edicion.nombre}</span>${icono("abajo")}</summary><p>${total} versículos.${cap === 1 ? " Génesis 1:1 · La edición de 1909 dice «crió»." : ""}</p></details></div>
- ${d === "a" ? "" : nav}</div>`;
+ ${sierra ? "" : nav}</div>`;
   return `<!doctype html>
  <html lang="es">
  <head>
  <meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
- <meta name="robots" content="noindex,nofollow"><title>Génesis ${cap} · Versículo Interlineal</title>
- <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="${d}.css">
+ <meta name="robots" content="noindex,nofollow"><title>Génesis ${cap}${articulo ? ":1 · Comentario" : ""} · Versículo Interlineal</title>
+ <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="${sierra ? "a" : d}.css">${d === "final" ? '<link rel="stylesheet" href="final.css">' : ""}
  </head>
- <body id="inicio">
- <header>${marca}${d === "a" ? nav : ""}${tema}</header>
+ <body id="inicio"${articulo ? ' class="revista"' : ""}>
+ <header>${marca}${sierra ? nav : ""}${tema}</header>
  <main>
- ${portada}
- <div class="lectura">
+ ${
+   articulo ||
+   `${portada}
+ <div class="lectura">${d === "final" ? '<p class="resumen"><small>Texto de muestra</small> Génesis 1 narra la creación de los cielos y la tierra en seis días.</p>' : ""}
  ${d === "b" && cap === 1 ? selector : ""}
- ${Array.from({ length: total }, (_, i) => versiculo(d, cap, i + 1)).join("")}
+ ${Array.from({ length: total }, (_, i) => versiculo(d, cap, i + 1)).join("")}`
+ }
  <footer>
- <a class="volver" href="#inicio">${icono("arriba")} Génesis ${cap}</a>
- ${nav.replace("Capítulos de Génesis", "Ir a otro capítulo")}
+ ${
+   articulo
+     ? `<a href="final-capitulo.html#v1">← Volver al capítulo</a><a href="final-capitulo.html#v2">Génesis 1:2 →</a>`
+     : `<a class="volver" href="#inicio">${icono("arriba")} Génesis ${cap}</a>
+ ${nav.replace("Capítulos de Génesis", "Ir a otro capítulo")}`
+ }
  <details class="fuentes"><summary>Fuentes y licencias ${icono("abajo")}</summary>
  <p>${edicion.procedencia.atribucion} Ortografía actualizada según la edición del proyecto.</p>
  ${
@@ -127,7 +145,7 @@ function pagina(d, cap, total) {
  }
  <p>Fuentes locales bajo SIL Open Font License 1.1. Licencias en la carpeta fonts.</p>
  </details></footer>
- </div></main></body></html>`;
+ ${articulo ? "" : "</div>"}</main></body></html>`;
 }
 for (const d of ["a", "b", "c"]) {
   for (const [i, total] of capitulos.entries()) {
@@ -136,4 +154,82 @@ for (const d of ["a", "b", "c"]) {
       await format(pagina(d, i + 1, total), { parser: "html" }),
     );
   }
+}
+
+// Las llamadas conservan el orden de los tres apuntes y sus fuentes en UX-001.
+function articuloFinal() {
+  const fuentes = [];
+  function conFuente(fragmento) {
+    const match = fragmento.match(
+      /<span class="afirmacion"\s*>\[([^]*?)\]<\/span\s*>/,
+    );
+    if (!match) throw Error("Falta la fuente del borrador");
+    const n = fuentes.push(match[1]);
+    return fragmento.replace(
+      match[0],
+      `<a class="llamada" id="nota${n}" href="#fuente${n}" aria-label="Fuente ${n}">${n}</a>`,
+    );
+  }
+  const explicacion = conFuente(comentario.match(/<p>([^]*?)<\/p>/)[1]);
+  const notas = [...comentario.matchAll(/<li>([^]*?)<\/li>/g)]
+    .map((m) => `<p>${conFuente(m[1])}</p>`)
+    .join("");
+  if (fuentes.length !== 3) throw Error("Revisar llamadas del comentario");
+  const texto = esc(
+    textoVisible(
+      datos("data/ediciones/rv1909/texto/Gen.1.1"),
+      edicion.politicaOrtografica,
+    ),
+  );
+  const muestra = archivo("muestra.txt")
+    .trim()
+    .split("\n---\n")
+    .map(
+      (bloque) =>
+        `<div class="muestra"><small>Texto de muestra</small>${bloque
+          .split("\n\n")
+          .map((p) => `<p>${esc(p)}</p>`)
+          .join("")}</div>`,
+    );
+  const secciones = [
+    ["explicacion", "Explicación", `<p>${explicacion}</p>${muestra[0]}`],
+    ["notas", "Notas lingüísticas", notas + muestra[1]],
+    ["lecturas", "Otras lecturas", muestra[2]],
+    [
+      "referencias",
+      "Referencias cruzadas",
+      '<a href="a-2.html#v1">Génesis 2:1 →</a>',
+    ],
+    [
+      "fuentes",
+      "Fuentes",
+      `<ol>${fuentes.map((f, i) => `<li id="fuente${i + 1}"><a href="#nota${i + 1}" aria-label="Volver a la llamada ${i + 1}">${i + 1} ↑</a><span>${f}</span></li>`).join("")}</ol>`,
+    ],
+    [
+      "ficha",
+      "Ficha editorial",
+      `<dl><dt>Estado</dt><dd>Borrador</dd><dt>Fecha de revisión</dt><dd>Pendiente</dd><dt>Uso de IA</dt><dd>Redacción asistida por IA. Sin revisión humana registrada.</dd><dt>Procedencia</dt><dd>Anexo A de los requisitos y borrador de UX-001. Hebreo de OSHB, transliteración y análisis derivados, glosas editoriales en borrador.</dd></dl>`,
+    ],
+  ];
+  return `<nav class="migas" aria-label="Migas de pan"><span>Génesis</span> › <a href="final-capitulo.html">Capítulo 1</a> › <span aria-current="page">Versículo 1</span></nav>
+ <article class="pieza" data-osis="Gen.1.1">
+ <div class="apertura">
+ <div class="rubrica">Comentario · Génesis 1:1 ${etiqueta}</div>
+ <h1>«En el principio»</h1>
+ <p class="entrada">¿Quién realiza la acción y qué abarca la expresión «los cielos y la tierra»?</p>
+ </div>
+ <figure><blockquote>${texto}</blockquote><figcaption><span>${edicion.nombre}</span>${estudio("final", 1, "Gen.1.1", texto)}</figcaption></figure>
+ <div class="columnas">
+ <nav class="indice" aria-label="Índice del artículo"><strong>En este artículo</strong>${secciones.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("")}</nav>
+ <div class="prosa">${secciones.map(([id, t, contenido]) => `<section id="${id}"><h2>${t}</h2>${contenido}</section>`).join("")}</div>
+ </div></article>`;
+}
+for (const [nombre, articulo] of [
+  ["capitulo", ""],
+  ["comentario", articuloFinal()],
+]) {
+  writeFileSync(
+    "final-" + nombre + ".html",
+    await format(pagina("final", 1, 31, articulo), { parser: "html" }),
+  );
 }
