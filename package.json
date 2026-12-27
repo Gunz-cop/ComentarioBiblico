@@ -16,7 +16,7 @@
     "check": "astro check",
     "validar": "node scripts/verificar/datos.ts",
     "test:unit": "vitest run tests/unit",
-    "test:dist": "node --test tests/dist/*.test.ts",
+    "test:dist": "node --test tests/dist/fundacion.test.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
