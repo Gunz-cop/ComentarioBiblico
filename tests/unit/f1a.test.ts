@@ -265,8 +265,9 @@ describe("F1a-CA3 y F1a-CA4", () => {
     expect(tieneRutaPropia(revisada(anexoA), "preview")).toBe(false);
     const remision = structuredClone(anexoA);
     remision.secciones.explicacion![0].texto = "[[ref:Gen.1.1]]";
-    expect(tieneRutaPropia(revisada(remision, "publicado"), "produccion")).toBe(false);
-
+    expect(tieneRutaPropia(revisada(remision, "publicado"), "produccion")).toBe(
+      false,
+    );
   });
 
   it.each(["aprobado", "publicado"] as const)(
