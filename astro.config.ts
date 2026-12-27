@@ -4,6 +4,10 @@ import { execFileSync } from "node:child_process";
 import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { calcularHuellaDist } from "./scripts/verificar/huella-dist.ts";
+import {
+  mostrarHallazgo,
+  validarRepositorio,
+} from "./src/validacion/archivos.ts";
 import { resolverModo } from "./scripts/verificar/modo.ts";
 
 const {
@@ -20,6 +24,19 @@ export default defineConfig({
   vite: { define: { "import.meta.env.SITIO_MODO": JSON.stringify(modo) } },
   integrations: [
     ...(generarSitemap ? [sitemap()] : []),
+    {
+      name: "validar-datos",
+      hooks: {
+        "astro:build:start": () => {
+          const hallazgos = validarRepositorio(
+            fileURLToPath(new URL(".", import.meta.url)),
+            { exigirCorteF2b: true },
+          );
+          if (hallazgos.length)
+            throw new Error(hallazgos.map(mostrarHallazgo).join("\n"));
+        },
+      },
+    },
     {
       name: "manifiesto-dist",
       hooks: {

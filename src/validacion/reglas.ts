@@ -283,6 +283,7 @@ export function validarGlosas(
   palabras: readonly Palabra[] | undefined,
   lemas: ReadonlyMap<string, { pieza: EntradaLexico }>,
   informar: Informar,
+  exigirCompleta = false,
 ) {
   validarRevision(pieza, informar);
   if (!palabras) {
@@ -326,6 +327,7 @@ export function validarGlosas(
       glosa.tipo === "traduccion" &&
       sentido &&
       glosa.texto !== sentido.glosa &&
+      !glosa.flexion &&
       !glosa.desvio
     )
       informar(
@@ -334,10 +336,10 @@ export function validarGlosas(
         "Justifica el desvío respecto de la glosa del sentido.",
       );
   });
-  if (pieza.estado !== "borrador" && segmentos.size)
+  if ((exigirCompleta || pieza.estado !== "borrador") && segmentos.size)
     informar(
       "glosas",
       "CT-08",
-      "Completa las glosas de todos los segmentos antes de aprobar.",
+      "Completa las glosas de todos los segmentos del versículo.",
     );
 }

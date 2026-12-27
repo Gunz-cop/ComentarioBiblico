@@ -1,0 +1,132 @@
+{
+  "osis": "Gen.1.4",
+  "glosas": [
+    {
+      "idPalabra": "01USR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01USR",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vio",
+      "sentido": "ver",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01v6U",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "015SS",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01GzE",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01GzE",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "luz",
+      "sentido": "luz"
+    },
+    {
+      "idPalabra": "01qCU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01g2y",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "buena",
+      "sentido": "bueno",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01jQb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01jQb",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "separó",
+      "sentido": "separar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01794",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01CsU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "entre",
+      "sentido": "entre"
+    },
+    {
+      "idPalabra": "01XR4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01XR4",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "luz",
+      "sentido": "luz"
+    },
+    {
+      "idPalabra": "01KvS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01KvS",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "entre",
+      "sentido": "entre"
+    },
+    {
+      "idPalabra": "01dBc",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01dBc",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "oscuridad",
+      "sentido": "oscuridad"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

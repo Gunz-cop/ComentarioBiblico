@@ -19,7 +19,8 @@
       "indice": 0,
       "tipo": "traduccion",
       "texto": "creó",
-      "sentido": "crear"
+      "sentido": "crear",
+      "flexion": true
     },
     {
       "idPalabra": "01TyA",
@@ -46,7 +47,8 @@
       "indice": 1,
       "tipo": "traduccion",
       "texto": "cielos",
-      "sentido": "cielos"
+      "sentido": "cielos",
+      "flexion": true
     },
     {
       "idPalabra": "01k5P",

@@ -1,0 +1,146 @@
+{
+  "osis": "Gen.1.2",
+  "glosas": [
+    {
+      "idPalabra": "01LN3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01LN3",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01LN3",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01Qzf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "era",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01aPd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "desolación",
+      "sentido": "desolacion"
+    },
+    {
+      "idPalabra": "01eYX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01eYX",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vacío",
+      "sentido": "vacio"
+    },
+    {
+      "idPalabra": "01C5U",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01C5U",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "oscuridad",
+      "sentido": "oscuridad"
+    },
+    {
+      "idPalabra": "01qNN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre",
+      "sentido": "sobre"
+    },
+    {
+      "idPalabra": "01EVS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "superficie",
+      "sentido": "superficie"
+    },
+    {
+      "idPalabra": "01PB6",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "abismo",
+      "sentido": "abismo"
+    },
+    {
+      "idPalabra": "0137c",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "0137c",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "espíritu",
+      "sentido": "espiritu"
+    },
+    {
+      "idPalabra": "01x9c",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01yNB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "revoloteaba",
+      "sentido": "revolotear",
+      "flexion": true
+    },
+    {
+      "idPalabra": "0129t",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre",
+      "sentido": "sobre"
+    },
+    {
+      "idPalabra": "01KZG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "superficie",
+      "sentido": "superficie"
+    },
+    {
+      "idPalabra": "01TZE",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "las"
+    },
+    {
+      "idPalabra": "01TZE",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "aguas",
+      "sentido": "agua",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -3,13 +3,8 @@
   "forma": "הָיָה",
   "sentidos": [
     {
-      "id": "orden",
-      "glosa": "sea / haya",
-      "fuentes": ["oshb-hebrewlexicon"]
-    },
-    {
-      "id": "narracion",
-      "glosa": "fue / hubo",
+      "id": "ser",
+      "glosa": "ser / haber",
       "fuentes": ["oshb-hebrewlexicon"]
     }
   ],

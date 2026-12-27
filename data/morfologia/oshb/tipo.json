@@ -1,0 +1,19 @@
+{
+  "Aa": "adjetivo",
+  "Ac": "numeral cardinal",
+  "Ao": "numeral ordinal",
+  "Nc": "sustantivo",
+  "Np": "nombre propio",
+  "Pd": "pronombre demostrativo",
+  "Pp": "pronombre personal",
+  "Rd": "preposición con artículo",
+  "Sn": "nun paragógica",
+  "Sp": "sufijo pronominal",
+  "Ta": "partícula afirmativa",
+  "Td": "artículo",
+  "Ti": "partícula interrogativa",
+  "Tm": "partícula demostrativa",
+  "Tn": "partícula negativa",
+  "To": "partícula de objeto directo",
+  "Tr": "partícula relativa"
+}

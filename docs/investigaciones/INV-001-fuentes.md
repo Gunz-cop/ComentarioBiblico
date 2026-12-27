@@ -147,10 +147,10 @@ La guía baja la barrera y la transliteración da la precisión. Si en móvil mo
 | Tema | Qué es | Regla | Ejemplo |
 |---|---|---|---|
 | **Consonantes** | — | Tabla SBL: ʾ b g d h w z ḥ ṭ y k l m n s ʿ p ṣ q r ś š t | — |
-| **Shewa** | Los dos puntos bajo una letra: a veces «e» muy breve, a veces nada | Suena (`ə`) al empezar palabra, bajo consonante doble, tras otro shewa mudo, tras vocal larga, tras el artículo o *wa-* sin dagesh y entre dos letras iguales. En los demás casos no se escribe | `bərēʾšît`; `wayyabdēl` |
+| **Shewa** | Los dos puntos bajo una letra: a veces «e» muy breve, a veces nada | Suena (`ə`) al empezar palabra, bajo consonante doble, tras otro shewa mudo, tras vocal larga, tras el artículo o *wa-* sin dagesh y entre dos letras iguales. Ante un dagesh suave se escribe únicamente al inicio de palabra. En los demás casos no se escribe | `bərēʾšît`; `wayyabdēl` |
 | **Shewa compuesto** | Shewa con vocal | `ă`, `ĕ`, `ŏ` | `ʾĕlōhîm` |
-| **Dagesh** | El punto dentro de una letra | Si duplica, letra doble. Si solo cambia el sonido, no se marca. Al inicio de palabra no duplica | `haššāmayim`; `lô` (2:18) |
-| **Letras vocálicas** | Consonantes que hacen de vocal | Circunflejo: `î ê ô û`. La *he* final: `â` tras qamets, `h` tras otra vocal, `āh` si lleva punto | `ʾôr`; `hāyətâ`; `yihyeh` |
+| **Dagesh** | El punto dentro de una letra | Si duplica, letra doble. Si solo cambia el sonido, no se marca. Al inicio de palabra no duplica. En ב ג ד כ פ ת tras una consonante con shewa, el dagesh es suave | `haššāmayim`; `lô` (2:18) |
+| **Letras vocálicas** | Consonantes que hacen de vocal | Circunflejo: `î ê ô û`. Por convención del proyecto, segol con yod muda se escribe `ê`, igual que tsere con yod muda. La *he* final: `â` tras qamets, `h` tras otra vocal, `āh` si lleva punto | `ʾôr`; `hāyətâ`; `yihyeh` |
 | **Álef muda** | Se escribe y no suena | Se conserva | `wayyōʾmer` |
 | **Pátaj furtiva** | «a» que se cuela al final | Antes de la consonante | `rûaḥ` |
 | **Qamets** | Un mismo signo: «ā» o «o» | `o` en sílaba cerrada sin acento | `kol-`; `ləʾoklâ` (1:29) |
