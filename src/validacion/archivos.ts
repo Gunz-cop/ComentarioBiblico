@@ -10,9 +10,14 @@ import {
 import { esquemaComentario } from "../contratos/comentario.ts";
 import { esquemaFuente, type Fuente } from "../contratos/fuentes.ts";
 import { esquemaGlosas } from "../contratos/glosas.ts";
-import { esquemaInterlineal, type Palabra } from "../contratos/interlineal.ts";
+import {
+  esquemaInterlineal,
+  idLemaLexico,
+  type Palabra,
+} from "../contratos/interlineal.ts";
 import {
   esquemaEdicion,
+  esquemaProcedencia,
   esquemaVersiculoTexto,
   textoVisible,
 } from "../contratos/texto.ts";
@@ -178,7 +183,15 @@ export function validarRepositorio(
   >();
   const palabrasOrigen = new Set<string>();
   const registroLemas = new Set(entradas.lemas);
-  for (const archivo of listar(join(raiz, "data/original/oshb/normalizado"))) {
+  const directorioOshb = join(raiz, "data/original/oshb");
+  const archivosInterlineales = listar(join(directorioOshb, "normalizado"));
+  if (archivosInterlineales.length) {
+    const meta = join(directorioOshb, "meta.json");
+    if (existsSync(meta)) leer(esquemaProcedencia, meta);
+    else
+      informe(meta)("$", "RL-001", "Registra la procedencia del corpus OSHB.");
+  }
+  for (const archivo of archivosInterlineales) {
     const palabras = leer(esquemaInterlineal, archivo);
     if (!palabras) continue;
     const { osis } = palabras[0];
@@ -197,7 +210,7 @@ export function validarRepositorio(
       palabrasOrigen.add(palabra.idOrigen);
       for (const segmento of palabra.segmentos) {
         if ("lema" in segmento && segmento.lema)
-          registroLemas.add(segmento.lema);
+          registroLemas.add(idLemaLexico(segmento.lema));
       }
     }
   }
@@ -243,7 +256,11 @@ export function validarRepositorio(
   for (const { palabras, archivo } of interlineales.values()) {
     for (const [i, palabra] of palabras.entries()) {
       for (const [j, segmento] of palabra.segmentos.entries()) {
-        if ("lema" in segmento && segmento.lema && !lemas.has(segmento.lema)) {
+        if (
+          "lema" in segmento &&
+          segmento.lema &&
+          !lemas.has(idLemaLexico(segmento.lema))
+        ) {
           informe(archivo)(
             `${i}.segmentos.${j}.lema`,
             "RD-013",

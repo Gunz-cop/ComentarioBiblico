@@ -1,5 +1,5 @@
 import { anclaSegmento, type GlosasVersiculo } from "../contratos/glosas.ts";
-import type { Palabra } from "../contratos/interlineal.ts";
+import { idLemaLexico, type Palabra } from "../contratos/interlineal.ts";
 import type { Canon } from "../contratos/canon.ts";
 import type { Comentario } from "../contratos/comentario.ts";
 import type { Fuente } from "../contratos/fuentes.ts";
@@ -311,7 +311,9 @@ export function validarGlosas(
     const lema = "lema" in segmento ? segmento.lema : undefined;
     const sentido =
       lema &&
-      lemas.get(lema)?.pieza.sentidos.find(({ id }) => id === glosa.sentido);
+      lemas
+        .get(idLemaLexico(lema))
+        ?.pieza.sentidos.find(({ id }) => id === glosa.sentido);
     if (lema ? !sentido : glosa.sentido !== undefined)
       informar(
         `${campo}.sentido`,

@@ -215,7 +215,7 @@ Palabra = {
   posicion: number
   superficie: string
   enlaceSiguiente: "espacio" | "maqaf" | "ninguno"
-  signos: string[]
+  signos: ("׀" | "׃" | "פ" | "ס")[]
   segmentos: Segmento[]
 }
 Segmento = {
@@ -223,14 +223,15 @@ Segmento = {
   superficie: string
   etiqueta: { sistema: "oshb"; valor: string }
   origen: { superficie: "importado"; lema?: "importado"; etiqueta: "importado"; codigoPrefijo?: "importado" }
-} & ({ clase: "base"; lema: IdLema } |
+} & ({ clase: "base"; lema: LemaImportado } |
      { clase: "prefijo"; codigoPrefijo: string } |
-     { clase: "sufijo"; lema?: IdLema })
+     { clase: "sufijo"; lema?: LemaImportado })
 ```
 
-- El ID interno deriva de OSIS y posición. La procedencia de cada segmento lleva el ID de origen de la palabra y el índice del segmento OSHB a partir de cero. Se admiten palabras sin base y sufijos sin lema. `IdLema` conserva el código OSHB entero, incluida su letra cuando existe (por ejemplo, `1254 a`). Los códigos de prefijos se conservan como datos importados y quedan fuera del léxico.
-- `signos` conserva los signos contiguos importados en orden y es `[]` en su ausencia. El maqaf se representa con `enlaceSiguiente`; permite derivar el token gráfico y conservar el signo visible. Se guardan las marcas y los teamim en el orden de origen, sin NFC. PEND-04 rige la presentación.
-- El sistema de etiquetas es OSHB. La tabla de análisis en español se incorpora en F2. La transliteración SBL académica usa YHWH ([DEC-016](../decisiones/registro.md#dec-016)); su generador se incorpora en F2. La guía de lectura se deriva por separado y depende de PEND-03.
+- El ID interno deriva de OSIS y posición. La procedencia de cada segmento lleva el ID de origen de la palabra y el índice del segmento OSHB a partir de cero. Se admiten palabras sin base y sufijos sin lema. `LemaImportado` conserva el código OSHB entero, incluida su letra (por ejemplo, `1254 a`) y el `+` final que señala la continuación de un nombre (por ejemplo, `8423+`). La clave `IdLema` del léxico se obtiene quitando únicamente ese `+` final. Los códigos de prefijos se conservan como datos importados y quedan fuera del léxico.
+- `signos` guarda paseq (U+05C0), sof pasuq (U+05C3), pe (פ) y samekh (ס) en el orden de origen y es `[]` en su ausencia. Los tokens gráficos incluyen paseq y sof pasuq. Pe y samekh se reservan para delimitar párrafos. El maqaf se representa con `enlaceSiguiente`; permite derivar el token gráfico y conservar el signo visible. Se guardan las marcas y los teamim en el orden de origen, sin NFC. PEND-04 rige la presentación.
+- El sistema de etiquetas es OSHB y conserva la distinción entre mayúsculas y minúsculas, incluidos los códigos verbales N, P y H. La tabla de análisis en español se incorpora en F2. La transliteración SBL académica usa YHWH ([DEC-016](../decisiones/registro.md#dec-016)); su generador se incorpora en F2. La guía de lectura se deriva por separado y depende de PEND-03.
+- Si hay interlineales, se exige `data/original/oshb/meta.json` con `Procedencia`. Registra el commit, la atribución de OSHB, CC BY 4.0 para lemas y morfología y dominio público para el texto WLC.
 - Parches RD-003 en `data/original/<corpus>/parches/*.yaml` con `{ idOrigen, campo, valorAnterior, valorNuevo, motivo, fuente }`. La aplicación falla cuando el valor anterior difiere del origen. F2 incorpora los parches reales.
 
 ### 3.5 CT-06 — Comentario y afirmaciones

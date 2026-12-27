@@ -17,4 +17,15 @@
         </verse>
 <w lemma="l" n="1" morph="HR/Sp2fs" id="01YJk">לָ֑/ךְ</w>
 <w lemma="5771" n="0.0" morph="HNcbsc/Sp1cs" id="01Lz7">עֲוֺנִ֖/י</w>
+<w lemma="430" morph="HNcmpa" id="01kfX">אֱלֹהִ֤ים</w>
+          <seg type="x-paseq">׀</seg>
+<w lemma="259" n="0" morph="HAcmsa" id="01NFp">אֶחָֽד</w><seg type="x-sof-pasuq">׃</seg>
+          <seg type="x-pe">פ</seg>
+<w lemma="c/3615" n="0.0.0" morph="HC/VPw3mp" id="01NLD">וַ/יְכֻלּ֛וּ</w>
+<w lemma="6504" n="0.1" morph="HVNi3ms" id="01LZD">יִפָּרֵ֔ד</w>
+<w lemma="6119" n="0" morph="HNcmsa" id="01A76">עָקֵֽב</w><seg type="x-sof-pasuq">׃</seg>
+          <seg type="x-samekh">ס</seg>
+<w lemma="8423+" morph="HNp" id="01Nvj">תּ֣וּבַל</w>
+<w lemma="8423+" morph="HNp" id="01x1x">תּֽוּבַל</w><seg type="x-maqqef">־</seg>
+<w lemma="2490 c" n="0.1" morph="HVHp3ms" id="01HUX">הוּחַ֔ל</w>
 </fragmentos>

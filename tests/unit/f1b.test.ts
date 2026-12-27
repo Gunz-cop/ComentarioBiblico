@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import {
   cpSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -15,8 +16,10 @@ import { esquemaGlosas } from "../../src/contratos/glosas.ts";
 import {
   esquemaInterlineal,
   esquemaPalabra,
+  esquemaSegmento,
   tokensGraficos,
 } from "../../src/contratos/interlineal.ts";
+import { esquemaLexico } from "../../src/contratos/lexico.ts";
 import { aplicarParche, esquemaParche } from "../../src/contratos/parches.ts";
 import { esquemaReferencia } from "../../src/contratos/referencias.ts";
 import {
@@ -42,6 +45,9 @@ const interlineal = (osis: string) =>
   );
 const glosas = (osis: string) =>
   esquemaGlosas.parse(leerArchivo(`content/glosas/${osis}.json`));
+const palabrasOshb = z
+  .array(esquemaPalabra)
+  .parse(leerArchivo(`${ruta}/palabras-oshb.json`));
 
 describe("CT-04", () => {
   it.each([
@@ -163,6 +169,64 @@ describe("CT-05 y RD-003", () => {
       expect(esPublicable(revisada(glosas(osis)), "produccion", palabras)).toBe(
         true,
       );
+    },
+  );
+
+  it("acepta las raíces N, P y H y conserva las dos ocurrencias de 8423+", () => {
+    const codigos = new Map([
+      ["01LZD", "HVNi3ms"],
+      ["01NLD", "VPw3mp"],
+      ["01HUX", "HVHp3ms"],
+    ]);
+    for (const [id, etiqueta] of codigos) {
+      const palabra = palabrasOshb.find(({ idOrigen }) => idOrigen === id)!;
+      expect(palabra.segmentos.map((s) => s.etiqueta.valor)).toEqual(
+        testigo(id).morfologia,
+      );
+      expect(palabra.segmentos.at(-1)?.etiqueta.valor).toBe(etiqueta);
+      expect(palabra.superficie).toBe(
+        testigo(id).superficie.replaceAll("/", ""),
+      );
+    }
+    for (const id of ["01Nvj", "01x1x"]) {
+      const palabra = palabrasOshb.find(({ idOrigen }) => idOrigen === id)!;
+      const [segmento] = palabra.segmentos;
+      expect(palabra.superficie).toBe(testigo(id).superficie);
+      expect(testigo(id).lemas).toEqual(["8423+"]);
+      expect(segmento).toMatchObject({ lema: "8423+" });
+      expect(
+        esquemaSegmento.safeParse({ ...segmento, clase: "sufijo" }).success,
+      ).toBe(true);
+      expect(
+        esquemaSegmento.safeParse({ ...segmento, lema: "8423++" }).success,
+      ).toBe(false);
+    }
+    const entrada = esquemaLexico.parse(leerArchivo(`${ruta}/lema-8423.json`));
+    expect(entrada.lema).toBe("8423");
+    expect(esquemaLexico.safeParse({ ...entrada, lema: "8423+" }).success).toBe(
+      false,
+    );
+  });
+
+  it.each([
+    ["01NFp", ["\u05c3", "\u05e4"], "\u05c3"],
+    ["01A76", ["\u05c3", "\u05e1"], "\u05c3"],
+    ["01kfX", ["\u05c0"], "\u05c0"],
+  ])(
+    "conserva los signos OSHB de %s y proyecta solo los visibles",
+    (id, signos, visible) => {
+      const palabra = palabrasOshb.find(({ idOrigen }) => idOrigen === id)!;
+      const fragmento = xml.split(`id="${id}"`)[1].split("<w ")[0];
+      const contiguos = [
+        ...fragmento.matchAll(/<seg [^>]+>([^<]+)<\/seg>/gu),
+      ].map(([, signo]) => signo);
+      expect(palabra.superficie).toBe(testigo(id).superficie);
+      expect(contiguos).toEqual(signos);
+      expect(palabra.signos).toEqual(contiguos);
+      expect(tokensGraficos([palabra])).toEqual([palabra.superficie + visible]);
+      expect(
+        esquemaPalabra.safeParse({ ...palabra, signos: ["!"] }).success,
+      ).toBe(false);
     },
   );
 
@@ -347,6 +411,66 @@ describe("CT-08, CT-09 y CA-15", () => {
         glosas: [{ ...pieza.glosas[0], estado: "borrador" }],
       }).success,
     ).toBe(false);
+  });
+
+  it("exige procedencia OSHB y resuelve 8423+ en el registro, el léxico y las glosas", () => {
+    const raiz = mkdtempSync(resolve(ruta, ".temporal-"));
+    try {
+      cpSync("data", resolve(raiz, "data"), { recursive: true });
+      const oshb = resolve(raiz, "data/original/oshb");
+      const base = palabrasOshb.find(({ idOrigen }) => idOrigen === "01Nvj")!;
+      // El recorte tiene una sola palabra para que 8423+ sea la única fuente de la clave 8423.
+      const palabra = {
+        ...base,
+        id: `${base.osis}.1`,
+        posicion: 1,
+        enlaceSiguiente: "ninguno",
+      };
+      writeFileSync(
+        resolve(oshb, `normalizado/${base.osis}.json`),
+        JSON.stringify([palabra]),
+      );
+      cpSync(`${ruta}/lema-8423.json`, resolve(raiz, "data/lexico/8423.json"));
+      const carpetaGlosas = resolve(raiz, "content/glosas");
+      mkdirSync(carpetaGlosas, { recursive: true });
+      const pieza = esquemaGlosas.parse({
+        osis: base.osis,
+        estado: "borrador",
+        revisadoPor: null,
+        fechaRevision: null,
+        huellaRevisada: null,
+        glosas: [
+          {
+            idPalabra: base.idOrigen,
+            indice: 0,
+            tipo: "traduccion",
+            texto: "Tubal-caín",
+            sentido: "nombre",
+          },
+        ],
+      });
+      writeFileSync(
+        resolve(carpetaGlosas, `${base.osis}.json`),
+        JSON.stringify(pieza),
+      );
+      expect(validarRepositorio(raiz)).toEqual([]);
+
+      const meta = resolve(oshb, "meta.json");
+      writeFileSync(meta, "{}");
+      expect(validarRepositorio(raiz)).toContainEqual(
+        expect.objectContaining({
+          archivo: meta,
+          campo: "atribucion",
+          regla: "Esquema Zod",
+        }),
+      );
+      rmSync(meta);
+      expect(validarRepositorio(raiz)).toContainEqual(
+        expect.objectContaining({ archivo: meta, regla: "RL-001" }),
+      );
+    } finally {
+      rmSync(raiz, { recursive: true, force: true });
+    }
   });
 
   it("valida anclas y sentidos, aprueba solo el archivo editorial y detecta una glosa editada", () => {

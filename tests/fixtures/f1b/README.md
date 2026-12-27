@@ -1,6 +1,6 @@
 # Fixtures F1b
 
-Los dos versículos de corpus que usa `validar` están en `data/original/oshb/normalizado/`. `OSHB-Gen.xml` conserva, byte a byte, los elementos fuente de Gn 1:1 y 1:3 y las dos palabras de Gn 3:18 (`01YJk`) y 4:13 (`01Lz7`). La raíz XML agrupa los extractos. Los JSON separan las barras de segmentación, maqaf y sof pasuq de la superficie de origen. Conservan las marcas y su orden. La etiqueta de cada segmento conserva el fragmento correspondiente de `morph`, incluido el código inicial de lengua en el primer fragmento.
+Los dos versículos de corpus que usa `validar` están en `data/original/oshb/normalizado/`. `OSHB-Gen.xml` conserva, byte a byte, los elementos fuente de Gn 1:1 y 1:3 y las palabras de Gn 3:18 (`01YJk`) y 4:13 (`01Lz7`). Incluye también los extractos de `palabras-oshb.json` con raíces verbales en mayúscula, lemas compuestos, paseq y marcas de párrafo. La raíz XML agrupa los extractos. Los JSON separan las barras de segmentación, maqaf y sof pasuq de la superficie de origen. Conservan las marcas y su orden. La etiqueta de cada segmento conserva el fragmento correspondiente de `morph`, incluido el código inicial de lengua en el primer fragmento.
 
 > Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb
 

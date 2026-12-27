@@ -4,10 +4,15 @@ import { osisVersiculo } from "./texto.ts";
 export const sistemaOshb = "oshb";
 export const etiquetaOshb = z.strictObject({
   sistema: z.literal(sistemaOshb),
-  valor: z.string().regex(/^(?:[HA])?[ACDNPRSTV][a-z0-9]*$/u),
+  valor: z.string().regex(/^(?:[HA])?[ACDNPRSTV][A-Za-z0-9]*$/u),
 });
 export const idLema = z.string().regex(/^[1-9]\d*(?: [a-z])?$/u);
 export type IdLema = z.infer<typeof idLema>;
+const lemaImportado = z.string().regex(/^[1-9]\d*(?: [a-z])?\+?$/u);
+
+export function idLemaLexico(lema: string): IdLema {
+  return lema.replace(/\+$/u, "");
+}
 export const idOrigenOshb = z.string().regex(/^\d{2}[a-zA-Z0-9]{3}$/u);
 export const indiceSegmento = z.int().nonnegative();
 
@@ -30,7 +35,7 @@ export const esquemaSegmento = z
     z.strictObject({
       ...segmento,
       clase: z.literal("base"),
-      lema: idLema,
+      lema: lemaImportado,
       origen: z.strictObject({ ...origen, lema: importado }),
     }),
     z.strictObject({
@@ -42,7 +47,7 @@ export const esquemaSegmento = z
     z.strictObject({
       ...segmento,
       clase: z.literal("sufijo"),
-      lema: idLema.optional(),
+      lema: lemaImportado.optional(),
       origen: z.strictObject({ ...origen, lema: importado.optional() }),
     }),
   ])
@@ -53,6 +58,9 @@ export const esquemaSegmento = z
     "La procedencia del lema debe corresponder al dato.",
   );
 
+const signosVisibles = ["\u05c0", "\u05c3"] as const;
+const signosOshb = z.enum([...signosVisibles, "\u05e4", "\u05e1"]);
+
 export const esquemaPalabra = z
   .strictObject({
     id: z.string().min(1),
@@ -61,12 +69,7 @@ export const esquemaPalabra = z
     posicion: z.int().positive(),
     superficie,
     enlaceSiguiente: z.enum(["espacio", "maqaf", "ninguno"]),
-    signos: z.array(
-      z
-        .string()
-        .regex(/^[\p{P}\p{S}]$/u)
-        .refine((signo) => signo !== "\u05be"),
-    ),
+    signos: z.array(signosOshb),
     segmentos: z.array(esquemaSegmento).min(1),
   })
   .superRefine((palabra, ctx) => {
@@ -140,7 +143,11 @@ export function tokensGraficos(palabras: readonly Palabra[]) {
   const tokens: string[] = [];
   let texto = "";
   for (const palabra of palabras) {
-    texto += palabra.superficie + palabra.signos.join("");
+    texto +=
+      palabra.superficie +
+      palabra.signos
+        .filter((signo) => signosVisibles.some((visible) => visible === signo))
+        .join("");
     if (palabra.enlaceSiguiente === "maqaf") texto += "\u05be";
     else {
       tokens.push(texto);
