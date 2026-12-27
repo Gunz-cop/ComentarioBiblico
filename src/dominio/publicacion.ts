@@ -18,18 +18,15 @@ export function esPublicable(pieza: PiezaEditorial, modo: Modo) {
 
 export function esSustancial(comentario: Comentario) {
   const { explicacion, notasLinguisticas, contexto } = comentario.secciones;
-  return (
-    comentario.estado === "publicado" &&
-    Boolean(
-      explicacion?.some(({ texto }) =>
-        analizarEnLinea(texto).some(
-          ({ tipo, texto: contenido }) =>
-            tipo !== "ref" && /[\p{L}\p{N}]/u.test(contenido),
-        ),
-      ) &&
-      (notasLinguisticas?.some(({ tipo }) => tipo === "linguistica") ||
-        contexto?.length),
-    )
+  return Boolean(
+    explicacion?.some(({ texto }) =>
+      analizarEnLinea(texto).some(
+        ({ tipo, texto: contenido }) =>
+          tipo !== "ref" && /[\p{L}\p{N}]/u.test(contenido),
+      ),
+    ) &&
+    (notasLinguisticas?.some(({ tipo }) => tipo === "linguistica") ||
+      contexto?.length),
   );
 }
 

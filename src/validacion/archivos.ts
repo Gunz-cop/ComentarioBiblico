@@ -111,13 +111,36 @@ export function validarRepositorio(
     canon: { libros, versificacion: entradas.versificacion },
     fuentes,
   };
+  const comentarios = new Map<string, string>();
   for (const archivo of listar(join(raiz, "content/comentarios"))) {
     const pieza = leer(esquemaComentario, archivo);
-    if (pieza) validarComentario(pieza, contexto, informe(archivo));
+    if (!pieza) continue;
+    const ancla = validarComentario(pieza, contexto, informe(archivo));
+    if (!ancla) continue;
+    const clave = `${pieza.tipo}:${ancla}`;
+    const anterior = comentarios.get(clave);
+    if (anterior) {
+      informe(archivo)(
+        "tipo/ancla",
+        "RD-011",
+        `Consolida el comentario de tipo «${pieza.tipo}» para ${ancla} en un solo archivo. Coincide con ${anterior}.`,
+      );
+    } else comentarios.set(clave, archivo);
   }
+
+  const lemas = new Map<string, string>();
   for (const archivo of listar(join(raiz, "data/lexico"))) {
     const pieza = leer(esquemaLexico, archivo);
-    if (pieza) validarLexico(pieza, contexto, informe(archivo));
+    if (!pieza) continue;
+    const anterior = lemas.get(pieza.lema);
+    if (anterior) {
+      informe(archivo)(
+        "lema",
+        "RD-020",
+        `Reúne los sentidos del lema «${pieza.lema}» en un solo archivo. Coincide con ${anterior}.`,
+      );
+    } else lemas.set(pieza.lema, archivo);
+    validarLexico(pieza, contexto, informe(archivo));
   }
   for (const archivo of listar(join(raiz, "data/referencias"))) {
     const pieza = leer(esquemaReferencia, archivo);

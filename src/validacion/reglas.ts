@@ -217,6 +217,7 @@ export function validarComentario(
     );
   }
   validarRevision(pieza, informar);
+  return ancla && formatearOsis(ancla);
 }
 
 export function validarLexico(

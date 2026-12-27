@@ -262,7 +262,17 @@ describe("F1a-CA3 y F1a-CA4", () => {
     expect(tieneRutaPropia(revisada(anexoB, "publicado"), "produccion")).toBe(
       false,
     );
-    expect(tieneRutaPropia(revisada(anexoA), "preview")).toBe(false);
+    for (const pieza of [
+      anexoA,
+      revisada(anexoA),
+      revisada(anexoA, "publicado"),
+    ]) {
+      expect(tieneRutaPropia(pieza, "preview")).toBe(true);
+      expect(tieneRutaPropia(pieza, "produccion")).toBe(
+        pieza.estado === "publicado",
+      );
+    }
+    expect(tieneRutaPropia(anexoB, "preview")).toBe(false);
     const remision = structuredClone(anexoA);
     remision.secciones.explicacion![0].texto = "[[ref:Gen.1.1]]";
     expect(tieneRutaPropia(revisada(remision, "publicado"), "produccion")).toBe(
@@ -396,6 +406,40 @@ describe("archivos y editorial:aprobar", () => {
       regla: "Formato",
     });
   }, 20_000);
+
+  it("acepta tipos y lemas distintos y rechaza los archivos duplicados", () => {
+    const raiz = repoFixture();
+    const comentario = `${raiz}/content/comentarios/a.yaml`;
+    const otroComentario = `${raiz}/content/comentarios/b.yaml`;
+    const entrada = `${raiz}/data/lexico/a.json`;
+    const otraEntrada = `${raiz}/data/lexico/b.json`;
+    const otroLema = "segundo-lema-fixture";
+    const insumosDuplicados = {
+      ...contexto,
+      lemas: new Set([lexico.lema, otroLema]),
+    };
+
+    writeFileSync(comentario, stringify(anexoA));
+    writeFileSync(otroComentario, stringify({ ...anexoA, tipo: "pericopa" }));
+    writeFileSync(entrada, JSON.stringify(lexico));
+    writeFileSync(otraEntrada, JSON.stringify({ ...lexico, lema: otroLema }));
+    expect(validarRepositorio(raiz, insumosDuplicados)).toEqual([]);
+
+    writeFileSync(
+      otroComentario,
+      stringify({ ...anexoA, ancla: `${anexoA.ancla}-${anexoA.ancla}` }),
+    );
+    writeFileSync(otraEntrada, JSON.stringify(lexico));
+    const hallazgos = validarRepositorio(raiz, insumosDuplicados);
+    expect(hallazgos.map(mostrarHallazgo)).toEqual([
+      expect.stringContaining(
+        `${otroComentario} | tipo/ancla | RD-011 | Consolida`,
+      ),
+      expect.stringContaining(`${otraEntrada} | lema | RD-020 | Reúne`),
+    ]);
+    expect(hallazgos[0].correccion).toContain(comentario);
+    expect(hallazgos[1].correccion).toContain(entrada);
+  });
 
   it("exige revisor y rechaza la pieza inválida antes de escribir", () => {
     const raiz = repoFixture();
