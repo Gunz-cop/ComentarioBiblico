@@ -3,13 +3,13 @@
 | Campo | Valor |
 |---|---|
 | Issue | [#6](https://github.com/Gunz-cop/ComentarioBiblico/issues/6) |
-| Estado | **Borrador v0.1 — propuesta pendiente de auditoría y de aprobación del propietario**. No autoriza implementar ni desplegar. |
+| Estado | **Aprobada por el propietario el 2026-12-27**. Autoriza F0 y F1a. El despliegue requiere autorización aparte. |
 | Alcance | MVP Génesis 1–5, 138 versículos (DEC-001). No amplía alcance. |
 | Base | `main` en `676ec3a` (tras fusionar PR #5) |
 | Autor | Claude Code · 2026-10-13 |
 | Investigaciones relacionadas | INV-001 [#7](https://github.com/Gunz-cop/ComentarioBiblico/issues/7) · UX-001 [#8](https://github.com/Gunz-cop/ComentarioBiblico/issues/8) / PR [#10](https://github.com/Gunz-cop/ComentarioBiblico/pull/10) · INFRA-001 [#9](https://github.com/Gunz-cop/ComentarioBiblico/issues/9) |
 
-> **Jerarquía.** Esta SDD está subordinada a las decisiones del propietario, a `docs/decisiones/registro.md` y a `docs/requisitos.md` (AGENTS.md §2). No modifica requisitos. Donde los requisitos dejan un hueco o admiten dos lecturas, la SDD lo marca como **[Q-nn]** (pregunta al propietario) y no lo da por resuelto.
+> **Jerarquía.** Esta SDD está subordinada a las decisiones del propietario, a `docs/decisiones/registro.md` y a `docs/requisitos.md` (AGENTS.md §2). No modifica requisitos. Donde los requisitos dejan un hueco o admiten dos lecturas, la SDD lo marca como **[Q-nn]** (pregunta al propietario) hasta que el propietario lo resuelve.
 >
 > **Investigaciones abiertas.** Esta SDD **no anticipa** los resultados de #7, #8 ni #9. Define contratos que funcionan con cualquier resultado razonable de esas investigaciones, y marca con **⟂ INV-001**, **⟂ UX-001** o **⟂ INFRA-001** cada punto que queda abierto hasta su resolución.
 
@@ -19,7 +19,7 @@
 
 - **Producto:** sitio Astro estático (DEC-011) con contenido versionado en Git, validación tipada y cero JavaScript obligatorio.
 - **Arquitectura en capas:** canon → textos → original → léxico → comentario → fuentes → referencias → presentación (requisitos §7.1). Cada capa tiene un esquema Zod versionado y un directorio propio.
-- **Una sola función decide qué pieza editorial se publica** (`esPublicable`): comentarios, glosas, léxico y textos de portada, testamento, libro y páginas institucionales, entre otras piezas. La consumen el HTML, las rutas, el sitemap, el JSON-LD, el JSON para agentes y `llms.txt`. En producción se omite el interlineal entero si alguna glosa del versículo falta o está sin aprobar (§3.7).
+- **Una sola función decide qué pieza editorial se publica** (`esPublicable`): comentarios, glosas, léxico y textos de portada, testamento, libro y páginas institucionales, entre otras piezas. La consumen el HTML, las rutas, el sitemap, el JSON-LD y `llms.txt`. En producción se omite el interlineal entero si alguna glosa del versículo falta o está sin aprobar (§3.7).
 - **Un solo artefacto `dist/`** se construye una vez, se prueba, se despliega y se entrega a SDI.
 - **Siete fases (F0–F6).** F0 y F1a no dependen de ninguna investigación abierta y pueden empezar en cuanto se apruebe esta SDD. F1b y F2 esperan a INV-001; F3 espera a UX-001; F5 espera a INFRA-001 y a la autorización de recursos en Cloudflare.
 - **Paralelismo:** carriles con propiedad de directorios explícita, y contratos que se congelan antes de que dependan de ellos otros carriles (§9).
@@ -34,7 +34,7 @@
 | `docs/requisitos.md` (v0.1) | Base oficial (Q-01). RF/RNF/RE/RL/RD, PEND-01…10, CA-01…15 |
 | `docs/decisiones/registro.md` | DEC-001…012; PROP-002 y PROP-004 siguen como propuestas |
 | DEC-013 ([PR #13](https://github.com/Gunz-cop/ComentarioBiblico/pull/13)) | Palabra como unidad de análisis; token gráfico con maqaf; conservación de la segmentación del corpus (CT-05) |
-| ADR-001 (#2) | Stack aprobado; vistas previas no indexables; estado SDI en rama dedicada; JSON por capítulo a especificar aquí |
+| ADR-001 (#2) | Stack aprobado; vistas previas no indexables; estado SDI en rama dedicada; ruta de datos reservada para después del MVP (Q-08) |
 | Repositorio [Gunz-cop/SDI](https://github.com/Gunz-cop/SDI) | Contrato de `sdi-cli@0.1.0`: `output: "static"`, mismo `dist/`, `baseline --confirm`, `run`, persistencia de `.sdi/state.json`, entrypoint directo |
 | `docs/arquitectura-y-referencias.md` | Notas no vinculantes |
 
@@ -77,10 +77,10 @@
                    ▼
     src/validacion/  (integridad referencial, RE-011, RE-030, RE-051/052)
                    │
-       ┌───────────┼────────────────┬────────────────────┐
-       ▼           ▼                ▼                    ▼
-   páginas HTML  JSON-LD      /datos/v1/*.json      sitemap · llms.txt
-   (src/pages)                (agent-native)        · robots · build.json
+       ┌───────────┼────────────────┐
+       ▼           ▼                ▼
+   páginas HTML  JSON-LD      sitemap · llms.txt
+   (src/pages)                · robots · build.json
                    │
                    ▼
                  dist/  ──►  pruebas sobre dist  ──►  despliegue  ──►  SDI
@@ -103,7 +103,7 @@
 ├── wrangler.jsonc            # F5, ⟂ INFRA-001
 ├── sdi.config.mjs            # F5, ⟂ INFRA-001
 ├── data/                     # RNF-040: datos
-│   ├── canon/                # libros.json (66 libros), versificacion/ ⟂ Q-06
+│   ├── canon/                # libros.json (66 libros), versificacion/ ⟂ INV-001 (Q-06)
 │   ├── ediciones/<id>/       # meta.json + texto normalizado por libro ⟂ INV-001 (PEND-05)
 │   ├── original/<corpus>/    # origen/ (intacto, RD-003) · parches/ · normalizado/  ⟂ INV-001
 │   ├── morfologia/<sistema>/ # tabla etiqueta→español (RF-042) ⟂ INV-001
@@ -141,7 +141,6 @@
 | Estados renderizados | `publicado`; glosas revisadas según §3.7 | `publicado` + `aprobado` + `borrador`, con banda visible «No publicado» y acceso restringido (Q-02) | fixtures |
 | `<meta name="robots" content="noindex">` y `X-Robots-Tag` | **prohibido** (prueba CI) | obligatorio | n/a |
 | Sitemap y `llms.txt` | sí | no | sí |
-| `/datos/v1/` | mismo filtro editorial que el HTML | igual que el HTML de preview | sí |
 | SDI | sí (F5) | **nunca** | nunca |
 
 ---
@@ -154,15 +153,15 @@ Los contratos son los puntos de encuentro entre carriles (§9). Cada uno tiene u
 |---|---|---|---|---|---|
 | CT-01 | Identificadores OSIS y rangos | `src/dominio/osis.ts` | B | F1a | — |
 | CT-02 | Estructura del repositorio | §2.3 | A | F0 | — |
-| CT-03 | Canon (66 libros, slugs) | `src/contratos/canon.ts` + `data/canon/` | B | F1a | Q-06 (versificación) |
+| CT-03 | Canon (66 libros, slugs) | `src/contratos/canon.ts` + `data/canon/` | B | F1a (contrato) / F2 (recuentos de la edición) | ⟂ INV-001 solo para los recuentos reales |
 | CT-04 | Edición y texto bíblico | `src/contratos/texto.ts` | B | F1b | ⟂ INV-001 (PEND-05) |
 | CT-05 | Interlineal: palabra y segmento | `src/contratos/interlineal.ts` | B | F1b | ⟂ INV-001 (PEND-01, -02) |
-| CT-06 | Comentario y afirmaciones | `src/contratos/comentario.ts` | B | F1a | Q-04 |
+| CT-06 | Comentario y afirmaciones | `src/contratos/comentario.ts` | B | F1a | — |
 | CT-07 | Fuentes, léxico y referencias cruzadas | `src/contratos/{fuentes,lexico,referencias}.ts` | B | F1a | — |
 | CT-08 | Estados editoriales y `esPublicable` | `src/dominio/publicacion.ts` | B | F1a | — |
 | CT-09 | Huella de revisión (RE-051/052) | `src/dominio/huella.ts` | B | F1a | — |
 | CT-10 | Rutas y slugs | §3.10 | D | F1a (tabla) / F3 (páginas) | — |
-| CT-11 | JSON para agentes `/datos/v1/` | `src/contratos/datos-v1.ts` + JSON Schema publicado | E | F4 | Q-08 |
+| CT-11 | Ruta reservada `/datos/v1/` | — | — | Fuera del MVP | Q-08 |
 | CT-12 | JSON-LD | `src/contratos/jsonld.ts` | E | F4 | — |
 | CT-13 | `llms.txt` | §3.13 | E | F4 | — |
 | CT-14 | Modos de compilación | §2.4 | A | F0 | — |
@@ -180,7 +179,7 @@ Los contratos son los puntos de encuentro entre carriles (§9). Cada uno tiene u
 ### 3.2 CT-03 — Canon
 
 - `libros.json`: los 66 libros con `osis`, `slug` (RF-010), `nombre`, `nombreOriginal`, `testamento`, `seccion`, `orden` y `capitulos`. RD-016 exige los 66 desde el MVP.
-- Recuento de versículos por capítulo: **obligatorio** para Gn 1–5 (CA-01). Para el resto de libros depende de **[Q-06]**: sin esa tabla, RD-013 no puede validar destinos de referencias cruzadas como Jn 1:1 o Sal 33:6.
+- Los recuentos de versículos por capítulo de los 66 libros se obtienen de la misma edición digital de la RV1909 que se elija en PEND-05/INV-001 (Q-06). F1a valida el esquema y la resolución de referencias con fixtures. F2 incorpora los recuentos de la edición elegida para comprobar CA-01 y validar los destinos de referencias cruzadas conforme a RD-013.
 - `deuterocanonico: false` previsto en el esquema, para no cambiar URLs al añadirlos (RD-016).
 
 ### 3.3 CT-04 — Edición y texto ⟂ INV-001
@@ -242,7 +241,7 @@ Glosa = ({
 
 ### 3.5 CT-06 — Comentario y afirmaciones
 
-Requisitos: RD-010…012, RE-010…013, RE-030, RE-032. **Propuesta [Q-04]:** comentarios en **YAML estructurado**, sin MDX (en ADR-001, Claude Code y ChatGPT coinciden en evitar MDX), para que Zod valide cada afirmación sin analizar prosa libre.
+Requisitos: RD-010…012, RE-010…013, RE-030, RE-032. Los comentarios se escriben en **YAML estructurado** (Q-04) para validar cada afirmación con Zod. El corte Gn 1:1–5 prueba el formato con un comentario real.
 
 ```yaml
 # content/comentarios/genesis/1/versiculos/1.yaml
@@ -271,7 +270,7 @@ secciones:
       fuentes: [{ id: rashi-gen }]
 ```
 
-- **Sintaxis en línea restringida**, con analizador propio y probado, sin HTML crudo: `*cursiva*`, `[[he:…]]` (→ `<span lang="he" dir="rtl">`, RNF-001), `[[tr:…]]` (→ `lang="he-Latn"`) y `[[ref:Gen.1.1]]` (→ enlace según RF-014). Cualquier otro marcado es un error. Así se evita la inyección de HTML y se cumple RNF-001 de forma verificable.
+- **Sintaxis en línea restringida**, con analizador propio y probado, sin HTML crudo: `*cursiva*`, `[[he:…]]` (→ `<span lang="he" dir="rtl">`, RNF-001), `[[tr:…]]` (→ `lang="he-Latn"`) y `[[ref:Gen.1.1]]` (→ enlace según RF-014 si hay destino en el sitio, o texto sin enlace según Q-05). Cualquier otro marcado es un error. Así se evita la inyección de HTML y se cumple RNF-001 de forma verificable.
 - **Validaciones (todas bloqueantes):**
   - RE-011: `linguistica`, `historica` e `interpretativa` sin `fuentes` → error. `literaria` exige `refs` o `fuentes`.
   - RE-013: `interpretativa` exige `atribucion`, y una lista de fórmulas prohibidas («algunos dicen», «se dice», «hay quienes»…) hace fallar la validación. La lista es configurable.
@@ -284,7 +283,7 @@ secciones:
 - **Fuente:** `{ id, tipo (RD-021), autor, titulo, edicion, anio, editorial?, url?, licencia?, verificadaPor, fechaVerificacion }`. RE-021: `verificadaPor` es obligatorio para que una fuente pueda citarse en contenido `aprobado` o `publicado`.
 - **Léxico (RD-020):** `{ lema: IdLema, forma, sentidos: [{ id, glosa, notas?, fuentes }], estado }`. El `IdLema` depende del corpus ⟂ INV-001; el contrato exige que sea estable y que se resuelva. La entrada de léxico es una pieza editorial y pasa por `esPublicable` antes de exponerse; resolver un ID en el corpus no publica su entrada editorial.
 - **Referencia cruzada (RD-014):** `{ origen: Osis, destino: Osis, tipo: cita|alusion|paralelo|tematica, procedencia: editorial|importada, fuentes? }`. Las referencias inversas se calculan en `src/dominio/referencias.ts` y nunca se escriben (CA-07).
-- **[Q-05]** Destinos fuera del MVP (Jn 1:1): propuesta, mostrarlos como referencia en texto sin enlace, igual que los libros «próximamente» (RF-022). Así se cumple RF-014 («nunca a una URL inexistente»).
+- **Q-05.** Una referencia a un pasaje que aún no está disponible en el sitio se muestra como texto sin enlace (p. ej., Jn 1:1). Cuando el pasaje está disponible en un capítulo y carece de página propia, se enlaza a su ancla (RF-014).
 
 ### 3.7 CT-08 — Estados y publicación
 
@@ -300,11 +299,13 @@ tieneRutaPropia(v: Versiculo, modo): boolean     // RF-029 + RE-030
 
 ### 3.8 CT-09 — Huella de revisión (RE-051, RE-052)
 
-RE-051 exige que un cambio sustancial devuelva el contenido a `borrador`. La propuesta es hacerlo verificable sin un sistema de permisos:
+La regla de revisión se aplica a toda `PiezaEditorial`, incluidos los comentarios, las glosas, las entradas de léxico y los textos de página (RE-051, RE-052).
 
-- `huella(c)` = SHA-256 de la forma canónica de los campos **sustanciales** (secciones, anclas, fuentes y referencias). Se excluyen los metadatos y el espaciado. Las normalizaciones tipográficas (comillas, espacios) se definen en código.
-- En `aprobado` o `publicado`, CI exige `huella(c) == huellaRevisada`. Una discrepancia bloquea la compilación. La huella detecta cambios sustanciales respecto a la versión registrada; por sí sola no acredita revisión humana.
-- Para aprobar, el propietario (o el agente, **en el PR que el propietario revisa**) actualiza `estado`, `revisadoPor`, `fechaRevision` y `huellaRevisada` con `npm run editorial:aprobar -- <archivo>`.
+- `huella(pieza)` es el SHA-256 de la forma canónica de sus campos sustanciales, según el tipo de pieza. Se excluyen los metadatos editoriales y las variaciones tipográficas que define el código.
+- Las glosas se revisan como conjunto por versículo. Se guarda **una sola huella por versículo**, calculada sobre sus glosas en orden, con sus anclajes a los segmentos. Cambiar una glosa invalida la huella del conjunto.
+- Para cada pieza en `aprobado` o `publicado`, CI exige que la huella registrada coincida con la calculada y que consten `revisadoPor` y `fechaRevision`. Si el contenido cambia mientras conserva ese estado, CI falla hasta que se vuelva a revisar y se actualice el registro. El cambio sustancial devuelve la pieza a `borrador` antes de una nueva aprobación (RE-051). La huella detecta cambios y la revisión humana queda registrada por separado.
+- Tras la revisión, el propietario, o un agente en el PR que revisa el propietario, registra `estado`, `revisadoPor`, `fechaRevision` y `huellaRevisada` con `npm run editorial:aprobar -- <archivo>`.
+
 - `main` requiere PR y checks verdes (§6.2), bloquea el push directo y el force push, y exige cero aprobaciones de PR. GitHub no permite al autor aprobar su propio PR. El propietario revisa y expresa su aprobación al fusionar. Los agentes no fusionan. Después, el environment `production` espera un clic del propietario antes de desplegar. Un agente con sus credenciales podría fusionar y autorizar el despliegue (R-03).
 
 ### 3.9 Inventario de reglas de validación (RNF-041)
@@ -343,15 +344,9 @@ Tabla de requisitos §4.2, generada con `getStaticPaths` **solo** a partir del c
 
 `trailingSlash: "always"` en Astro, igual que `normalization.trailingSlash` en SDI y que el manejo de barras de Workers ⟂ INFRA-001.
 
-### 3.11 CT-11 — JSON para agentes `/datos/v1/` **[Q-08]**
+### 3.11 CT-11 — Ruta reservada `/datos/v1/`
 
-ADR-001 lo deja para que la SDD lo especifique. Propuesta: incluirlo en el MVP, pero que su ausencia no bloquee el lanzamiento (puede salir de F4 sin afectar a nada más).
-
-- Rutas: `/datos/v1/indice.json`, `/datos/v1/{slug}/{c}.json`, y un JSON Schema publicado en `/datos/v1/esquema.json`.
-- Contenido por capítulo: `{ version: "1", osis, url, edicion: {id, procedencia}, versiculos: [{ osis, numero, url, texto, interlineal, comentario? }], pericopas, fuentes, procedencia }`. Solo incluye contenido que `esPublicable` acepta.
-- **Sin fecha de compilación ni SHA** dentro del JSON (determinismo). El SHA vive en `build.json` (CT-15).
-- Se genera desde las **mismas** funciones que alimentan el HTML. Una prueba compara HTML y JSON en Gn 1:1 y 1:3: texto, glosas, lemas y fuentes.
-- **Riesgo de licencia:** redistribuir el interlineal en JSON depende de la licencia del corpus ⟂ INV-001. Si no la permite, el JSON omite las capas importadas o se aplaza.
+La ruta queda reservada para después del MVP (Q-08).
 
 ### 3.12 CT-12 — JSON-LD
 
@@ -360,7 +355,7 @@ ADR-001 lo deja para que la SDD lo especifique. Propuesta: incluirlo en el MVP, 
 
 ### 3.13 CT-13 — `llms.txt`
 
-Formato Markdown: propósito, metodología resumida (enlace a `/metodologia/`), lista de libros y capítulos publicados, enlaces a `/datos/v1/indice.json` y licencia (⟂ PEND-06). Se genera a partir de los mismos datos y no aparece en el modo `preview`.
+Formato Markdown: propósito, metodología resumida (enlace a `/metodologia/`), lista de libros y capítulos publicados y licencia (⟂ PEND-06). Se genera a partir de los mismos datos y no aparece en el modo `preview`.
 
 ### 3.14 CT-15 — Artefacto y manifiesto
 
@@ -392,13 +387,13 @@ Esta SDD **no elige** dirección visual, tipografía ni tokens: eso lo decide UX
 |---|---|---|
 | Unitario | Vitest | OSIS, canon, `esPublicable`, huella, analizador en línea, derivaciones (morfología, transliteración, guía) con casos dorados, referencias inversas |
 | Integración de datos | Vitest + loaders | Colecciones completas: esquemas, integridad, reglas editoriales (§3.9) |
-| Sobre `dist/` | Vitest/Node | Enlaces internos (CA-08), sitemap = rutas publicadas (CA-05), ausencia de borradores (búsqueda de marcadores de prueba), `noindex` ausente en producción, JSON-LD (CA-11), JSON v1 contra su esquema, presupuesto de peso, determinismo (dos builds → misma `huellaDist`) |
+| Sobre `dist/` | Vitest/Node | Enlaces internos (CA-08), sitemap = rutas publicadas (CA-05), ausencia de borradores (búsqueda de marcadores de prueba), `noindex` ausente en producción, JSON-LD (CA-11), presupuesto de peso, determinismo (dos builds → misma `huellaDist`) |
 | E2E | Playwright (Chromium, WebKit y Firefox) | JS desactivado: Home → los 138 versículos (CA-10); axe en todas las páginas (CA-09); RTL y caracteres combinados (RNF-005); 320 px sin scroll horizontal |
 | Manual documentada | Plantilla en `docs/` | CA-12 (cotejo RV1909), CA-14 (licencias), CA-15 (Anexos A/B), lectores de pantalla (⟂ UX-001) |
 
 ### 5.2 Fixtures de seguridad editorial
 
-`tests/fixtures/` incluye un comentario `borrador`, otro `aprobado` y una glosa `borrador` con marcadores únicos (`CENTINELA-BORRADOR-…`). La prueba sobre `dist/` de producción falla si aparece cualquiera de ellos en algún archivo, incluidos el JSON, `llms.txt` y el sitemap (CA-05, RE-050). La fixture de interlineal comprueba que una sola glosa en borrador oculta todo el interlineal de ese versículo y conserva su texto bíblico, y que el interlineal aparece cuando todas las glosas están aprobadas. El build de prueba carga las fixtures **junto con** el contenido real.
+`tests/fixtures/` incluye un comentario `borrador`, otro `aprobado` y una glosa `borrador` con marcadores únicos (`CENTINELA-BORRADOR-…`). La prueba sobre `dist/` de producción falla si aparece cualquiera de ellos en algún archivo, incluidos el HTML con JSON-LD, `llms.txt` y el sitemap (CA-05, RE-050). La fixture de interlineal comprueba que una sola glosa en borrador oculta todo el interlineal de ese versículo y conserva su texto bíblico, y que el interlineal aparece cuando todas las glosas están aprobadas. El build de prueba carga las fixtures **junto con** el contenido real.
 
 ### 5.3 Matriz CA → prueba → fase
 
@@ -506,7 +501,7 @@ Las fases F0–F6 se aplican primero al corte vertical de **Génesis 1:1–5**, 
   - F1a-CA1: CA-04, CA-06, CA-07 y CA-13 (regla) automatizados y en verde con las fixtures.
   - F1a-CA2: cada regla tiene una fixture válida y otra inválida que demuestran que la regla salta.
   - F1a-CA3: `esPublicable` rechaza las piezas centinela en `borrador` y las piezas en `aprobado` sujetas a la regla general de §3.7.
-  - F1a-CA4: cambiar una afirmación de un comentario `publicado` sin volver a revisarlo hace fallar `validar`.
+  - F1a-CA4: cambiar una pieza `aprobada` o `publicada` con una huella anterior hace fallar `validar`. Las fixtures cubren comentarios, léxico y el conjunto de glosas de un versículo.
 
 #### F1b — Contratos dependientes del corpus
 
@@ -525,13 +520,13 @@ Las fases F0–F6 se aplican primero al corte vertical de **Génesis 1:1–5**, 
 - **Depende de:** F1a (rutas y contratos), F2 (datos reales; puede empezar con fixtures) y **aprobación del propietario de UX-001** (#8/PR #10), como exige ese Issue.
 - **Entregables:** layouts, páginas de CT-10, interlineal accesible, CSS editorial + Tailwind 4, tipografías OFL servidas localmente, migas de pan y navegación anterior/siguiente.
 - **Aceptación F3:** CA-08, CA-09 y CA-10 comprobados en las páginas y los versículos del corte; RNF-032 medido; criterios UX-CA aprobados en UX-001; RF-014 y RF-031 comprobados con un E2E.
-- **[Q-07]** Opción: adelantar un **F3-0 estructural** (rutas y HTML semántico sin estilos visuales) antes de aprobar UX-001. Reduce el camino crítico, pero solo con autorización explícita, porque #8 condiciona F3.
+- El primer corte Gn 1:1–5 pasa por F3 tras la aprobación de UX-001 (Q-07).
 
 #### F4 — SEO y agent-native
 
-- **Depende de:** F3 (HTML) y F1a (contratos). La generación de `/datos/v1/` puede empezar en paralelo con F3, porque no depende del HTML; la prueba de coherencia sí.
-- **Entregables:** metadatos (RNF-020), JSON-LD (CT-12), sitemap filtrado, `robots.txt`, `llms.txt` (CT-13) y `/datos/v1/` (CT-11, ⟂ Q-08).
-- **Aceptación F4:** CA-05 y CA-11 en verde; JSON v1 válido contra su esquema; coherencia HTML ↔ JSON en Gn 1:1 y 1:3; pruebas de recuperación con preguntas reales sobre Gn 1:1 y 1:3 (cita exacta, análisis morfológico y fuente), documentadas.
+- **Depende de:** F3 (HTML) y F1a (contratos).
+- **Entregables:** metadatos (RNF-020), JSON-LD (CT-12), sitemap filtrado, `robots.txt` y `llms.txt` (CT-13).
+- **Aceptación F4:** CA-05 y CA-11 en verde; pruebas de recuperación en HTML con preguntas reales sobre Gn 1:1 y 1:3 (cita exacta, análisis morfológico y fuente), documentadas.
 
 #### F5 — Infraestructura
 
@@ -542,7 +537,7 @@ Las fases F0–F6 se aplican primero al corte vertical de **Génesis 1:1–5**, 
 #### F6 — Contenido editorial y lanzamiento
 
 - **F6a (puede empezar tras F1a):** guía de estilo (RE-040, que bloquea la redacción masiva), PEND-08 (perícopas), registro de fuentes verificadas y páginas institucionales en borrador.
-- **F6b:** contenido y verificación por corte, en el orden de §8.2. Incluye borradores asistidos por IA (RE-031: nunca datos importados o derivados), verificación automática, revisión del propietario por capítulo (RE-053), cotejo RV1909 (CA-12), licencias y atribuciones (CA-14, RL-004). PEND-06 y PEND-10 se resuelven antes del lanzamiento.
+- **F6b:** contenido y verificación por corte, en el orden de §8.2. Incluye borradores asistidos por IA (RE-031: nunca datos importados o derivados), verificación automática, revisión del propietario por capítulo (RE-053), cotejo RV1909 (CA-12), licencias y atribuciones (CA-14, RL-004). El primer corte verifica en la vista previa un comentario real en YAML (Q-04). PEND-06 y PEND-10 se resuelven antes del lanzamiento.
 - **Lanzamiento** (requiere autorización explícita): PR de publicación → fusión por el propietario → clic del propietario en `production` → despliegue → confirmación → `baseline --confirm` (primera vez) → `run` en los siguientes despliegues.
 - **Aceptación F6:** CA-01…CA-15 completos, con evidencia enlazada en el PR de lanzamiento.
 
@@ -561,8 +556,8 @@ Las fases F0–F6 se aplican primero al corte vertical de **Génesis 1:1–5**, 
 | **A — Plataforma** | Configuración, CI, build, dependencias | `package*.json`, `astro.config.ts`, `tsconfig.json`, `.github/`, `tests/dist/` | F0, mantenimiento |
 | **B — Contratos y dominio** | Esquemas, OSIS, publicación, validaciones | `src/contratos/`, `src/dominio/` (salvo `derivacion/`), `src/validacion/`, `src/content.config.ts`, `tests/unit/`, `tests/integracion/`, `tests/fixtures/` | F1a, F1b |
 | **C — Corpus y derivación** | Importadores, parches, derivaciones | `scripts/importar/`, `data/original/`, `data/ediciones/`, `data/morfologia/`, `src/dominio/derivacion/` | F2 |
-| **D — Presentación** | Páginas, componentes, estilos | `src/pages/` (salvo endpoints de datos), `src/layouts/`, `src/components/`, `src/styles/`, `public/fonts/`, `tests/e2e/` | F3 |
-| **E — Agent-native y SEO** | JSON-LD, `/datos/v1/`, `llms.txt`, sitemap | `src/pages/datos/`, `src/seo/`, `src/pages/llms.txt.ts` | F4 |
+| **D — Presentación** | Páginas, componentes, estilos | `src/pages/` (salvo `llms.txt.ts`), `src/layouts/`, `src/components/`, `src/styles/`, `public/fonts/`, `tests/e2e/` | F3 |
+| **E — Agent-native y SEO** | JSON-LD, `llms.txt`, sitemap | `src/seo/`, `src/pages/llms.txt.ts` | F4 |
 | **F — Infraestructura** | Cloudflare, SDI | `wrangler.jsonc`, `sdi.config.mjs`, `public/_headers`, `public/_redirects`, `.github/workflows/{preview,deploy}.yml` | F5 |
 | **G — Editorial** | Contenido y fuentes (IA + propietario) | `content/`, `data/lexico/`, `data/fuentes/`, `data/referencias/` | F6 |
 
@@ -587,7 +582,7 @@ Las fases F0–F6 se aplican primero al corte vertical de **Génesis 1:1–5**, 
 | **F1a** | ⛔ | — | | | | | | |
 | **F2** | ⛔ | ⛔ | ⛔ | — | | | | |
 | **F3** | ⛔ | ⚠️ CT-10 | ✅ (fixtures) | ✅ | — | | | |
-| **F4** | ⛔ | ⚠️ CT-08 | ⚠️ CT-05 | ✅ | ⚠️ (coherencia) | — | | |
+| **F4** | ⛔ | ⚠️ CT-08 | ✅ | ✅ | ⛔ (HTML) | — | | |
 | **F5a** | ⚠️ CT-15 | ✅ | ✅ | ✅ | ✅ | ✅ | — | |
 | **F6a** | ✅ | ⚠️ CT-06 | ✅ | ✅ | ✅ | ✅ | ✅ | — |
 
@@ -599,7 +594,7 @@ Ejemplo seguro con tres agentes después de F1a: carril C (F2, si INV-001 está 
 
 | ID | Bloqueante | Bloquea | Quién lo resuelve |
 |---|---|---|---|
-| BL-01 | Aprobación de esta SDD tras las auditorías de #6 | Toda implementación | Propietario |
+| BL-01 | Resuelto. SDD aprobada el 2026-12-27 | — | Propietario |
 | BL-02 | PEND-01, PEND-02 y PEND-05 (INV-001 #7) | F1b, F2 y todo lo que dependa | Propietario, con la investigación |
 | BL-03 | Aprobación de UX-001 (#8, PR #10) | F3 | Propietario |
 | BL-04 | INFRA-001 (#9) + autorización para crear recursos en Cloudflare | F5b | Propietario |
@@ -612,7 +607,7 @@ Ejemplo seguro con tres agentes después de F1a: carril C (F2, si INV-001 está 
 
 | ID | Riesgo | Prob. | Impacto | Mitigación |
 |---|---|---|---|---|
-| R-01 | La licencia del corpus o de la digitalización RV1909 no permite redistribuirlos (incluido el JSON v1) | Media | Alto | INV-001; CT-11 puede omitir capas importadas; RL-002 |
+| R-01 | La licencia del corpus o de la digitalización RV1909 no permite redistribuirlos | Media | Alto | INV-001; RL-002 |
 | R-02 | La normalización Unicode altera el orden de las marcas hebreas (meteg, ḥolam) | Media | Medio | El hebreo importado se conserva byte a byte (CT-05); las comparaciones normalizan una copia; pruebas RNF-005 |
 | R-03 | Un borrador llega a producción o se elude la revisión humana con las credenciales del propietario | Baja | Alto | `esPublicable`, centinelas, prueba de sitemap, PR con checks obligatorios y clic en `production`. Riesgo residual: un agente con las credenciales del propietario podría fusionar y autorizar el despliegue. |
 | R-04 | Las vistas previas se indexan o se confunden con contenido publicado | Media | Medio | `noindex` + Access + sin sitemap/SDI; prueba de ausencia de `noindex` en producción |
@@ -623,46 +618,44 @@ Ejemplo seguro con tres agentes después de F1a: carril C (F2, si INV-001 está 
 | R-09 | Varios agentes provocan conflictos en contratos o en el lockfile | Media | Medio | Carriles y reglas de §9 |
 | R-10 | La heurística RD-010 da falsos positivos o negativos | Media | Bajo | Umbral configurable; revisión humana como respaldo |
 | R-11 | Borradores legibles en el repositorio público de GitHub | Cierta | Medio | Exposición aceptada por el propietario (Q-10). |
-| R-12 | Validación incompleta de referencias fuera de Gn 1–5 sin una tabla de versificación | Alta | Medio | **[Q-06]** |
-| R-13 | Independencia de la auditoría: esta SDD la redactó Claude Code, a quien #6 asignaba la auditoría independiente | Cierta | Medio | **[Q-03]** |
+| R-12 | Validación incompleta de referencias fuera de Gn 1–5 sin una tabla de versificación | Alta | Medio | Derivar los recuentos de la edición RV1909 elegida en INV-001 (Q-06). |
+| R-13 | Independencia de la auditoría: esta SDD la redactó Claude Code, a quien #6 asignaba la auditoría independiente | Cierta | Medio | Auditorías completadas según la resolución del propietario (Q-03). |
 | R-14 | Alcance desbordado (MCP, búsqueda, más libros) | Baja | Medio | Fuera de alcance explícito (§12) |
 
 ---
 
 ## 12. Fuera de alcance
 
-Ampliar el MVP más allá de Gn 1–5; búsqueda; cuentas; MCP remoto y WebMCP (DEC-010: no son dependencia de la lectura humana); base de datos, KV, D1 y R2; SSR o Worker con código; CMS; publicar contenido sin aprobación; desplegar a producción sin autorización; modificar el repositorio SDI.
+Ampliar el MVP más allá de Gn 1–5; búsqueda; cuentas; MCP remoto y WebMCP (DEC-010: no son dependencia de la lectura humana); `/datos/v1/` (ruta reservada); base de datos, KV, D1 y R2; SSR o Worker con código; CMS; publicar contenido sin aprobación; desplegar a producción sin autorización; modificar el repositorio SDI.
 
 ---
 
-## 13. Decisiones y preguntas al propietario
+## 13. Decisiones del propietario
 
 | ID | Decisión del propietario |
 |---|---|
 | Q-01 | Los requisitos v0.1 son la base oficial. La cabecera de `docs/requisitos.md` se actualizará en otro PR. |
 | Q-02 | En el sitio, los borradores se ven solo en una vista previa privada, con aviso visible, `noindex` y acceso restringido. Nunca se muestran en producción. |
+| Q-03 | ChatGPT completó la auditoría arquitectónica y Claude completó la técnica. No habrá otra ronda para esta SDD. |
+| Q-04 | Los comentarios se escriben en YAML. El formato se prueba con un comentario real en el corte Gn 1:1–5. |
+| Q-05 | Las referencias a pasajes que aún no están disponibles en el sitio se muestran como texto sin enlace. |
+| Q-06 | Los recuentos de versículos se obtienen de la edición digital de la RV1909 que se elija en PEND-05/INV-001. |
+| Q-07 | El corte Gn 1:1–5 sustituye la propuesta de F3-0. |
+| Q-08 | `/datos/v1/` queda fuera del MVP y la ruta se reserva. |
 | Q-09 | El propietario revisa y fusiona el PR, y da un clic en el environment `production` antes de desplegar. Los agentes no fusionan. |
 | Q-10 | El repositorio sigue público. El propietario acepta que los borradores se lean en GitHub. |
 | Orden (§8) | Primero Génesis 1:1–5 de punta a punta, después Génesis 1 completo y luego Génesis 2–5. El primer corte requiere resolver PEND-01, PEND-02 y PEND-05. El MVP sigue siendo Génesis 1–5. |
-
-| ID | Pregunta abierta | Propuesta de esta SDD |
-|---|---|---|
-| Q-03 | #6 proponía a Codex como autor y a Claude Code como auditor independiente. Esta SDD la redactó Claude Code. | Que Codex haga la auditoría técnica independiente (o una sesión de Claude Code sin este contexto), y ChatGPT la arquitectónica, sobre el mismo commit |
-| Q-04 | Formato de comentario: YAML estructurado con afirmaciones tipadas (§3.5) frente a Markdown con directivas | YAML estructurado + sintaxis en línea restringida |
-| Q-05 | Referencias cruzadas a pasajes fuera del MVP | Mostrarlas como texto sin enlace (análogo a RF-022) |
-| Q-06 | Fuente y licencia de la tabla de recuentos de versículos para los 66 libros, necesaria para RD-013 | Incluirla en INV-001 (#7) como subpunto, sin ampliar su decisión |
-| Q-07 | ¿Autorizar un F3-0 estructural antes de aprobar UX-001? | Opcional; acorta el camino crítico |
-| Q-08 | ¿Entra el JSON `/datos/v1/` en el MVP? | Sí, como contrato v1 que no bloquea el lanzamiento |
 
 ---
 
 ## 14. Auditoría y aprobación
 
-1. Auditorías sobre **el mismo commit** de este PR (procedimiento de #6, sujeto a Q-03): técnica (factibilidad, pruebas, seguridad, compatibilidad) y arquitectónica (contradicciones, bloqueantes, alineación).
-2. Consolidar los hallazgos en bloqueantes, importantes y opcionales; corregir en este PR.
-3. El propietario resuelve las preguntas Q que siguen abiertas y aprueba la SDD (o pide cambios).
-4. Tras la aprobación: registrar la decisión en `docs/decisiones/registro.md` (PR aparte o en este, según indique el propietario) y abrir las tareas de F0.
+ChatGPT completó la auditoría arquitectónica y Claude completó la técnica. Con Q-03 queda cerrada la auditoría de esta SDD.
+
+Tras la aprobación se registra la decisión en `docs/decisiones/registro.md` y se abren las tareas de F0.
 
 ## Resolución del propietario
 
-_Pendiente._
+Aprobada por el propietario el 2026-12-27
+
+La aprobación autoriza F0 y F1a. El despliegue requiere autorización aparte.
