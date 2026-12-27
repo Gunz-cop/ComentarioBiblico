@@ -276,7 +276,7 @@ secciones:
   - RE-013: `interpretativa` exige `atribucion`, y una lista de fórmulas prohibidas («algunos dicen», «se dice», «hay quienes»…) hace fallar la validación. La lista es configurable.
   - RD-010: heurística de incrustación. Se comprueba que el `texto` no contenga una secuencia de ≥ N palabras consecutivas del versículo de la edición (N propuesto: 8). Es una heurística: un falso positivo se resuelve ajustando el texto, no desactivando la regla.
   - RE-021: todo `id` de fuente existe en el registro.
-  - RE-030 (1–3): `esSustancial(c)` = `explicacion` propia no vacía ∧ (`notasLinguisticas` ≥ 1 ∨ una afirmación de contexto específica) ∧ `estado = publicado`. El punto 4 es revisión humana.
+  - RE-030 (1–2): `esSustancial(c)` = `explicacion` propia no vacía ∧ (`notasLinguisticas` ≥ 1 ∨ una afirmación de contexto específica). Para la ruta propia, `esPublicable` aplica el estado editorial según el modo (§3.7). El punto 4 es revisión humana.
 
 ### 3.6 CT-07 — Fuentes, léxico y referencias cruzadas
 

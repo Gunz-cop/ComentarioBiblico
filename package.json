@@ -17,11 +17,13 @@
     "validar": "node scripts/verificar/datos.ts",
     "test:unit": "vitest run tests/unit",
     "test:dist": "node --test tests/dist/fundacion.test.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "editorial:aprobar": "node scripts/editorial/aprobar.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
-    "astro": "7.5.3"
+    "astro": "7.5.3",
+    "yaml": "2.9.1"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

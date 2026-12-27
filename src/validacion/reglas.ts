@@ -1,0 +1,267 @@
+import type { Canon } from "../contratos/canon.ts";
+import type { Comentario } from "../contratos/comentario.ts";
+import type { Fuente } from "../contratos/fuentes.ts";
+import type { EntradaLexico } from "../contratos/lexico.ts";
+import type { ReferenciaCruzada } from "../contratos/referencias.ts";
+import { analizarEnLinea } from "../dominio/en-linea.ts";
+import { huella, type Revision } from "../dominio/huella.ts";
+import { expandirRango, formatearOsis, parsearOsis } from "../dominio/osis.ts";
+
+export interface Hallazgo {
+  archivo: string;
+  campo: string;
+  regla: string;
+  correccion: string;
+}
+export type Informar = (
+  campo: string,
+  regla: string,
+  correccion: string,
+) => void;
+
+export interface ContextoValidacion {
+  canon: Canon;
+  fuentes: ReadonlyMap<string, Fuente>;
+  lemas?: ReadonlySet<string>;
+  textos?: ReadonlyMap<string, string>;
+  formulasProhibidas?: readonly string[];
+}
+const formulas = ["algunos dicen", "se dice", "hay quienes"];
+const palabras = (texto: string) =>
+  texto
+    .normalize("NFC")
+    .toLowerCase()
+    .match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+
+export function incrustaTexto(
+  afirmacion: string,
+  versiculo: string,
+  umbral = 8,
+) {
+  const ventanas = (texto: string) => {
+    const lista = palabras(texto);
+    return Array.from(
+      { length: Math.max(0, lista.length - umbral + 1) },
+      (_, i) => lista.slice(i, i + umbral).join(" "),
+    );
+  };
+  const segmentos = new Set(ventanas(afirmacion));
+  return ventanas(versiculo).some((fragmento) => segmentos.has(fragmento));
+}
+
+function osis(valor: string, campo: string, canon: Canon, informar: Informar) {
+  try {
+    const rango = parsearOsis(valor, canon);
+    // Comprueba también los límites de los capítulos intermedios.
+    expandirRango(rango, canon);
+    return rango;
+  } catch (error) {
+    informar(campo, "RD-013", (error as Error).message);
+  }
+}
+
+function fuente(
+  id: string,
+  campo: string,
+  contexto: ContextoValidacion,
+  informar: Informar,
+  revisada = false,
+) {
+  const entrada = contexto.fuentes.get(id);
+  if (!entrada)
+    informar(
+      campo,
+      "RE-021/RD-013",
+      `Registra la fuente «${id}» o corrige su identificador.`,
+    );
+  else if (revisada && !entrada.verificadaPor) {
+    informar(
+      campo,
+      "RE-021",
+      `Registra quién verificó la fuente «${id}» antes de aprobar la pieza.`,
+    );
+  }
+}
+
+export function validarRevision(pieza: Revision & object, informar: Informar) {
+  if (pieza.estado === "borrador") return;
+  if (!pieza.revisadoPor?.trim())
+    informar(
+      "revisadoPor",
+      "RE-052",
+      "Registra el nombre de quien revisó la pieza.",
+    );
+  if (!pieza.fechaRevision)
+    informar(
+      "fechaRevision",
+      "RE-052",
+      "Registra la fecha de revisión en formato AAAA-MM-DD.",
+    );
+  if (pieza.huellaRevisada !== huella(pieza)) {
+    informar(
+      "huellaRevisada",
+      "RE-051",
+      "Devuelve la pieza a borrador y registra una nueva revisión humana.",
+    );
+  }
+}
+
+export function validarComentario(
+  pieza: Comentario,
+  contexto: ContextoValidacion,
+  informar: Informar,
+) {
+  const ancla = osis(pieza.ancla, "ancla", contexto.canon, informar);
+  if (ancla) {
+    const { inicio, fin } = ancla;
+    const nivel = inicio.versiculo
+      ? "versiculo"
+      : inicio.capitulo
+        ? "capitulo"
+        : "libro";
+    const individual = formatearOsis(inicio) === formatearOsis(fin);
+    if (
+      pieza.tipo === "pericopa"
+        ? nivel !== "versiculo"
+        : nivel !== pieza.tipo || !individual
+    ) {
+      informar(
+        "ancla",
+        "RD-011",
+        "Usa un ancla OSIS del mismo nivel que el comentario, o un pasaje para perícopas.",
+      );
+    }
+  }
+
+  const ids = new Set<string>();
+  for (const [seccion, afirmaciones] of Object.entries(pieza.secciones)) {
+    for (const [indice, afirmacion] of (afirmaciones ?? []).entries()) {
+      const campo = `secciones.${seccion}.${indice}`;
+      if (
+        !afirmacion.fuentes?.length &&
+        (afirmacion.tipo !== "literaria" || !afirmacion.refs?.length)
+      ) {
+        informar(
+          `${campo}.fuentes`,
+          "RE-011",
+          "Cita una fuente registrada o añade una referencia OSIS si la afirmación es literaria.",
+        );
+      }
+      const prohibida = (texto: string) =>
+        (contexto.formulasProhibidas ?? formulas).some((formula) =>
+          ` ${palabras(texto).join(" ")} `.includes(
+            ` ${palabras(formula).join(" ")} `,
+          ),
+        );
+      if (
+        (afirmacion.tipo === "interpretativa" && !afirmacion.atribucion) ||
+        prohibida(afirmacion.atribucion ?? "")
+      ) {
+        informar(
+          `${campo}.atribucion`,
+          "RE-013",
+          "Identifica a una persona, obra o tradición concreta.",
+        );
+      }
+      afirmacion.fuentes?.forEach(({ id }, i) => {
+        ids.add(id);
+        fuente(
+          id,
+          `${campo}.fuentes.${i}.id`,
+          contexto,
+          informar,
+          pieza.estado !== "borrador",
+        );
+      });
+      afirmacion.refs?.forEach((ref, i) =>
+        osis(ref, `${campo}.refs.${i}`, contexto.canon, informar),
+      );
+
+      let texto = afirmacion.texto;
+      try {
+        const fragmentos = analizarEnLinea(texto);
+        for (const fragmento of fragmentos) {
+          if (fragmento.tipo === "ref")
+            osis(fragmento.texto, `${campo}.texto`, contexto.canon, informar);
+        }
+        texto = fragmentos.map((fragmento) => fragmento.texto).join("");
+      } catch (error) {
+        informar(`${campo}.texto`, "CT-06", (error as Error).message);
+      }
+      if (prohibida(texto))
+        informar(
+          `${campo}.texto`,
+          "RE-013",
+          "Sustituye la fórmula vaga por una atribución concreta.",
+        );
+      for (const [referencia, textoBiblico] of contexto.textos ?? []) {
+        if (incrustaTexto(texto, textoBiblico)) {
+          informar(
+            `${campo}.texto`,
+            "RD-010",
+            `Reformula la cita extensa y referencia ${referencia} por OSIS.`,
+          );
+        }
+      }
+    }
+  }
+  if (
+    ids.size !== pieza.fuentes.length ||
+    pieza.fuentes.some((id) => !ids.has(id)) ||
+    new Set(pieza.fuentes).size !== pieza.fuentes.length
+  ) {
+    informar(
+      "fuentes",
+      "RD-012",
+      "Lista la unión de las fuentes de las afirmaciones sin duplicados.",
+    );
+  }
+  validarRevision(pieza, informar);
+  return ancla && formatearOsis(ancla);
+}
+
+export function validarLexico(
+  pieza: EntradaLexico,
+  contexto: ContextoValidacion,
+  informar: Informar,
+) {
+  if (!contexto.lemas?.has(pieza.lema)) {
+    informar(
+      "lema",
+      "RD-013",
+      "Proporciona un identificador existente en el registro de lemas.",
+    );
+  }
+  const sentidos = new Set<string>();
+  pieza.sentidos.forEach(({ id, fuentes }, i) => {
+    if (sentidos.has(id))
+      informar(
+        `sentidos.${i}.id`,
+        "RD-020",
+        "Usa un identificador de sentido único para este lema.",
+      );
+    sentidos.add(id);
+    fuentes.forEach((idFuente, j) =>
+      fuente(
+        idFuente,
+        `sentidos.${i}.fuentes.${j}`,
+        contexto,
+        informar,
+        pieza.estado !== "borrador",
+      ),
+    );
+  });
+  validarRevision(pieza, informar);
+}
+
+export function validarReferencia(
+  directa: ReferenciaCruzada,
+  contexto: ContextoValidacion,
+  informar: Informar,
+) {
+  osis(directa.origen, "origen", contexto.canon, informar);
+  osis(directa.destino, "destino", contexto.canon, informar);
+  directa.fuentes?.forEach((id, i) =>
+    fuente(id, `fuentes.${i}`, contexto, informar),
+  );
+}

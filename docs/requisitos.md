@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Borrador v0.1 — pendiente de auditoría independiente |
+| Estado | v0.1 — base oficial aprobada por el propietario |
 | Alcance | MVP: Génesis 1–5 (138 versículos) |
 | Fase SDD | 1. Requisitos (no es plan, ni especificación técnica, ni código) |
 | Fuente | Registro de decisiones aprobado tras dos auditorías |
@@ -191,7 +191,7 @@ Por ejemplo, `בְּרֵאשִׁית` es un token con dos segmentos: la preposic
 | **Derivado** | Descripción morfológica en español, transliteración, guía de lectura | Código determinista, a partir de lo importado | No (se corrige la regla, no el resultado) |
 | **Editorial** | Glosas contextuales, notas lingüísticas, explicaciones | IA en borrador + revisión humana | Sí, mediante el flujo editorial |
 
-**RD-001** Cada token y cada segmento DEBEN conservar el identificador del dato de origen en el corpus.
+**RD-001** Cada palabra DEBE conservar su identificador de origen en el corpus. Cada segmento DEBE conservar el ID de su palabra más su índice de segmento.
 
 **RD-002** El modelo DEBE registrar el origen (importado, derivado o editorial) de cada campo del interlineal.
 
@@ -357,7 +357,7 @@ borrador ──(revisión humana)──▶ aprobado ──(despliegue)──▶ 
 | `aprobado` | No (preparado para publicar) | No | No |
 | `publicado` | Sí | Sí, si cumple RE-030 | Sí, si tiene ruta |
 
-**RE-050** Un comentario en `borrador` NO DEBE aparecer en el HTML compilado. Ni siquiera dentro de la página de capítulo.
+**RE-050** En producción, un comentario en `borrador` NO DEBE aparecer en el HTML compilado, ni siquiera dentro de la página de capítulo. La vista previa privada puede mostrar borradores.
 
 **RE-051** **Regla de transición:** cualquier cambio sustancial (de contenido, no tipográfico) en un comentario `aprobado` o `publicado` DEBE devolverlo a `borrador` y exigir una nueva aprobación antes del despliegue. Se controla con pull requests y metadatos, sin sistema de permisos.
 
@@ -460,7 +460,7 @@ Cada criterio debe poder comprobarse con una prueba automática (**A**) o con un
 | # | Criterio | Tipo |
 |---|---|---|
 | CA-01 | Existen 138 entradas de texto RV1909 para Gn 1–5 y coinciden con el número de versículos del canon | A |
-| CA-02 | Los 138 versículos tienen interlineal completo; todo token tiene origen, lema, etiqueta, transliteración y glosa aprobada | A |
+| CA-02 | Los 138 versículos tienen interlineal completo; toda palabra tiene origen, etiqueta, transliteración y glosa aprobada, y el lema es obligatorio solo en los segmentos base | A |
 | CA-03 | Ninguna etiqueta morfológica de Gn 1–5 carece de traducción al español | A |
 | CA-04 | Toda referencia OSIS, id de fuente e id de lema se resuelve | A |
 | CA-05 | Ningún comentario en `borrador` o `aprobado` aparece en el HTML ni en el sitemap | A |
