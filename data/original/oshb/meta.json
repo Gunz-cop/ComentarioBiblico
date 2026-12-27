@@ -4,5 +4,7 @@
   "url": "https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Gen.xml",
   "licencia": "Lemas y morfología: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Texto WLC: dominio público.",
   "fechaObtencion": "2026-12-27",
-  "atribucion": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb"
+  "atribucion": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb",
+  "sha256": "0526e5c9a5fb4d907847645f954ed3d1268fa69decbd872056cedd2668d86449",
+  "cambios": "Se corrigieron ocho etiquetas morfológicas con parches documentados en Génesis 1–5. El XML original se conserva intacto."
 }

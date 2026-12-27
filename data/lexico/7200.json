@@ -1,0 +1,15 @@
+{
+  "lema": "7200",
+  "forma": "רָאָה",
+  "sentidos": [
+    {
+      "id": "ver",
+      "glosa": "ver",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

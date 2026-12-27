@@ -18,7 +18,8 @@
     "test:unit": "vitest run tests/unit",
     "test:dist": "node --test tests/dist/fundacion.test.ts",
     "test:e2e": "playwright test",
-    "editorial:aprobar": "node scripts/editorial/aprobar.ts"
+    "editorial:aprobar": "node scripts/editorial/aprobar.ts",
+    "importar": "node scripts/importar/index.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",

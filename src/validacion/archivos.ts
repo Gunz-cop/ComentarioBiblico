@@ -23,6 +23,7 @@ import {
 } from "../contratos/texto.ts";
 import { esquemaLexico, type EntradaLexico } from "../contratos/lexico.ts";
 import { esquemaReferencia } from "../contratos/referencias.ts";
+import { grafiasAntiguas } from "./ortografia.ts";
 import {
   validarComentario,
   validarGlosas,
@@ -170,10 +171,17 @@ export function validarRepositorio(
         `${versiculo.osis} (${edicion.id}, original)`,
         versiculo.textoOriginal,
       );
-      textos.set(
-        `${versiculo.osis} (${edicion.id}, visible)`,
-        textoVisible(versiculo, edicion.politicaOrtografica),
-      );
+      const visible = textoVisible(versiculo, edicion.politicaOrtografica);
+      textos.set(`${versiculo.osis} (${edicion.id}, visible)`, visible);
+      if (edicion.id === "rv1909") {
+        for (const grafia of grafiasAntiguas(visible)) {
+          informe(ruta)(
+            "textoVisible",
+            "CT-04",
+            `Revisa la grafía «${grafia}» en politicaOrtografica.`,
+          );
+        }
+      }
     }
   }
 
