@@ -1,9 +1,17 @@
-import { existsSync } from "node:fs";
+import { parseArgs } from "node:util";
+import {
+  mostrarHallazgo,
+  validarRepositorio,
+} from "../../src/validacion/archivos.ts";
+import { leerInsumos } from "../../src/validacion/insumos.ts";
 
-if (existsSync("data") || existsSync("content")) {
-  throw new Error(
-    "Hay datos o contenido. Añade sus validadores antes de incorporarlos.",
-  );
+try {
+  const { values } = parseArgs({ options: { insumos: { type: "string" } } });
+  const hallazgos = validarRepositorio(".", leerInsumos(values.insumos));
+  for (const hallazgo of hallazgos) console.error(mostrarHallazgo(hallazgo));
+  if (hallazgos.length) process.exitCode = 1;
+  else console.log("F1a: canon y colecciones editoriales validados.");
+} catch (error) {
+  console.error((error as Error).message);
+  process.exitCode = 1;
 }
-
-console.log("F0: todavía no hay datos ni contenido editorial que validar.");

@@ -1,0 +1,439 @@
+import { execFileSync, spawnSync } from "node:child_process";
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { resolve } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { stringify } from "yaml";
+import { esquemaCanon } from "../../src/contratos/canon.ts";
+import {
+  esquemaComentario,
+  type Comentario,
+} from "../../src/contratos/comentario.ts";
+import { esquemaFuente } from "../../src/contratos/fuentes.ts";
+import { esquemaLexico } from "../../src/contratos/lexico.ts";
+import { esquemaReferencia } from "../../src/contratos/referencias.ts";
+import { analizarEnLinea } from "../../src/dominio/en-linea.ts";
+import { huella } from "../../src/dominio/huella.ts";
+import {
+  aSlug,
+  aUrl,
+  compararOsis,
+  contiene,
+  expandirRango,
+  formatearOsis,
+  parsearOsis,
+} from "../../src/dominio/osis.ts";
+import {
+  esPublicable,
+  tieneRutaPropia,
+} from "../../src/dominio/publicacion.ts";
+import { referenciasInversas } from "../../src/dominio/referencias.ts";
+import {
+  leerArchivo,
+  mostrarHallazgo,
+  validarRepositorio,
+} from "../../src/validacion/archivos.ts";
+import {
+  validarComentario,
+  validarLexico,
+  validarReferencia,
+  validarRevision,
+  type Informar,
+} from "../../src/validacion/reglas.ts";
+import {
+  anexoA,
+  anexoB,
+  canon,
+  contexto,
+  directa,
+  fuente,
+  glosas,
+  lexico,
+  revisada,
+  rutaInsumos,
+  textoSintetico,
+} from "../fixtures/f1a/datos.ts";
+
+function errores(validar: (informar: Informar) => void) {
+  const lista: string[] = [];
+  validar((campo, regla, correccion) =>
+    lista.push(
+      mostrarHallazgo({ archivo: "fixture.yaml", campo, regla, correccion }),
+    ),
+  );
+  return lista;
+}
+
+describe("CT-01 y CT-10", () => {
+  it("expande los límites de Génesis y conserva el orden canónico", () => {
+    const inicio = parsearOsis("Gen.1.31", canon).inicio;
+    const final = parsearOsis("Gen.5.32", canon).fin;
+    const centro = parsearOsis("Gen.2.4", canon).inicio;
+    const primerRango = parsearOsis("Gen.1.31-Gen.2.4", canon);
+    const segundoRango = parsearOsis("Gen.2.4-Gen.5.32", canon);
+    expect(expandirRango(primerRango, canon).map(formatearOsis)).toEqual([
+      "Gen.1.31",
+      "Gen.2.1",
+      "Gen.2.2",
+      "Gen.2.3",
+      "Gen.2.4",
+    ]);
+    expect(contiene(primerRango, centro)).toBe(true);
+    expect(contiene(segundoRango, centro)).toBe(true);
+    expect(contiene(primerRango, final)).toBe(false);
+    expect(compararOsis(inicio, final, canon)).toBeLessThan(0);
+    expect(formatearOsis(segundoRango)).toBe("Gen.2.4-Gen.5.32");
+    expect(
+      expandirRango(parsearOsis("Gen.1-Gen.2", canon), canon).map(
+        formatearOsis,
+      ),
+    ).toEqual(["Gen.1", "Gen.2"]);
+  });
+
+  it.each([
+    "Gen.1.32",
+    "Gen.5.33",
+    "Gen.51",
+    "Otro.1",
+    "Gen.01",
+    "Gen.2.4-Gen.1.31",
+    "Gen.1-Gen.2.4",
+    "Gen.50-Exod.1",
+  ])("rechaza OSIS inválido %s", (valor) =>
+    expect(() => parsearOsis(valor, canon)).toThrow(),
+  );
+
+  it("resuelve las rutas desde el canon y la disponibilidad", () => {
+    const { inicio } = parsearOsis("Gen.1.3", canon);
+    expect(aSlug(inicio, canon)).toBe("genesis");
+    expect(aUrl(inicio, canon, new Set())).toBeUndefined();
+    expect(aUrl(inicio, canon, new Set(["Gen.1"]))).toBe("/genesis/1/#v3");
+    expect(aUrl(inicio, canon, new Set(["Gen.1", "Gen.1.3"]))).toBe(
+      "/genesis/1/3/",
+    );
+    expect(
+      aUrl(parsearOsis("John.1", canon).inicio, canon, new Set(["Gen.1"])),
+    ).toBeUndefined();
+  });
+});
+
+describe("F1a-CA1 y F1a-CA2", () => {
+  it("valida los esquemas y rechaza un registro inválido de cada colección", () => {
+    expect(esquemaCanon.safeParse(canon.libros).success).toBe(true);
+    expect(esquemaCanon.safeParse(canon.libros.slice(1)).success).toBe(false);
+    expect(
+      esquemaCanon.safeParse([...canon.libros.slice(1), canon.libros[1]])
+        .success,
+    ).toBe(false);
+    expect(esquemaComentario.safeParse(anexoA).success).toBe(true);
+    expect(
+      esquemaComentario.safeParse({ ...anexoA, asistidoPorIA: "sí" }).success,
+    ).toBe(false);
+    expect(esquemaFuente.safeParse(fuente).success).toBe(true);
+    expect(esquemaFuente.safeParse({ ...fuente, tipo: "otro" }).success).toBe(
+      false,
+    );
+    expect(esquemaLexico.safeParse(lexico).success).toBe(true);
+    expect(esquemaLexico.safeParse({ ...lexico, sentidos: [] }).success).toBe(
+      false,
+    );
+    expect(esquemaReferencia.safeParse(directa).success).toBe(true);
+    expect(
+      esquemaReferencia.safeParse({ ...directa, procedencia: null }).success,
+    ).toBe(false);
+  });
+
+  it("calcula las inversas y rechaza almacenarlas", () => {
+    expect([...referenciasInversas([directa])]).toEqual([
+      [directa.destino, [directa]],
+    ]);
+    expect(
+      esquemaReferencia.safeParse({ ...directa, inversas: [directa] }).success,
+    ).toBe(false);
+    expect(errores((e) => validarReferencia(directa, contexto, e))).toEqual([]);
+    expect(
+      errores((e) =>
+        validarReferencia({ ...directa, destino: "Gen.1.32" }, contexto, e),
+      ).join(),
+    ).toContain("destino | RD-013");
+  });
+
+  it("valida las formas del comentario de ambos anexos y el léxico", () => {
+    for (const pieza of [anexoA, anexoB]) {
+      expect(errores((e) => validarComentario(pieza, contexto, e))).toEqual([]);
+    }
+    expect(errores((e) => validarLexico(lexico, contexto, e))).toEqual([]);
+    expect(
+      errores((e) =>
+        validarLexico({ ...lexico, lema: "ausente" }, contexto, e),
+      ).join(),
+    ).toContain("lema | RD-013");
+    expect(
+      errores((e) =>
+        validarComentario(anexoA, { ...contexto, fuentes: new Map() }, e),
+      ).join(),
+    ).toContain("RE-021/RD-013");
+    const sinVerificar = new Map([
+      [fuente.id, { ...fuente, verificadaPor: null }],
+    ]);
+    expect(
+      errores((e) =>
+        validarComentario(
+          revisada(anexoA),
+          { ...contexto, fuentes: sinVerificar },
+          e,
+        ),
+      ).join(),
+    ).toContain("Registra quién verificó");
+  });
+
+  it.each([
+    ["RE-011", { tipo: "historica" }, anexoA.secciones.explicacion![0].texto],
+    [
+      "RE-013",
+      { tipo: "interpretativa", fuentes: [{ id: fuente.id }] },
+      "Lectura sin atribución",
+    ],
+    ["RE-013", { atribucion: "SE DICE" }, "Lectura con atribución vaga"],
+    ["RD-010", {}, "Alfa *beta gamma* delta, ÉPSILON zeta eta theta"],
+    ["CT-06", {}, "<em>HTML crudo</em>"],
+    ["RD-013", {}, "[[ref:Gen.5.33]]"],
+  ] satisfies [
+    string,
+    Partial<NonNullable<Comentario["secciones"]["explicacion"]>[number]>,
+    string,
+  ][])("detecta %s en una afirmación inválida", (regla, cambios, texto) => {
+    const pieza = structuredClone(anexoA);
+    pieza.secciones.explicacion![0] = {
+      ...pieza.secciones.explicacion![0],
+      ...cambios,
+      texto,
+    };
+    expect(
+      errores((e) => validarComentario(pieza, contexto, e)).join(),
+    ).toContain(` | ${regla} |`);
+  });
+
+  it("permite expresiones breves y reconoce los cuatro marcadores", () => {
+    const pieza = structuredClone(anexoA);
+    pieza.secciones.explicacion![0].texto = textoSintetico
+      .split(" ")
+      .slice(0, 7)
+      .join(" ");
+    expect(errores((e) => validarComentario(pieza, contexto, e))).toEqual([]);
+    expect(
+      analizarEnLinea("Ejemplo *cursiva* [[he:אב]] [[tr:a]] [[ref:Gen.1.1]]")
+        .filter(({ tipo }) => tipo !== "texto")
+        .map(({ tipo }) => tipo),
+    ).toEqual(["cursiva", "he", "tr", "ref"]);
+    for (const texto of [
+      "[[otro:x]]",
+      "**texto**",
+      "[enlace](url)",
+      "`código`",
+    ]) {
+      expect(() => analizarEnLinea(texto)).toThrow();
+    }
+  });
+});
+
+describe("F1a-CA3 y F1a-CA4", () => {
+  it("excluye los centinelas en producción y exige sustancia para generar ruta", () => {
+    for (const pieza of [
+      anexoA,
+      revisada(anexoB),
+      { estado: glosas.estado, clase: "glosa" as const },
+    ]) {
+      expect(esPublicable(pieza, "produccion")).toBe(false);
+      expect(esPublicable(pieza, "preview")).toBe(true);
+    }
+    expect(
+      esPublicable({ clase: "glosa", estado: "aprobado" }, "produccion"),
+    ).toBe(true);
+    expect(tieneRutaPropia(revisada(anexoA, "publicado"), "produccion")).toBe(
+      true,
+    );
+    expect(tieneRutaPropia(revisada(anexoB, "publicado"), "produccion")).toBe(
+      false,
+    );
+    expect(tieneRutaPropia(revisada(anexoA), "preview")).toBe(false);
+    const remision = structuredClone(anexoA);
+    remision.secciones.explicacion![0].texto = "[[ref:Gen.1.1]]";
+    expect(tieneRutaPropia(revisada(remision, "publicado"), "produccion")).toBe(false);
+
+  });
+
+  it.each(["aprobado", "publicado"] as const)(
+    "detecta cambios y metadatos ausentes en estado %s",
+    (estado) => {
+      const comentario = revisada(anexoA, estado);
+      const entrada = revisada(lexico, estado);
+      const conjunto = revisada(glosas, estado);
+
+      expect(
+        errores((e) => validarComentario(comentario, contexto, e)),
+      ).toEqual([]);
+      expect(errores((e) => validarLexico(entrada, contexto, e))).toEqual([]);
+      expect(errores((e) => validarRevision(conjunto, e))).toEqual([]);
+
+      comentario.secciones = { ...comentario.secciones, explicacion: [] };
+      entrada.sentidos = [
+        { ...entrada.sentidos[0], glosa: "Otro significado" },
+      ];
+      conjunto.glosas = [
+        { ...conjunto.glosas[0], texto: "Cambio" },
+        conjunto.glosas[1],
+      ];
+      expect(
+        errores((e) => validarComentario(comentario, contexto, e)).join(),
+      ).toContain("huellaRevisada | RE-051");
+      expect(
+        errores((e) => validarLexico(entrada, contexto, e)).join(),
+      ).toContain("huellaRevisada | RE-051");
+      expect(errores((e) => validarRevision(conjunto, e)).join()).toContain(
+        "huellaRevisada | RE-051",
+      );
+      expect(
+        errores((e) =>
+          validarRevision(
+            {
+              ...revisada(glosas, estado),
+              revisadoPor: null,
+              fechaRevision: null,
+            },
+            e,
+          ),
+        ),
+      ).toHaveLength(2);
+      expect(
+        huella({ ...conjunto, glosas: [...conjunto.glosas].reverse() }),
+      ).not.toBe(huella(conjunto));
+      expect(
+        huella({
+          ...conjunto,
+          glosas: [
+            { ...conjunto.glosas[0], segmento: "otro" },
+            conjunto.glosas[1],
+          ],
+        }),
+      ).not.toBe(huella(conjunto));
+    },
+  );
+
+  it("ignora el orden de las claves, la tipografía y los metadatos de revisión", () => {
+    const pieza = { ...lexico, forma: "  “forma”  de prueba" };
+    expect(huella({ ...revisada(pieza), forma: '"forma" de prueba' })).toBe(
+      huella(pieza),
+    );
+  });
+});
+
+describe("archivos y editorial:aprobar", () => {
+  const temporales: string[] = [];
+  const comando = resolve("scripts/editorial/aprobar.ts");
+  const comandoValidar = resolve("scripts/verificar/datos.ts");
+  const insumos = resolve(rutaInsumos);
+  afterEach(() => {
+    for (const ruta of temporales.splice(0))
+      rmSync(ruta, { recursive: true, force: true });
+  });
+
+  function repoFixture() {
+    const raiz = mkdtempSync(resolve("tests/fixtures/f1a/.temporal-"));
+    temporales.push(raiz);
+    for (const carpeta of [
+      "data/canon",
+      "data/fuentes",
+      "content/comentarios",
+      "data/lexico",
+    ]) {
+      mkdirSync(`${raiz}/${carpeta}`, { recursive: true });
+    }
+    copyFileSync("data/canon/libros.json", `${raiz}/data/canon/libros.json`);
+    writeFileSync(`${raiz}/data/fuentes/prueba.json`, JSON.stringify(fuente));
+    return raiz;
+  }
+
+  it("valida archivos reales de la fixture y señala archivo, campo, regla y corrección", () => {
+    const raiz = repoFixture();
+    const archivo = `${raiz}/content/comentarios/prueba.yaml`;
+    const rutaLexico = `${raiz}/data/lexico/prueba.json`;
+    const comentario = revisada(anexoA);
+    const entrada = revisada(lexico, "publicado");
+    writeFileSync(archivo, stringify(comentario));
+    writeFileSync(rutaLexico, JSON.stringify(entrada));
+    expect(validarRepositorio(raiz, contexto)).toEqual([]);
+    const validar = () =>
+      spawnSync(process.execPath, [comandoValidar, "--insumos", insumos], {
+        cwd: raiz,
+        encoding: "utf8",
+      });
+    expect(validar().status).toBe(0);
+    writeFileSync(archivo, stringify({ ...comentario, ancla: "Gen.1.2" }));
+    writeFileSync(rutaLexico, JSON.stringify({ ...entrada, forma: "cambio" }));
+    const resultado = validar();
+    expect(resultado.status).toBe(1);
+    expect(resultado.stderr).toContain("huellaRevisada | RE-051");
+    const hallazgos = validarRepositorio(raiz, contexto);
+    expect(hallazgos.map(({ archivo }) => archivo)).toEqual([
+      archivo,
+      rutaLexico,
+    ]);
+    expect(mostrarHallazgo(hallazgos[0])).toContain(
+      `${archivo} | huellaRevisada | RE-051 | Devuelve la pieza`,
+    );
+    writeFileSync(archivo, "tipo: capitulo\ntipo: libro\n");
+    expect(validarRepositorio(raiz, contexto)[0]).toMatchObject({
+      archivo,
+      campo: "$",
+      regla: "Formato",
+    });
+  });
+
+  it("exige revisor y rechaza la pieza inválida antes de escribir", () => {
+    const raiz = repoFixture();
+    const ruta = "content/comentarios/prueba.yaml";
+    const archivo = `${raiz}/${ruta}`;
+    const pieza = {
+      ...anexoA,
+      secciones: { notasLinguisticas: anexoA.secciones.notasLinguisticas },
+    };
+    const invalida = stringify({ ...pieza, fuentes: [] });
+    writeFileSync(archivo, invalida);
+    const ejecutar = (...argumentos: string[]) =>
+      spawnSync(
+        process.execPath,
+        [comando, ruta, "--insumos", insumos, ...argumentos],
+        {
+          cwd: raiz,
+          encoding: "utf8",
+        },
+      );
+    expect(ejecutar().stderr).toContain("--revisor");
+    const rechazo = ejecutar("--revisor", "Revisor ficticio");
+    expect(rechazo.status).toBe(1);
+    expect(rechazo.stderr).toContain("fuentes | RD-012");
+    expect(readFileSync(archivo, "utf8")).toBe(invalida);
+
+    writeFileSync(archivo, stringify(pieza));
+    expect(
+      execFileSync(
+        process.execPath,
+        [comando, ruta, "--insumos", insumos, "--revisor", "Revisor ficticio"],
+        { cwd: raiz, encoding: "utf8" },
+      ),
+    ).toContain("Revisión registrada");
+    expect(leerArchivo(archivo)).toMatchObject({
+      estado: "aprobado",
+      revisadoPor: "Revisor ficticio",
+      huellaRevisada: huella(pieza),
+    });
+    expect(validarRepositorio(raiz, contexto)).toEqual([]);
+  });
+});

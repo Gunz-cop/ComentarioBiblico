@@ -1,0 +1,5 @@
+{
+  "versificacion": { "Gen": [31, 25, 24, 26, 32] },
+  "lemas": ["lema-fixture"],
+  "textos": { "Gen.1.1": "Alfa beta gamma delta épsilon zeta eta theta iota" }
+}

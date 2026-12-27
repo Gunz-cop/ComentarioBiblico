@@ -1,0 +1,19 @@
+tipo: versiculo
+ancla: Gen.1.3
+estado: borrador
+asistidoPorIA: false
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+versionEsquema: 1
+fuentes: [fuente-ficticia]
+secciones:
+  explicacion:
+    - tipo: literaria
+      texto: "CENTINELA-APROBADO-COMENTARIO [[ref:Gen.1.6]]"
+      refs: [Gen.1.6, Gen.1.9, Gen.1.14]
+  otrasLecturas:
+    - tipo: interpretativa
+      texto: "Lectura sintética."
+      atribucion: "Equipo ficticio"
+      fuentes: [{ id: fuente-ficticia }]

@@ -1,0 +1,18 @@
+tipo: versiculo
+ancla: Gen.1.1
+estado: borrador
+asistidoPorIA: false
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+versionEsquema: 1
+fuentes: [fuente-ficticia]
+secciones:
+  explicacion:
+    - tipo: literaria
+      texto: "CENTINELA-BORRADOR-COMENTARIO *ejemplo* [[ref:Gen.2.1]]"
+      refs: [Gen.1.1, Gen.2.1]
+  notasLinguisticas:
+    - tipo: linguistica
+      texto: "Nota sintética."
+      fuentes: [{ id: fuente-ficticia, localizador: "sección A" }]
