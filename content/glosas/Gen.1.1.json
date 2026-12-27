@@ -1,0 +1,82 @@
+{
+  "osis": "Gen.1.1",
+  "glosas": [
+    {
+      "idPalabra": "01xeN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en (el)"
+    },
+    {
+      "idPalabra": "01xeN",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "principio",
+      "sentido": "principio"
+    },
+    {
+      "idPalabra": "01Nvk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "creó",
+      "sentido": "crear"
+    },
+    {
+      "idPalabra": "01TyA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01vuQ",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01TSc",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "los"
+    },
+    {
+      "idPalabra": "01TSc",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cielos",
+      "sentido": "cielos"
+    },
+    {
+      "idPalabra": "01k5P",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01k5P",
+      "indice": 1,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01nPh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01nPh",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

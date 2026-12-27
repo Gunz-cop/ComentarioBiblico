@@ -3,6 +3,7 @@ import { z } from "astro/zod";
 export const idLibro = z.string().regex(/^(?:[1-4])?[A-Z][A-Za-z]+$/);
 export const slugLibro = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const positivo = z.int().positive();
+export const esquemaVersificacion = z.record(idLibro, z.array(positivo).min(1));
 export const esquemaLibro = z.strictObject({
   osis: idLibro,
   slug: slugLibro,

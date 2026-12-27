@@ -1,10 +1,6 @@
-import { z } from "astro/zod";
 import { esquemaCanon } from "../../../src/contratos/canon.ts";
 import { esquemaComentario } from "../../../src/contratos/comentario.ts";
-import {
-  metadatosRevision,
-  textoObligatorio,
-} from "../../../src/contratos/editorial.ts";
+import { esquemaGlosas } from "../../../src/contratos/glosas.ts";
 import { esquemaFuente } from "../../../src/contratos/fuentes.ts";
 import { esquemaLexico } from "../../../src/contratos/lexico.ts";
 import { esquemaReferencia } from "../../../src/contratos/referencias.ts";
@@ -37,7 +33,7 @@ export const fuente = esquemaFuente.parse({
   fechaVerificacion: "2026-12-27",
 });
 export const lexico = esquemaLexico.parse({
-  lema: "lema-fixture",
+  lema: "9000 a",
   forma: "forma sintética",
   sentidos: [{ id: "s1", glosa: "Glosa sintética", fuentes: [fuente.id] }],
   estado: "borrador",
@@ -58,25 +54,9 @@ export const contexto = {
   fuentes: new Map([[fuente.id, fuente]]),
 };
 
-const esquemaGlosasFixture = z.strictObject({
-  ...metadatosRevision,
-  versiculo: textoObligatorio,
-  glosas: z.array(
-    z.strictObject({ segmento: textoObligatorio, texto: textoObligatorio }),
-  ),
-});
-
-export const glosas = esquemaGlosasFixture.parse({
-  versiculo: "Gen.1.3",
-  glosas: [
-    { segmento: "segmento-a", texto: "CENTINELA-BORRADOR-GLOSA" },
-    { segmento: "segmento-b", texto: "Caso sintético" },
-  ],
-  estado: "borrador",
-  revisadoPor: null,
-  fechaRevision: null,
-  huellaRevisada: null,
-});
+export const glosas = esquemaGlosas.parse(
+  leerArchivo("content/glosas/Gen.1.3.json"),
+);
 
 export function revisada<T extends Revision>(
   pieza: T,

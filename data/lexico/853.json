@@ -1,0 +1,15 @@
+{
+  "lema": "853",
+  "forma": "אֵת",
+  "sentidos": [
+    {
+      "id": "objeto-directo",
+      "glosa": "marca de objeto directo",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

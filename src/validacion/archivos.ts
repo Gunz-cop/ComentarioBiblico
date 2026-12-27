@@ -1,14 +1,27 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { parseDocument } from "yaml";
 import type { z } from "astro/zod";
-import { esquemaCanon, type Canon } from "../contratos/canon.ts";
+import {
+  esquemaCanon,
+  esquemaVersificacion,
+  type Canon,
+} from "../contratos/canon.ts";
 import { esquemaComentario } from "../contratos/comentario.ts";
 import { esquemaFuente, type Fuente } from "../contratos/fuentes.ts";
-import { esquemaLexico } from "../contratos/lexico.ts";
+import { esquemaGlosas } from "../contratos/glosas.ts";
+import { esquemaInterlineal, type Palabra } from "../contratos/interlineal.ts";
+import {
+  esquemaEdicion,
+  esquemaVersiculoTexto,
+  textoVisible,
+} from "../contratos/texto.ts";
+import { esquemaLexico, type EntradaLexico } from "../contratos/lexico.ts";
 import { esquemaReferencia } from "../contratos/referencias.ts";
 import {
   validarComentario,
+  validarGlosas,
+  validarOsis,
   validarLexico,
   validarReferencia,
   type ContextoValidacion,
@@ -106,9 +119,94 @@ export function validarRepositorio(
     else fuentes.set(pieza.id, pieza);
   }
 
+  const archivoVersificacion = join(raiz, "data/canon/versificacion/mvp.json");
+  const versificacion = existsSync(archivoVersificacion)
+    ? leer(esquemaVersificacion, archivoVersificacion)
+    : undefined;
+  const canon = {
+    libros,
+    versificacion: entradas.versificacion ?? versificacion,
+  };
+  const textos = new Map(entradas.textos);
+  const ediciones = new Set<string>();
+  for (const archivo of listar(join(raiz, "data/ediciones")).filter(
+    (ruta) => basename(ruta) === "meta.json",
+  )) {
+    const edicion = leer(esquemaEdicion, archivo);
+    if (!edicion) continue;
+    const informar = informe(archivo);
+    if (ediciones.has(edicion.id))
+      informar("id", "CT-04", "Usa un ID de edición único.");
+    ediciones.add(edicion.id);
+    edicion.politicaOrtografica.forEach(({ versiculos }, i) => {
+      versiculos?.forEach((ref, j) =>
+        validarOsis(
+          ref,
+          `politicaOrtografica.${i}.versiculos.${j}`,
+          canon,
+          informar,
+        ),
+      );
+    });
+    const vistos = new Set<string>();
+    for (const ruta of listar(join(dirname(archivo), "texto"))) {
+      const versiculo = leer(esquemaVersiculoTexto, ruta);
+      if (!versiculo) continue;
+      validarOsis(versiculo.osis, "osis", canon, informe(ruta));
+      if (vistos.has(versiculo.osis))
+        informe(ruta)(
+          "osis",
+          "CT-04",
+          "Usa un archivo por versículo y edición.",
+        );
+      vistos.add(versiculo.osis);
+      // El contexto editorial acepta varios testimonios del mismo versículo.
+      textos.set(
+        `${versiculo.osis} (${edicion.id}, original)`,
+        versiculo.textoOriginal,
+      );
+      textos.set(
+        `${versiculo.osis} (${edicion.id}, visible)`,
+        textoVisible(versiculo, edicion.politicaOrtografica),
+      );
+    }
+  }
+
+  const interlineales = new Map<
+    string,
+    { palabras: Palabra[]; archivo: string }
+  >();
+  const palabrasOrigen = new Set<string>();
+  const registroLemas = new Set(entradas.lemas);
+  for (const archivo of listar(join(raiz, "data/original/oshb/normalizado"))) {
+    const palabras = leer(esquemaInterlineal, archivo);
+    if (!palabras) continue;
+    const { osis } = palabras[0];
+    const informar = informe(archivo);
+    validarOsis(osis, "osis", canon, informar);
+    if (interlineales.has(osis))
+      informar(
+        "osis",
+        "CT-05",
+        "Reúne el interlineal del versículo en un solo archivo.",
+      );
+    else interlineales.set(osis, { palabras, archivo });
+    for (const [i, palabra] of palabras.entries()) {
+      if (palabrasOrigen.has(palabra.idOrigen))
+        informar(`${i}.idOrigen`, "RD-001", "Usa un ID de origen único.");
+      palabrasOrigen.add(palabra.idOrigen);
+      for (const segmento of palabra.segmentos) {
+        if ("lema" in segmento && segmento.lema)
+          registroLemas.add(segmento.lema);
+      }
+    }
+  }
+
   const contexto: ContextoValidacion = {
     ...entradas,
-    canon: { libros, versificacion: entradas.versificacion },
+    canon,
+    textos,
+    lemas: registroLemas,
     fuentes,
   };
   const comentarios = new Map<string, string>();
@@ -128,7 +226,7 @@ export function validarRepositorio(
     } else comentarios.set(clave, archivo);
   }
 
-  const lemas = new Map<string, string>();
+  const lemas = new Map<string, { pieza: EntradaLexico; archivo: string }>();
   for (const archivo of listar(join(raiz, "data/lexico"))) {
     const pieza = leer(esquemaLexico, archivo);
     if (!pieza) continue;
@@ -137,10 +235,44 @@ export function validarRepositorio(
       informe(archivo)(
         "lema",
         "RD-020",
-        `Reúne los sentidos del lema «${pieza.lema}» en un solo archivo. Coincide con ${anterior}.`,
+        `Reúne los sentidos del lema «${pieza.lema}» en un solo archivo. Coincide con ${anterior.archivo}.`,
       );
-    } else lemas.set(pieza.lema, archivo);
+    } else lemas.set(pieza.lema, { pieza, archivo });
     validarLexico(pieza, contexto, informe(archivo));
+  }
+  for (const { palabras, archivo } of interlineales.values()) {
+    for (const [i, palabra] of palabras.entries()) {
+      for (const [j, segmento] of palabra.segmentos.entries()) {
+        if ("lema" in segmento && segmento.lema && !lemas.has(segmento.lema)) {
+          informe(archivo)(
+            `${i}.segmentos.${j}.lema`,
+            "RD-013",
+            `Registra la entrada del lema «${segmento.lema}».`,
+          );
+        }
+      }
+    }
+  }
+
+  const glosasPorVersiculo = new Set<string>();
+  for (const archivo of listar(join(raiz, "content/glosas"))) {
+    const pieza = leer(esquemaGlosas, archivo);
+    if (!pieza) continue;
+    const informar = informe(archivo);
+    validarOsis(pieza.osis, "osis", canon, informar);
+    if (glosasPorVersiculo.has(pieza.osis))
+      informar(
+        "osis",
+        "CT-08",
+        "Reúne las glosas en un solo archivo por versículo.",
+      );
+    glosasPorVersiculo.add(pieza.osis);
+    validarGlosas(
+      pieza,
+      interlineales.get(pieza.osis)?.palabras,
+      lemas,
+      informar,
+    );
   }
   for (const archivo of listar(join(raiz, "data/referencias"))) {
     const pieza = leer(esquemaReferencia, archivo);

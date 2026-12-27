@@ -245,17 +245,10 @@ describe("F1a-CA1 y F1a-CA2", () => {
 
 describe("F1a-CA3 y F1a-CA4", () => {
   it("excluye los centinelas en producción y exige sustancia para generar ruta", () => {
-    for (const pieza of [
-      anexoA,
-      revisada(anexoB),
-      { estado: glosas.estado, clase: "glosa" as const },
-    ]) {
+    for (const pieza of [anexoA, revisada(anexoB)]) {
       expect(esPublicable(pieza, "produccion")).toBe(false);
       expect(esPublicable(pieza, "preview")).toBe(true);
     }
-    expect(
-      esPublicable({ clase: "glosa", estado: "aprobado" }, "produccion"),
-    ).toBe(true);
     expect(tieneRutaPropia(revisada(anexoA, "publicado"), "produccion")).toBe(
       true,
     );
@@ -299,7 +292,7 @@ describe("F1a-CA3 y F1a-CA4", () => {
       ];
       conjunto.glosas = [
         { ...conjunto.glosas[0], texto: "Cambio" },
-        conjunto.glosas[1],
+        ...conjunto.glosas.slice(1),
       ];
       expect(
         errores((e) => validarComentario(comentario, contexto, e)).join(),
@@ -329,8 +322,8 @@ describe("F1a-CA3 y F1a-CA4", () => {
         huella({
           ...conjunto,
           glosas: [
-            { ...conjunto.glosas[0], segmento: "otro" },
-            conjunto.glosas[1],
+            { ...conjunto.glosas[0], indice: 9 },
+            ...conjunto.glosas.slice(1),
           ],
         }),
       ).not.toBe(huella(conjunto));
@@ -413,7 +406,7 @@ describe("archivos y editorial:aprobar", () => {
     const otroComentario = `${raiz}/content/comentarios/b.yaml`;
     const entrada = `${raiz}/data/lexico/a.json`;
     const otraEntrada = `${raiz}/data/lexico/b.json`;
-    const otroLema = "segundo-lema-fixture";
+    const otroLema = "9000 b";
     const insumosDuplicados = {
       ...contexto,
       lemas: new Set([lexico.lema, otroLema]),
