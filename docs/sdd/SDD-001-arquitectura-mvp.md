@@ -19,7 +19,7 @@
 
 - **Producto:** sitio Astro estático (DEC-011) con contenido versionado en Git, validación tipada y cero JavaScript obligatorio.
 - **Arquitectura en capas:** canon → textos → original → léxico → comentario → fuentes → referencias → presentación (requisitos §7.1). Cada capa tiene un esquema Zod versionado y un directorio propio.
-- **Una sola función decide qué se publica** (`esPublicable`). La consumen las rutas, el sitemap, el JSON-LD, el JSON para agentes y `llms.txt`. Así, un borrador no puede filtrarse por un camino distinto.
+- **Una sola función decide qué pieza editorial se publica** (`esPublicable`): comentarios, glosas, léxico y textos de portada, testamento, libro y páginas institucionales, entre otras piezas. La consumen el HTML, las rutas, el sitemap, el JSON-LD, el JSON para agentes y `llms.txt`. En producción se omite el interlineal entero si alguna glosa del versículo falta o está sin aprobar (§3.7).
 - **Un solo artefacto `dist/`** se construye una vez, se prueba, se despliega y se entrega a SDI.
 - **Siete fases (F0–F6).** F0 y F1a no dependen de ninguna investigación abierta y pueden empezar en cuanto se apruebe esta SDD. F1b y F2 esperan a INV-001; F3 espera a UX-001; F5 espera a INFRA-001 y a la autorización de recursos en Cloudflare.
 - **Paralelismo:** carriles con propiedad de directorios explícita, y contratos que se congelan antes de que dependan de ellos otros carriles (§9).
@@ -31,8 +31,9 @@
 | Fuente | Qué aporta a esta SDD |
 |---|---|
 | `AGENTS.md` | Flujo SDD → auditoría → aprobación → implementación; reglas de ingeniería y editoriales |
-| `docs/requisitos.md` (v0.1) | RF/RNF/RE/RL/RD, PEND-01…10, CA-01…15. Ver **[Q-01]** sobre su estado |
+| `docs/requisitos.md` (v0.1) | Base oficial (Q-01). RF/RNF/RE/RL/RD, PEND-01…10, CA-01…15 |
 | `docs/decisiones/registro.md` | DEC-001…012; PROP-002 y PROP-004 siguen como propuestas |
+| DEC-013 ([PR #13](https://github.com/Gunz-cop/ComentarioBiblico/pull/13)) | Palabra como unidad de análisis; token gráfico con maqaf; conservación de la segmentación del corpus (CT-05) |
 | ADR-001 (#2) | Stack aprobado; vistas previas no indexables; estado SDI en rama dedicada; JSON por capítulo a especificar aquí |
 | Repositorio [Gunz-cop/SDI](https://github.com/Gunz-cop/SDI) | Contrato de `sdi-cli@0.1.0`: `output: "static"`, mismo `dist/`, `baseline --confirm`, `run`, persistencia de `.sdi/state.json`, entrypoint directo |
 | `docs/arquitectura-y-referencias.md` | Notas no vinculantes |
@@ -137,10 +138,10 @@
 
 | Comportamiento | `produccion` | `preview` | `test` |
 |---|---|---|---|
-| Estados renderizados | solo `publicado` | **[Q-02]** propuesta: `publicado` + `aprobado` + `borrador`, con banda «No publicado» | fixtures |
+| Estados renderizados | `publicado`; glosas revisadas según §3.7 | `publicado` + `aprobado` + `borrador`, con banda visible «No publicado» y acceso restringido (Q-02) | fixtures |
 | `<meta name="robots" content="noindex">` y `X-Robots-Tag` | **prohibido** (prueba CI) | obligatorio | n/a |
 | Sitemap y `llms.txt` | sí | no | sí |
-| `/datos/v1/` | solo publicado | igual que el HTML de preview | sí |
+| `/datos/v1/` | mismo filtro editorial que el HTML | igual que el HTML de preview | sí |
 | SDI | sí (F5) | **nunca** | nunca |
 
 ---
@@ -155,16 +156,16 @@ Los contratos son los puntos de encuentro entre carriles (§9). Cada uno tiene u
 | CT-02 | Estructura del repositorio | §2.3 | A | F0 | — |
 | CT-03 | Canon (66 libros, slugs) | `src/contratos/canon.ts` + `data/canon/` | B | F1a | Q-06 (versificación) |
 | CT-04 | Edición y texto bíblico | `src/contratos/texto.ts` | B | F1b | ⟂ INV-001 (PEND-05) |
-| CT-05 | Interlineal: token y segmento | `src/contratos/interlineal.ts` | B | F1b | ⟂ INV-001 (PEND-01, -02) |
+| CT-05 | Interlineal: palabra y segmento | `src/contratos/interlineal.ts` | B | F1b | ⟂ INV-001 (PEND-01, -02) |
 | CT-06 | Comentario y afirmaciones | `src/contratos/comentario.ts` | B | F1a | Q-04 |
 | CT-07 | Fuentes, léxico y referencias cruzadas | `src/contratos/{fuentes,lexico,referencias}.ts` | B | F1a | — |
-| CT-08 | Estados editoriales y `esPublicable` | `src/dominio/publicacion.ts` | B | F1a | Q-02 |
-| CT-09 | Huella de revisión (RE-051/052) | `src/dominio/huella.ts` | B | F1a | Q-09 |
+| CT-08 | Estados editoriales y `esPublicable` | `src/dominio/publicacion.ts` | B | F1a | — |
+| CT-09 | Huella de revisión (RE-051/052) | `src/dominio/huella.ts` | B | F1a | — |
 | CT-10 | Rutas y slugs | §3.10 | D | F1a (tabla) / F3 (páginas) | — |
 | CT-11 | JSON para agentes `/datos/v1/` | `src/contratos/datos-v1.ts` + JSON Schema publicado | E | F4 | Q-08 |
 | CT-12 | JSON-LD | `src/contratos/jsonld.ts` | E | F4 | — |
 | CT-13 | `llms.txt` | §3.13 | E | F4 | — |
-| CT-14 | Modos de compilación | §2.4 | A | F0 | Q-02 |
+| CT-14 | Modos de compilación | §2.4 | A | F0 | — |
 | CT-15 | Artefacto y manifiesto de build | §3.14 | A | F0 | — |
 | CT-16 | Nombres de checks de CI | §6.2 | A | F0 | — |
 | CT-17 | Integración SDI y rama de estado | §7.3 | F | F5 | ⟂ INFRA-001 |
@@ -203,32 +204,37 @@ Procedencia = { nombre, version, url, licencia, fechaObtencion, atribucion }  //
 
 ### 3.4 CT-05 — Interlineal ⟂ INV-001
 
-El esquema refleja el modelo conceptual de los requisitos (§6.1–6.3), **sin suponer ningún corpus concreto**:
+DEC-013 distingue la palabra analizable, el token gráfico y el segmento morfológico. OSHB, usado en el prototipo del PR #12, aporta un ID por palabra y admite sufijos pronominales sin lema. La elección del corpus sigue abierta (PEND-01).
 
 ```ts
-Token = {
+Palabra = {
   id: string                  // id interno estable, derivado de osis + posición
-  idOrigen: string            // RD-001
+  idOrigen: string            // identificador de palabra en el corpus
   osis: OsisVersiculo
   posicion: number            // orden lógico (RNF-004)
-  superficie: string          // hebreo con niqud, tal como resulte de la política de normalización
-  unidoPorMaqaf: boolean      // Anexo B: maqaf entre tokens
+  superficie: string          // texto hebreo importado, con niqud
+  enlaceSiguiente: "espacio" | "maqaf" | "ninguno"
+  signos: string[]            // signos contiguos importados en orden, como sof pasuq
   segmentos: Segmento[]
 }
 Segmento = {
-  idOrigen: string            // RD-001
+  procedencia: { idPalabra: string; indice: number }  // ID de origen e índice en la segmentación del corpus
   superficie: string
-  lema: IdLema                // RD-013: debe resolverse en el léxico
-  etiqueta: { sistema: string; valor: string }   // importada tal cual
-  glosa: Glosa                // editorial
-  origen: { superficie: "importado", lema: "importado", etiqueta: "importado", glosa: "editorial" } // RD-002
-}
+  etiqueta: { sistema: string; valor: string }       // importada tal cual
+  glosa: Glosa
+  origen: { superficie: "importado", lema?: "importado", etiqueta: "importado", glosa: "editorial" } // RD-002
+} & ({ clase: "base"; lema: IdLema } |
+     { clase: "prefijo" | "sufijo"; lema?: IdLema })
 Glosa = ({
-    tipo: "traduccion"; texto: string; sentido: IdSentido; desvio?: { motivo: string }  // RD-020
+    tipo: "traduccion"; texto: string; sentido?: IdSentido; desvio?: { motivo: string }
   } | {
-    tipo: "funcion"; texto: string; sentido: IdSentido   // Anexo A, token 4 (אֵת)
-  }) & { estado: EstadoEditorial }                        // CA-02: «glosa aprobada»
+    tipo: "funcion"; texto: string; sentido?: IdSentido
+  }) & { estado: EstadoEditorial }
 ```
+
+- `signos` es `[]` cuando no hay signos; el maqaf se representa con `enlaceSiguiente`. El token gráfico se deriva agrupando palabras consecutivas enlazadas por maqaf y conserva el signo visible. No se almacena.
+- El ID de origen de la palabra más el índice del segmento conserva la trazabilidad de RD-001 aunque el corpus carezca de IDs por segmento. Se conserva su segmentación, también en palabras sin segmento base. Todo lema presente se resuelve (RD-013), y la glosa se vincula a un sentido cuando el segmento tiene lema (RD-020).
+- Se guarda el texto importado byte a byte, sin NFC. Para las comparaciones Unicode se normaliza una copia (RNF-005).
 
 - **Campos derivados** (no se almacenan): `analisisEs` (RF-042), `transliteracion` (⟂ PEND-02) y `guiaLectura` (⟂ PEND-03). Son funciones puras sobre los campos importados, con casos dorados para Gn 1:1 y 1:3 **cuando INV-001 fije las convenciones**. Hasta entonces, sus pruebas solo comprueban la forma, no el valor.
 - **Parches (RD-003):** `data/original/<corpus>/parches/*.yaml` con `{ idOrigen, campo, valorAnterior, valorNuevo, motivo, fuente }`. El importador falla si `valorAnterior` no coincide con el origen, lo que detecta parches obsoletos.
@@ -276,29 +282,30 @@ secciones:
 ### 3.6 CT-07 — Fuentes, léxico y referencias cruzadas
 
 - **Fuente:** `{ id, tipo (RD-021), autor, titulo, edicion, anio, editorial?, url?, licencia?, verificadaPor, fechaVerificacion }`. RE-021: `verificadaPor` es obligatorio para que una fuente pueda citarse en contenido `aprobado` o `publicado`.
-- **Léxico (RD-020):** `{ lema: IdLema, forma, sentidos: [{ id, glosa, notas?, fuentes }], estado }`. El `IdLema` depende del corpus ⟂ INV-001; el contrato solo exige que sea estable y que se resuelva.
+- **Léxico (RD-020):** `{ lema: IdLema, forma, sentidos: [{ id, glosa, notas?, fuentes }], estado }`. El `IdLema` depende del corpus ⟂ INV-001; el contrato exige que sea estable y que se resuelva. La entrada de léxico es una pieza editorial y pasa por `esPublicable` antes de exponerse; resolver un ID en el corpus no publica su entrada editorial.
 - **Referencia cruzada (RD-014):** `{ origen: Osis, destino: Osis, tipo: cita|alusion|paralelo|tematica, procedencia: editorial|importada, fuentes? }`. Las referencias inversas se calculan en `src/dominio/referencias.ts` y nunca se escriben (CA-07).
 - **[Q-05]** Destinos fuera del MVP (Jn 1:1): propuesta, mostrarlos como referencia en texto sin enlace, igual que los libros «próximamente» (RF-022). Así se cumple RF-014 («nunca a una URL inexistente»).
 
 ### 3.7 CT-08 — Estados y publicación
 
 ```ts
-esPublicable(c: Comentario, modo: Modo): boolean
+esPublicable(pieza: PiezaEditorial, modo: Modo): boolean
 tieneRutaPropia(v: Versiculo, modo): boolean     // RF-029 + RE-030
 ```
 
-- `produccion`: solo `publicado` (RE-050, RNF-022). `aprobado` no se renderiza en ningún sitio.
-- `preview`: ⟂ **[Q-02]**.
-- Transición: `aprobado → publicado` se hace en el PR de publicación revisado por el propietario. El despliegue posterior a la fusión materializa el estado.
+- `PiezaEditorial` abarca toda pieza con estado editorial, incluidos los comentarios, las glosas, el léxico y los textos de portada, testamento, libro y páginas institucionales.
+- `produccion`: exige `publicado` (RE-050, RNF-022), con la excepción de las glosas del interlineal, que admiten `aprobado` o `publicado`. El interlineal de un versículo se emite completo solo si todas sus glosas existen y pasan `esPublicable`. Si alguna falta o está en borrador, se ofrece el texto bíblico sin el interlineal. La misma regla se aplica a todas las salidas.
+- `preview`: los borradores se muestran exclusivamente en la vista previa privada del sitio, con aviso visible, `noindex` y acceso restringido (§2.4, §7.2). La visibilidad del repositorio se rige por Q-10.
+- Transición: `aprobado → publicado` se hace en el PR de publicación que revisa y fusiona el propietario. El despliegue posterior materializa el estado.
 
 ### 3.8 CT-09 — Huella de revisión (RE-051, RE-052)
 
 RE-051 exige que un cambio sustancial devuelva el contenido a `borrador`. La propuesta es hacerlo verificable sin un sistema de permisos:
 
 - `huella(c)` = SHA-256 de la forma canónica de los campos **sustanciales** (secciones, anclas, fuentes y referencias). Se excluyen los metadatos y el espaciado. Las normalizaciones tipográficas (comillas, espacios) se definen en código.
-- En `aprobado` o `publicado`, CI exige `huella(c) == huellaRevisada`. Si alguien cambia el contenido sin volver a `borrador` y sin una nueva revisión, la compilación falla.
+- En `aprobado` o `publicado`, CI exige `huella(c) == huellaRevisada`. Una discrepancia bloquea la compilación. La huella detecta cambios sustanciales respecto a la versión registrada; por sí sola no acredita revisión humana.
 - Para aprobar, el propietario (o el agente, **en el PR que el propietario revisa**) actualiza `estado`, `revisadoPor`, `fechaRevision` y `huellaRevisada` con `npm run editorial:aprobar -- <archivo>`.
-- **[Q-09]** La garantía real depende de que la fusión exija la revisión del propietario: `CODEOWNERS` sobre `content/` y `data/` + protección de rama en `main`. Es una configuración del repositorio que solo puede hacer el propietario.
+- `main` requiere PR y checks verdes (§6.2), bloquea el push directo y el force push, y exige cero aprobaciones de PR. GitHub no permite al autor aprobar su propio PR. El propietario revisa y expresa su aprobación al fusionar. Los agentes no fusionan. Después, el environment `production` espera un clic del propietario antes de desplegar. Un agente con sus credenciales podría fusionar y autorizar el despliegue (R-03).
 
 ### 3.9 Inventario de reglas de validación (RNF-041)
 
@@ -308,7 +315,7 @@ Todas se ejecutan en `npm run validar` y en CI, y bloquean la fusión.
 |---|---|---|
 | Esquemas Zod de todas las colecciones | RD-012, §7 | F1a/F1b |
 | Resolución de OSIS, fuentes y lemas | RD-013, CA-04 | F1a |
-| 138 versículos de texto = canon | CA-01 | F2 |
+| Texto del corte completo según el canon (138 versículos en el MVP) | CA-01 | F2 |
 | Interlineal completo y glosa aprobada | CA-02 | F2 (forma) / F6 (glosas aprobadas) |
 | Etiquetas con traducción al español | RF-042, CA-03 | F2 |
 | Afirmaciones con fuente y atribución | RE-011, RE-013, CA-06 | F1a |
@@ -391,7 +398,7 @@ Esta SDD **no elige** dirección visual, tipografía ni tokens: eso lo decide UX
 
 ### 5.2 Fixtures de seguridad editorial
 
-`tests/fixtures/` incluye un comentario `borrador` y otro `aprobado` con marcadores únicos (`CENTINELA-BORRADOR-…`). La prueba sobre `dist/` de producción falla si aparece cualquiera de ellos en algún archivo, incluidos el JSON, `llms.txt` y el sitemap (CA-05, RE-050). Para que la prueba sea real, el build de prueba carga las fixtures **junto con** el contenido real.
+`tests/fixtures/` incluye un comentario `borrador`, otro `aprobado` y una glosa `borrador` con marcadores únicos (`CENTINELA-BORRADOR-…`). La prueba sobre `dist/` de producción falla si aparece cualquiera de ellos en algún archivo, incluidos el JSON, `llms.txt` y el sitemap (CA-05, RE-050). La fixture de interlineal comprueba que una sola glosa en borrador oculta todo el interlineal de ese versículo y conserva su texto bíblico, y que el interlineal aparece cuando todas las glosas están aprobadas. El build de prueba carga las fixtures **junto con** el contenido real.
 
 ### 5.3 Matriz CA → prueba → fase
 
@@ -422,7 +429,7 @@ Esta SDD **no elige** dirección visual, tipografía ni tokens: eso lo decide UX
 - GitHub Actions con `permissions: contents: read` por defecto. Los permisos de escritura solo se conceden por job (SDI: `contents: write` sobre la rama de estado ⟂ INFRA-001).
 - Acciones de terceros fijadas por SHA, con Dependabot o Renovate agrupado mensualmente (ADR-001).
 - `npm ci` con lockfile. Se audita qué paquetes ejecutan scripts de instalación y se documenta cualquier excepción.
-- Los secretos (token de Cloudflare, `INDEXNOW_KEY`) solo existen en el environment `production` de GitHub, con el propietario como revisor obligatorio. **Nunca** están disponibles para PR de forks.
+- Los secretos (token de Cloudflare, `INDEXNOW_KEY`) solo existen en el environment `production` de GitHub, con el propietario como revisor obligatorio y habilitado para autorizar el despliegue aunque su fusión haya iniciado el workflow. **Nunca** están disponibles para PR de forks.
 - CSP estricta en `_headers`: sin JS de terceros, `default-src 'self'`. ⟂ INFRA-001 para el resto de cabeceras.
 
 ### 6.2 Checks requeridos (contrato CT-16)
@@ -447,7 +454,7 @@ Esta sección solo fija las **invariantes** que vienen de ADR-001 y del contrato
 
 ### 7.2 Vistas previas por PR
 
-Invariantes de ADR-001: `SITIO_MODO=preview`, `noindex` en meta y cabecera, sin sitemap, sin SDI y con acceso protegido. Solo para PR de ramas del propio repositorio. Mecanismo (`wrangler versions upload`, alias, Cloudflare Access) ⟂ INFRA-001. Contenido renderizado ⟂ **[Q-02]**.
+Invariantes de ADR-001: `SITIO_MODO=preview`, `noindex` en meta y cabecera, sin sitemap, sin SDI y con acceso protegido. Solo para PR de ramas del propio repositorio. Mecanismo (`wrangler versions upload`, alias, Cloudflare Access) ⟂ INFRA-001. Los borradores llevan una banda visible «No publicado» (Q-02).
 
 ### 7.3 SDI (DEC-012) — CT-17
 
@@ -467,20 +474,17 @@ Invariantes, tomadas del repositorio oficial de SDI y de ADR-001:
 ### 8.1 Grafo de dependencias
 
 ```
-                 ┌──────────── INV-001 (#7) resuelto ────────────┐
-                 │                                                ▼
-F0 ──► F1a ──────┴──────────────────────────────────────► F1b ──► F2 ──┐
- │      │                                                              │
- │      └──────────────► F6a (guía de estilo, perícopas, fuentes) ─────┤
- │                                                                     ▼
- │        UX-001 (#8) aprobado ─────────────────────────────────────► F3 ──► F4 ──┐
- │                                                                                │
- └──► F5a (diseño/IaC sin recursos) ── INFRA-001 (#9) + autorización ──► F5b ─────┤
-                                                                                  ▼
-                                                     F6b (redacción, revisión, cotejo) ──► lanzamiento
+F0 → F1a → F1b (PEND-01, PEND-02, PEND-05) → F2 → F3 (UX-001) → F4
+       └→ F6a ────────────────────────────────────────────────────┐
+F0 → F5a → F5b (INFRA-001 + autorización) ──────────────────────────┤
+                                                                  ▼
+                       F4 + F6a + F5b → F6b para Gn 1:1–5 → verificar en vista previa
+                       → completar Gn 1 → completar Gn 2–5 → lanzamiento
 ```
 
 ### 8.2 Fases
+
+Las fases F0–F6 se aplican primero al corte vertical de **Génesis 1:1–5**, con importación, presentación, salidas del sitio, revisión editorial y verificación de punta a punta en la vista previa privada. Para completar ese corte se deben resolver antes **PEND-01, PEND-02 y PEND-05** (INV-001, entrada a F1b). Tras verificarlo, se amplía a **Génesis 1 completo** y luego a **Génesis 2–5**, reutilizando las mismas fases y contratos. Los criterios de cobertura de los 138 versículos y el lanzamiento corresponden al MVP completo.
 
 #### F0 — Fundación técnica
 
@@ -501,7 +505,7 @@ F0 ──► F1a ──────┴──────────────
 - **Aceptación F1a:**
   - F1a-CA1: CA-04, CA-06, CA-07 y CA-13 (regla) automatizados y en verde con las fixtures.
   - F1a-CA2: cada regla tiene una fixture válida y otra inválida que demuestran que la regla salta.
-  - F1a-CA3: los centinelas `borrador`/`aprobado` quedan fuera de `esPublicable("produccion")`.
+  - F1a-CA3: `esPublicable` rechaza las piezas centinela en `borrador` y las piezas en `aprobado` sujetas a la regla general de §3.7.
   - F1a-CA4: cambiar una afirmación de un comentario `publicado` sin volver a revisarlo hace fallar `validar`.
 
 #### F1b — Contratos dependientes del corpus
@@ -513,14 +517,14 @@ F0 ──► F1a ──────┴──────────────
 #### F2 — Importación y derivación
 
 - **Depende de:** F1b. PEND-03 solo bloquea la guía de lectura.
-- **Entregables:** importadores del corpus hebreo y de la RV1909 (offline y deterministas, con `--check`); `data/**/normalizado` de Gn 1–5; tabla de morfología → español; generadores de transliteración y guía de lectura con casos dorados aprobados; registro de procedencia (RL-001).
-- **Aceptación F2:** CA-01, CA-03 y CA-02 (estructura) en verde; `importar --check` sin diferencias; casos RNF-005 (dagesh, maqaf, sof pasuq, normalización) en verde; glosas presentes, aunque estén en `borrador`.
+- **Entregables:** importadores del corpus hebreo y de la RV1909 (offline y deterministas, con `--check`); `data/**/normalizado` en el orden de los cortes de §8.2; tabla de morfología → español; generadores de transliteración y guía de lectura con casos dorados aprobados; registro de procedencia (RL-001).
+- **Aceptación F2:** CA-01, CA-03 y CA-02 (estructura) comprobados para cada corte; `importar --check` sin diferencias; casos RNF-005 (dagesh, maqaf, sof pasuq, normalización) en verde; glosas presentes, aunque estén en `borrador`.
 
 #### F3 — Presentación
 
 - **Depende de:** F1a (rutas y contratos), F2 (datos reales; puede empezar con fixtures) y **aprobación del propietario de UX-001** (#8/PR #10), como exige ese Issue.
 - **Entregables:** layouts, páginas de CT-10, interlineal accesible, CSS editorial + Tailwind 4, tipografías OFL servidas localmente, migas de pan y navegación anterior/siguiente.
-- **Aceptación F3:** CA-08, CA-09 y CA-10 en verde; RNF-032 medido; criterios UX-CA aprobados en UX-001; RF-014 y RF-031 comprobados con un E2E.
+- **Aceptación F3:** CA-08, CA-09 y CA-10 comprobados en las páginas y los versículos del corte; RNF-032 medido; criterios UX-CA aprobados en UX-001; RF-014 y RF-031 comprobados con un E2E.
 - **[Q-07]** Opción: adelantar un **F3-0 estructural** (rutas y HTML semántico sin estilos visuales) antes de aprobar UX-001. Reduce el camino crítico, pero solo con autorización explícita, porque #8 condiciona F3.
 
 #### F4 — SEO y agent-native
@@ -538,13 +542,13 @@ F0 ──► F1a ──────┴──────────────
 #### F6 — Contenido editorial y lanzamiento
 
 - **F6a (puede empezar tras F1a):** guía de estilo (RE-040, que bloquea la redacción masiva), PEND-08 (perícopas), registro de fuentes verificadas y páginas institucionales en borrador.
-- **F6b:** borradores asistidos por IA (RE-031: nunca datos importados o derivados), verificación automática, revisión del propietario por capítulo (RE-053), cotejo RV1909 (CA-12), licencias y atribuciones (CA-14, RL-004), PEND-06 y PEND-10.
-- **Lanzamiento** (requiere autorización explícita): PR de publicación → fusión → despliegue aprobado → confirmación → `baseline --confirm` (primera vez) → `run` en los siguientes despliegues.
+- **F6b:** contenido y verificación por corte, en el orden de §8.2. Incluye borradores asistidos por IA (RE-031: nunca datos importados o derivados), verificación automática, revisión del propietario por capítulo (RE-053), cotejo RV1909 (CA-12), licencias y atribuciones (CA-14, RL-004). PEND-06 y PEND-10 se resuelven antes del lanzamiento.
+- **Lanzamiento** (requiere autorización explícita): PR de publicación → fusión por el propietario → clic del propietario en `production` → despliegue → confirmación → `baseline --confirm` (primera vez) → `run` en los siguientes despliegues.
 - **Aceptación F6:** CA-01…CA-15 completos, con evidencia enlazada en el PR de lanzamiento.
 
 ### 8.3 Camino crítico
 
-`SDD aprobada → F0 → F1a → [INV-001] → F1b → F2 → [UX-001] → F3 → F4 → F6b → lanzamiento`. INV-001 es la espera más larga y más incierta: conviene que avance ya, en paralelo con esta SDD, como prevé #7.
+`SDD aprobada → F0 → F1a → [INV-001] → F1b → F2 → [UX-001] → F3 → F4 → F6b (con F5b para la vista previa) → verificar Gn 1:1–5 → completar Gn 1 → completar Gn 2–5 → lanzamiento`. INV-001 es la espera más larga y más incierta: conviene que avance ya, en paralelo con esta SDD, como prevé #7.
 
 ---
 
@@ -601,7 +605,6 @@ Ejemplo seguro con tres agentes después de F1a: carril C (F2, si INV-001 está 
 | BL-04 | INFRA-001 (#9) + autorización para crear recursos en Cloudflare | F5b | Propietario |
 | BL-05 | Guía de estilo (RE-040) y PEND-08 | Redacción masiva (F6b) | Propietario + carril G |
 | BL-06 | PEND-06 (licencia) y PEND-10 (dominio) | Lanzamiento; `siteUrl` de SDI y canónicas de producción | Propietario |
-| BL-07 | **[Q-01]** Estado de `docs/requisitos.md` | Validez de esta SDD | Propietario |
 
 ---
 
@@ -610,8 +613,8 @@ Ejemplo seguro con tres agentes después de F1a: carril C (F2, si INV-001 está 
 | ID | Riesgo | Prob. | Impacto | Mitigación |
 |---|---|---|---|---|
 | R-01 | La licencia del corpus o de la digitalización RV1909 no permite redistribuirlos (incluido el JSON v1) | Media | Alto | INV-001; CT-11 puede omitir capas importadas; RL-002 |
-| R-02 | La normalización Unicode altera el orden de las marcas hebreas (meteg, ḥolam) | Media | Medio | Política de normalización declarada (CT-04); pruebas RNF-005; no aplicar NFC a ciegas ⟂ INV-001 |
-| R-03 | Un borrador llega al sitio de producción | Baja | Alto | `esPublicable` único; centinelas (§5.2); prueba de sitemap; CODEOWNERS |
+| R-02 | La normalización Unicode altera el orden de las marcas hebreas (meteg, ḥolam) | Media | Medio | El hebreo importado se conserva byte a byte (CT-05); las comparaciones normalizan una copia; pruebas RNF-005 |
+| R-03 | Un borrador llega a producción o se elude la revisión humana con las credenciales del propietario | Baja | Alto | `esPublicable`, centinelas, prueba de sitemap, PR con checks obligatorios y clic en `production`. Riesgo residual: un agente con las credenciales del propietario podría fusionar y autorizar el despliegue. |
 | R-04 | Las vistas previas se indexan o se confunden con contenido publicado | Media | Medio | `noindex` + Access + sin sitemap/SDI; prueba de ausencia de `noindex` en producción |
 | R-05 | El estado de SDI se corrompe o se pierde | Media | Medio | Rama dedicada, serialización, guardado solo tras éxito, comprobación de existencia ⟂ INFRA-001 |
 | R-06 | Un build no determinista provoca notificaciones falsas de SDI | Media | Medio | F0-CA2; sin fechas de compilación en el HTML |
@@ -619,7 +622,7 @@ Ejemplo seguro con tres agentes después de F1a: carril C (F2, si INV-001 está 
 | R-08 | El presupuesto de 200 KB se supera por el interlineal o las tipografías | Media | Medio | Interlineal plegado; subconjuntos; medición en CI |
 | R-09 | Varios agentes provocan conflictos en contratos o en el lockfile | Media | Medio | Carriles y reglas de §9 |
 | R-10 | La heurística RD-010 da falsos positivos o negativos | Media | Bajo | Umbral configurable; revisión humana como respaldo |
-| R-11 | Borradores visibles en un repositorio público, si lo es | ? | Medio | **[Q-10]** El propietario confirma la visibilidad del repositorio y si eso es aceptable |
+| R-11 | Borradores legibles en el repositorio público de GitHub | Cierta | Medio | Exposición aceptada por el propietario (Q-10). |
 | R-12 | Validación incompleta de referencias fuera de Gn 1–5 sin una tabla de versificación | Alta | Medio | **[Q-06]** |
 | R-13 | Independencia de la auditoría: esta SDD la redactó Claude Code, a quien #6 asignaba la auditoría independiente | Cierta | Medio | **[Q-03]** |
 | R-14 | Alcance desbordado (MCP, búsqueda, más libros) | Baja | Medio | Fuera de alcance explícito (§12) |
@@ -632,20 +635,24 @@ Ampliar el MVP más allá de Gn 1–5; búsqueda; cuentas; MCP remoto y WebMCP (
 
 ---
 
-## 13. Preguntas al propietario
+## 13. Decisiones y preguntas al propietario
 
-| ID | Pregunta | Propuesta de esta SDD |
+| ID | Decisión del propietario |
+|---|---|
+| Q-01 | Los requisitos v0.1 son la base oficial. La cabecera de `docs/requisitos.md` se actualizará en otro PR. |
+| Q-02 | En el sitio, los borradores se ven solo en una vista previa privada, con aviso visible, `noindex` y acceso restringido. Nunca se muestran en producción. |
+| Q-09 | El propietario revisa y fusiona el PR, y da un clic en el environment `production` antes de desplegar. Los agentes no fusionan. |
+| Q-10 | El repositorio sigue público. El propietario acepta que los borradores se lean en GitHub. |
+| Orden (§8) | Primero Génesis 1:1–5 de punta a punta, después Génesis 1 completo y luego Génesis 2–5. El primer corte requiere resolver PEND-01, PEND-02 y PEND-05. El MVP sigue siendo Génesis 1–5. |
+
+| ID | Pregunta abierta | Propuesta de esta SDD |
 |---|---|---|
-| Q-01 | `docs/requisitos.md` dice «Borrador v0.1 — pendiente de auditoría independiente», pero el registro cita sus secciones como aprobadas. ¿Es v0.1 la base aprobada para la SDD? | Confirmarlo y actualizar la cabecera del documento en un PR aparte |
-| Q-02 | RE-050 prohíbe borradores «en el HTML compilado». ¿Se aplica también a la vista previa protegida que usa el propietario para revisar? | Aplicar RE-050 solo al artefacto de producción. La vista previa renderiza `borrador` y `aprobado` con una banda visible, `noindex` y acceso protegido |
 | Q-03 | #6 proponía a Codex como autor y a Claude Code como auditor independiente. Esta SDD la redactó Claude Code. | Que Codex haga la auditoría técnica independiente (o una sesión de Claude Code sin este contexto), y ChatGPT la arquitectónica, sobre el mismo commit |
 | Q-04 | Formato de comentario: YAML estructurado con afirmaciones tipadas (§3.5) frente a Markdown con directivas | YAML estructurado + sintaxis en línea restringida |
 | Q-05 | Referencias cruzadas a pasajes fuera del MVP | Mostrarlas como texto sin enlace (análogo a RF-022) |
 | Q-06 | Fuente y licencia de la tabla de recuentos de versículos para los 66 libros, necesaria para RD-013 | Incluirla en INV-001 (#7) como subpunto, sin ampliar su decisión |
 | Q-07 | ¿Autorizar un F3-0 estructural antes de aprobar UX-001? | Opcional; acorta el camino crítico |
 | Q-08 | ¿Entra el JSON `/datos/v1/` en el MVP? | Sí, como contrato v1 que no bloquea el lanzamiento |
-| Q-09 | ¿Configurar CODEOWNERS y protección de rama con la revisión del propietario como obligatoria en `content/`, `data/` y `src/contratos/`? | Sí; es la base de RE-051 sin un sistema de permisos |
-| Q-10 | ¿El repositorio es o será público? Los borradores serían visibles en GitHub | Confirmar si es aceptable |
 
 ---
 
@@ -653,7 +660,7 @@ Ampliar el MVP más allá de Gn 1–5; búsqueda; cuentas; MCP remoto y WebMCP (
 
 1. Auditorías sobre **el mismo commit** de este PR (procedimiento de #6, sujeto a Q-03): técnica (factibilidad, pruebas, seguridad, compatibilidad) y arquitectónica (contradicciones, bloqueantes, alineación).
 2. Consolidar los hallazgos en bloqueantes, importantes y opcionales; corregir en este PR.
-3. El propietario resuelve las preguntas Q-01…Q-10 y aprueba la SDD (o pide cambios).
+3. El propietario resuelve las preguntas Q que siguen abiertas y aprueba la SDD (o pide cambios).
 4. Tras la aprobación: registrar la decisión en `docs/decisiones/registro.md` (PR aparte o en este, según indique el propietario) y abrir las tareas de F0.
 
 ## Resolución del propietario
