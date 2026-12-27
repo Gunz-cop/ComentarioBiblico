@@ -12,7 +12,7 @@ export default defineConfig({
   ],
   use: { baseURL },
   webServer: {
-    command: `npm run preview -- --host 127.0.0.1 --port ${puerto}`,
+    command: `npm run preview -- --ignore-lock --host 127.0.0.1 --port ${puerto}`,
     url: baseURL,
   },
 });
