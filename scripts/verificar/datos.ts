@@ -7,7 +7,10 @@ import { leerInsumos } from "../../src/validacion/insumos.ts";
 
 try {
   const { values } = parseArgs({ options: { insumos: { type: "string" } } });
-  const hallazgos = validarRepositorio(".", leerInsumos(values.insumos));
+  const hallazgos = validarRepositorio(".", {
+    ...leerInsumos(values.insumos),
+    exigirCorteF2b: values.insumos === undefined,
+  });
   for (const hallazgo of hallazgos) console.error(mostrarHallazgo(hallazgo));
   if (hallazgos.length) process.exitCode = 1;
   else

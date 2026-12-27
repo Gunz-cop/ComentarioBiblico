@@ -1,10 +1,15 @@
 {
   "lema": "6440",
-  "forma": "פָּנֶה",
+  "forma": "פָּנִים",
   "sentidos": [
     {
       "id": "rostro",
-      "glosa": "rostro, superficie",
+      "glosa": "rostro",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "superficie",
+      "glosa": "superficie",
       "fuentes": ["oshb-hebrewlexicon"]
     }
   ],

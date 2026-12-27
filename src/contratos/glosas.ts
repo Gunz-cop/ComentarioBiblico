@@ -13,6 +13,7 @@ const esquemaGlosa = z.discriminatedUnion("tipo", [
   z.strictObject({
     ...glosa,
     tipo: z.literal("traduccion"),
+    flexion: z.literal(true).optional(),
     desvio: z.strictObject({ motivo: textoObligatorio }).optional(),
   }),
   z.strictObject({ ...glosa, tipo: z.literal("funcion") }),
@@ -43,6 +44,17 @@ export const esquemaGlosas = z
         });
       }
       anclas.add(clave);
+      if (
+        pieza.tipo === "traduccion" &&
+        pieza.flexion &&
+        (!pieza.sentido || pieza.desvio)
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["glosas", indice, "flexion"],
+          message: "La flexión exige sentido y es incompatible con un desvío.",
+        });
+      }
     }
   });
 export type Glosa = z.infer<typeof esquemaGlosa>;

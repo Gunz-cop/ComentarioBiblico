@@ -1,0 +1,140 @@
+{
+  "osis": "Gen.1.5",
+  "glosas": [
+    {
+      "idPalabra": "01nAB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01nAB",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "llamó",
+      "sentido": "llamar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01kfX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01Wkf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a la"
+    },
+    {
+      "idPalabra": "01Wkf",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "luz",
+      "sentido": "luz"
+    },
+    {
+      "idPalabra": "01wrL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "013TL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "013TL",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a la"
+    },
+    {
+      "idPalabra": "013TL",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "oscuridad",
+      "sentido": "oscuridad"
+    },
+    {
+      "idPalabra": "01LeN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "llamó",
+      "sentido": "llamar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01sMn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "noche",
+      "sentido": "noche"
+    },
+    {
+      "idPalabra": "01Y3z",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Y3z",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue / hubo",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01NQN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tarde",
+      "sentido": "tarde"
+    },
+    {
+      "idPalabra": "01uLf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01uLf",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue / hubo",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01kA7",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "mañana",
+      "sentido": "manana"
+    },
+    {
+      "idPalabra": "013TS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01NFp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "uno",
+      "sentido": "uno"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

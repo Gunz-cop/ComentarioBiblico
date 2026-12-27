@@ -4,7 +4,12 @@
   "sentidos": [
     {
       "id": "espiritu",
-      "glosa": "espíritu, aliento",
+      "glosa": "espíritu",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "viento",
+      "glosa": "viento / aliento",
       "fuentes": ["oshb-hebrewlexicon"]
     }
   ],

@@ -533,7 +533,10 @@ describe("CT-08, CT-09 y CA-15", () => {
       for (const [cambio, diagnostico] of [
         [{ ...lema, idPalabra: "01xeN" }, "RD-013"],
         [{ ...lema, sentido: "inexistente" }, "RD-020"],
-        [{ ...lema, texto: "Un desvío sin motivar" }, "RD-020"],
+        [
+          { ...lema, texto: "Un desvío sin motivar", flexion: undefined },
+          "RD-020",
+        ],
       ] as const) {
         escribir({
           ...pieza,

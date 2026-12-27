@@ -12,7 +12,8 @@
       "indice": 1,
       "tipo": "traduccion",
       "texto": "dijo",
-      "sentido": "decir"
+      "sentido": "decir",
+      "flexion": true
     },
     {
       "idPalabra": "01JM7",
@@ -26,7 +27,8 @@
       "indice": 0,
       "tipo": "traduccion",
       "texto": "sea / haya",
-      "sentido": "orden"
+      "sentido": "ser",
+      "flexion": true
     },
     {
       "idPalabra": "01W26",
@@ -46,7 +48,8 @@
       "indice": 1,
       "tipo": "traduccion",
       "texto": "fue / hubo",
-      "sentido": "narracion"
+      "sentido": "ser",
+      "flexion": true
     },
     {
       "idPalabra": "01jbg",

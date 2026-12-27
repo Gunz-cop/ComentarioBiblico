@@ -23,6 +23,8 @@ import {
 } from "../contratos/texto.ts";
 import { esquemaLexico, type EntradaLexico } from "../contratos/lexico.ts";
 import { esquemaReferencia } from "../contratos/referencias.ts";
+import { analizarPalabra } from "../dominio/derivacion/morfologia.ts";
+import { transliterarPalabra } from "../dominio/derivacion/transliteracion.ts";
 import { grafiasAntiguas } from "./ortografia.ts";
 import {
   validarComentario,
@@ -88,7 +90,7 @@ function listar(ruta: string): string[] {
 export function validarRepositorio(
   raiz: string,
   entradas: Omit<ContextoValidacion, "canon" | "fuentes"> &
-    Pick<Canon, "versificacion"> = {},
+    Pick<Canon, "versificacion"> & { exigirCorteF2b?: boolean } = {},
   reemplazo?: { archivo: string; dato: unknown },
 ) {
   const hallazgos: Hallazgo[] = [];
@@ -216,6 +218,20 @@ export function validarRepositorio(
       if (palabrasOrigen.has(palabra.idOrigen))
         informar(`${i}.idOrigen`, "RD-001", "Usa un ID de origen único.");
       palabrasOrigen.add(palabra.idOrigen);
+      for (const [regla, derivar] of [
+        ["CT-05", transliterarPalabra],
+        ["CA-03", analizarPalabra],
+      ] as const) {
+        try {
+          if (!derivar(palabra)) throw new Error("La derivación está vacía.");
+        } catch (error) {
+          informar(
+            `${i} (${palabra.idOrigen})`,
+            regla,
+            (error as Error).message,
+          );
+        }
+      }
       for (const segmento of palabra.segmentos) {
         if ("lema" in segmento && segmento.lema)
           registroLemas.add(idLemaLexico(segmento.lema));
@@ -279,6 +295,9 @@ export function validarRepositorio(
     }
   }
 
+  const corteF2b = entradas.exigirCorteF2b
+    ? new Set(Array.from({ length: 5 }, (_, i) => `Gen.1.${i + 1}`))
+    : new Set<string>();
   const glosasPorVersiculo = new Set<string>();
   for (const archivo of listar(join(raiz, "content/glosas"))) {
     const pieza = leer(esquemaGlosas, archivo);
@@ -297,7 +316,16 @@ export function validarRepositorio(
       interlineales.get(pieza.osis)?.palabras,
       lemas,
       informar,
+      corteF2b.has(pieza.osis),
     );
+  }
+  for (const osis of corteF2b) {
+    if (!glosasPorVersiculo.has(osis))
+      informe(join(raiz, "content/glosas", `${osis}.json`))(
+        "glosas",
+        "CT-08",
+        "Registra las glosas de todos los segmentos del versículo.",
+      );
   }
   for (const archivo of listar(join(raiz, "data/referencias"))) {
     const pieza = leer(esquemaReferencia, archivo);

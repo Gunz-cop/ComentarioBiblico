@@ -293,6 +293,7 @@ tieneRutaPropia(v: Versiculo, modo): boolean     // RF-029 + RE-030
 - `PiezaEditorial` abarca toda pieza con estado editorial, incluidos los comentarios, los conjuntos de glosas, el léxico y los textos de portada, testamento, libro y páginas institucionales.
 - `produccion`: exige `publicado` (RE-050, RNF-022), con la excepción de las glosas del interlineal, que admiten `aprobado` o `publicado`. Para evaluar un conjunto, se pasan a `esPublicable` las palabras de su versículo. El interlineal se emite completo cuando el conjunto cumple el estado exigido y cubre todos sus segmentos. Si falta una glosa o el conjunto está en borrador, se ofrece el texto bíblico solo. La misma regla se aplica a todas las salidas.
 - `preview`: los borradores se muestran exclusivamente en la vista previa privada del sitio, con aviso visible, `noindex` y acceso restringido (§2.4, §7.2). La visibilidad del repositorio se rige por Q-10.
+- Una traducción puede declarar `flexion: true` para una forma flexionada de la glosa de su sentido. La flexión exige un sentido y es incompatible con `desvio`. El desvío identifica una elección léxica distinta y exige un motivo.
 - Transición: `aprobado → publicado` se hace en el PR de publicación que revisa y fusiona el propietario. El despliegue posterior materializa el estado.
 
 ### 3.8 CT-09 — Huella de revisión (RE-051, RE-052)
@@ -300,7 +301,7 @@ tieneRutaPropia(v: Versiculo, modo): boolean     // RF-029 + RE-030
 La regla de revisión se aplica a toda `PiezaEditorial`, incluidos los comentarios, las glosas, las entradas de léxico y los textos de página (RE-051, RE-052).
 
 - `huella(pieza)` es el SHA-256 de la forma canónica de sus campos sustanciales, según el tipo de pieza. Se excluyen los metadatos editoriales y las variaciones tipográficas que define el código.
-- Cada archivo de `content/glosas/` guarda un conjunto editorial por versículo con `osis`, `glosas` y un solo registro de estado, revisor, fecha y huella. Cada glosa lleva `idPalabra` de origen e `indice` del segmento, `tipo` (`traduccion` o `funcion`), `texto` y, cuando corresponde, `sentido` del lema y `desvio` con motivo para una traducción. La revisión calcula la huella sobre las glosas en orden y sus anclajes. Cambiar una glosa invalida la huella del conjunto.
+- Cada archivo de `content/glosas/` guarda un conjunto editorial por versículo con `osis`, `glosas` y un solo registro de estado, revisor, fecha y huella. Cada glosa lleva `idPalabra` de origen e `indice` del segmento, `tipo` (`traduccion` o `funcion`), `texto` y, cuando corresponde, `sentido` del lema y, para una traducción, `flexion: true` o `desvio` con motivo. La revisión calcula la huella sobre las glosas en orden y sus anclajes. Cambiar una glosa invalida la huella del conjunto.
 - Para cada pieza en `aprobado` o `publicado`, CI exige que la huella registrada coincida con la calculada y que consten `revisadoPor` y `fechaRevision`. Si el contenido cambia mientras conserva ese estado, CI falla hasta que se vuelva a revisar y se actualice el registro. El cambio sustancial devuelve la pieza a `borrador` antes de una nueva aprobación (RE-051). La huella detecta cambios y la revisión humana queda registrada por separado.
 - Tras la revisión, el propietario, o un agente en el PR que revisa el propietario, registra `estado`, `revisadoPor`, `fechaRevision` y `huellaRevisada` con `npm run editorial:aprobar -- <archivo>`.
 
@@ -316,8 +317,8 @@ Las reglas bloquean la fusión en CI. El job `datos` ejecuta `npm run validar` p
 | Resolución de OSIS, fuentes y lemas | RD-013, CA-04 | F1a |
 | Texto del corte completo según el canon (138 versículos en el MVP) | CA-01 | F2a |
 | Grafías antiguas en el texto visible de RV1909. Se comprueban vocales aisladas con tilde antigua, monosílabos, palabras enteramente en mayúsculas y tildes indebidas en llanas. Se admiten tildes diacríticas, interrogativos, hiatos e «idónea». | CT-04, INV-001 §3.4 | F2a |
-| Interlineal completo y glosa aprobada | CA-02 | F2 (forma) / F6 (glosas aprobadas) |
-| Etiquetas con traducción al español | RF-042, CA-03 | F2 |
+| Glosa de cada segmento de Gn 1:1–5, también en borrador | CA-02 | F2b (forma) / F6 (glosas aprobadas) |
+| Transliteración y análisis en español de cada palabra versionada | CT-05, RF-042, CA-03 | F2b |
 | Afirmaciones con fuente y atribución | RE-011, RE-013, CA-06 | F1a |
 | No incrustar texto bíblico (heurística) | RD-010 | F1a |
 | Coherencia de referencias inversas | RD-014, CA-07 | F1a |
@@ -514,7 +515,9 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 
 - **Depende de:** F1b. PEND-03 solo bloquea la guía de lectura.
 - **F2a, importación:** `npm run importar` ejecuta los importadores offline y deterministas de `scripts/importar/` con los XML fijados. Un elemento XML no previsto detiene la importación. `npm run importar -- --check` regenera en memoria la versificación, los cinco interlineales y los 138 versículos RV1909 y falla ante archivos diferentes, ausentes o sobrantes. El léxico del corte de cinco versículos se completa con 20 entradas en borrador. Sus formas proceden de `AugIndex.xml` y `LexicalIndex.xml` de HebrewLexicon en el commit registrado.
-- **F2b y fases posteriores:** tabla de morfología en español, transliteración y guía de lectura con casos aprobados, ampliación del interlineal por cortes y nuevas glosas.
+- **F2b, derivación y glosas:** transliteración SBL según INV-001 §2.3–2.6 y análisis en español a partir de tablas de componentes OSHB. Se calculan en compilación sin guardar las derivaciones en `data/`. Los fixtures fijan los 138 versículos y las 134 etiquetas de segmento del corte. Gn 1:1–5 mantiene los cinco interlineales versionados y añade cobertura íntegra de glosas en borrador.
+- **Léxico F2b:** las 29 formas habituales proceden de [HebrewStrong.xml](https://github.com/openscriptures/HebrewLexicon/blob/21c9add13bc727d3a951361778e97e3ff7afd1ce/HebrewStrong.xml) en el commit registrado, sin U+05AB. Para 3915 se usa la forma editorial `לַיְלָה` indicada por el propietario. Las glosas de los sentidos usan formas de diccionario.
+- **Fases posteriores:** guía de lectura sujeta a PEND-03, más cortes del interlineal y sus glosas.
 - **Aceptación F2:** CA-01, CA-03 y CA-02 (estructura) comprobados para cada corte. La regeneración debe coincidir con los datos versionados y los casos RNF-005 de dagesh, maqaf, sof pasuq y normalización deben pasar. Las glosas pueden estar en borrador hasta su revisión.
 
 #### F3 — Presentación
