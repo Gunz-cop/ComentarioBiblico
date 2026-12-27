@@ -1,0 +1,23 @@
+tipo: versiculo
+ancla: Gen.1.3
+estado: borrador
+asistidoPorIA: true
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+versionEsquema: 1
+fuentes: []
+secciones:
+  explicacion:
+    - tipo: literaria
+      texto: "Es el primer acto de habla divino del relato. La estructura «Y dijo Dios… y fue…» se repite a lo largo del capítulo y marca el ritmo de los días."
+      refs: [Gen.1.6, Gen.1.9, Gen.1.14]
+  notasLinguisticas:
+    - tipo: linguistica
+      texto: "*wayyōʾmer* es un *wayyiqtol*: la forma con la que la narración hebrea encadena hechos sucesivos («y dijo… y fue…»). Se traduce normalmente con un pasado en español."
+    - tipo: linguistica
+      texto: "*yəhî* es un yusivo («sea», «haya»): expresa una orden o un deseo en tercera persona. El versículo pasa de la orden (*yəhî ʾôr*) a su cumplimiento (*wayəhî ʾôr*) con el mismo verbo."
+  otrasLecturas:
+    - tipo: interpretativa
+      texto: "La luz aparece antes que el sol, que se crea en el día cuarto. La tradición interpretativa ha propuesto varias explicaciones."
+      refs: [Gen.1.14-Gen.1.19]
