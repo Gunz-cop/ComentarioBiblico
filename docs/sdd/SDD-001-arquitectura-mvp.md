@@ -182,62 +182,56 @@ Los contratos son los puntos de encuentro entre carriles (§9). Cada uno tiene u
 - Los recuentos de versículos por capítulo de los 66 libros se obtienen de la misma edición digital de la RV1909 que se elija en PEND-05/INV-001 (Q-06). F1a valida el esquema y la resolución de referencias con fixtures. F2 incorpora los recuentos de la edición elegida para comprobar CA-01 y validar los destinos de referencias cruzadas conforme a RD-013.
 - `deuterocanonico: false` previsto en el esquema, para no cambiar URLs al añadirlos (RD-016).
 
-### 3.3 CT-04 — Edición y texto ⟂ INV-001
+### 3.3 CT-04 — Edición y texto
 
 ```ts
 Edicion = {
-  id: string                 // p. ej. "rv1909"
+  id: string
   nombre: string
-  esquemaVersificacion: string        // RD-015; en el MVP solo se declara
-  procedencia: Procedencia            // RL-001 completo
-  politicaOrtografica: string         // ⟂ PEND-05: la valida INV-001, no esta SDD
-  politicaNormalizacion: string       // ⟂ INV-001 (RNF-005)
-  cotejo?: { referencia: string; fecha: string; alcance: string }   // RL-003, CA-12
+  esquemaVersificacion: string
+  procedencia: Procedencia
+  politicaOrtografica: CambioTexto[]
+  politicaNormalizacion: string
+  cotejo?: { referencia: string; fecha: string; alcance: string }
 }
-VersiculoTexto = { osis: OsisVersiculo; texto: string }
-Procedencia = { nombre, version, url, licencia, fechaObtencion, atribucion }  // RL-001
+VersiculoTexto = { osis: OsisVersiculo; textoOriginal: string }
+CambioTexto = { antes: string; despues: string; tipo: "ortografia" | "palabra"; versiculos?: OsisVersiculo[] }
+Procedencia = { nombre, version, url, licencia, fechaObtencion, atribucion }
 ```
 
-- Invariante: cada edición cubre exactamente el conjunto de versículos que declara, y el recuento coincide con el canon (CA-01).
-- RL-006: cambiar de traducción por defecto = añadir una edición + cambiar `edicionPorDefecto` en la configuración. Ningún componente nombra «rv1909».
+- [DEC-017](../decisiones/registro.md#dec-017) fija la edición de eBible.org y el nombre visible «Reina-Valera 1909, ortografía actualizada». Se guarda el original intacto. El texto visible se deriva por coincidencias de palabras completas en una lista cerrada de cambios, aplicada al texto original en una sola pasada. Los cambios contextuales declaran los versículos de aplicación. En Gn 2:5, «aun» pasa a «aún».
+- Las formas de «criar» se cambian por las de «crear» en contextos de creación. Gn 1:1 lleva una nota sobre la lectura original «crió». Se conservan los nombres propios de 1909.
+- Cada edición cubre el conjunto de versículos que declara. El recuento se contrasta con el canon al incorporar la edición completa (CA-01). Cambiar la edición por defecto requiere añadirla y actualizar `edicionPorDefecto` (RL-006).
 
-### 3.4 CT-05 — Interlineal ⟂ INV-001
+### 3.4 CT-05 — Interlineal
 
-DEC-013 distingue la palabra analizable, el token gráfico y el segmento morfológico. OSHB, usado en el prototipo del PR #12, aporta un ID por palabra y admite sufijos pronominales sin lema. La elección del corpus sigue abierta (PEND-01).
+[DEC-015](../decisiones/registro.md#dec-015) fija OSHB. DEC-013 distingue la palabra analizable, el token gráfico y el segmento morfológico.
 
 ```ts
 Palabra = {
-  id: string                  // id interno estable, derivado de osis + posición
-  idOrigen: string            // identificador de palabra en el corpus
+  id: string
+  idOrigen: string
   osis: OsisVersiculo
-  posicion: number            // orden lógico (RNF-004)
-  superficie: string          // texto hebreo importado, con niqud
+  posicion: number
+  superficie: string
   enlaceSiguiente: "espacio" | "maqaf" | "ninguno"
-  signos: string[]            // signos contiguos importados en orden, como sof pasuq
+  signos: string[]
   segmentos: Segmento[]
 }
 Segmento = {
-  procedencia: { idPalabra: string; indice: number }  // ID de origen e índice en la segmentación del corpus
+  procedencia: { idPalabra: string; indice: number }
   superficie: string
-  etiqueta: { sistema: string; valor: string }       // importada tal cual
-  glosa: Glosa
-  origen: { superficie: "importado", lema?: "importado", etiqueta: "importado", glosa: "editorial" } // RD-002
+  etiqueta: { sistema: "oshb"; valor: string }
+  origen: { superficie: "importado"; lema?: "importado"; etiqueta: "importado"; codigoPrefijo?: "importado" }
 } & ({ clase: "base"; lema: IdLema } |
-     { clase: "prefijo" | "sufijo"; lema?: IdLema })
-Glosa = ({
-    tipo: "traduccion"; texto: string; sentido?: IdSentido; desvio?: { motivo: string }
-  } | {
-    tipo: "funcion"; texto: string; sentido?: IdSentido
-  }) & { estado: EstadoEditorial }
+     { clase: "prefijo"; codigoPrefijo: string } |
+     { clase: "sufijo"; lema?: IdLema })
 ```
 
-- `signos` es `[]` cuando no hay signos; el maqaf se representa con `enlaceSiguiente`. El token gráfico se deriva agrupando palabras consecutivas enlazadas por maqaf y conserva el signo visible. No se almacena.
-- El ID de origen de la palabra más el índice del segmento conserva la trazabilidad de RD-001 aunque el corpus carezca de IDs por segmento. Se conserva su segmentación, también en palabras sin segmento base. Todo lema presente se resuelve (RD-013), y la glosa se vincula a un sentido cuando el segmento tiene lema (RD-020).
-- Se guarda el texto importado byte a byte, sin NFC. Para las comparaciones Unicode se normaliza una copia (RNF-005).
-
-- **Campos derivados** (no se almacenan): `analisisEs` (RF-042), `transliteracion` (⟂ PEND-02) y `guiaLectura` (⟂ PEND-03). Son funciones puras sobre los campos importados, con casos dorados para Gn 1:1 y 1:3 **cuando INV-001 fije las convenciones**. Hasta entonces, sus pruebas solo comprueban la forma, no el valor.
-- **Parches (RD-003):** `data/original/<corpus>/parches/*.yaml` con `{ idOrigen, campo, valorAnterior, valorNuevo, motivo, fuente }`. El importador falla si `valorAnterior` no coincide con el origen, lo que detecta parches obsoletos.
-- La forma exacta del importador y del mapeo de etiquetas depende del corpus. Por eso CT-05 **se congela en F1b**, después de que INV-001 se resuelva.
+- El ID interno deriva de OSIS y posición. La procedencia de cada segmento lleva el ID de origen de la palabra y el índice del segmento OSHB a partir de cero. Se admiten palabras sin base y sufijos sin lema. `IdLema` conserva el código OSHB entero, incluida su letra cuando existe (por ejemplo, `1254 a`). Los códigos de prefijos se conservan como datos importados y quedan fuera del léxico.
+- `signos` conserva los signos contiguos importados en orden y es `[]` en su ausencia. El maqaf se representa con `enlaceSiguiente`; permite derivar el token gráfico y conservar el signo visible. Se guardan las marcas y los teamim en el orden de origen, sin NFC. PEND-04 rige la presentación.
+- El sistema de etiquetas es OSHB. La tabla de análisis en español se incorpora en F2. La transliteración SBL académica usa YHWH ([DEC-016](../decisiones/registro.md#dec-016)); su generador se incorpora en F2. La guía de lectura se deriva por separado y depende de PEND-03.
+- Parches RD-003 en `data/original/<corpus>/parches/*.yaml` con `{ idOrigen, campo, valorAnterior, valorNuevo, motivo, fuente }`. La aplicación falla cuando el valor anterior difiere del origen. F2 incorpora los parches reales.
 
 ### 3.5 CT-06 — Comentario y afirmaciones
 
@@ -288,12 +282,12 @@ secciones:
 ### 3.7 CT-08 — Estados y publicación
 
 ```ts
-esPublicable(pieza: PiezaEditorial, modo: Modo): boolean
+esPublicable(pieza: PiezaEditorial, modo: Modo, palabras?: readonly Palabra[]): boolean
 tieneRutaPropia(v: Versiculo, modo): boolean     // RF-029 + RE-030
 ```
 
-- `PiezaEditorial` abarca toda pieza con estado editorial, incluidos los comentarios, las glosas, el léxico y los textos de portada, testamento, libro y páginas institucionales.
-- `produccion`: exige `publicado` (RE-050, RNF-022), con la excepción de las glosas del interlineal, que admiten `aprobado` o `publicado`. El interlineal de un versículo se emite completo solo si todas sus glosas existen y pasan `esPublicable`. Si alguna falta o está en borrador, se ofrece el texto bíblico sin el interlineal. La misma regla se aplica a todas las salidas.
+- `PiezaEditorial` abarca toda pieza con estado editorial, incluidos los comentarios, los conjuntos de glosas, el léxico y los textos de portada, testamento, libro y páginas institucionales.
+- `produccion`: exige `publicado` (RE-050, RNF-022), con la excepción de las glosas del interlineal, que admiten `aprobado` o `publicado`. Para evaluar un conjunto, se pasan a `esPublicable` las palabras de su versículo. El interlineal se emite completo cuando el conjunto cumple el estado exigido y cubre todos sus segmentos. Si falta una glosa o el conjunto está en borrador, se ofrece el texto bíblico solo. La misma regla se aplica a todas las salidas.
 - `preview`: los borradores se muestran exclusivamente en la vista previa privada del sitio, con aviso visible, `noindex` y acceso restringido (§2.4, §7.2). La visibilidad del repositorio se rige por Q-10.
 - Transición: `aprobado → publicado` se hace en el PR de publicación que revisa y fusiona el propietario. El despliegue posterior materializa el estado.
 
@@ -302,7 +296,7 @@ tieneRutaPropia(v: Versiculo, modo): boolean     // RF-029 + RE-030
 La regla de revisión se aplica a toda `PiezaEditorial`, incluidos los comentarios, las glosas, las entradas de léxico y los textos de página (RE-051, RE-052).
 
 - `huella(pieza)` es el SHA-256 de la forma canónica de sus campos sustanciales, según el tipo de pieza. Se excluyen los metadatos editoriales y las variaciones tipográficas que define el código.
-- Las glosas se revisan como conjunto por versículo. Se guarda **una sola huella por versículo**, calculada sobre sus glosas en orden, con sus anclajes a los segmentos. Cambiar una glosa invalida la huella del conjunto.
+- Cada archivo de `content/glosas/` guarda un conjunto editorial por versículo con `osis`, `glosas` y un solo registro de estado, revisor, fecha y huella. Cada glosa lleva `idPalabra` de origen e `indice` del segmento, `tipo` (`traduccion` o `funcion`), `texto` y, cuando corresponde, `sentido` del lema y `desvio` con motivo para una traducción. La revisión calcula la huella sobre las glosas en orden y sus anclajes. Cambiar una glosa invalida la huella del conjunto.
 - Para cada pieza en `aprobado` o `publicado`, CI exige que la huella registrada coincida con la calculada y que consten `revisadoPor` y `fechaRevision`. Si el contenido cambia mientras conserva ese estado, CI falla hasta que se vuelva a revisar y se actualice el registro. El cambio sustancial devuelve la pieza a `borrador` antes de una nueva aprobación (RE-051). La huella detecta cambios y la revisión humana queda registrada por separado.
 - Tras la revisión, el propietario, o un agente en el PR que revisa el propietario, registra `estado`, `revisadoPor`, `fechaRevision` y `huellaRevisada` con `npm run editorial:aprobar -- <archivo>`.
 
@@ -504,6 +498,8 @@ Las fases F0–F6 se aplican primero al corte vertical de **Génesis 1:1–5**, 
   - F1a-CA4: cambiar una pieza `aprobada` o `publicada` con una huella anterior hace fallar `validar`. Las fixtures cubren comentarios, léxico y el conjunto de glosas de un versículo.
 
 #### F1b — Contratos dependientes del corpus
+
+Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 
 - **Depende de:** F1a + **resolución del propietario sobre PEND-01, PEND-02 y PEND-05** (INV-001 #7).
 - **Entregables:** CT-04 y CT-05 congelados; sistema de etiquetas declarado; esquema de parches; fixtures A/B completas.
