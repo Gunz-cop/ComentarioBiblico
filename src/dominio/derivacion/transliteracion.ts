@@ -90,7 +90,7 @@ function aplicarMater(letras: Letra[]) {
       letra.base === "י" &&
       !letra.vocal &&
       anterior &&
-      /[iē]/u.test(anterior.vocal)
+      /[iēe]/u.test(anterior.vocal)
     ) {
       letra.consonante = "";
       anterior.vocal = anterior.vocal === "i" ? "î" : "ê";
@@ -109,12 +109,17 @@ function aplicarMater(letras: Letra[]) {
   }
 }
 
+function esBegadkefat(letra: Letra) {
+  return "בגדככךפףת".includes(letra.base);
+}
+
 function duplica(letra: Letra, anterior: Letra | undefined) {
   return (
     Boolean(anterior) &&
     letra.marcas.includes("ּ") &&
     letra.base !== "ה" &&
-    (!"בגדככךפףת".includes(letra.base) || Boolean(anterior?.vocal))
+    (!esBegadkefat(letra) ||
+      Boolean(anterior?.vocal && !anterior.marcas.includes("ְ")))
   );
 }
 
@@ -175,9 +180,15 @@ function aplicarVocales(letras: Letra[], palabra: Palabra) {
       letra.base === "י" &&
       anterior?.vocal === "ā" &&
       /^H?N/u.test(segmento.etiqueta.valor);
+    const anteDageshSuave =
+      siguiente &&
+      esBegadkefat(siguiente) &&
+      siguiente.marcas.includes("ּ") &&
+      i > 0;
     if (
       !siguiente ||
       diptongo ||
+      anteDageshSuave ||
       !(
         i === 0 ||
         duplica(letra, anterior) ||

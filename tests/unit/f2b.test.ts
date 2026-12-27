@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { importar } from "../../scripts/importar/importacion.ts";
 import { esquemaGlosas } from "../../src/contratos/glosas.ts";
-import { analizarPalabra } from "../../src/dominio/derivacion/morfologia.ts";
+import {
+  analizarPalabra,
+  analizarSegmento,
+} from "../../src/dominio/derivacion/morfologia.ts";
 import {
   transliterarPalabra,
   transliterarVersiculo,
@@ -42,6 +45,22 @@ describe("F2b · transliteración", () => {
     ["01VuH", "ûləyāmîm"],
     ["01zCS", "wənāhār"],
     ["01P5E", "ûməḥiyyāʾēl"],
+    ["01cdc", "ʾākāltā"],
+    ["01GMz", "luqqāḥtā"],
+    ["01MVU", "šətê"],
+    ["01RZe", "šətêm"],
+    ["01Vez", "šətayim"],
+    ["0164X", "šətayim"],
+    ["01xoW", "šətayim"],
+    ["01Fr5", "šətayim"],
+    ["01re5", "ḥayyêkā"],
+    ["01Eyi", "ḥayyêkā"],
+    ["016R1", "ʾappêkā"],
+    ["01usA", "pānêkā"],
+    ["012Dp", "wəʾēlêkā"],
+    ["01nM3", "ûmippānêkā"],
+    ["01Bx7", "hallāylâ"],
+    ["01pDQ", "yālədâ"],
   ])("deriva %s como %s", (idOrigen, esperado) => {
     expect(
       transliterarPalabra(palabras.find((p) => p.idOrigen === idOrigen)!),
@@ -68,6 +87,15 @@ describe("F2b · transliteración", () => {
 });
 
 describe("F2b · análisis", () => {
+  it.each([
+    ["Sp3ms", "sufijo pronominal, 3.ª m. sg."],
+    ["Pp1cs", "pronombre personal, 1.ª sg."],
+    ["Vqp1cs", "verbo Qal perfecto, 1.ª sg."],
+    ["Pdxcp", "pronombre demostrativo plural"],
+  ])("formatea los rasgos de %s", (etiqueta, esperado) => {
+    expect(analizarSegmento(etiqueta)).toBe(esperado);
+  });
+
   it("regenera las 134 etiquetas de segmento a partir del corpus parcheado", () => {
     const analisis = new Map<string, string>();
     for (const palabra of palabras) {

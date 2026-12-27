@@ -14,6 +14,23 @@ function componente(tabla: Record<string, string>, codigo: string) {
   return tabla[codigo];
 }
 
+function describirFlexion(
+  nombre: string,
+  quien: string,
+  generoEs: string,
+  numeroEs: string,
+  estadoEs = "",
+) {
+  const numeroAbreviado = numeroEs === "singular" ? "sg" : numeroEs.slice(0, 2);
+  const rasgos = [
+    quien,
+    generoEs && `${generoEs[0]}.`,
+    `${numeroAbreviado}.`,
+    estadoEs,
+  ];
+  return `${nombre}, ${rasgos.filter(Boolean).join(" ")}`;
+}
+
 export function analizarSegmento(
   etiqueta: string,
   consecutiva = false,
@@ -36,7 +53,7 @@ export function analizarSegmento(
       const generoEs = componente(genero, participio ? a : b);
       const numeroEs = componente(numero, participio ? b : c);
       const estadoEs = participio ? componente(estado, c) : "";
-      return `${verbo}, ${[quien, generoEs && `${generoEs[0]}.`, `${numeroEs === "singular" ? "sg" : numeroEs.slice(0, 2)}.`, estadoEs].filter(Boolean).join(" ")}`;
+      return describirFlexion(verbo, quien, generoEs, numeroEs, estadoEs);
     }
   } else {
     const etiquetaTipo = segundo
@@ -63,12 +80,12 @@ export function analizarSegmento(
       }
       if (!segundo || etiqueta.startsWith("Sn"))
         throw new Error(`Tipo OSHB no previsto: «${etiqueta}».`);
-      return [
-        etiquetaTipo,
-        componente(persona, a),
-        componente(genero, b),
-        componente(numero, c),
-      ]
+      const quien = componente(persona, a);
+      const generoEs = componente(genero, b);
+      const numeroEs = componente(numero, c);
+      if (categoria === "S" || segundo === "p")
+        return describirFlexion(etiquetaTipo, quien, generoEs, numeroEs);
+      return [etiquetaTipo, quien, generoEs, numeroEs]
         .filter(Boolean)
         .join(" ");
     }
