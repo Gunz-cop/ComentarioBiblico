@@ -47,6 +47,10 @@ async function contenido(p, cap) {
     assert.equal(normal(verso), textoVisible(v, politicaOrtografica));
   }
   if (cap !== 1) return;
+  const mostrar = (s) =>
+    p.url().endsWith("/final-capitulo.html")
+      ? s.replace(/[\u0591-\u05af]/gu, "")
+      : s;
   const inter = await p.locator(".interlineal").evaluateAll((lista) =>
     lista.map((el) => ({
       original: el.querySelector(".original").textContent,
@@ -62,11 +66,14 @@ async function contenido(p, cap) {
     const osis = "Gen.1." + (i + 1);
     const palabras = leer("data/original/oshb/normalizado/" + osis);
     const { glosas } = leer("content/glosas/" + osis);
-    assert.equal(normal(datos.original), tokensGraficos(palabras).join(" "));
+    assert.equal(
+      normal(datos.original),
+      mostrar(tokensGraficos(palabras).join(" ")),
+    );
     assert.deepEqual(
       datos.palabras.map((f) => f.map(normal)),
       palabras.map((w) => [
-        w.superficie,
+        mostrar(w.superficie),
         transliterarPalabra(w),
         glosas
           .filter((g) => g.idPalabra === w.idOrigen)

@@ -200,6 +200,7 @@ figcaption .abrir {
 }
 .llamada {
   vertical-align: middle;
+  margin-block: -10px;
   position: relative;
   isolation: isolate;
 }
@@ -239,10 +240,11 @@ dl {
 }
 dl {
   display: grid;
-  grid-template-columns: 30% 1fr;
+  grid-template-columns: minmax(7.1em, 30%) 1fr;
   gap: 10px;
 }
 dt {
+  align-self: start;
   font-weight: 650;
 }
 dd {
@@ -319,5 +321,297 @@ dd {
   .resumen {
     font-size: 0.87rem;
     padding: 12px 0;
+  }
+}
+
+/* Transición en la capa superior, también al cerrar. */
+@media (prefers-reduced-motion: no-preference) {
+  [popover] {
+    opacity: 0;
+    translate: 0 48px;
+    transition:
+      opacity 0.28s ease,
+      translate 0.36s ease,
+      display 0.36s allow-discrete,
+      overlay 0.36s allow-discrete;
+  }
+  [popover]:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  [popover]::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.28s ease,
+      display 0.36s allow-discrete,
+      overlay 0.36s allow-discrete;
+  }
+  [popover]:popover-open::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    [popover]:popover-open {
+      opacity: 0;
+      translate: 0 48px;
+    }
+    [popover]:popover-open::backdrop {
+      opacity: 0;
+    }
+  }
+}
+.migas {
+  width: var(--ancho);
+  margin: auto;
+  gap: 0 8px;
+  padding: 0;
+}
+.revista .migas {
+  width: 100%;
+}
+.migas > * {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.migas > * + *:before {
+  content: "›";
+  margin-right: 6px;
+  color: var(--suave);
+}
+.migas a {
+  gap: 0;
+}
+.resumen h2 {
+  margin-bottom: 12px;
+}
+.desglose {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--linea);
+}
+.desglose h2 {
+  display: inline-block;
+  margin-right: 14px;
+}
+.desglose ol {
+  display: grid;
+  margin-top: 16px;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(120px, 46%), 1fr));
+}
+.desglose li {
+  background: var(--plano);
+  padding: 10px 6px 14px;
+  text-align: center;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.desglose [lang="he"] {
+  display: block;
+  font-size: 1.55rem;
+  color: var(--acento);
+}
+.portal .portada {
+  padding: 36px 0 24px;
+}
+.portal .portada h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.65rem);
+  max-width: 65%;
+  text-wrap: balance;
+}
+.portal .portada:before {
+  mask-image: linear-gradient(to right, transparent 59%, black 84%);
+}
+.portal .directorio,
+.portal .columnas,
+.portal footer {
+  width: var(--ancho);
+  margin-inline: auto;
+}
+.directorio {
+  padding: 24px 0 38px;
+  border-bottom: 1px solid var(--linea);
+}
+.grupo + .grupo,
+.disponibles + .grupo {
+  margin-top: 30px;
+}
+.grupo h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.rejilla,
+.disponibles,
+.restantes,
+.accesos {
+  display: grid;
+  gap: 10px;
+}
+.rejilla {
+  grid-template-columns: repeat(auto-fit, minmax(min(158px, 45%), 1fr));
+}
+.disponibles {
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+}
+.restantes {
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+}
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  align-items: start;
+  position: relative;
+  background: var(--plano);
+  color: var(--acento);
+  border-radius: 12px;
+  padding: 16px 36px 16px 16px;
+  font: 560 1.22rem/1.22 var(--serif);
+  border: 1px solid color-mix(in srgb, var(--acento) 32%, transparent);
+}
+a.tarjeta:hover {
+  border-color: var(--acento);
+  text-decoration: none;
+  box-shadow: 0 4px 12px #234b8614;
+}
+.pendiente {
+  background: color-mix(in srgb, var(--tinta) 4%, var(--papel));
+  color: var(--suave);
+  padding-right: 12px;
+  border-color: var(--linea);
+  font-weight: 430;
+}
+.flecha {
+  position: absolute;
+  right: 12px;
+  font: 600 1.3rem var(--ui);
+}
+.cantidad {
+  font: 500 0.82rem var(--ui);
+}
+.restantes .tarjeta {
+  align-items: center;
+  padding: 10px 0;
+  min-height: 46px;
+  font: 550 1rem var(--ui);
+}
+.disponibles .tarjeta > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tarjeta b {
+  background: var(--acento);
+  color: var(--papel);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  flex: none;
+  font: 700 1rem var(--ui);
+}
+.accesos {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.accesos small {
+  grid-area: 1/2/2/4;
+  justify-self: start;
+}
+.accesos .tarjeta {
+  grid-row: 2;
+  padding: 30px 20px;
+  min-height: 186px;
+  font-size: 1.8rem;
+  justify-content: end;
+}
+.accesos svg {
+  content: "";
+  width: 44px;
+  height: 44px;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+.grupo > small {
+  display: inline-block;
+  margin: 14px 0 10px;
+}
+.grupo > a.tarjeta {
+  width: 100%;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+  gap: 16px;
+}
+.accesos .flecha {
+  top: 26px;
+  right: 22px;
+  font-size: 1.7rem;
+}
+.accesos a {
+  background: var(--acento);
+  color: var(--papel);
+}
+@media (max-width: 740px) {
+  .portal .portada {
+    padding: 20px 0 12px;
+  }
+  .portal .portada:before {
+    background-size: auto 85%;
+    mask-image: linear-gradient(to right, transparent 52%, black 84%);
+  }
+  .portal .portada h1 {
+    font-size: 2rem;
+  }
+  .directorio {
+    padding: 18px 0 28px;
+  }
+  .accesos {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .accesos small {
+    grid-area: auto;
+    margin-top: 8px;
+  }
+  .accesos .tarjeta {
+    grid-row: auto;
+    min-height: 112px;
+    font-size: 1.42rem;
+    padding: 20px 30px 20px 70px;
+    justify-content: center;
+  }
+  .accesos svg {
+    left: 16px;
+    top: calc(50% - 20px);
+    width: 40px;
+    height: 40px;
+  }
+  .accesos .flecha {
+    right: 12px;
+    top: auto;
+    font-size: 1.25rem;
+  }
+  .rejilla .tarjeta {
+    font-size: 1.1rem;
+    padding: 14px 10px;
+  }
+  .disponibles .tarjeta {
+    padding: 10px 34px 10px 12px;
+    font-size: 1.14rem;
+  }
+  .grupo h2 {
+    font-size: 1.28rem;
+  }
+  .migas {
+    font-size: 0.78rem;
+    column-gap: 5px;
   }
 }

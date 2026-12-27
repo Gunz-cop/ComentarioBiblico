@@ -1,15 +1,22 @@
-# UX-002 · Ronda final
+# UX-002 · Portales del silo
 
-Decisión del propietario. El capítulo reúne los enlaces a los artículos. La lectura conserva Sierra y el botón «Hebreo» abre la ficha de Ramo en la paleta de Sierra. Las alternativas A, B y C siguen disponibles más abajo.
+Empezar en [Inicio](hub-inicio.html). Las tarjetas preceden al texto editorial. Los accesos apagados no tienen enlace. Nuevo Testamento y Libros apócrifos son entradas futuras sin contenido ni URL asignada. Los 39 libros proceden del canon del proyecto. Se reúnen los dos grupos de profetas en uno y se conservan su orden y los recuentos. Los cinco nombres de capítulos los proporcionó el propietario.
+
+El capítulo reúne los enlaces a los artículos. La lectura conserva Sierra y el botón «Hebreo» abre la ficha de Ramo en la paleta de Sierra. Las alternativas A, B y C siguen disponibles más abajo.
 
 | Página local | Ruta prevista | 360 px cerrado / abierto | 1280 px cerrado / abierto |
 |---|---|---:|---:|
-| [Capítulo](final-capitulo.html) | `/genesis/1/` | 175 253 / 249 461 B | 175 253 / 249 461 B |
-| [Artículo](final-comentario.html) | `/genesis/1/1/` | 203 619 / 203 619 B | 206 098 / 206 098 B |
+| [Inicio](hub-inicio.html) | `/` | 123 760 B | 123 760 B |
+| [Antiguo Testamento](hub-antiguo-testamento.html) | `/antiguo-testamento/` | 128 838 B | 128 838 B |
+| [Génesis](hub-genesis.html) | `/antiguo-testamento/genesis/` | 127 801 B | 127 801 B |
+| [Capítulo](final-capitulo.html) | `/antiguo-testamento/genesis/genesis-1-la-creacion/` | 181 000 / 255 208 B | 181 000 / 255 208 B |
+| [Artículo](final-comentario.html) | `/antiguo-testamento/genesis/genesis-1-la-creacion/genesis-1-1-en-el-principio/` | 210 497 B | 212 976 B |
 
 Peso acumulado en bytes locales, sin compresión HTTP ni caché previa, incluido cada recurso solicitado una vez en Chromium. En el artículo ya hay hebreo y transliteración en la prosa. Por eso abrir la ficha no añade fuentes. En móvil se omite el paisaje del artículo.
 
-El único enlace «Comentario» está en 1:1. El artículo vuelve a `#v1` y el siguiente lleva a `#v2`. Para capítulos 2–5 se reutilizan las páginas de A, incluida la referencia a Génesis 2:1, por lo que sus enlaces de regreso siguen dentro de A. La miga «Génesis» queda como texto hasta que exista la página de libro. No hay despliegue ni páginas de producción.
+Las rutas son propuestas. Los enlaces reales se resuelven entre archivos locales. Las migas llegan hasta la página actual. Los capítulos 2–5 reutilizan Sierra con migas y regreso al capítulo 1 aprobado. Desde el artículo se vuelve a `#v1` o se avanza a `#v2`. El resumen sigue al versículo 31.
+
+«Palabra por palabra» y la ficha comparten las glosas de F2b. Solo se omite U+0591–U+05AF al presentar el hebreo en las páginas aprobadas. El corpus, la derivación y las alternativas originales de comparación conservan sus acentos. Sucesos, profecía y referencias cruzadas aparecen en el artículo y su índice únicamente si tienen contenido. La ficha se desplaza 48 px en 360 ms y cambia de opacidad en 280 ms al abrir y cerrar. Se respeta la preferencia de movimiento reducido.
 
 El [borrador local](comentario.html) proporciona la explicación, las notas y las tres referencias. Cada llamada enlaza con su fuente y permite volver. La fecha de revisión queda pendiente. El resumen del capítulo y los bloques de [relleno neutro](muestra.txt) se identifican como «Texto de muestra». No se atribuye ninguna interpretación a una fuente nueva. La sección de otras lecturas sirve únicamente para evaluar el diseño.
 
@@ -19,12 +26,14 @@ Texto propuesto para [docs/requisitos.md](../../docs/requisitos.md), pendiente d
 
 | Apartado | Motivo | Redacción propuesta |
 |---|---|---|
+| §4.2 y RF-011 | Las nuevas rutas incluyen el testamento, que RF-011 excluye. | La URL del libro DEBE incluir el testamento. El capítulo y el artículo DEBEN anidarse como en la tabla anterior con segmentos descriptivos estables. Se mantiene RF-012 para toda URL publicada. |
+| RF-020–023 | Portales con navegación prioritaria. | Mostrar los accesos antes de los textos editoriales. Inicio ofrecerá los tres grupos previstos. Los destinos pendientes irán sin enlace y con un único aviso por grupo. |
 | Perfil de lector general, §3 | Hoy presupone desplegar la explicación. | Leer el capítulo de corrido, abrir un comentario desde el versículo y volver al mismo punto. |
 | Jerarquía, §4.1 | Distinguir un rango de su artículo. | Las perícopas pueden marcarse como rangos del capítulo. Cada comentario publicado tiene página editorial propia. El capítulo enlaza los artículos desde los pasajes correspondientes. |
-| RF-025 | Exige introducir la estructura y mostrar comentarios de perícopa dentro del capítulo. | Bajo el título DEBE aparecer un resumen de una frase. El capítulo DEBE reunir los enlaces a los artículos disponibles, sin incluir su cuerpo. |
+| RF-025 | Exige introducir la estructura y mostrar comentarios de perícopa dentro del capítulo. | Después del último versículo DEBE aparecer un resumen de una frase. El capítulo DEBE reunir los enlaces a los artículos disponibles, sin incluir su cuerpo. |
 | RF-026 | Obliga a desplegar el comentario en línea. | Cuando haya interlineal, «Hebreo» DEBE abrir sin JavaScript una ficha con el versículo en español, el original completo, las palabras y el análisis desplegable. No se mostrarán acciones sin contenido. |
 | RF-027 | Actualizar la etiqueta del enlace. | Solo los versículos con artículo publicado DEBEN mostrar el enlace «Comentario» a su página propia. |
-| RF-030 | El orden actual sitúa el interlineal completo antes de la explicación. | El artículo DEBE incluir migas, titular, entradilla, versículo destacado con acceso a la misma ficha de hebreo e índice breve. Seguirán explicación, notas lingüísticas, otras lecturas, referencias cruzadas con las inversas calculadas, fuentes y ficha editorial con estado, fecha de revisión, uso de IA y procedencia. Se omitirán secciones vacías. Las llamadas numeradas DEBEN remitir a las fuentes conservando la clasificación de cada afirmación. |
+| RF-030 | El orden actual sitúa el interlineal completo antes de la explicación. | El artículo DEBE incluir migas, titular, entradilla, versículo destacado con acceso a la misma ficha de hebreo, palabras con glosas visibles e índice breve. Seguirán explicación, notas lingüísticas, otras lecturas, sucesos, profecía, referencias cruzadas con las inversas calculadas, fuentes y ficha editorial con estado, fecha de revisión, uso de IA y procedencia. Se omitirán secciones vacías. Las llamadas numeradas DEBEN remitir a las fuentes conservando la clasificación de cada afirmación. |
 
 RF-032 es compatible si se conserva el enlace al rango de la perícopa. Si existe comentario sobre el rango, se propone añadir «El rango DEBE enlazar a su artículo cuando esté publicado». La URL de un eventual artículo de perícopa queda por definir. RF-014, RF-024, RF-028, RF-029 y RF-031 se mantienen. Al ser el primer versículo no hay anterior. El borrador es solo para revisión privada y no cambia RE-030 ni RE-050.
 
@@ -37,10 +46,18 @@ node prototipos/ux-002/generar.mjs
 node prototipos/ux-002/verificar-final.mjs
 ```
 
-El generador conserva las 15 páginas anteriores y añade dos. El verificador comprueba los cuatro anchos en ambos temas sin JavaScript en Chromium y Firefox, las fichas, el teclado, los enlaces de las llamadas, la navegación, los controles de 44 px y el desbordamiento. Axe se inyecta aparte en Chromium a 360 y 1280 px. Se midieron 66 caracteres de media por línea completa en los párrafos de muestra a 1280 px. El ancho se adapta en móvil. No se probó en un iPhone físico.
+El generador produce 20 páginas. Las pruebas de los cinco niveles usan capturas sin movimiento. Se comprobó por separado la entrada y la salida en Chromium con ambas preferencias. El verificador comprueba los cuatro anchos en ambos temas sin JavaScript en Chromium y Firefox, las fichas, el teclado, los enlaces de las llamadas, la navegación, los controles de 44 px y el desbordamiento. Axe se inyecta aparte en Chromium a 360 y 1280 px. Se midieron 66 caracteres de media por línea completa en los párrafos de muestra a 1280 px. El ancho se adapta en móvil. No se probó en un iPhone físico.
 
 | Página | Ancho | Claro | Oscuro |
 |---|---:|---|---|
+| Inicio | 360 | [inicio](capturas/hub-inicio-360-claro-cerrado.png) · [completo](capturas/hub-inicio-360-claro-completo.png) | [inicio](capturas/hub-inicio-360-oscuro-cerrado.png) · [completo](capturas/hub-inicio-360-oscuro-completo.png) |
+| Inicio | 1280 | [inicio](capturas/hub-inicio-1280-claro-cerrado.png) · [completo](capturas/hub-inicio-1280-claro-completo.png) | [inicio](capturas/hub-inicio-1280-oscuro-cerrado.png) · [completo](capturas/hub-inicio-1280-oscuro-completo.png) |
+| Antiguo Testamento | 360 | [inicio](capturas/hub-antiguo-testamento-360-claro-cerrado.png) · [completo](capturas/hub-antiguo-testamento-360-claro-completo.png) | [inicio](capturas/hub-antiguo-testamento-360-oscuro-cerrado.png) · [completo](capturas/hub-antiguo-testamento-360-oscuro-completo.png) |
+| Antiguo Testamento | 1280 | [inicio](capturas/hub-antiguo-testamento-1280-claro-cerrado.png) · [completo](capturas/hub-antiguo-testamento-1280-claro-completo.png) | [inicio](capturas/hub-antiguo-testamento-1280-oscuro-cerrado.png) · [completo](capturas/hub-antiguo-testamento-1280-oscuro-completo.png) |
+| Génesis | 360 | [inicio](capturas/hub-genesis-360-claro-cerrado.png) · [completo](capturas/hub-genesis-360-claro-completo.png) | [inicio](capturas/hub-genesis-360-oscuro-cerrado.png) · [completo](capturas/hub-genesis-360-oscuro-completo.png) |
+| Génesis | 1280 | [inicio](capturas/hub-genesis-1280-claro-cerrado.png) · [completo](capturas/hub-genesis-1280-claro-completo.png) | [inicio](capturas/hub-genesis-1280-oscuro-cerrado.png) · [completo](capturas/hub-genesis-1280-oscuro-completo.png) |
+| Resumen al pie | 360 | [inicio](capturas/final-capitulo-360-claro-cerrado.png) · [completo](capturas/final-capitulo-360-claro-completo.png) | [inicio](capturas/final-capitulo-360-oscuro-cerrado.png) · [completo](capturas/final-capitulo-360-oscuro-completo.png) |
+| Resumen al pie | 1280 | [inicio](capturas/final-capitulo-1280-claro-cerrado.png) · [completo](capturas/final-capitulo-1280-claro-completo.png) | [inicio](capturas/final-capitulo-1280-oscuro-cerrado.png) · [completo](capturas/final-capitulo-1280-oscuro-completo.png) |
 | Capítulo | 360 | [cerrado](capturas/final-capitulo-360-claro-cerrado.png) · [abierto](capturas/final-capitulo-360-claro-abierto.png) | [cerrado](capturas/final-capitulo-360-oscuro-cerrado.png) · [abierto](capturas/final-capitulo-360-oscuro-abierto.png) |
 | Capítulo | 1280 | [cerrado](capturas/final-capitulo-1280-claro-cerrado.png) · [abierto](capturas/final-capitulo-1280-claro-abierto.png) | [cerrado](capturas/final-capitulo-1280-oscuro-cerrado.png) · [abierto](capturas/final-capitulo-1280-oscuro-abierto.png) |
 | Artículo | 360 | [cerrado](capturas/final-comentario-360-claro-cerrado.png) · [abierto](capturas/final-comentario-360-claro-abierto.png) · [completo](capturas/final-comentario-360-claro-completo.png) | [cerrado](capturas/final-comentario-360-oscuro-cerrado.png) · [abierto](capturas/final-comentario-360-oscuro-abierto.png) · [completo](capturas/final-comentario-360-oscuro-completo.png) |

@@ -4,6 +4,9 @@ import { statSync } from "node:fs";
 process.chdir(import.meta.dirname);
 const cap = new URL("final-capitulo.html", import.meta.url).href;
 const comentario = new URL("final-comentario.html", import.meta.url).href;
+const portales = ["inicio", "antiguo-testamento", "genesis"].map(
+  (n) => new URL("hub-" + n + ".html", import.meta.url).href,
+);
 async function geometria(p) {
   await expect
     .poll(() => p.evaluate(() => document.fonts.status))
@@ -25,11 +28,12 @@ async function geometria(p) {
   assert.deepEqual(errores, []);
 }
 async function probar(b, url, width, colorScheme) {
-  const nombre = url === cap ? "capitulo" : "comentario";
+  const nombre = url.split("/").pop().replace(".html", "");
   const chrome = b.browserType() === chromium;
   const p = await b.newPage({
     viewport: { width, height: width === 360 ? 800 : 900 },
     javaScriptEnabled: false,
+    reducedMotion: "reduce",
     colorScheme,
   });
   p.setDefaultTimeout(5000);
@@ -43,19 +47,52 @@ async function probar(b, url, width, colorScheme) {
     if (chrome && [360, 1280].includes(width)) {
       await p.mouse.move(0, 0);
       const ruta =
-        "capturas/final-" +
+        "capturas/" +
         nombre +
         "-" +
         width +
         "-" +
         (colorScheme === "dark" ? "oscuro" : "claro");
       await p.screenshot({ path: ruta + "-" + estado + ".png" });
-      if (url === comentario && estado === "cerrado")
+      if (estado === "cerrado")
         await p.screenshot({ fullPage: true, path: ruta + "-completo.png" });
     }
   }
   await capturar("cerrado");
   const inicial = peso();
+  if (chrome && colorScheme === "light") console.log(nombre, width, inicial);
+  const nivel = portales.indexOf(url);
+  if (nivel >= 0) {
+    assert.equal(await p.locator(".tarjeta").count(), [3, 39, 50][nivel]);
+    assert.equal(await p.locator("a.tarjeta").count(), [1, 1, 5][nivel]);
+    assert.equal(
+      await p.locator(".directorio small").count(),
+      [1, 4, 1][nivel],
+    );
+    assert.ok((await p.locator(".tarjeta").first().boundingBox()).y < 500);
+    await p.locator("a.tarjeta").first().click();
+    await expect(p).toHaveURL(portales[nivel + 1] ?? cap);
+    await p.close();
+    return;
+  }
+  assert.equal(
+    await p
+      .locator("body")
+      .evaluate((el) => /[\u0591-\u05af]/u.test(el.textContent)),
+    false,
+  );
+  if (url === comentario) {
+    assert.equal(await p.locator(".desglose li").count(), 7);
+    assert.ok(
+      await p
+        .locator("dt")
+        .last()
+        .evaluate(
+          (e) =>
+            e.clientHeight < parseFloat(getComputedStyle(e).lineHeight) * 1.1,
+        ),
+    );
+  }
   const botones = p.locator(".abrir");
   assert.equal(await botones.count(), url === cap ? 5 : 1);
   for (const boton of await botones.all()) {
@@ -105,11 +142,16 @@ async function probar(b, url, width, colorScheme) {
   await p.close();
 }
 async function auditar(b, url, width, colorScheme) {
-  const p = await b.newPage({ viewport: { width, height: 900 }, colorScheme });
+  const p = await b.newPage({
+    reducedMotion: "reduce",
+    viewport: { width, height: 900 },
+    colorScheme,
+  });
   await p.goto(url);
   await p.addScriptTag({ path: "../../node_modules/axe-core/axe.min.js" });
   for (const abierto of [false, true]) {
     if (abierto) {
+      if (portales.includes(url)) break;
       await p.locator(".abrir").first().click();
       await p.locator(".palabra summary").first().click();
     }
@@ -130,7 +172,7 @@ async function auditar(b, url, width, colorScheme) {
 for (const motor of [chromium, firefox]) {
   const b = await motor.launch();
   try {
-    for (const url of [cap, comentario]) {
+    for (const url of [...portales, cap, comentario]) {
       for (const color of ["light", "dark"]) {
         for (const width of [360, 1280, 320, 768]) {
           await probar(b, url, width, color);
