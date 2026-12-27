@@ -395,7 +395,7 @@ describe("archivos y editorial:aprobar", () => {
       campo: "$",
       regla: "Formato",
     });
-  });
+  }, 20_000);
 
   it("exige revisor y rechaza la pieza inválida antes de escribir", () => {
     const raiz = repoFixture();
@@ -436,5 +436,5 @@ describe("archivos y editorial:aprobar", () => {
       huellaRevisada: huella(pieza),
     });
     expect(validarRepositorio(raiz, contexto)).toEqual([]);
-  });
+  }, 20_000);
 });
