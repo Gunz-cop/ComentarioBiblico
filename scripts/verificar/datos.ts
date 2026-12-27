@@ -10,7 +10,10 @@ try {
   const hallazgos = validarRepositorio(".", leerInsumos(values.insumos));
   for (const hallazgo of hallazgos) console.error(mostrarHallazgo(hallazgo));
   if (hallazgos.length) process.exitCode = 1;
-  else console.log("F1a: canon y colecciones editoriales validados.");
+  else
+    console.log(
+      "Canon, textos, interlineal y colecciones editoriales validados.",
+    );
 } catch (error) {
   console.error((error as Error).message);
   process.exitCode = 1;

@@ -1,0 +1,59 @@
+Gen.1.1:
+  - {
+      transliteracion: bərēʾšît,
+      guiaLectura: be-re-SHIT,
+      analisisEs: Preposición + sustantivo femenino singular,
+    }
+  - {
+      transliteracion: bārāʾ,
+      guiaLectura: ba-RÁ,
+      analisisEs: "Verbo Qal perfecto, 3.ª m. sg.",
+    }
+  - {
+      transliteracion: ʾĕlōhîm,
+      guiaLectura: e-lo-HIM,
+      analisisEs: Sustantivo masculino plural,
+    }
+  - {
+      transliteracion: ʾēt,
+      guiaLectura: et,
+      analisisEs: Partícula de objeto directo,
+    }
+  - {
+      transliteracion: haššāmayim,
+      guiaLectura: ha-sha-MA-yim,
+      analisisEs: Artículo + sustantivo masculino plural,
+    }
+  - {
+      transliteracion: wəʾēt,
+      guiaLectura: ve-ET,
+      analisisEs: Conjunción + partícula de objeto directo,
+    }
+  - {
+      transliteracion: hāʾāreṣ,
+      guiaLectura: ha-A-rets,
+      analisisEs: Artículo + sustantivo singular,
+    }
+Gen.1.3:
+  - {
+      transliteracion: wayyōʾmer,
+      guiaLectura: va-YÓ-mer,
+      analisisEs: "Conjunción (waw consecutiva) + verbo Qal wayyiqtol, 3.ª m. sg.",
+    }
+  - {
+      transliteracion: ʾĕlōhîm,
+      guiaLectura: e-lo-HIM,
+      analisisEs: Sustantivo masculino plural,
+    }
+  - {
+      transliteracion: yəhî,
+      guiaLectura: ye-HÍ,
+      analisisEs: "Verbo Qal yusivo, 3.ª m. sg.",
+    }
+  - { transliteracion: ʾôr, guiaLectura: or, analisisEs: Sustantivo singular }
+  - {
+      transliteracion: wayəhî,
+      guiaLectura: va-ye-HÍ,
+      analisisEs: "Conjunción (waw consecutiva) + verbo Qal wayyiqtol, 3.ª m. sg.",
+    }
+  - { transliteracion: ʾôr, guiaLectura: or, analisisEs: Sustantivo singular }

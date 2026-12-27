@@ -9,6 +9,7 @@ import { relative, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { parseDocument } from "yaml";
 import { esquemaComentario } from "../../src/contratos/comentario.ts";
+import { esquemaGlosas } from "../../src/contratos/glosas.ts";
 import { esquemaLexico } from "../../src/contratos/lexico.ts";
 import { huella } from "../../src/dominio/huella.ts";
 import {
@@ -37,10 +38,12 @@ function aprobar() {
       ? esquemaComentario
       : ruta.startsWith("data/lexico/") && /\.(?:json|ya?ml)$/u.test(ruta)
         ? esquemaLexico
-        : undefined;
+        : ruta.startsWith("content/glosas/") && /\.(?:json|ya?ml)$/u.test(ruta)
+          ? esquemaGlosas
+          : undefined;
   if (!esquema)
     throw new Error(
-      "Selecciona un archivo de comentario YAML o una entrada de léxico.",
+      "Selecciona un comentario YAML, una entrada de léxico o un conjunto de glosas.",
     );
 
   const original = readFileSync(archivo, "utf8");

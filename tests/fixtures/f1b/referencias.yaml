@@ -1,0 +1,12 @@
+- { origen: Gen.1.1, destino: John.1.1, tipo: alusion, procedencia: editorial }
+- { origen: Gen.1.1, destino: Ps.33.6, tipo: tematica, procedencia: editorial }
+- { origen: Gen.1.1, destino: Heb.11.3, tipo: tematica, procedencia: editorial }
+- { origen: Gen.1.1, destino: Gen.2.4, tipo: paralelo, procedencia: editorial }
+- { origen: Gen.1.3, destino: 2Cor.4.6, tipo: alusion, procedencia: editorial }
+- { origen: Gen.1.3, destino: Ps.33.9, tipo: tematica, procedencia: editorial }
+- {
+    origen: Gen.1.3,
+    destino: Gen.1.14-Gen.1.18,
+    tipo: paralelo,
+    procedencia: editorial,
+  }

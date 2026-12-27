@@ -1,0 +1,31 @@
+tipo: versiculo
+ancla: Gen.1.1
+estado: borrador
+asistidoPorIA: true
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+versionEsquema: 1
+fuentes: [bdb, gesenius, rashi]
+secciones:
+  explicacion:
+    - tipo: literaria
+      texto: El versículo abre el relato de la creación con una afirmación general. Dios es el sujeto de la acción y «los cielos y la tierra» abarca la totalidad de lo creado.
+      refs: [Gen.1.1, Gen.2.1]
+    - tipo: literaria
+      texto: "La edición de 1909 dice *crió*."
+      refs: [Gen.1.1]
+  notasLinguisticas:
+    - tipo: linguistica
+      texto: "En la forma Qal, el verbo *bārāʾ* («crear») tiene en la Biblia hebrea siempre a Dios como sujeto."
+      fuentes: [{ id: bdb, localizador: "s. v. H1254" }]
+    - tipo: linguistica
+      texto: "*ʾĕlōhîm* tiene forma plural, pero aquí va con un verbo en singular (*bārāʾ*), lo que indica que se refiere a un único sujeto."
+      fuentes: [{ id: gesenius, localizador: "§124g" }]
+    - tipo: linguistica
+      texto: "«Los cielos y la tierra» es un merismo: dos extremos que expresan la totalidad."
+  otrasLecturas:
+    - tipo: interpretativa
+      texto: "La primera palabra, *bərēʾšît*, no lleva artículo. Rashi lee el versículo como una oración subordinada: «Cuando Dios comenzó a crear…». La lectura tradicional, reflejada en la RV1909, lo entiende como una afirmación independiente: «En el principio creó Dios…»."
+      atribucion: Rashi
+      fuentes: [{ id: rashi, localizador: "Gn 1:1" }]

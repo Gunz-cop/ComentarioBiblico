@@ -1,0 +1,14 @@
+vigente:
+  idOrigen: 01Nvk
+  campo: segmentos.0.etiqueta.valor
+  valorAnterior: HVqp3ms
+  valorNuevo: HVqp3fs
+  motivo: Cambio ficticio para probar el contrato.
+  fuente: Fixture de F1b
+vencido:
+  idOrigen: 01Nvk
+  campo: segmentos.0.etiqueta.valor
+  valorAnterior: HVqp3fp
+  valorNuevo: HVqp3fs
+  motivo: Valor anterior ficticio que difiere de la fuente.
+  fuente: Fixture de F1b

@@ -1,10 +1,11 @@
 import { z } from "astro/zod";
-import { idLibro } from "../contratos/canon.ts";
+import { idLema } from "../contratos/interlineal.ts";
+import { esquemaVersificacion } from "../contratos/canon.ts";
 import { leerArchivo, leerEsquema, mostrarHallazgo } from "./archivos.ts";
 
 const esquemaInsumos = z.strictObject({
-  versificacion: z.record(idLibro, z.array(z.int().positive())).optional(),
-  lemas: z.array(z.string().min(1)).optional(),
+  versificacion: esquemaVersificacion.optional(),
+  lemas: z.array(idLema).optional(),
   textos: z.record(z.string(), z.string()).optional(),
 });
 

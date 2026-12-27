@@ -440,11 +440,11 @@ borrador ──(revisión humana)──▶ aprobado ──(despliegue)──▶ 
 
 | ID | Decisión | Bloquea | Cuándo resolver |
 |---|---|---|---|
-| PEND-01 | **Fuente hebrea**: comparar OSHB (WLC + morfología), los datos de STEPBible (TAHOT) y otras opciones por licencia de la edición digital, segmentación, calidad de la morfología y facilidad de importación | **Sí**: el esquema del interlineal y la importación | Antes de la especificación técnica |
-| PEND-02 | **Transliteración**: SBL académica, SBL general u otra; reglas para shewa, dagesh, matres lectionis y el nombre divino | **Sí**: el generador de transliteración | Antes de la especificación técnica |
+| PEND-01 | **Cerrada**. Texto hebreo y morfología de OSHB. [DEC-015](decisiones/registro.md#dec-015) | — | 2026-12-27 |
+| PEND-02 | **Cerrada**. SBL académica, con YHWH. [DEC-016](decisiones/registro.md#dec-016) | — | 2026-12-27 |
 | PEND-03 | **Guía de lectura**: convención didáctica (sílabas, acento, pronunciación sefardí o israelí moderna como base) | No (puede cerrarse en paralelo) | Antes de implementar el interlineal |
 | PEND-04 | Mostrar o no los acentos de cantilación (teamim) | No | Antes del diseño visual |
-| PEND-05 | **Ortografía de la RV1909**: tal cual (por ejemplo, «crió», «fué») o actualizada sin cambiar palabras | **Sí**: la importación del texto | Antes de la especificación técnica |
+| PEND-05 | **Cerrada**. RV1909 de eBible.org, ortografía actualizada. [DEC-017](decisiones/registro.md#dec-017) | — | 2026-12-27 |
 | PEND-06 | Licencia del contenido propio (CC BY-SA, CC BY-NC, todos los derechos reservados…) | No | Antes de publicar |
 | PEND-07 | Contenido de la página del Nuevo Testamento en el MVP: introducción completa o mínima | No | Durante la redacción |
 | PEND-08 | **Delimitación de perícopas** de Gn 1–5, especialmente la frontera de Gn 2:4 | No | Antes de redactar los comentarios |

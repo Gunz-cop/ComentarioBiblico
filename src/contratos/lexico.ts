@@ -1,9 +1,10 @@
 import { z } from "astro/zod";
 import { metadatosRevision, textoObligatorio } from "./editorial.ts";
+import { idLema } from "./interlineal.ts";
 
 export const esquemaLexico = z.strictObject({
   ...metadatosRevision,
-  lema: textoObligatorio,
+  lema: idLema,
   forma: textoObligatorio,
   sentidos: z
     .array(

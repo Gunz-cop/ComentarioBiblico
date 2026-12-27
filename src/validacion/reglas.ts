@@ -1,3 +1,5 @@
+import { anclaSegmento, type GlosasVersiculo } from "../contratos/glosas.ts";
+import { idLemaLexico, type Palabra } from "../contratos/interlineal.ts";
 import type { Canon } from "../contratos/canon.ts";
 import type { Comentario } from "../contratos/comentario.ts";
 import type { Fuente } from "../contratos/fuentes.ts";
@@ -49,7 +51,12 @@ export function incrustaTexto(
   return ventanas(versiculo).some((fragmento) => segmentos.has(fragmento));
 }
 
-function osis(valor: string, campo: string, canon: Canon, informar: Informar) {
+export function validarOsis(
+  valor: string,
+  campo: string,
+  canon: Canon,
+  informar: Informar,
+) {
   try {
     const rango = parsearOsis(valor, canon);
     // Comprueba también los límites de los capítulos intermedios.
@@ -111,7 +118,7 @@ export function validarComentario(
   contexto: ContextoValidacion,
   informar: Informar,
 ) {
-  const ancla = osis(pieza.ancla, "ancla", contexto.canon, informar);
+  const ancla = validarOsis(pieza.ancla, "ancla", contexto.canon, informar);
   if (ancla) {
     const { inicio, fin } = ancla;
     const nivel = inicio.versiculo
@@ -174,7 +181,7 @@ export function validarComentario(
         );
       });
       afirmacion.refs?.forEach((ref, i) =>
-        osis(ref, `${campo}.refs.${i}`, contexto.canon, informar),
+        validarOsis(ref, `${campo}.refs.${i}`, contexto.canon, informar),
       );
 
       let texto = afirmacion.texto;
@@ -182,7 +189,12 @@ export function validarComentario(
         const fragmentos = analizarEnLinea(texto);
         for (const fragmento of fragmentos) {
           if (fragmento.tipo === "ref")
-            osis(fragmento.texto, `${campo}.texto`, contexto.canon, informar);
+            validarOsis(
+              fragmento.texto,
+              `${campo}.texto`,
+              contexto.canon,
+              informar,
+            );
         }
         texto = fragmentos.map((fragmento) => fragmento.texto).join("");
       } catch (error) {
@@ -259,9 +271,73 @@ export function validarReferencia(
   contexto: ContextoValidacion,
   informar: Informar,
 ) {
-  osis(directa.origen, "origen", contexto.canon, informar);
-  osis(directa.destino, "destino", contexto.canon, informar);
+  validarOsis(directa.origen, "origen", contexto.canon, informar);
+  validarOsis(directa.destino, "destino", contexto.canon, informar);
   directa.fuentes?.forEach((id, i) =>
     fuente(id, `fuentes.${i}`, contexto, informar),
   );
+}
+
+export function validarGlosas(
+  pieza: GlosasVersiculo,
+  palabras: readonly Palabra[] | undefined,
+  lemas: ReadonlyMap<string, { pieza: EntradaLexico }>,
+  informar: Informar,
+) {
+  validarRevision(pieza, informar);
+  if (!palabras) {
+    informar("osis", "RD-013", "Registra el interlineal del versículo.");
+    return;
+  }
+  const segmentos = new Map(
+    palabras.flatMap(({ segmentos }) =>
+      segmentos.map(
+        (segmento) => [anclaSegmento(segmento.procedencia), segmento] as const,
+      ),
+    ),
+  );
+  pieza.glosas.forEach((glosa, indice) => {
+    const campo = `glosas.${indice}`;
+    const segmento = segmentos.get(anclaSegmento(glosa));
+    if (!segmento) {
+      informar(
+        campo,
+        "RD-013",
+        "Usa el ID de origen y el índice de un segmento de este versículo.",
+      );
+      return;
+    }
+    segmentos.delete(anclaSegmento(glosa));
+    const lema = "lema" in segmento ? segmento.lema : undefined;
+    const sentido =
+      lema &&
+      lemas
+        .get(idLemaLexico(lema))
+        ?.pieza.sentidos.find(({ id }) => id === glosa.sentido);
+    if (lema ? !sentido : glosa.sentido !== undefined)
+      informar(
+        `${campo}.sentido`,
+        "RD-020",
+        lema
+          ? "Vincula la glosa con un sentido del lema del segmento."
+          : "Reserva el sentido para segmentos con lema.",
+      );
+    if (
+      glosa.tipo === "traduccion" &&
+      sentido &&
+      glosa.texto !== sentido.glosa &&
+      !glosa.desvio
+    )
+      informar(
+        `${campo}.desvio`,
+        "RD-020",
+        "Justifica el desvío respecto de la glosa del sentido.",
+      );
+  });
+  if (pieza.estado !== "borrador" && segmentos.size)
+    informar(
+      "glosas",
+      "CT-08",
+      "Completa las glosas de todos los segmentos antes de aprobar.",
+    );
 }

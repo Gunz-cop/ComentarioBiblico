@@ -1,0 +1,45 @@
+{
+  "id": "Gen.3.18.4",
+  "idOrigen": "01YJk",
+  "osis": "Gen.3.18",
+  "posicion": 4,
+  "superficie": "לָ֑ךְ",
+  "enlaceSiguiente": "espacio",
+  "signos": [],
+  "segmentos": [
+    {
+      "procedencia": {
+        "idPalabra": "01YJk",
+        "indice": 0
+      },
+      "superficie": "לָ֑",
+      "etiqueta": {
+        "sistema": "oshb",
+        "valor": "HR"
+      },
+      "origen": {
+        "superficie": "importado",
+        "etiqueta": "importado",
+        "codigoPrefijo": "importado"
+      },
+      "clase": "prefijo",
+      "codigoPrefijo": "l"
+    },
+    {
+      "procedencia": {
+        "idPalabra": "01YJk",
+        "indice": 1
+      },
+      "superficie": "ךְ",
+      "etiqueta": {
+        "sistema": "oshb",
+        "valor": "Sp2fs"
+      },
+      "origen": {
+        "superficie": "importado",
+        "etiqueta": "importado"
+      },
+      "clase": "sufijo"
+    }
+  ]
+}

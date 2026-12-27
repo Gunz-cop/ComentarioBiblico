@@ -1,0 +1,38 @@
+{
+  "id": "rv1909",
+  "nombre": "Reina-Valera 1909, ortografía actualizada",
+  "esquemaVersificacion": "spaRV1909",
+  "procedencia": {
+    "nombre": "Santa Biblia — Reina Valera 1909",
+    "version": "spaRV1909",
+    "url": "https://ebible.org/spaRV1909/",
+    "licencia": "Dominio público",
+    "fechaObtencion": "2026-12-27",
+    "atribucion": "Santa Biblia — Reina Valera 1909. Dominio público. Texto digital de eBible.org."
+  },
+  "politicaOrtografica": [
+    {
+      "antes": "EN",
+      "despues": "En",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "crió",
+      "despues": "creó",
+      "tipo": "palabra",
+      "versiculos": ["Gen.1.1"]
+    },
+    {
+      "antes": "fué",
+      "despues": "fue",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "aun",
+      "despues": "aún",
+      "tipo": "ortografia",
+      "versiculos": ["Gen.2.5"]
+    }
+  ],
+  "politicaNormalizacion": "Conservación del texto original de la edición digital."
+}
