@@ -1,13 +1,13 @@
 import { z } from "astro/zod";
 import { textoObligatorio } from "./editorial.ts";
-import { idOrigenOshb } from "./interlineal.ts";
+import { etiquetaOshb, idOrigenOshb } from "./interlineal.ts";
 
 export const esquemaParche = z
   .strictObject({
     idOrigen: idOrigenOshb,
-    campo: textoObligatorio,
-    valorAnterior: z.string(),
-    valorNuevo: z.string(),
+    campo: z.string().regex(/^segmentos\.(?:0|[1-9]\d*)\.etiqueta\.valor$/u),
+    valorAnterior: etiquetaOshb.shape.valor,
+    valorNuevo: etiquetaOshb.shape.valor,
     motivo: textoObligatorio,
     fuente: textoObligatorio,
   })

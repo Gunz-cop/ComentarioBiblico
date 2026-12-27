@@ -1,0 +1,15 @@
+{
+  "lema": "1242",
+  "forma": "בֹּ֫קֶר",
+  "sentidos": [
+    {
+      "id": "manana",
+      "glosa": "mañana",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

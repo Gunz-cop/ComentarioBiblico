@@ -179,7 +179,8 @@ Los contratos son los puntos de encuentro entre carriles (§9). Cada uno tiene u
 ### 3.2 CT-03 — Canon
 
 - `libros.json`: los 66 libros con `osis`, `slug` (RF-010), `nombre`, `nombreOriginal`, `testamento`, `seccion`, `orden` y `capitulos`. RD-016 exige los 66 desde el MVP.
-- Los recuentos de versículos por capítulo de los 66 libros se obtienen de la misma edición digital de la RV1909 que se elija en PEND-05/INV-001 (Q-06). F1a valida el esquema y la resolución de referencias con fixtures. F2 incorpora los recuentos de la edición elegida para comprobar CA-01 y validar los destinos de referencias cruzadas conforme a RD-013.
+- `data/canon/versificacion/mvp.json` contiene los recuentos por capítulo de la RV1909 en USFX (Q-06). F2a los genera para los 66 libros y comprueba que sumen 1.189 capítulos y 31.087 versículos. Los capítulos por libro deben coincidir con `libros.json`. Génesis 1–5 tiene 31, 25, 24, 26 y 32 versículos por capítulo.
+- Pendiente de cotejo: Job 35 y 38–41, 2 Samuel 20 y Hechos 19. Los recuentos reproducen el USFX en esos capítulos.
 - `deuterocanonico: false` previsto en el esquema, para no cambiar URLs al añadirlos (RD-016).
 
 ### 3.3 CT-04 — Edición y texto
@@ -196,11 +197,12 @@ Edicion = {
 }
 VersiculoTexto = { osis: OsisVersiculo; textoOriginal: string }
 CambioTexto = { antes: string; despues: string; tipo: "ortografia" | "palabra"; versiculos?: OsisVersiculo[] }
-Procedencia = { nombre, version, url, licencia, fechaObtencion, atribucion }
+Procedencia = { nombre, version, url, licencia, fechaObtencion, atribucion, sha256?, copia?, cambios? }
 ```
 
 - [DEC-017](../decisiones/registro.md#dec-017) fija la edición de eBible.org y el nombre visible «Reina-Valera 1909, ortografía actualizada». Se guarda el original intacto. El texto visible se deriva por coincidencias de palabras completas en una lista cerrada de cambios, aplicada al texto original en una sola pasada. Los cambios contextuales declaran los versículos de aplicación. En Gn 2:5, «aun» pasa a «aún».
-- Las formas de «criar» se cambian por las de «crear» en contextos de creación. Gn 1:1 lleva una nota sobre la lectura original «crió». Se conservan los nombres propios de 1909.
+- F2a importa los 138 versículos de Génesis 1–5 de la copia USFX de eBible en `seven1m/open-bibles`, commit `3c3298f0e12b14f279c3080851e07745d8403d0a`. Se verifica el SHA-256 del XML antes de importarlo. El texto conserva la puntuación literal y el contenido de las etiquetas de palabra y de añadido (`w`, `add`).
+- La lista de INV-001 §3.4 produce 159 cambios en 95 versículos. Incluye diez formas de «criar» que pasan a «crear» en contextos de creación. Gn 1:1 lleva una nota sobre la lectura original «crió» al presentar el texto. Se conservan los nombres propios de 1909, con la tilde de «Éufrates» prevista en la lista.
 - Cada edición cubre el conjunto de versículos que declara. El recuento se contrasta con el canon al incorporar la edición completa (CA-01). Cambiar la edición por defecto requiere añadirla y actualizar `edicionPorDefecto` (RL-006).
 
 ### 3.4 CT-05 — Interlineal
@@ -231,8 +233,9 @@ Segmento = {
 - El ID interno deriva de OSIS y posición. La procedencia de cada segmento lleva el ID de origen de la palabra y el índice del segmento OSHB a partir de cero. Se admiten palabras sin base y sufijos sin lema. `LemaImportado` conserva el código OSHB entero, incluida su letra (por ejemplo, `1254 a`) y el `+` final que señala la continuación de un nombre (por ejemplo, `8423+`). La clave `IdLema` del léxico se obtiene quitando únicamente ese `+` final. Los códigos de prefijos se conservan como datos importados y quedan fuera del léxico.
 - `signos` guarda paseq (U+05C0), sof pasuq (U+05C3), pe (פ) y samekh (ס) en el orden de origen y es `[]` en su ausencia. Los tokens gráficos incluyen paseq y sof pasuq. Pe y samekh se reservan para delimitar párrafos. El maqaf se representa con `enlaceSiguiente`; permite derivar el token gráfico y conservar el signo visible. Se guardan las marcas y los teamim en el orden de origen, sin NFC. PEND-04 rige la presentación.
 - El sistema de etiquetas es OSHB y conserva la distinción entre mayúsculas y minúsculas, incluidos los códigos verbales N, P y H. La tabla de análisis en español se incorpora en F2. La transliteración SBL académica usa YHWH ([DEC-016](../decisiones/registro.md#dec-016)); su generador se incorpora en F2. La guía de lectura se deriva por separado y depende de PEND-03.
-- Si hay interlineales, se exige `data/original/oshb/meta.json` con `Procedencia`. Registra el commit, la atribución de OSHB, CC BY 4.0 para lemas y morfología y dominio público para el texto WLC.
-- Parches RD-003 en `data/original/<corpus>/parches/*.yaml` con `{ idOrigen, campo, valorAnterior, valorNuevo, motivo, fuente }`. La aplicación falla cuando el valor anterior difiere del origen. F2 incorpora los parches reales.
+- Si hay interlineales, se exige `data/original/oshb/meta.json` con `Procedencia`. Registra el commit, el SHA-256 de `wlc/Gen.xml`, la atribución de OSHB, CC BY 4.0 para lemas y morfología, dominio público para el texto WLC y la declaración de cambios. Se comprueba la huella antes de leer los datos.
+- F2a persiste un interlineal por versículo de Gn 1:1–5. El importador lee y valida las 1.815 palabras de Gn 1–5 en memoria y omite las notas `note`. Para las diferencias de codificación u orden frente a los ejemplos de INV-001 mandan los bytes de OSHB. En Gn 4:13, conserva U+05BA. En Gn 2:10 y 4:18 se preservan las grafías del manuscrito transmitidas por OSHB.
+- Parches RD-003 en `data/original/<corpus>/parches/*.yaml` con `{ idOrigen, campo, valorAnterior, valorNuevo, motivo, fuente }`. Se permite la ruta `segmentos.<índice>.etiqueta.valor`, con índice decimal a partir de cero. La importación falla ante un valor anterior distinto, una palabra o segmento ausente, o un destino repetido. F2a aplica los ocho parches de INV-001 §1.3 al segundo segmento en memoria.
 
 ### 3.5 CT-06 — Comentario y afirmaciones
 
@@ -305,13 +308,14 @@ La regla de revisión se aplica a toda `PiezaEditorial`, incluidos los comentari
 
 ### 3.9 Inventario de reglas de validación (RNF-041)
 
-Todas se ejecutan en `npm run validar` y en CI, y bloquean la fusión.
+Las reglas bloquean la fusión en CI. El job `datos` ejecuta `npm run validar` para las colecciones y `npm run importar -- --check` para la regeneración del corpus y la vigencia de los parches.
 
 | Regla | Requisito | Fase |
 |---|---|---|
 | Esquemas Zod de todas las colecciones | RD-012, §7 | F1a/F1b |
 | Resolución de OSIS, fuentes y lemas | RD-013, CA-04 | F1a |
-| Texto del corte completo según el canon (138 versículos en el MVP) | CA-01 | F2 |
+| Texto del corte completo según el canon (138 versículos en el MVP) | CA-01 | F2a |
+| Grafías antiguas en el texto visible de RV1909. Se comprueban vocales aisladas con tilde antigua, monosílabos, palabras enteramente en mayúsculas y tildes indebidas en llanas. Se admiten tildes diacríticas, interrogativos, hiatos e «idónea». | CT-04, INV-001 §3.4 | F2a |
 | Interlineal completo y glosa aprobada | CA-02 | F2 (forma) / F6 (glosas aprobadas) |
 | Etiquetas con traducción al español | RF-042, CA-03 | F2 |
 | Afirmaciones con fuente y atribución | RE-011, RE-013, CA-06 | F1a |
@@ -319,8 +323,8 @@ Todas se ejecutan en `npm run validar` y en CI, y bloquean la fusión.
 | Coherencia de referencias inversas | RD-014, CA-07 | F1a |
 | Huella de revisión y metadatos completos | RE-051, RE-052, CA-13 | F1a |
 | Desvío de glosa marcado y justificado | RD-020 | F2 |
-| Parches de corpus vigentes | RD-003 | F2 |
-| Determinismo de la importación (`--check`) | §6.2 | F2 |
+| Parches de corpus vigentes | RD-003 | F2a |
+| Determinismo de la importación (`--check`) | §6.2 | F2a |
 
 ### 3.10 CT-10 — Rutas
 
@@ -509,8 +513,9 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 #### F2 — Importación y derivación
 
 - **Depende de:** F1b. PEND-03 solo bloquea la guía de lectura.
-- **Entregables:** importadores del corpus hebreo y de la RV1909 (offline y deterministas, con `--check`); `data/**/normalizado` en el orden de los cortes de §8.2; tabla de morfología → español; generadores de transliteración y guía de lectura con casos dorados aprobados; registro de procedencia (RL-001).
-- **Aceptación F2:** CA-01, CA-03 y CA-02 (estructura) comprobados para cada corte; `importar --check` sin diferencias; casos RNF-005 (dagesh, maqaf, sof pasuq, normalización) en verde; glosas presentes, aunque estén en `borrador`.
+- **F2a, importación:** `npm run importar` ejecuta los importadores offline y deterministas de `scripts/importar/` con los XML fijados. Un elemento XML no previsto detiene la importación. `npm run importar -- --check` regenera en memoria la versificación, los cinco interlineales y los 138 versículos RV1909 y falla ante archivos diferentes, ausentes o sobrantes. El léxico del corte de cinco versículos se completa con 20 entradas en borrador. Sus formas proceden de `AugIndex.xml` y `LexicalIndex.xml` de HebrewLexicon en el commit registrado.
+- **F2b y fases posteriores:** tabla de morfología en español, transliteración y guía de lectura con casos aprobados, ampliación del interlineal por cortes y nuevas glosas.
+- **Aceptación F2:** CA-01, CA-03 y CA-02 (estructura) comprobados para cada corte. La regeneración debe coincidir con los datos versionados y los casos RNF-005 de dagesh, maqaf, sof pasuq y normalización deben pasar. Las glosas pueden estar en borrador hasta su revisión.
 
 #### F3 — Presentación
 

@@ -1,0 +1,3 @@
+# Los originales se versionan byte a byte para comprobar su SHA-256.
+data/original/oshb/wlc/Gen.xml -text -whitespace
+data/ediciones/rv1909/original/spa-rv1909.usfx.xml -text -whitespace

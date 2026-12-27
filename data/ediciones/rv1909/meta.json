@@ -4,23 +4,19 @@
   "esquemaVersificacion": "spaRV1909",
   "procedencia": {
     "nombre": "Santa Biblia — Reina Valera 1909",
-    "version": "spaRV1909",
+    "version": "spaRV1909, copia USFX 3c3298f0e12b14f279c3080851e07745d8403d0a",
     "url": "https://ebible.org/spaRV1909/",
     "licencia": "Dominio público",
     "fechaObtencion": "2026-12-27",
-    "atribucion": "Santa Biblia — Reina Valera 1909. Dominio público. Texto digital de eBible.org."
+    "atribucion": "Santa Biblia — Reina Valera 1909. Dominio público. Texto digital de eBible.org. Se usó la copia USFX de eBible.org en seven1m/open-bibles.",
+    "sha256": "b59592def67de45f223da447ea376627e586c6568531171019084117df503151",
+    "copia": "https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/spa-rv1909.usfx.xml"
   },
   "politicaOrtografica": [
     {
-      "antes": "EN",
-      "despues": "En",
+      "antes": "á",
+      "despues": "a",
       "tipo": "ortografia"
-    },
-    {
-      "antes": "crió",
-      "despues": "creó",
-      "tipo": "palabra",
-      "versiculos": ["Gen.1.1"]
     },
     {
       "antes": "fué",
@@ -28,11 +24,141 @@
       "tipo": "ortografia"
     },
     {
+      "antes": "é",
+      "despues": "e",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "vió",
+      "despues": "vio",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "dió",
+      "despues": "dio",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "santificólo",
+      "despues": "santificolo",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "escondióse",
+      "despues": "escondiose",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "vistiólos",
+      "despues": "vistiolos",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "sacólo",
+      "despues": "sacolo",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "ensañóse",
+      "despues": "ensañose",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "respondióle",
+      "despues": "respondiole",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "haréle",
+      "despues": "harele",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "escondíme",
+      "despues": "escondime",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "éste",
+      "despues": "este",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "ésta",
+      "despues": "esta",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "sustituído",
+      "despues": "sustituido",
+      "tipo": "ortografia"
+    },
+    {
+      "antes": "EN",
+      "despues": "En",
+      "tipo": "ortografia",
+      "versiculos": ["Gen.1.1"]
+    },
+    {
+      "antes": "FUERON",
+      "despues": "fueron",
+      "tipo": "ortografia",
+      "versiculos": ["Gen.2.1"]
+    },
+    {
+      "antes": "EMPERO",
+      "despues": "Empero",
+      "tipo": "ortografia",
+      "versiculos": ["Gen.3.1"]
+    },
+    {
+      "antes": "CONOCIÓ",
+      "despues": "conoció",
+      "tipo": "ortografia",
+      "versiculos": ["Gen.4.1"]
+    },
+    {
+      "antes": "ESTE",
+      "despues": "Este",
+      "tipo": "ortografia",
+      "versiculos": ["Gen.5.1"]
+    },
+    {
+      "antes": "oid",
+      "despues": "oíd",
+      "tipo": "ortografia",
+      "versiculos": ["Gen.4.23"]
+    },
+    {
       "antes": "aun",
       "despues": "aún",
       "tipo": "ortografia",
       "versiculos": ["Gen.2.5"]
+    },
+    {
+      "antes": "Eufrates",
+      "despues": "Éufrates",
+      "tipo": "ortografia",
+      "versiculos": ["Gen.2.14"]
+    },
+    {
+      "antes": "crió",
+      "despues": "creó",
+      "tipo": "palabra",
+      "versiculos": ["Gen.1.1", "Gen.1.21", "Gen.1.27", "Gen.5.1", "Gen.5.2"]
+    },
+    {
+      "antes": "criado",
+      "despues": "creado",
+      "tipo": "palabra",
+      "versiculos": ["Gen.2.3"]
+    },
+    {
+      "antes": "criados",
+      "despues": "creados",
+      "tipo": "palabra",
+      "versiculos": ["Gen.2.4", "Gen.5.2"]
     }
   ],
-  "politicaNormalizacion": "Conservación del texto original de la edición digital."
+  "politicaNormalizacion": "Texto original extraído del USFX. Se conserva la puntuación literal. Las marcas w y add se retiran conservando su texto."
 }

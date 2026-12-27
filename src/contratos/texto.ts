@@ -49,6 +49,12 @@ export const esquemaProcedencia = z.strictObject({
   licencia: textoObligatorio,
   fechaObtencion: fechaEditorial,
   atribucion: textoObligatorio,
+  sha256: z
+    .string()
+    .regex(/^[0-9a-f]{64}$/u)
+    .optional(),
+  copia: z.url({ protocol: /^https?$/u }).optional(),
+  cambios: textoObligatorio.optional(),
 });
 
 export const esquemaEdicion = z.strictObject({
