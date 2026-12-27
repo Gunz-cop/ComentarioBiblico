@@ -42,10 +42,10 @@ export function esSustancial(comentario: Comentario) {
   );
 }
 
-export function tieneRutaPropia(versiculo: Comentario, modo: Modo) {
+export function tieneRutaPropia(comentario: Comentario, modo: Modo) {
   return (
-    versiculo.tipo === "versiculo" &&
-    esPublicable(versiculo, modo) &&
-    esSustancial(versiculo)
+    (comentario.tipo === "versiculo" || comentario.tipo === "pericopa") &&
+    esPublicable(comentario, modo) &&
+    esSustancial(comentario)
   );
 }

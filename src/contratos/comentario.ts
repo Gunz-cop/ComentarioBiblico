@@ -7,6 +7,7 @@ const cita = z.strictObject({
 });
 export const esquemaAfirmacion = z.strictObject({
   texto: textoObligatorio,
+  subtitulo: textoObligatorio.optional(),
   tipo: z.enum(["linguistica", "historica", "literaria", "interpretativa"]),
   refs: z.array(textoObligatorio).optional(),
   fuentes: z.array(cita).optional(),
@@ -23,6 +24,16 @@ export const esquemaComentario = z.strictObject({
     explicacion: z.array(esquemaAfirmacion).optional(),
     notasLinguisticas: z.array(esquemaAfirmacion).optional(),
     contexto: z.array(esquemaAfirmacion).optional(),
+    sucesos: z.array(esquemaAfirmacion).optional(),
+    profecia: z.array(esquemaAfirmacion).optional(),
+    palabras: z
+      .array(
+        z.strictObject({
+          idOrigen: textoObligatorio,
+          afirmaciones: z.array(esquemaAfirmacion).min(1),
+        }),
+      )
+      .optional(),
     otrasLecturas: z.array(esquemaAfirmacion).optional(),
   }),
 });
