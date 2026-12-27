@@ -1,0 +1,5 @@
+# Documentación y guías anteriores a F0.
+*.md
+docs/
+# Archivo generado por npm.
+package-lock.json
