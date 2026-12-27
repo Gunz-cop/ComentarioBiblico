@@ -22,10 +22,14 @@ async function construir(
   try {
     const npm = process.env.npm_execpath;
     assert.ok(npm, "Ejecuta esta prueba con npm run test:dist.");
-    execFileSync(process.execPath, [npm, "run", "build", "--", "--outDir", directorio], {
-      env: { ...process.env, SITIO_MODO: modo, SITIO_URL: sitioUrl },
-      stdio: "inherit",
-    });
+    execFileSync(
+      process.execPath,
+      [npm, "run", "build", "--", "--outDir", directorio],
+      {
+        env: { ...process.env, SITIO_MODO: modo, SITIO_URL: sitioUrl },
+        stdio: "inherit",
+      },
+    );
     await verificar(directorio);
   } finally {
     await rm(directorio, { recursive: true, force: true });
@@ -41,7 +45,9 @@ test("el artefacto de producción tiene portada indexable, sitemap y manifiesto 
   assert.ok(sitemap.includes(`<loc>${portada}</loc>`));
 
   const manifiesto = await leerManifiesto("dist");
-  const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const commit = execFileSync("git", ["rev-parse", "HEAD"], {
+    encoding: "utf8",
+  }).trim();
   assert.deepEqual(manifiesto, {
     commit,
     modo: "produccion",
@@ -67,7 +73,9 @@ test("preview marca la portada como no indexable y omite el sitemap", async () =
     assert.match(html, /href="https:\/\/example\.invalid\/"/);
 
     for (const sitemap of ["sitemap-0.xml", "sitemap-index.xml"]) {
-      await assert.rejects(readFile(join(directorio, sitemap)), { code: "ENOENT" });
+      await assert.rejects(readFile(join(directorio, sitemap)), {
+        code: "ENOENT",
+      });
     }
   });
 });
