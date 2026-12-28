@@ -1,0 +1,339 @@
+# Borrador del comentario de Génesis 1:6. Pendiente de revisión humana.
+versionEsquema: 1
+estado: borrador
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+tipo: versiculo
+ancla: Gen.1.6
+asistidoPorIA: true
+fuentes:
+  - bdb-1906
+  - skinner-1910
+  - dle-rae
+  - rv1909
+  - keil-delitzsch-1866
+  - calvino-1847
+  - oshb
+  - gkc-1910
+  - ibn-ezra-1988
+  - rashbam-2003
+  - rashi-1929
+  - seely-1991
+  - nabre-2011
+  - henry-1706
+  - bereshit-raba-2022
+  - nahmanides-1971
+  - poythress-2015
+  - filon-1854
+  - teofilo-1885
+  - agustin-ciudad-1887
+secciones:
+  explicacion:
+    - tipo: linguistica
+      subtitulo: "En pocas palabras"
+      texto: "Dios ordena que aparezca algo en medio de las aguas y las separe en dos. Ese algo es lo que vemos como cielo. En hebreo se llama [[tr:rāqîaʿ]] (suena, más o menos, «rakía»), una superficie extendida."
+      refs: ["Gen.1.8"]
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. רָקִיעַ, p. 956"
+    - tipo: literaria
+      subtitulo: "Qué papel cumple"
+      texto: "Este versículo abre el segundo día de la creación. Aquí solo está la orden: Dios la lleva a cabo en [[ref:Gen.1.7]] y pone nombre a lo que ha hecho en [[ref:Gen.1.8]]."
+      refs: ["Gen.1.7", "Gen.1.8"]
+    - tipo: linguistica
+      subtitulo: "Por qué unas Biblias dicen «expansión» y otras «firmamento»"
+      texto: "Las dos traducen la misma palabra hebrea. «Expansión» sigue la idea de extender. «Firmamento» viene del latín *firmamentum*, que usó la Vulgata, la antigua Biblia latina. La Reina-Valera 1909, la Biblia que se cita en esta página, usa las dos: «expansión» aquí y «firmamento» en [[ref:Dan.12.3]]."
+      refs: ["Dan.12.3"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 22, nota a 1:6"
+        - id: dle-rae
+          localizador: "s. v. firmamento"
+        - id: bdb-1906
+          localizador: "s. v. רָקַע, p. 955"
+        - id: rv1909
+          localizador: "Génesis 1:6 y Daniel 12:3"
+    - tipo: interpretativa
+      subtitulo: "Lo más discutido"
+      texto: "Hay dos preguntas. ¿La expansión era una bóveda sólida, como la entiende John Skinner, comentarista británico de 1910, o el aire, como dicen Keil y Delitzsch, comentaristas alemanes del siglo XIX? ¿Y qué son las aguas que quedan arriba? Cada respuesta está más abajo, en «Otras lecturas»."
+      atribucion: "John Skinner, y Keil y Delitzsch"
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 21-22, sobre 1:6-8"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:6-8"
+  preguntas:
+    - tipo: linguistica
+      subtitulo: "¿Qué es el firmamento en la Biblia?"
+      texto: "Es lo que separa las aguas de arriba de las de abajo, y Dios lo llama «Cielos». La palabra hebrea nombra algo extendido. Hoy «firmamento» es la bóveda del cielo donde parecen estar los astros."
+      refs: ["Gen.1.7", "Gen.1.8"]
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. רָקִיעַ, p. 956"
+        - id: dle-rae
+          localizador: "s. v. firmamento"
+    - tipo: linguistica
+      subtitulo: "¿Qué significa «expansión» en Génesis 1:6?"
+      texto: "Algo que se ha extendido, no algo que sigue creciendo. El diccionario de hebreo de Brown, Driver y Briggs la define como una superficie extendida. Es de la familia de un verbo que significa «extender» y también batir un metal a golpes."
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. רָקִיעַ, p. 956, y רָקַע, p. 955"
+    - tipo: literaria
+      subtitulo: "¿Qué creó Dios el segundo día?"
+      texto: "La expansión que separa las aguas, a la que llama «Cielos». Ese día no aparece nada más: el suelo seco llega el día siguiente."
+      refs: ["Gen.1.6-Gen.1.8", "Gen.1.9"]
+    - tipo: interpretativa
+      subtitulo: "¿Qué son las aguas de arriba y las aguas de abajo?"
+      texto: "Las de abajo son las que cubren la tierra y formarán los mares. Las de arriba se discuten: para Skinner, un mar por encima del cielo; para Juan Calvino, reformador del siglo XVI, y para Keil y Delitzsch, las nubes."
+      atribucion: "John Skinner, Juan Calvino, y Keil y Delitzsch"
+      refs: ["Gen.1.9", "Gen.1.10"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 21, sobre 1:6-8"
+        - id: calvino-1847
+          localizador: "sobre 1:6"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:6-8"
+  notasLinguisticas:
+    - tipo: linguistica
+      subtitulo: "¿Extender o dejar firme?"
+      texto: "El diccionario de Brown, Driver y Briggs une [[tr:rāqîaʿ]] con un verbo que significa batir a golpes y también extender. Skinner prefiere otro matiz del mismo verbo: pisar hasta dejar firme. Para él, la idea es de solidez y no de extensión."
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. רָקַע, p. 955"
+        - id: skinner-1910
+          localizador: "p. 22, nota a 1:6"
+    - tipo: linguistica
+      subtitulo: "«Una expansión», sin artículo"
+      texto: "El hebreo no dice «la expansión». Skinner deduce que aquí la palabra todavía no es el nombre de algo conocido: solo describe lo que aparece. En [[ref:Gen.1.7]] ya es «la expansión»."
+      refs: ["Gen.1.7"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 22, nota a 1:6"
+        - id: oshb
+          localizador: "Génesis 1:6-7"
+    - tipo: linguistica
+      subtitulo: "Que separe y siga separando"
+      texto: "El hebreo dice, palabra por palabra, «y sea separando». La gramática de Gesenius pone este versículo como ejemplo de una orden cuya acción continúa. La separación no dura solo un momento."
+      fuentes:
+        - id: gkc-1910
+          localizador: "§ 116, apartado 5, observación 2"
+    - tipo: linguistica
+      subtitulo: "Dos formas de decir «entre»"
+      texto: "Abraham Ibn Ezra, rabino español del siglo XII, observa que el hebreo cambia de fórmula. Aquí dice, palabra por palabra, «entre aguas a aguas». En [[ref:Gen.1.7]] repite el «entre»: «entre las aguas… y entre las aguas». El sentido es el mismo."
+      refs: ["Gen.1.7"]
+      fuentes:
+        - id: ibn-ezra-1988
+          localizador: "sobre 1:7"
+  contexto:
+    - tipo: literaria
+      subtitulo: "La segunda separación"
+      texto: "El primer día Dios separó la luz de las tinieblas. Ahora separa aguas de aguas. El relato avanza poniendo límites entre las cosas."
+      refs: ["Gen.1.4", "Gen.1.7"]
+    - tipo: interpretativa
+      subtitulo: "Todo era agua"
+      texto: "Antes de la orden, [[ref:Gen.1.2]] habla de un abismo oscuro y de aguas. Rashbam, rabino francés del siglo XII, imagina agua desde el suelo hasta lo más alto. La expansión se tiende en medio y deja la mitad arriba y la mitad abajo."
+      atribucion: "Rashbam"
+      refs: ["Gen.1.2"]
+      fuentes:
+        - id: rashbam-2003
+          localizador: "sobre 1:6"
+    - tipo: linguistica
+      subtitulo: "La misma palabra en otros libros"
+      texto: "[[tr:rāqîaʿ]] sale diecisiete veces en la Biblia hebrea, nueve de ellas en este capítulo. El profeta Ezequiel la usa al contar una visión: una expansión como de cristal, con un trono encima. En [[ref:Ps.19.1]], la expansión anuncia la obra de Dios."
+      refs: ["Ezek.1.22-Ezek.1.26", "Ps.19.1"]
+      fuentes:
+        - id: oshb
+          localizador: "recuento propio del lema 7549"
+    - tipo: historica
+      subtitulo: "El cielo levantado en otros pueblos"
+      texto: "La idea de separar el cielo y la tierra a la fuerza está muy extendida, dice Skinner. En dibujos egipcios, el dios Shu sostiene en alto a la diosa del cielo. Skinner relaciona además este versículo con el relato babilónico de la creación, aunque con un «quizá»."
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 22, sobre 1:6-8"
+  sucesos:
+    - tipo: literaria
+      subtitulo: "Qué ocurre"
+      texto: "Es la segunda vez que Dios crea hablando; la primera fue la luz. Pide dos cosas: que haya una expansión en medio de las aguas y que las separe."
+      refs: ["Gen.1.3", "Gen.1.6"]
+    - tipo: literaria
+      subtitulo: "Qué viene después"
+      texto: "La orden se cumple en [[ref:Gen.1.7]]. El tercer día le toca al agua de abajo: se junta en un lugar y asoma el suelo."
+      refs: ["Gen.1.7", "Gen.1.9"]
+  profecia:
+    - tipo: literaria
+      subtitulo: "No contiene una profecía"
+      texto: "Es una orden que se cumple en el versículo siguiente. No anuncia nada para el futuro."
+      refs: ["Gen.1.7"]
+    - tipo: literaria
+      subtitulo: "El diluvio abre el cielo"
+      texto: "El relato de Noé vuelve a hablar de agua abajo y agua arriba. En [[ref:Gen.7.11]] se rompen las «fuentes del grande abismo», en lo hondo, y se abren las «cataratas de los cielos», en lo alto."
+      refs: ["Gen.7.11"]
+  palabras:
+    - idOrigen: "01fsu" # רָקִיעַ rāqîaʿ
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Expansión» o «firmamento»: una superficie extendida. El diccionario de Brown, Driver y Briggs añade que los hebreos la veían como una bóveda sólida, con aguas encima."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. רָקִיעַ, p. 956"
+        - tipo: linguistica
+          subtitulo: "Su familia"
+          texto: "El verbo de la misma raíz se usa para batir oro en láminas, en [[ref:Exod.39.3]]. También para extender el cielo, en [[ref:Job.37.18]]."
+          refs: ["Exod.39.3", "Job.37.18"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. רָקַע, p. 955"
+    - idOrigen: "018M6" # בְּתוֹךְ bətôk
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«En medio de». Rashi, rabino francés del siglo XI, lo toma al pie de la letra: la expansión queda justo en el centro, a la misma distancia de las aguas de arriba que de las de abajo."
+          fuentes:
+            - id: rashi-1929
+              localizador: "sobre 1:6"
+    - idOrigen: "01qty" # וִיהִי wîhî
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Y sea». Es la misma forma que el «haya» del principio de la frase, con «y» delante. El análisis gramatical de esta página la llama «imperfecto», que no es el imperfecto del español. La gramática hebrea de Gesenius la lee como una orden."
+          fuentes:
+            - id: gkc-1910
+              localizador: "§ 116, apartado 5, observación 2"
+            - id: oshb
+              localizador: "Génesis 1:6, palabras 01BsK y 01qty"
+    - idOrigen: "015gQ" # מַבְדִּיל mabdîl
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Separando». Es el mismo verbo que usa [[ref:Gen.1.4]] cuando Dios aparta la luz de las tinieblas."
+          refs: ["Gen.1.4"]
+          fuentes:
+            - id: oshb
+              localizador: "Génesis 1:4 y 1:6, lema 914"
+    - idOrigen: "01eHJ" # מַיִם mayim
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Aguas». La palabra hebrea tiene forma de plural, también cuando el español diría «agua». Sale tres veces en este versículo."
+          fuentes:
+            - id: oshb
+              localizador: "Génesis 1:6, lema 4325"
+  otrasLecturas:
+    - tipo: interpretativa
+      subtitulo: "¿Qué era la expansión? 1: una bóveda sólida"
+      texto: "Paul Seely, en un estudio de 1991, defiende que la palabra nombraba un cielo sólido. Entre sus razones: un verbo de su familia se usa para martillar metal, y los pueblos antiguos creían duro el cielo. Skinner también ve una estructura material. La NABRE, una Biblia católica en inglés, habla de una cúpula de metal."
+      atribucion: "Paul H. Seely, John Skinner y las notas de la NABRE"
+      fuentes:
+        - id: seely-1991
+          localizador: "pp. 227, 228, 235 y 238"
+        - id: skinner-1910
+          localizador: "p. 21, sobre 1:6-8"
+        - id: nabre-2011
+          localizador: "nota a 1:7"
+    - tipo: interpretativa
+      subtitulo: "2: el espacio del aire"
+      texto: "Ibn Ezra entiende algo extendido, como una tienda de campaña, y dice que es el aire. Keil y Delitzsch piensan en la atmósfera. [[ref:Job.37.18]] dice que el cielo es firme como un espejo. Para Keil y Delitzsch es lenguaje poético y no prueba que se pensara en algo sólido."
+      atribucion: "Abraham Ibn Ezra, y Keil y Delitzsch"
+      refs: ["Isa.40.22", "Job.37.18"]
+      fuentes:
+        - id: ibn-ezra-1988
+          localizador: "sobre 1:6"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:6-8"
+    - tipo: interpretativa
+      subtitulo: "3: todo lo que se abre sobre nosotros"
+      texto: "Calvino incluye el aire y también cuanto hay por encima. Matthew Henry, pastor en Inglaterra hacia 1700, lo compara con una sábana extendida o una cortina desplegada, que abarca todo lo visible sobre la tierra."
+      atribucion: "Juan Calvino y Matthew Henry"
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 1:6"
+        - id: henry-1706
+          localizador: "sobre 1:6-8"
+    - tipo: interpretativa
+      subtitulo: "4: un cielo líquido que se endurece"
+      texto: "Rav, maestro judío del siglo III, enseña en Bereshit Rabá, un antiguo comentario judío al Génesis, que los cielos estaban húmedos el primer día y cuajaron el segundo. Rashi lo sigue: la orden vuelve firme lo que ya existía."
+      atribucion: "Rav, en Bereshit Rabá, y Rashi"
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "4:2"
+        - id: rashi-1929
+          localizador: "sobre 1:6"
+    - tipo: interpretativa
+      subtitulo: "4, con otra imagen: una tienda que se extiende"
+      texto: "Nahmánides, rabino del siglo XIII, de Girona, habla de una materia que se extiende como una tienda en medio de las aguas. Cree posible que Rav quisiera decir lo mismo."
+      atribucion: "Nahmánides"
+      fuentes:
+        - id: nahmanides-1971
+          localizador: "sobre 1:6"
+    - tipo: interpretativa
+      subtitulo: "5: el cielo tal como se ve"
+      texto: "Vern Poythress, en un estudio de 2015, responde a Seely: el pasaje describe lo que ve cualquiera que mira hacia arriba. No ofrece una teoría detallada sobre el cielo."
+      atribucion: "Vern S. Poythress"
+      fuentes:
+        - id: poythress-2015
+          localizador: "pp. 182-183"
+    - tipo: interpretativa
+      subtitulo: "6: lo primero que se puede ver"
+      texto: "Filón, filósofo judío de Alejandría, del siglo I, distingue un mundo de ideas, que no se ve, y otro material. El firmamento es la primera pieza del mundo material. Se llama así, explica, porque tiene cuerpo, y lo que tiene cuerpo es firme."
+      atribucion: "Filón de Alejandría"
+      fuentes:
+        - id: filon-1854
+          localizador: "§§ 36-37"
+    - tipo: interpretativa
+      subtitulo: "¿Qué son las aguas de arriba? 1: un mar sobre el cielo"
+      texto: "Skinner y Seely entienden un océano por encima de la bóveda. De él baja la lluvia, dice Skinner, cuando Dios abre las ventanas del cielo, las «cataratas» de [[ref:Gen.7.11]]."
+      atribucion: "John Skinner y Paul H. Seely"
+      refs: ["Gen.7.11"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 21, sobre 1:6-8"
+        - id: seely-1991
+          localizador: "p. 238"
+    - tipo: interpretativa
+      subtitulo: "2: las nubes"
+      texto: "A Calvino le parece increíble que haya aguas encima del cielo. Entiende que son las nubes, que cuelgan sobre nosotros sin caer. Lo mismo entienden Matthew Henry, Keil y Delitzsch, y Poythress."
+      atribucion: "Juan Calvino, Matthew Henry, Keil y Delitzsch, y Vern S. Poythress"
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 1:6"
+        - id: henry-1706
+          localizador: "sobre 1:6-8"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:6-8"
+        - id: poythress-2015
+          localizador: "p. 182"
+    - tipo: interpretativa
+      subtitulo: "3: agua sostenida por la palabra de Dios"
+      texto: "Rashi dice que esas aguas no se apoyan en nada: cuelgan por orden de Dios. Nahmánides lo acepta, pero no quiere explicar más: lo tiene por un misterio de la Torá, los cinco primeros libros de la Biblia."
+      atribucion: "Rashi y Nahmánides"
+      fuentes:
+        - id: rashi-1929
+          localizador: "sobre 1:6"
+        - id: nahmanides-1971
+          localizador: "sobre 1:6"
+    - tipo: interpretativa
+      subtitulo: "3, con un ejemplo: el dedo de Rabí Meír"
+      texto: "Un hombre le pregunta a Rabí Meír, maestro judío del siglo II, si la palabra de Dios puede sostener agua en el aire. Rabí Meír tapa con el dedo la boca de arriba de un tubo lleno y el agua no cae. Si mi dedo la sostiene, responde, cuánto más el de Dios."
+      atribucion: "Rabí Meír, en Bereshit Rabá"
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "4:4"
+    - tipo: interpretativa
+      subtitulo: "4: agua guardada para la lluvia"
+      texto: "Teófilo de Antioquía, obispo del siglo II, explica el reparto por su utilidad. La mitad del agua subió para dar lluvia y rocío. La otra mitad quedó para ríos, fuentes y mares."
+      atribucion: "Teófilo de Antioquía"
+      fuentes:
+        - id: teofilo-1885
+          localizador: "II, 13"
+    - tipo: interpretativa
+      subtitulo: "5: los ángeles"
+      texto: "Agustín de Hipona, obispo de los siglos IV y V, cuenta en su libro *La ciudad de Dios* que algunos veían en las aguas de arriba a los ángeles, porque el agua pesa y no podría estar en lo alto. En ese libro rechaza la idea. Calvino también la descarta."
+      atribucion: "Agustín de Hipona y Juan Calvino, en contra"
+      fuentes:
+        - id: agustin-ciudad-1887
+          localizador: "XI, 34"
+        - id: calvino-1847
+          localizador: "sobre 1:6"
