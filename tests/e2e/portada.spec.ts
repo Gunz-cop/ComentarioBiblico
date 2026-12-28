@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { NOMBRE_SITIO } from "../../src/dominio/identidad.ts";
 
 test.describe("sin JavaScript", () => {
   test.use({ javaScriptEnabled: false });
@@ -9,11 +10,11 @@ test.describe("sin JavaScript", () => {
   }) => {
     const respuesta = await page.goto("/");
     expect(respuesta?.ok()).toBe(true);
-    await expect(page).toHaveTitle("Comentario Bíblico");
+    await expect(page).toHaveTitle(NOMBRE_SITIO);
     await expect(
       page
         .getByRole("main")
-        .getByRole("heading", { level: 1, name: "Comentario Bíblico" }),
+        .getByRole("heading", { level: 1, name: NOMBRE_SITIO }),
     ).toBeVisible();
     await expect(page.locator("script")).toHaveCount(0);
   });

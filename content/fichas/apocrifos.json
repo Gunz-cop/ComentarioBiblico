@@ -1,8 +1,9 @@
 {
   "pagina": "apocrifos",
-  "titulo": "Libros apócrifos y tradiciones bíblicas",
-  "descripcion": "Descubre cómo varía su clasificación según la tradición.",
+  "titulo": "Libros apócrifos y deuterocanónicos: cuáles son",
+  "descripcion": "Qué son los libros apócrifos, en qué se diferencian de los deuterocanónicos y por qué unas Biblias los incluyen y otras no.",
   "principal": "libros apócrifos",
+  "secundarias": ["libros apócrifos de la biblia", "libros deuterocanónicos"],
   "estado": "borrador",
   "revisadoPor": null,
   "fechaRevision": null,

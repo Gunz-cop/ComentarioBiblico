@@ -1,9 +1,10 @@
 {
   "pagina": "Gen.1",
   "final": "genesis-1-la-creacion",
-  "titulo": "Génesis 1 · La creación",
-  "descripcion": "Lee los seis días de la creación y consulta el hebreo.",
+  "titulo": "Génesis 1: la creación, versículo por versículo",
+  "descripcion": "Lee Génesis 1 completo en español, con el hebreo palabra por palabra: los seis días de la creación y el comentario de sus versículos.",
   "principal": "génesis 1",
+  "secundarias": ["la creación del mundo", "génesis 1 explicación"],
   "estado": "borrador",
   "revisadoPor": null,
   "fechaRevision": null,

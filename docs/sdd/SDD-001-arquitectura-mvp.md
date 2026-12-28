@@ -136,7 +136,7 @@
 | Variable | Valores | Efecto |
 |---|---|---|
 | `SITIO_MODO` | `produccion` (por defecto) · `preview` · `test` | Decide qué estados se renderizan, la indexabilidad y el sitemap |
-| `SITIO_URL` | URL absoluta | `site` de Astro, canónicas y `siteUrl` de SDI ⟂ PEND-10 |
+| `SITIO_URL` | https://versiculointerlineal.com en producción ([DEC-020](../decisiones/registro.md#dec-020)) | `site` de Astro, canónicas y `siteUrl` de SDI. La compilación de producción rechaza otra dirección. CI (`test`) y `preview` usan `https://example.invalid` |
 
 | Comportamiento | `produccion` | `preview` | `test` |
 |---|---|---|---|
@@ -351,7 +351,6 @@ En F3b, `getStaticPaths` usará las fichas validadas y visibles con `esPublicabl
 | Libro | `/{portal}/{slug}/` | ficha visible y texto disponible |
 | Capítulo | `/{portal}/{slug}/{finalCapitulo}/` | ficha visible y texto disponible |
 | Versículo o perícopa | `/{portal}/{slug}/{finalCapitulo}/{finalArticulo}/` | fichas visibles del capítulo inicial y artículo, comentario sustancial y visible |
-
 | Institucionales | `/metodologia/`, `/fuentes/`, `/acerca-de/` | siempre |
 | Glosario gramatical | `/glosario/` (RF-044, PUEDE) | se propone en F3 |
 | 404 | `/404.html` | siempre |
@@ -471,7 +470,7 @@ Invariantes, tomadas del repositorio oficial de SDI y de ADR-001:
 
 1. `sdi-cli` como `devDependency` fijada. Se invoca con `node node_modules/sdi-cli/dist/cli.js` mientras no se verifique la 0.1.1.
 2. Se ejecuta **solo** tras un despliegue de producción confirmado (CT-15), contra el **mismo** `dist/` del artefacto.
-3. `sdi.config.mjs`: `source.distDir: "./dist"`, `sitemapPath: "./dist/sitemap-0.xml"` (confirmar en F0), `trailingSlash: "always"`, `keyEnv: "INDEXNOW_KEY"` y `siteUrl` = `SITIO_URL` de producción ⟂ PEND-10.
+3. `sdi.config.mjs`: `source.distDir: "./dist"`, `sitemapPath: "./dist/sitemap-0.xml"` (confirmar en F0), `trailingSlash: "always"`, `keyEnv: "INDEXNOW_KEY"` y `siteUrl` = `SITIO_URL` de producción (DEC-020).
 4. Estado en una **rama dedicada**, que según la propuesta de ADR-001 debe ser huérfana, quedar fuera de los disparadores de CI y no contener secretos. El job se serializa con `concurrency` sin cancelar ejecuciones en curso. El push se hace sin `--force`. Se comprueba que `.sdi/state.json` existe en disco, nunca mediante `cache-hit`.
 5. Orden: primero un `baseline --confirm` único (sin notificar), autorizado por el propietario. Después, `run` en cada despliegue. El estado solo se guarda si la ejecución termina bien.
 6. ⟂ INFRA-001: el nombre de la rama, el manejo de conflictos, los fallos parciales, los reintentos, la política tras volver atrás y la retención de los reportes.
@@ -560,7 +559,7 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 #### F6 — Contenido editorial y lanzamiento
 
 - **F6a (puede empezar tras F1a):** guía de estilo (RE-040, que bloquea la redacción masiva), PEND-08 (perícopas), registro de fuentes verificadas y páginas institucionales en borrador.
-- **F6b:** contenido y verificación por corte, en el orden de §8.2. Incluye borradores asistidos por IA (RE-031: nunca datos importados o derivados), verificación automática, revisión del propietario por capítulo (RE-053), cotejo RV1909 (CA-12), licencias y atribuciones (CA-14, RL-004). El primer corte verifica en la vista previa un comentario real en YAML (Q-04). PEND-06 y PEND-10 se resuelven antes del lanzamiento.
+- **F6b:** contenido y verificación por corte, en el orden de §8.2. Incluye borradores asistidos por IA (RE-031: nunca datos importados o derivados), verificación automática, revisión del propietario por capítulo (RE-053), cotejo RV1909 (CA-12), licencias y atribuciones (CA-14, RL-004). El primer corte verifica en la vista previa un comentario real en YAML (Q-04). PEND-06 se resuelve antes del lanzamiento.
 - **Lanzamiento** (requiere autorización explícita): PR de publicación → fusión por el propietario → clic del propietario en `production` → despliegue → confirmación → `baseline --confirm` (primera vez) → `run` en los siguientes despliegues.
 - **Aceptación F6:** CA-01…CA-15 completos, con evidencia enlazada en el PR de lanzamiento.
 
@@ -622,7 +621,7 @@ Ejemplo seguro con tres agentes después de F1a: carril C (F2, si INV-001 está 
 | BL-03 | Autorización de presentación con DEC-018 | F3b | Propietario |
 | BL-04 | INFRA-001 (#9) + autorización para crear recursos en Cloudflare | F5b | Propietario |
 | BL-05 | Guía de estilo (RE-040) y PEND-08 | Redacción masiva (F6b) | Propietario + carril G |
-| BL-06 | PEND-06 (licencia) y PEND-10 (dominio) | Lanzamiento; `siteUrl` de SDI y canónicas de producción | Propietario |
+| BL-06 | PEND-06 (licencia) | Lanzamiento | Propietario |
 
 ---
 

@@ -1,8 +1,13 @@
 {
   "pagina": "Gen",
-  "titulo": "Libro de Génesis por capítulos",
-  "descripcion": "Accede a los cinco primeros capítulos y sus temas.",
+  "titulo": "Libro de Génesis: capítulos, resumen y temas",
+  "descripcion": "Los capítulos de Génesis para leer en español y en hebreo, con un resumen del libro, su estructura, sus temas y el debate sobre quién lo escribió.",
   "principal": "libro de génesis",
+  "secundarias": [
+    "génesis biblia",
+    "quién escribió el libro de génesis",
+    "resumen del libro de génesis"
+  ],
   "estado": "borrador",
   "revisadoPor": null,
   "fechaRevision": null,

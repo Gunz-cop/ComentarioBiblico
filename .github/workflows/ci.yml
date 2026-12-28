@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  SITIO_MODO: produccion
+  SITIO_MODO: test
   SITIO_URL: https://example.invalid
 
 jobs:
