@@ -387,6 +387,11 @@ La ruta queda reservada para después del MVP (Q-08).
 
 Formato Markdown: propósito, metodología resumida (enlace a `/metodologia/`), lista de libros y capítulos publicados y licencia (⟂ PEND-06). Se genera a partir de los mismos datos y no aparece en el modo `preview`.
 
+- `src/pages/llms.txt.ts` toma los textos de las fichas visibles: el propósito es la descripción de Inicio y cada enlace lleva la de su página. Un nivel sin página visible queda como texto. Al final enlaza el mapa del sitio, donde están los comentarios por versículo.
+- Sin Inicio publicado no se genera el archivo.
+- La licencia del contenido propio usa la misma frase que Acerca de, «pendiente de decisión», hasta que se resuelva PEND-06.
+- `src/pages/robots.txt.ts` permite rastrear todo el sitio y anuncia `sitemap-index.xml` solo si hay páginas publicadas. En `preview` tampoco bloquea: un buscador necesita leer la página para obedecer `noindex`, y el acceso ya está restringido (§7.2).
+
 ### 3.14 CT-15 — Artefacto y manifiesto
 
 - `npm run build` produce `dist/` y `dist/build.json`: `{ commit, modo, versionEsquema, huellaDist }`, donde `huellaDist` es el SHA-256 del árbol de `dist/` sin contar `build.json`.
@@ -571,7 +576,9 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 
 - **Depende de:** F3b (HTML) y F1a (contratos).
 - **Entregables:** metadatos (RNF-020), JSON-LD (CT-12), sitemap filtrado, `robots.txt` y `llms.txt` (CT-13).
-- **Aceptación F4:** CA-05 y CA-11 en verde; pruebas de recuperación en HTML con preguntas reales sobre Gn 1:1 y 1:3 (cita exacta, análisis morfológico y fuente), documentadas.
+- La 404 no tiene dirección propia: lleva `title` y `lang`, y queda fuera de canónica, Open Graph, JSON-LD y sitemap.
+- Open Graph básico: `og:site_name`, `og:locale`, `og:type`, `og:title`, `og:description` y `og:url`. Falta `og:image` porque el sitio todavía no tiene imágenes.
+- **Aceptación F4:** CA-05 y CA-11 en verde; pruebas de recuperación en HTML con preguntas reales sobre Gn 1:1 y 1:3 (cita exacta, análisis morfológico y fuente), documentadas en [F4-recuperacion.md](../pruebas/F4-recuperacion.md).
 
 #### F5 — Infraestructura
 
@@ -603,8 +610,8 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 | **A — Plataforma** | Configuración, CI, build, dependencias | `package*.json`, `astro.config.ts`, `tsconfig.json`, `.github/`, `tests/dist/` | F0, mantenimiento |
 | **B — Contratos y dominio** | Esquemas, OSIS, publicación, validaciones | `src/contratos/`, `src/dominio/` (salvo `derivacion/`), `src/validacion/`, `src/content.config.ts`, `tests/unit/`, `tests/integracion/`, `tests/fixtures/` | F1a, F1b |
 | **C — Corpus y derivación** | Importadores, parches, derivaciones | `scripts/importar/`, `data/original/`, `data/ediciones/`, `data/morfologia/`, `src/dominio/derivacion/` | F2 |
-| **D — Presentación** | Páginas, componentes, estilos | `src/pages/` (salvo `llms.txt.ts`), `src/layouts/`, `src/components/`, `src/styles/`, `public/fonts/`, `tests/e2e/` | F3 |
-| **E — Agent-native y SEO** | JSON-LD, `llms.txt`, sitemap | `src/seo/`, `src/pages/llms.txt.ts` | F4 |
+| **D — Presentación** | Páginas, componentes, estilos | `src/pages/` (salvo `llms.txt.ts` y `robots.txt.ts`), `src/layouts/`, `src/components/`, `src/styles/`, `public/fonts/`, `tests/e2e/` | F3 |
+| **E — Agent-native y SEO** | JSON-LD, `llms.txt`, sitemap | `src/seo/`, `src/pages/llms.txt.ts`, `src/pages/robots.txt.ts` | F4 |
 | **F — Infraestructura** | Cloudflare, SDI | `wrangler.jsonc`, `sdi.config.mjs`, `public/_headers`, `public/_redirects`, `.github/workflows/{preview,deploy}.yml` | F5 |
 | **G — Editorial** | Contenido y fuentes (IA + propietario) | `content/`, `data/lexico/`, `data/fuentes/`, `data/referencias/` | F6 |
 

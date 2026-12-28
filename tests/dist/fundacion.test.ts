@@ -3,7 +3,10 @@ import { esquemaComentario } from "../../src/contratos/comentario.ts";
 import { gzipSync } from "node:zlib";
 import { fuente, revisada } from "../fixtures/f1a/datos.ts";
 import { esquemaFicha } from "../../src/contratos/ficha.ts";
+import { esquemaGlosas } from "../../src/contratos/glosas.ts";
+import { esquemaJsonLd } from "../../src/contratos/jsonld.ts";
 import { esquemaPortada } from "../../src/contratos/portada.ts";
+import { leerJsonLd, leerMapa, leerPaginas } from "../fixtures/leer-dist.ts";
 import { leerArchivo } from "../../src/validacion/archivos.ts";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -96,11 +99,15 @@ test("preview marca la portada como no indexable y omite el sitemap", async () =
     assert.match(html, /Texto pendiente/);
     assert.match(html, /href="https:\/\/example\.invalid\/"/);
 
-    for (const sitemap of ["sitemap-0.xml", "sitemap-index.xml"]) {
-      await assert.rejects(readFile(join(directorio, sitemap)), {
+    for (const archivo of ["sitemap-0.xml", "sitemap-index.xml", "llms.txt"]) {
+      await assert.rejects(readFile(join(directorio, archivo)), {
         code: "ENOENT",
       });
     }
+    assert.equal(
+      await readFile(join(directorio, "robots.txt"), "utf8"),
+      "User-agent: *\nAllow: /\n",
+    );
   });
 });
 
@@ -111,6 +118,17 @@ test("producción real solo contiene la 404, sin URLs del silo", async () => {
       archivos.filter((a) => a.endsWith(".html")),
       ["404.html"],
     );
+    // Sin nada publicado no hay mapa ni índice, y robots.txt no los anuncia.
+    assert.deepEqual(
+      archivos.filter((a) => /^(sitemap.*|llms\.txt|robots\.txt)$/.test(a)),
+      ["robots.txt"],
+    );
+    assert.equal(
+      await readFile(join(dir, "robots.txt"), "utf8"),
+      "User-agent: *\nAllow: /\n",
+    );
+    const error = await readFile(join(dir, "404.html"), "utf8");
+    assert.doesNotMatch(error, /ld\+json|og:|rel="canonical"/);
     for (const archivo of archivos.filter((a) => /\.(html|xml)$/.test(a))) {
       const texto = await readFile(join(dir, archivo), "utf8");
       assert.doesNotMatch(
@@ -250,6 +268,57 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
         ),
       );
     }
+    // Piezas que no deben salir: un artículo aprobado, una ficha y unas glosas en borrador.
+    const sinPublicar = "genesis-2-2-un-secreto";
+    await guardar(
+      "content/fichas/Gen.2.2",
+      revisada(
+        esquemaFicha.parse({
+          ...esquemaFicha.parse(leerArchivo("content/fichas/Gen.1.1.json")),
+          pagina: "Gen.2.2",
+          final: sinPublicar,
+          titulo: sinPublicar,
+          descripcion: sinPublicar,
+        }),
+        "publicado",
+      ),
+    );
+    await guardar(
+      "content/comentarios/Gen.2.2",
+      revisada(
+        esquemaComentario.parse({
+          tipo: "versiculo",
+          ancla: "Gen.2.2",
+          versionEsquema: 1,
+          asistidoPorIA: false,
+          estado: "borrador",
+          fechaRevision: null,
+          huellaRevisada: null,
+          revisadoPor: null,
+          fuentes: [fuente.id],
+          secciones: {
+            explicacion: [
+              { ...portada.afirmaciones[0], texto: "CENTINELA-APROBADO" },
+            ],
+            contexto: portada.afirmaciones,
+          },
+        }),
+      ),
+    );
+    await guardar("content/fichas/nuevo", {
+      ...esquemaFicha.parse(leerArchivo("content/fichas/nuevo.json")),
+      titulo: "CENTINELA-FICHA",
+      descripcion: "CENTINELA-FICHA",
+    });
+    const glosas = esquemaGlosas.parse(
+      leerArchivo("content/glosas/Gen.1.1.json"),
+    );
+    await guardar("content/glosas/Gen.1.1", {
+      ...glosas,
+      glosas: glosas.glosas.map((g) =>
+        g.sentido ? g : { ...g, texto: "CENTINELA-GLOSA" },
+      ),
+    });
     await guardar("data/referencias/prueba", {
       origen: "Gen.1.30",
       destino: "Gen.1.31",
@@ -292,6 +361,59 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
         assert.ok(inicio.includes(fuente.titulo));
         const mapa = await readFile(join(dir, "sitemap-0.xml"), "utf8");
         assert.equal(mapa.match(/<loc>/g)?.length, 9);
+
+        // CA-05: ningún archivo de texto lleva piezas sin publicar ni su dirección.
+        for (const archivo of archivos.filter((a) =>
+          /\.(html|xml|txt|json|css|js)$/.test(a),
+        )) {
+          const texto = await readFile(join(dir, archivo), "utf8");
+          assert.doesNotMatch(
+            texto,
+            /CENTINELA-(APROBADO|BORRADOR|FICHA|GLOSA)|un-secreto|nuevo-testamento/,
+            archivo,
+          );
+        }
+
+        const datos = new Map(
+          (await leerPaginas(dir)).map(({ ruta, html }) => [
+            ruta,
+            esquemaJsonLd.parse(leerJsonLd(html)[0])["@graph"],
+          ]),
+        );
+        assert.deepEqual(
+          [...datos.keys()].map((r) => URL_CANONICA + r).sort(),
+          await leerMapa(dir),
+        );
+        for (const [, articulo] of datos.values()) {
+          if (!articulo) continue;
+          assert.equal(articulo.dateModified, "2026-12-27");
+          for (const { name } of articulo.citation ?? [])
+            assert.equal(name, fuente.titulo);
+        }
+        // Génesis sigue en borrador: el nivel no aparece en las migas del capítulo.
+        const [migas] = datos.get(
+          "/antiguo-testamento/genesis/genesis-1-la-creacion/",
+        )!;
+        assert.deepEqual(
+          migas.itemListElement.map(({ name }) => name),
+          ["Inicio", "Antiguo Testamento", "Génesis 1"],
+        );
+
+        assert.ok(
+          (await readFile(join(dir, "robots.txt"), "utf8")).endsWith(
+            `Sitemap: ${URL_CANONICA}/sitemap-index.xml\n`,
+          ),
+        );
+        const llms = await readFile(join(dir, "llms.txt"), "utf8");
+        assert.match(llms, /\n- Génesis\n {2}- \[Génesis 1\]\(https:/);
+        assert.doesNotMatch(llms, /Génesis 3|metodologia|Open Scriptures/);
+        for (const [, enlace] of llms.matchAll(/\]\((.*?)\)/g))
+          assert.ok(
+            datos.has(enlace.replace(URL_CANONICA, "")) ||
+              enlace === URL_CANONICA + "/sitemap-index.xml",
+            enlace,
+          );
+
         for (const archivo of paginas) {
           const html = await readFile(join(dir, archivo), "utf8");
           assert.doesNotMatch(
