@@ -88,8 +88,9 @@ for (const [versiculo, id, pregunta, translit, analisis] of [
     ).exec(html)?.[0];
     assert.ok(ficha);
     const palabra = textoPlano(ficha);
-    assert.ok(palabra.includes(translit), palabra);
-    assert.ok(palabra.endsWith(analisis), palabra);
+    // Con espacios: sin ellos un agente leería «creóbārāʾ» de corrido.
+    assert.ok(palabra.includes(` ${translit} `), palabra);
+    assert.ok(palabra.endsWith(" " + analisis), palabra);
     mostrar(pregunta, palabra);
   });
 }

@@ -50,20 +50,20 @@ const visible = (s: string) => s.replace(/[\u0591-\u05af]/gu, "");
           <summary>
             <span dir="rtl" lang="he">
               {visible(p.superficie)}
-            </span>
+            </span>{" "}
             <span class="sentido">
               {p.segmentos
                 .map((s) => sentidos.get(anclaSegmento(s.procedencia)))
                 .join(" ")}
-            </span>
+            </span>{" "}
             <span lang="he-Latn" dir="ltr">
               {transliterarPalabra(p)}
-            </span>
+            </span>{" "}
             <span class="mas" aria-hidden="true"></span>
             <span class="sr">Análisis gramatical</span>
           </summary>
           <div class="analisis">
-            <strong>Análisis gramatical</strong>
+            <strong>Análisis gramatical</strong>{" "}
             {analizarPalabra(p)}
           </div>
         </details>
