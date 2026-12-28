@@ -1,0 +1,25 @@
+---
+import { analizarEnLinea } from "../dominio/en-linea.ts";
+import Cita from "./Cita.astro";
+interface Props {
+  texto: string;
+}
+---
+
+{analizarEnLinea(Astro.props.texto).map(({ tipo, texto }) => {
+  if (tipo === "he")
+    return (
+      <bdi lang="he" dir="rtl">
+        {texto.replace(/[\u0591-\u05af]/gu, "")}
+      </bdi>
+    );
+  if (tipo === "tr")
+    return (
+      <bdi lang="he-Latn" dir="ltr">
+        {texto}
+      </bdi>
+    );
+  if (tipo === "cursiva") return <em>{texto}</em>;
+  if (tipo === "ref") return <Cita osis={texto} />;
+  return texto;
+})}

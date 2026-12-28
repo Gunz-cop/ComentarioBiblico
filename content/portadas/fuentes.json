@@ -1,0 +1,16 @@
+{
+  "pagina": "fuentes",
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null,
+  "fuentes": [],
+  "afirmaciones": [
+    {
+      "tipo": "literaria",
+      "subtitulo": "Cómo consultar la bibliografía",
+      "texto": "Para estudiar el inicio del relato en [[ref:Gen.1.1]], sigue las llamadas numeradas del comentario. Cada una identifica la obra que respalda esa afirmación.",
+      "refs": ["Gen.1.1"]
+    }
+  ]
+}

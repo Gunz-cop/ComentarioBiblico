@@ -1,0 +1,160 @@
+---
+import type { Comentario } from "../contratos/comentario.ts";
+import { cita, datos } from "../dominio/paginas.ts";
+import { prepararArticulo } from "../dominio/articulo.ts";
+import Cita from "./Cita.astro";
+import Hebreo from "./Hebreo.astro";
+import Afirmaciones from "./Afirmaciones.astro";
+import Bibliografia from "./Bibliografia.astro";
+interface Props {
+  pieza: Comentario;
+}
+const { pieza } = Astro.props;
+const {
+  versos,
+  capitulos,
+  anterior,
+  siguiente,
+  relacionadas,
+  directas,
+  citado,
+  analisis,
+  secciones,
+  notas,
+  indice,
+} = prepararArticulo(pieza);
+---
+
+<article class="pieza">
+  <figure>
+    <blockquote>
+      {versos.map((v) => (
+        <>
+          {versos.length > 1 && <sup>{v.numero} </sup>}
+          {v.texto}{" "}
+        </>
+      ))}
+    </blockquote>
+    <figcaption>{datos.biblia?.nombre}</figcaption>
+  </figure>
+  <nav class="pasos" aria-label="Versículos">
+    {anterior?.url && (
+      <a href={anterior.url} rel="prev">
+        ← Anterior · {anterior.texto}
+      </a>
+    )}
+    {capitulos.map((osis) => (
+      <Cita {osis} />
+    ))}
+    {siguiente?.url && (
+      <a href={siguiente.url} rel="next">
+        Siguiente · {siguiente.texto} →
+      </a>
+    )}
+  </nav>
+  {relacionadas.length > 0 && (
+    <nav aria-label="Comentarios relacionados">
+      {relacionadas.map((id) => (
+        <a href={cita(id).url}>Comentario de {cita(id).texto}</a>
+      ))}
+    </nav>
+  )}
+  {versos.map(
+    (v, i) =>
+      v.hebreo && (
+        <div class="originales">
+          <Hebreo
+            {...v.hebreo}
+            texto={v.texto}
+            cita={cita(v.osis).texto}
+            numero={i + 1}
+          />
+          {versos.length > 1 && cita(v.osis).texto}
+        </div>
+      ),
+  )}
+  <div class="columnas">
+    <nav class="indice" aria-label="Índice del artículo">
+      <strong>En este artículo</strong>
+      {indice.map(({ id, titulo }) => (
+        <a href={"#" + id}>{titulo}</a>
+      ))}
+    </nav>
+    <div class="prosa">
+      {secciones.map(({ id, titulo, grupo }) => (
+        <section id={id}>
+          <h2>{titulo}</h2>
+          {id === "palabras" ? (
+            analisis.map(({ palabra: p, afirmaciones }) => (
+              <>
+                <h3 class="termino">
+                  <bdi lang="he" dir="rtl">
+                    {p.he}
+                  </bdi>{" "}
+                  <bdi lang="he-Latn">{p.tr}</bdi> · {p.glosa}
+                </h3>
+                <Afirmaciones
+                  nivel="h4"
+                  grupo={afirmaciones}
+                  llamadas={notas.llamadas}
+                />
+              </>
+            ))
+          ) : (
+            <Afirmaciones {grupo} llamadas={notas.llamadas} />
+          )}
+        </section>
+      ))}
+      {(directas.length > 0 || citado.length > 0) && (
+        <section id="referencias">
+          <h2>Referencias cruzadas</h2>
+          {directas.length > 0 && (
+            <ul>
+              {directas.map((r) => (
+                <li>
+                  <Cita osis={r.destino} /> {r.nota}
+                </li>
+              ))}
+            </ul>
+          )}
+          {citado.length > 0 && (
+            <>
+              <h3>Citado en</h3>
+              <ul>
+                {citado.map((r) => (
+                  <li>
+                    <Cita osis={r.origen} /> {r.nota}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
+      <Bibliografia {notas} />
+      <section id="ficha">
+        <h2>Ficha editorial</h2>
+        <p>
+          Estado: {pieza.estado}. Fecha de revisión:{" "}
+          {pieza.fechaRevision ?? "pendiente"}. Asistencia de IA:{" "}
+          {pieza.asistidoPorIA ? "sí" : "no"}.
+        </p>
+        <p>
+          <strong>Importado</strong> · Texto de RV1909 y hebreo, lemas y
+          etiquetas de OSHB.
+        </p>
+        <p>
+          <strong>Derivado</strong> · Ortografía actualizada, transliteración,
+          análisis gramatical y referencias inversas.
+        </p>
+        <p>
+          <strong>Editorial</strong> · Glosas, comentario y selección de
+          fuentes.
+        </p>
+      </section>
+    </div>
+  </div>
+  <footer>
+    <a href="#inicio">↑ Volver arriba</a>
+  </footer>
+</article>

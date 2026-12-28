@@ -1,7 +1,8 @@
 ---
 import "../styles/silo.css";
 import { NOMBRE_SITIO } from "../dominio/identidad.ts";
-import { modo, rutas } from "../dominio/paginas.ts";
+import { institucionales } from "../contratos/ficha.ts";
+import { modo, rutas, nombres } from "../dominio/paginas.ts";
 import type { Ficha } from "../contratos/ficha.ts";
 interface Props {
   ficha?: Ficha;
@@ -64,5 +65,14 @@ const preview = modo === "preview";
       {preview && <small class="aviso">No publicado</small>}
       <slot />
     </main>
+    {institucionales.some((p) => rutas.has(p)) && (
+      <footer class="instituciones">
+        {institucionales
+          .filter((p) => rutas.has(p))
+          .map((p) => (
+            <a href={rutas.get(p)}>{nombres[p]}</a>
+          ))}
+      </footer>
+    )}
   </body>
 </html>

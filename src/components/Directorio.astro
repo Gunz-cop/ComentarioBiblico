@@ -123,10 +123,7 @@ const cantidad = (n: number) => n + (n === 1 ? " capítulo" : " capítulos");
               <a class="tarjeta" href={c.url}>
                 <span>
                   <b>{c.numero}</b>
-                  {c.titulo
-                    ?.replace(/^[^:]+: /, "")
-                    .replace(/, versículo por versículo$/, "")
-                    .replace(/^./, (l) => l.toUpperCase())}
+                  {c.titulo}
                 </span>
                 <span class="flecha" aria-hidden="true">
                   <svg aria-hidden="true" viewBox="0 0 24 24">

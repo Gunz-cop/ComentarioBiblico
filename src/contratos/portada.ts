@@ -1,14 +1,14 @@
 import { z } from "astro/zod";
-import { portadas } from "./ficha.ts";
+import { esquemaAfirmacion } from "./comentario.ts";
+import { fijas } from "./ficha.ts";
 import { metadatosRevision, textoObligatorio } from "./editorial.ts";
 
 export const esquemaPortada = z.strictObject({
   ...metadatosRevision,
-  pagina: z.enum(portadas),
-  texto: textoObligatorio,
+  pagina: z.enum(fijas),
+  afirmaciones: z.array(esquemaAfirmacion).min(1),
   fuentes: z
     .array(textoObligatorio)
-    .min(1)
     .refine((ids) => new Set(ids).size === ids.length, "No repitas fuentes."),
 });
 export type Portada = z.infer<typeof esquemaPortada>;

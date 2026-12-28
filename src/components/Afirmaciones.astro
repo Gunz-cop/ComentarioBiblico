@@ -1,0 +1,35 @@
+---
+import type { Portada } from "../contratos/portada.ts";
+import Marcas from "./Marcas.astro";
+interface Props {
+  nivel?: "h2" | "h3" | "h4";
+  grupo: Portada["afirmaciones"];
+  llamadas: Map<
+    Portada["afirmaciones"][number],
+    { n: number; id: string; localizador?: string }[]
+  >;
+}
+const { grupo, llamadas, nivel: Titulo = "h3" } = Astro.props;
+---
+
+{grupo.map((a) => (
+  <>
+    {a.subtitulo && (
+      <Titulo>
+        <Marcas texto={a.subtitulo} />
+      </Titulo>
+    )}
+    {a.atribucion && <div class="atribucion">{a.atribucion}</div>}
+    <p>
+      <Marcas texto={a.texto} />
+      {llamadas.get(a)?.map(({ n, id, localizador }) => (
+        <sup>
+          {" "}
+          <a class="llamada" id={id} href={"#fuente" + n} title={localizador}>
+            [{n}]
+          </a>
+        </sup>
+      ))}
+    </p>
+  </>
+))}

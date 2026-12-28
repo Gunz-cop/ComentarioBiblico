@@ -1,3 +1,4 @@
+import { esquemaComentario } from "../../src/contratos/comentario.ts";
 import { gzipSync } from "node:zlib";
 import { fuente, revisada } from "../fixtures/f1a/datos.ts";
 import { esquemaFicha } from "../../src/contratos/ficha.ts";
@@ -114,7 +115,7 @@ test("producción real solo contiene la 404, sin URLs del silo", async () => {
       const texto = await readFile(join(dir, archivo), "utf8");
       assert.doesNotMatch(
         texto,
-        /noindex|<url>|Génesis|Texto pendiente|Borrador|No publicado/i,
+        /noindex|<url>|Génesis|Texto pendiente|Borrador|No publicado|metodologia|\/fuentes\/|acerca-de|en-el-principio|Skinner/i,
       );
     }
   });
@@ -136,7 +137,14 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
       await cp(ruta, join(raiz, ruta), { recursive: true });
     const guardar = async (ruta: string, dato: unknown) =>
       writeFile(join(raiz, ruta + ".json"), JSON.stringify(dato));
-    for (const pagina of ["inicio", "antiguo", "Gen.1"]) {
+    for (const pagina of [
+      "inicio",
+      "antiguo",
+      "Gen.1",
+      "Gen.2",
+      "fuentes",
+      "metodologia",
+    ]) {
       const ruta = "content/fichas/" + pagina;
       await guardar(
         ruta,
@@ -147,7 +155,13 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
     await mkdir(join(raiz, "content/portadas"), { recursive: true });
     const portada = esquemaPortada.parse({
       pagina: "inicio",
-      texto: "CENTINELA-PUBLICADO",
+      afirmaciones: [
+        {
+          tipo: "historica",
+          texto: "CENTINELA-PUBLICADO",
+          fuentes: [{ id: fuente.id }],
+        },
+      ],
       fuentes: [fuente.id],
       estado: "borrador",
       revisadoPor: null,
@@ -157,7 +171,13 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
     await guardar("content/portadas/inicio", revisada(portada, "publicado"));
     await guardar(
       "content/portadas/antiguo",
-      revisada({ ...portada, pagina: "antiguo", texto: "CENTINELA-APROBADO" }),
+      revisada({
+        ...portada,
+        pagina: "antiguo",
+        afirmaciones: [
+          { ...portada.afirmaciones[0], texto: "CENTINELA-APROBADO" },
+        ],
+      }),
     );
     await mkdir(join(raiz, "content/comentarios"), { recursive: true });
     await guardar("content/comentarios/Gen.1", {
@@ -180,22 +200,113 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
         ],
       },
     });
+    await guardar(
+      "content/portadas/fuentes",
+      revisada(
+        {
+          ...portada,
+          pagina: "fuentes",
+          fuentes: [],
+          afirmaciones: [
+            {
+              tipo: "literaria",
+              texto: "Ejemplo en [[ref:Gen.1.30]]",
+              refs: ["Gen.1.30"],
+            },
+          ],
+        },
+        "publicado",
+      ),
+    );
+    const ejemplos = [
+      ["Gen.1.29-Gen.1.30", "genesis-1-29-30-un-pasaje"],
+      ["Gen.1.30", "genesis-1-30-un-ejemplo"],
+      ["Gen.1.31", "genesis-1-31-un-ejemplo"],
+      ["Gen.2.1", "genesis-2-1-un-ejemplo"],
+    ];
+    for (const [pagina, final] of ejemplos) {
+      await guardar(
+        "content/fichas/" + pagina,
+        revisada(
+          esquemaFicha.parse({
+            ...esquemaFicha.parse(leerArchivo("content/fichas/Gen.1.1.json")),
+            pagina,
+            final,
+            titulo: final,
+            descripcion: final,
+          }),
+          "publicado",
+        ),
+      );
+      await guardar(
+        "content/comentarios/" + pagina,
+        revisada(
+          esquemaComentario.parse({
+            tipo: pagina.includes("-") ? "pericopa" : "versiculo",
+            ancla: pagina,
+            versionEsquema: 1,
+            asistidoPorIA: false,
+            estado: "borrador",
+            fechaRevision: null,
+            huellaRevisada: null,
+            revisadoPor: null,
+            fuentes: [fuente.id],
+            secciones: {
+              explicacion: portada.afirmaciones,
+              contexto: portada.afirmaciones,
+            },
+          }),
+          "publicado",
+        ),
+      );
+    }
+    await guardar("data/referencias/prueba", {
+      origen: "Gen.1.30",
+      destino: "Gen.1.31",
+      tipo: "paralelo",
+      procedencia: "editorial",
+      nota: "NOTA DE PRUEBA",
+    });
     await construir(
       "produccion",
       async (dir) => {
         const archivos = await readdir(dir, { recursive: true });
         const paginas = archivos.filter((a) => a.endsWith(".html"));
-        assert.equal(paginas.length, 4);
+        assert.equal(paginas.length, 10);
+        const leer = async (nombre: string) =>
+          readFile(
+            join(
+              dir,
+              paginas.find((p) => p.endsWith(nombre + "/index.html"))!,
+            ),
+            "utf8",
+          );
+        const [rango, antes, centro, despues] = await Promise.all(
+          ejemplos.map(([, slug]) => leer(slug)),
+        );
+        const capitulo = await leer("genesis-1-la-creacion");
+        assert.match(capitulo, /genesis-1-31-un-ejemplo\/">Comentario/);
+        assert.match(capitulo, /genesis-1-29-30-un-pasaje\/">Comentario/);
+        assert.match(antes, /genesis-1-31-un-ejemplo\/" rel="next"/);
+        assert.match(despues, /genesis-1-31-un-ejemplo\/" rel="prev"/);
+        assert.match(centro, /genesis-2-1-un-ejemplo\/" rel="next"/);
+        assert.match(centro, /Citado en.*NOTA DE PRUEBA/s);
+        assert.match(rango, /genesis-1-30-un-ejemplo\/">Comentario de/);
+        assert.match(antes, /genesis-1-29-30-un-pasaje\/">Comentario de/);
+        assert.match(rango, /#v28" rel="prev"/);
+        const registro = await leer("fuentes");
+        assert.equal(registro.match(/<cite>/g)?.length, 1);
+        assert.ok(registro.includes(fuente.titulo));
         const inicio = await readFile(join(dir, "index.html"), "utf8");
         assert.match(inicio, /CENTINELA-PUBLICADO/);
         assert.ok(inicio.includes(fuente.titulo));
         const mapa = await readFile(join(dir, "sitemap-0.xml"), "utf8");
-        assert.equal(mapa.match(/<loc>/g)?.length, 3);
+        assert.equal(mapa.match(/<loc>/g)?.length, 9);
         for (const archivo of paginas) {
           const html = await readFile(join(dir, archivo), "utf8");
           assert.doesNotMatch(
             html,
-            /CENTINELA-(APROBADO|BORRADOR)|class="abrir"|noindex|Texto pendiente/,
+            /CENTINELA-(APROBADO|BORRADOR)|class="abrir"|Skinner|metodologia|acerca-de|en-el-principio|Revisor ficticio|noindex|Texto pendiente/,
           );
           if (archivo !== "404.html")
             assert.ok(
@@ -216,7 +327,7 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
   }
 });
 
-test("presupuesto de Génesis 1, HTML y CSS con paisaje y tema incluidos", async () => {
+test("presupuesto por página y estimación de Génesis 1, HTML y CSS con paisaje y tema incluidos", async () => {
   if (modoBuild !== "test") return;
   const archivos = await readdir("dist", { recursive: true });
   const htmls = await Promise.all(
@@ -224,6 +335,21 @@ test("presupuesto de Génesis 1, HTML y CSS con paisaje y tema incluidos", async
       .filter((a) => a.endsWith(".html"))
       .map((a) => readFile(join("dist", a), "utf8")),
   );
+  for (const pagina of htmls) {
+    const recursos = await Promise.all(
+      [...pagina.matchAll(/rel="stylesheet" href="([^"]+)"/g)].map((m) =>
+        readFile(join("dist", m[1])),
+      ),
+    );
+    const archivos = [Buffer.from(pagina), ...recursos];
+    const gzip = archivos.reduce((t, b) => t + gzipSync(b).length, 0);
+    if (pagina.includes('class="pieza"'))
+      console.log("Artículo 1:1", {
+        gzip,
+        bytes: Buffer.concat(archivos).length,
+      });
+    assert.ok(gzip < 200000);
+  }
   const html = htmls.find((h) => h.includes('data-osis="Gen.1.1"'))!;
   const scripts = [...html.matchAll(/<script>(.*?)<\/script>/gs)];
   assert.equal(scripts.length, 1);

@@ -1,5 +1,5 @@
 import type { Canon } from "../contratos/canon.ts";
-import { portadas, type Ficha } from "../contratos/ficha.ts";
+import { fijas, portadas, type Ficha } from "../contratos/ficha.ts";
 import {
   claveCapitulo,
   expandirRango,
@@ -35,7 +35,7 @@ export function validarFichas(
     unico("pagina", pagina);
     unico("titulo", ficha.titulo);
     unico("descripcion", ficha.descripcion);
-    if (!portadas.some((p) => p === pagina)) {
+    if (!fijas.some((p) => p === pagina)) {
       const rango = validarOsis(pagina, "pagina", canon, informar);
       if (!rango) continue;
       const libro = libroCanon(rango.inicio, canon);

@@ -23,22 +23,46 @@ test.describe("sin JavaScript", () => {
         ruta,
         await page.locator("[id]").evaluateAll((els) => els.map((el) => el.id)),
       );
+      const todos = ids.get(ruta)!;
+      expect(new Set(todos).size, ruta).toBe(todos.length);
+      expect(await page.locator("body").innerText()).not.toMatch(
+        /\b[1-4]?[A-Z][A-Za-z]+\.\d+(?:\.\d+)?\b/,
+      );
+      expect(
+        await page.locator(".llamada").evaluateAll((els) =>
+          els.every((a) => {
+            const destino = document.getElementById(
+              (a as HTMLAnchorElement).hash.slice(1),
+            );
+            return (
+              destino?.matches(".obras li") &&
+              destino.querySelector('a[href="#' + a.id + '"]')
+            );
+          }),
+        ),
+      ).toBe(true);
       for (const enlace of await page
         .locator("a[href]")
         .evaluateAll((els) => els.map((a) => (a as HTMLAnchorElement).href))) {
         const url = new URL(enlace);
         if (url.origin !== baseURL) continue;
+        if (url.pathname.startsWith("/fonts/")) {
+          expect((await page.request.get(url.href)).ok()).toBe(true);
+          continue;
+        }
         visitar.add(url.pathname);
         enlaces.push(url);
       }
-      for (const v of await page.locator("article").evaluateAll((els) =>
-        els.map((el) => ({
-          osis: el.dataset.osis,
-          id: el.id,
-          href: el.querySelector("a")?.hash,
-          texto: el.querySelector(".verso")?.textContent,
-        })),
-      )) {
+      for (const v of await page
+        .locator(".lectura article")
+        .evaluateAll((els) =>
+          els.map((el) => ({
+            osis: el.dataset.osis,
+            id: el.id,
+            href: el.querySelector("a")?.hash,
+            texto: el.querySelector(".verso")?.textContent,
+          })),
+        )) {
         expect(v.id).toBe("v" + v.osis?.split(".").at(-1));
         expect(v.href).toBe("#" + v.id);
         expect(v.texto).toBeTruthy();
@@ -53,6 +77,23 @@ test.describe("sin JavaScript", () => {
         expect(ids.get(url.pathname), url.href).toContain(
           decodeURIComponent(url.hash.slice(1)),
         );
+  });
+  test("comentario, hebreo y fuentes sin scripts", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".directo").click();
+    await expect(page.getByText("Comentario", { exact: true })).toHaveCount(1);
+    await page.locator("#v1").getByText("Comentario").click();
+    await expect(page.locator("h1")).toHaveText("Génesis 1:1");
+    await expect(page.locator(".termino")).toHaveCount(7);
+    await expect(page.locator(".obras li")).toHaveCount(25);
+    await expect(
+      page.locator(".prosa").getByText("Génesis 2:3", { exact: true }).first(),
+    ).toHaveAttribute("href", /#v3$/);
+    await page.locator(".llamada").first().click();
+    await page.locator("#fuente1 a[href^='#']").first().click();
+    await expect(page.locator(".llamada:target")).toHaveCount(1);
+    await page.locator("[rel=next]").click();
+    await expect(page.locator("#v2:target")).toHaveCount(1);
   });
   test("teclado, foco y orden hebreo", async ({ page }) => {
     await page.goto(rutasFijas.inicio);
