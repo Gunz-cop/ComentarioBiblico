@@ -1,7 +1,20 @@
+import { gzipSync } from "node:zlib";
+import { fuente, revisada } from "../fixtures/f1a/datos.ts";
+import { esquemaFicha } from "../../src/contratos/ficha.ts";
+import { esquemaPortada } from "../../src/contratos/portada.ts";
+import { leerArchivo } from "../../src/validacion/archivos.ts";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
-import { join } from "node:path";
+import {
+  cp,
+  mkdir,
+  writeFile,
+  readdir,
+  mkdtemp,
+  readFile,
+  rm,
+} from "node:fs/promises";
+import { resolve, join } from "node:path";
 import { test } from "node:test";
 import { calcularHuellaDist } from "../../scripts/verificar/huella-dist.ts";
 import { URL_CANONICA } from "../../src/dominio/identidad.ts";
@@ -18,6 +31,7 @@ async function leerManifiesto(directorio: string) {
 async function construir(
   modo: "produccion" | "test" | "preview",
   verificar: (directorio: string) => Promise<void>,
+  cwd = ".",
 ) {
   const directorio = await mkdtemp(".dist-verificacion-");
 
@@ -26,9 +40,14 @@ async function construir(
     assert.ok(npm, "Ejecuta esta prueba con npm run test:dist.");
     execFileSync(
       process.execPath,
-      [npm, "run", "build", "--", "--outDir", directorio],
+      [npm, "run", "build", "--", "--outDir", resolve(directorio)],
       {
-        env: { ...process.env, SITIO_MODO: modo, SITIO_URL: sitioUrl },
+        cwd,
+        env: {
+          ...process.env,
+          SITIO_MODO: modo,
+          SITIO_URL: modo === "produccion" ? URL_CANONICA : URL_DE_PRUEBA,
+        },
         stdio: "inherit",
       },
     );
@@ -73,6 +92,7 @@ test("preview marca la portada como no indexable y omite el sitemap", async () =
     const html = await readFile(join(directorio, "index.html"), "utf8");
     assert.match(html, /<meta name="robots" content="noindex"\s*\/?>/);
     assert.match(html, /No publicado/);
+    assert.match(html, /Texto pendiente/);
     assert.match(html, /href="https:\/\/example\.invalid\/"/);
 
     for (const sitemap of ["sitemap-0.xml", "sitemap-index.xml"]) {
@@ -81,4 +101,152 @@ test("preview marca la portada como no indexable y omite el sitemap", async () =
       });
     }
   });
+});
+
+test("producción real solo contiene la 404, sin URLs del silo", async () => {
+  await construir("produccion", async (dir) => {
+    const archivos = await readdir(dir, { recursive: true });
+    assert.deepEqual(
+      archivos.filter((a) => a.endsWith(".html")),
+      ["404.html"],
+    );
+    for (const archivo of archivos.filter((a) => /\.(html|xml)$/.test(a))) {
+      const texto = await readFile(join(dir, archivo), "utf8");
+      assert.doesNotMatch(
+        texto,
+        /noindex|<url>|Génesis|Texto pendiente|Borrador|No publicado/i,
+      );
+    }
+  });
+});
+
+test("producción aislada publica solo fichas y textos revisados y publicados", async () => {
+  const raiz = await mkdtemp(".dist-verificacion-");
+  try {
+    for (const ruta of [
+      "src",
+      "scripts",
+      "data",
+      "content",
+      "public",
+      "package.json",
+      "astro.config.ts",
+      "tsconfig.json",
+    ])
+      await cp(ruta, join(raiz, ruta), { recursive: true });
+    const guardar = async (ruta: string, dato: unknown) =>
+      writeFile(join(raiz, ruta + ".json"), JSON.stringify(dato));
+    for (const pagina of ["inicio", "antiguo", "Gen.1"]) {
+      const ruta = "content/fichas/" + pagina;
+      await guardar(
+        ruta,
+        revisada(esquemaFicha.parse(leerArchivo(ruta + ".json")), "publicado"),
+      );
+    }
+    await guardar("data/fuentes/fixture", fuente);
+    await mkdir(join(raiz, "content/portadas"), { recursive: true });
+    const portada = esquemaPortada.parse({
+      pagina: "inicio",
+      texto: "CENTINELA-PUBLICADO",
+      fuentes: [fuente.id],
+      estado: "borrador",
+      revisadoPor: null,
+      fechaRevision: null,
+      huellaRevisada: null,
+    });
+    await guardar("content/portadas/inicio", revisada(portada, "publicado"));
+    await guardar(
+      "content/portadas/antiguo",
+      revisada({ ...portada, pagina: "antiguo", texto: "CENTINELA-APROBADO" }),
+    );
+    await mkdir(join(raiz, "content/comentarios"), { recursive: true });
+    await guardar("content/comentarios/Gen.1", {
+      tipo: "capitulo",
+      ancla: "Gen.1",
+      asistidoPorIA: false,
+      versionEsquema: 1,
+      estado: "borrador",
+      revisadoPor: null,
+      fechaRevision: null,
+      huellaRevisada: null,
+      fuentes: [fuente.id],
+      secciones: {
+        explicacion: [
+          {
+            texto: "CENTINELA-BORRADOR",
+            tipo: "historica",
+            fuentes: [{ id: fuente.id }],
+          },
+        ],
+      },
+    });
+    await construir(
+      "produccion",
+      async (dir) => {
+        const archivos = await readdir(dir, { recursive: true });
+        const paginas = archivos.filter((a) => a.endsWith(".html"));
+        assert.equal(paginas.length, 4);
+        const inicio = await readFile(join(dir, "index.html"), "utf8");
+        assert.match(inicio, /CENTINELA-PUBLICADO/);
+        assert.ok(inicio.includes(fuente.titulo));
+        const mapa = await readFile(join(dir, "sitemap-0.xml"), "utf8");
+        assert.equal(mapa.match(/<loc>/g)?.length, 3);
+        for (const archivo of paginas) {
+          const html = await readFile(join(dir, archivo), "utf8");
+          assert.doesNotMatch(
+            html,
+            /CENTINELA-(APROBADO|BORRADOR)|class="abrir"|noindex|Texto pendiente/,
+          );
+          if (archivo !== "404.html")
+            assert.ok(
+              mapa.includes(
+                "<loc>" +
+                  URL_CANONICA +
+                  "/" +
+                  archivo.replace(/index\.html$/, "") +
+                  "</loc>",
+              ),
+            );
+        }
+      },
+      raiz,
+    );
+  } finally {
+    await rm(raiz, { recursive: true, force: true });
+  }
+});
+
+test("presupuesto de Génesis 1, HTML y CSS con paisaje y tema incluidos", async () => {
+  if (modoBuild !== "test") return;
+  const archivos = await readdir("dist", { recursive: true });
+  const htmls = await Promise.all(
+    archivos
+      .filter((a) => a.endsWith(".html"))
+      .map((a) => readFile(join("dist", a), "utf8")),
+  );
+  const html = htmls.find((h) => h.includes('data-osis="Gen.1.1"'))!;
+  const scripts = [...html.matchAll(/<script>(.*?)<\/script>/gs)];
+  assert.equal(scripts.length, 1);
+  assert.ok(Buffer.byteLength(scripts[0][1]) < 1024);
+  const css = await readFile(
+    join("dist", html.match(/rel="stylesheet" href="([^"]+)"/)![1]),
+  );
+  const articulos = html.match(/<article .*?<\/article>/gs)!;
+  const muestra = articulos.slice(0, 5).join("");
+  const base = html.replace(
+    /<div class="acciones">.*?<\/section>\s*<\/div>/gs,
+    "",
+  );
+  assert.ok(!base.includes("<section popover"));
+  const peso = (texto: string) => gzipSync(texto).length;
+  const total = peso(html) + peso(css.toString());
+  const sinFichas = peso(base) + peso(css.toString());
+  const estimacion = sinFichas + ((total - sinFichas) * articulos.length) / 5;
+  console.log({
+    bytesSinComprimir: Buffer.byteLength(html) + css.length,
+    gzip: total,
+    bloque1a5: peso(muestra),
+    estimacion31: Math.round(estimacion),
+  });
+  assert.ok(total < 200000);
 });

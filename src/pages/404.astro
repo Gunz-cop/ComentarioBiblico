@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { rutas } from "../dominio/paginas.ts";
+---
+
+<Base>
+  <div class="portada">
+    <h1>404 · Página no encontrada</h1>
+  </div>
+  {rutas.has("inicio") && (
+    <div class="lectura">
+      <a href={rutas.get("inicio")}>Volver a Inicio</a>
+    </div>
+  )}
+</Base>

@@ -1,0 +1,87 @@
+---
+import { datos, type Capitulo, type versiculos } from "../dominio/paginas.ts";
+import { rutasBiblicas } from "../dominio/rutas.ts";
+import Hebreo from "./Hebreo.astro";
+import Numeros from "./Numeros.astro";
+interface Props {
+  titulo: string;
+  ruta: string;
+  versos: ReturnType<typeof versiculos>;
+  lista: Capitulo[];
+  actual: number;
+}
+const { titulo, ruta, versos, lista, actual } = Astro.props;
+const indice = lista.findIndex((c) => c.numero === actual);
+const anterior = lista[indice - 1];
+const siguiente = lista[indice + 1];
+const original = versos.some((v) => v.hebreo) && datos.original;
+---
+
+<div class="lectura">
+  {versos.map(({ numero, osis, texto, hebreo, comentario }) => (
+    <article
+      id={"v" + numero}
+      data-osis={osis}
+      aria-label={titulo + ":" + numero}
+    >
+      <a
+        class="numero"
+        href={rutasBiblicas.ancla(ruta, numero)}
+        aria-label={"Versículo " + numero}
+      >
+        {numero}
+      </a>
+      <p class="verso">{texto}</p>
+      {(hebreo || comentario) && (
+        <div class="acciones">
+          {hebreo && (
+            <Hebreo
+              {...hebreo}
+              numero={numero}
+              cita={titulo + ":" + numero}
+              texto={texto}
+            />
+          )}
+          {comentario && <a href={comentario}>Comentario</a>}
+        </div>
+      )}
+    </article>
+  ))}
+  <nav class="pasos" aria-label="Lectura continua">
+    {anterior && (
+      <a rel="prev" href={anterior.url}>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M21 12H3m7-7-7 7 7 7" />
+        </svg>{" "}
+        Anterior
+      </a>
+    )}
+    {siguiente && (
+      <a rel="next" href={siguiente.url}>
+        Siguiente{" "}
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" />
+        </svg>
+      </a>
+    )}
+  </nav>
+  <slot />
+  <footer>
+    <a href="#inicio">↑ Volver arriba</a>
+    <Numeros pie {lista} {actual} />
+    <details class="fuentes">
+      <summary>
+        Fuentes y licencias{" "}
+        <svg class="abajo" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <p>{datos.biblia?.procedencia.atribucion}</p>
+      {original && (
+        <p>
+          {original.atribucion}. {original.licencia} {original.cambios}
+        </p>
+      )}
+    </details>
+  </footer>
+</div>

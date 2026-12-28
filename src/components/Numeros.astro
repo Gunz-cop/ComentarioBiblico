@@ -1,0 +1,24 @@
+---
+import type { Capitulo } from "../dominio/paginas.ts";
+interface Props {
+  lista: Capitulo[];
+  actual: number;
+  pie?: boolean;
+}
+const { lista, actual } = Astro.props;
+---
+
+<nav
+  aria-label={Astro.props.pie ? "Capítulos al pie" : "Capítulos"}
+  class:list={["capitulos", { larga: lista.length > 5 }]}
+>
+  {lista.map(({ url, numero }) => (
+    <a
+      href={url}
+      aria-label={"Capítulo " + numero}
+      aria-current={actual === numero ? "page" : undefined}
+    >
+      {numero}
+    </a>
+  ))}
+</nav>

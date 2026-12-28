@@ -1,0 +1,96 @@
+---
+import Base from "../layouts/Base.astro";
+import Directorio from "../components/Directorio.astro";
+import Numeros from "../components/Numeros.astro";
+import Lectura from "../components/Lectura.astro";
+import Editorial from "../components/Editorial.astro";
+import {
+  paginas,
+  rutas,
+  nombres,
+  libros,
+  capitulos,
+  datos,
+  versiculos,
+} from "../dominio/paginas.ts";
+import { portadas, type Ficha } from "../contratos/ficha.ts";
+import { parsearOsis } from "../dominio/osis.ts";
+
+export function getStaticPaths() {
+  return paginas.map((ficha) => ({
+    params: { ruta: rutas.get(ficha.pagina)?.slice(1, -1) || undefined },
+    props: { ficha },
+  }));
+}
+interface Props {
+  ficha: Ficha;
+}
+const { ficha } = Astro.props;
+const { pagina } = ficha;
+const portada = portadas.find((p) => p === pagina);
+const ref = portada ? undefined : parsearOsis(pagina, datos.canon).inicio;
+const libro = libros.find((l) => l.osis === ref?.libro);
+const numero = ref?.capitulo;
+const titulo = portada
+  ? portada === "inicio"
+    ? "Explorar la Biblia"
+    : nombres[portada]
+  : [libro?.nombre, numero].filter(Boolean).join(" ");
+const padres = [["inicio", nombres.inicio]];
+if (libro) padres.push([libro.testamento, nombres[libro.testamento]]);
+if (libro && numero) padres.push([libro.osis, libro.nombre]);
+const lista = libro ? capitulos(libro) : [];
+const disponibles = lista.filter((c) => c.url);
+const versos = libro && numero ? versiculos(libro.osis, numero) : [];
+---
+
+<Base ficha={ficha} lectura={!!numero}>
+  {numero && <Numeros slot="numeros" lista={disponibles} actual={numero} />}
+  {pagina !== "inicio" && (
+    <nav class="migas" aria-label="Migas de pan">
+      {padres.map(([id, nombre]) =>
+        rutas.has(id) ? (
+          <a href={rutas.get(id)}>{nombre}</a>
+        ) : (
+          <span>{nombre}</span>
+        ),
+      )}
+      <span aria-current="page">{titulo}</span>
+    </nav>
+  )}
+  <div class="portada">
+    <h1>{titulo}</h1>
+    {numero && (
+      <details class="edicion">
+        <summary>
+          {datos.biblia?.nombre}
+          <svg class="abajo" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </summary>
+        <p>
+          {versos.length} versículos. {datos.biblia?.politicaNormalizacion}
+        </p>
+      </details>
+    )}
+  </div>
+  {numero ? (
+    <Lectura
+      titulo={titulo}
+      ruta={rutas.get(pagina)!}
+      versos={versos}
+      lista={disponibles}
+      actual={numero}
+    >
+      <Editorial pagina={pagina} titulo={titulo} />
+    </Lectura>
+  ) : (
+    <>
+      <Directorio portada={portada} lista={lista} />
+      <Editorial pagina={pagina} titulo={titulo} />
+      <footer>
+        <a href="#inicio">↑ Volver arriba</a>
+      </footer>
+    </>
+  )}
+</Base>

@@ -1,0 +1,159 @@
+---
+import { libros, nombres, rutas, type Capitulo } from "../dominio/paginas.ts";
+interface Props {
+  portada?: keyof typeof nombres;
+  lista: Capitulo[];
+}
+const { portada, lista } = Astro.props;
+const secciones: Record<string, string> = {
+  pentateuco: "Pentateuco",
+  historicos: "Históricos",
+  poeticos: "Poéticos",
+  "profetas-mayores": "Profetas mayores",
+  "profetas-menores": "Profetas menores",
+  evangelios: "Evangelios",
+  "cartas-paulinas": "Cartas paulinas",
+  "cartas-generales": "Cartas generales",
+  apocaliptico: "Apocalíptico",
+};
+const grupos = Map.groupBy(
+  libros.filter((l) => l.testamento === portada),
+  (l) => l.seccion,
+);
+const iconos = {
+  antiguo:
+    "M24 15Q13 9 4 13v26q11-4 20 2 9-6 20-2V13q-9-4-20 2v26M10 20q4-1 8 1m-8 6q4-1 8 1m12-7q4-2 8-1m-8 8q4-2 8-1",
+  nuevo:
+    "M61 13h24v25a4 4 0 0 1-4 4H61a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4h20v7M64 14v27m7-18h8m-8 6h6",
+  apocrifos:
+    "M109 7h27a4 4 0 0 1 4 4v5h-8m-27 18V11a4 4 0 0 1 8 0v5h-8m27-5a4 4 0 0 1 4-4m-4 4v26a5 5 0 0 1-10 0v-3h-22v3a5 5 0 0 0 5 5h22m-15-19h13m-13 5h9",
+};
+const portales = (Object.keys(iconos) as (keyof typeof iconos)[])
+  .map((id, i) => ({
+    id,
+    x: i * 48,
+    url: rutas.get(id),
+    total: libros.filter((l) => l.testamento === id).length,
+  }))
+  .sort((a, b) => Number(!!b.url) - Number(!!a.url));
+const pendientes = lista.filter((c) => !c.url);
+const cantidad = (n: number) => n + (n === 1 ? " capítulo" : " capítulos");
+---
+
+{portada !== "apocrifos" && (
+  <div class="directorio">
+    {portada === "inicio" && (
+      <>
+        <div class="accesos">
+          {portales.map(({ id, x, url, total }, i) => {
+            const Tag = url ? "a" : "div";
+            return (
+              <>
+                {!url && (!i || portales[i - 1].url) && (
+                  <small>Próximamente</small>
+                )}
+                <Tag class:list={["tarjeta", { pendiente: !url }]} href={url}>
+                  <svg aria-hidden="true" viewBox={x + " 0 48 48"}>
+                    <path d={iconos[id]} />
+                  </svg>
+                  <span>{nombres[id]}</span>
+                  {total > 0 && <span class="cantidad">{total} libros</span>}
+                  {url && (
+                    <span class="flecha" aria-hidden="true">
+                      <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M3 12h18m-7-7 7 7-7 7" />
+                      </svg>
+                    </span>
+                  )}
+                </Tag>
+              </>
+            );
+          })}
+        </div>
+        {rutas.has("Gen.1") && (
+          <a class="directo" href={rutas.get("Gen.1")}>
+            Leer Génesis 1{" "}
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 12h18m-7-7 7 7-7 7" />
+            </svg>
+          </a>
+        )}
+      </>
+    )}
+    {Array.from(grupos, ([id, grupo]) => {
+      const activos = grupo.filter((l) => rutas.has(l.osis));
+      const proximos = grupo.filter((l) => !rutas.has(l.osis));
+      return (
+        <section class="grupo">
+          <h2>
+            {secciones[id] ?? id}
+            {!activos.length && <small>Próximamente</small>}
+          </h2>
+          {activos.map((l) => (
+            <a class="tarjeta" href={rutas.get(l.osis)}>
+              <span>{l.nombre}</span>
+              <span class="cantidad">{cantidad(l.capitulos)}</span>
+              <span class="flecha" aria-hidden="true">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 12h18m-7-7 7 7-7 7" />
+                </svg>
+              </span>
+            </a>
+          ))}
+          {activos.length > 0 && proximos.length > 0 && (
+            <small>Próximamente</small>
+          )}
+          <div class="rejilla">
+            {proximos.map((l) => (
+              <div class="tarjeta pendiente">
+                <span>{l.nombre}</span>
+                <span class="cantidad">{cantidad(l.capitulos)}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+    {!portada && (
+      <>
+        <div class="disponibles">
+          {lista
+            .filter((c) => c.url)
+            .map((c) => (
+              <a class="tarjeta" href={c.url}>
+                <span>
+                  <b>{c.numero}</b>
+                  {c.titulo
+                    ?.replace(/^[^:]+: /, "")
+                    .replace(/, versículo por versículo$/, "")
+                    .replace(/^./, (l) => l.toUpperCase())}
+                </span>
+                <span class="flecha" aria-hidden="true">
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 12h18m-7-7 7 7-7 7" />
+                  </svg>
+                </span>
+              </a>
+            ))}
+        </div>
+        {pendientes.length > 0 && (
+          <section class="grupo">
+            <h2>
+              Capítulos{" "}
+              {pendientes.length > 1 &&
+                pendientes.at(-1)!.numero - pendientes[0].numero ===
+                  pendientes.length - 1 &&
+                pendientes[0].numero + "–" + pendientes.at(-1)!.numero}
+              <small>Próximamente</small>
+            </h2>
+            <div class="restantes">
+              {pendientes.map((c) => (
+                <div class="tarjeta pendiente">{c.numero}</div>
+              ))}
+            </div>
+          </section>
+        )}
+      </>
+    )}
+  </div>
+)}

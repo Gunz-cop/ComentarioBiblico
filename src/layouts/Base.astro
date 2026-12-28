@@ -1,0 +1,68 @@
+---
+import "../styles/silo.css";
+import { NOMBRE_SITIO } from "../dominio/identidad.ts";
+import { modo, rutas } from "../dominio/paginas.ts";
+import type { Ficha } from "../contratos/ficha.ts";
+interface Props {
+  ficha?: Ficha;
+  lectura?: boolean;
+}
+const { ficha, lectura } = Astro.props;
+const ruta = ficha && rutas.get(ficha.pagina);
+const preview = modo === "preview";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{ficha?.titulo??"Página no encontrada"}</title>
+    {ficha && <meta name="description" content={ficha.descripcion} />}
+    {ruta && Astro.site && (
+      <link rel="canonical" href={new URL(ruta, Astro.site)} />
+    )}
+    {preview && <meta name="robots" content="noindex" />}
+    <script is:inline>
+      try {
+        const raiz = document.documentElement;
+        const sistema = matchMedia("(prefers-color-scheme: dark)");
+        const aplicar = () =>
+          (raiz.dataset.tema =
+            localStorage.tema || (sistema.matches ? "dark" : "light"));
+        aplicar();
+        sistema.onchange = aplicar;
+        document.addEventListener("click", (e) => {
+          if (e.target.closest(".tema")) {
+            localStorage.tema =
+              raiz.dataset.tema === "light" ? "dark" : "light";
+            aplicar();
+          }
+        });
+      } catch {}
+    </script>
+  </head>
+  <body class:list={{ portal: !lectura }} id="inicio">
+    <header>
+      <a class="marca" href={rutas.get("inicio")}>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M12 6Q8 2 2 4v15q6-2 10 1 4-3 10-1V4q-6-2-10 2v14" />
+        </svg>
+        {NOMBRE_SITIO}
+      </a>
+      <slot name="numeros" />
+      <button class="tema" aria-label="Cambiar tema claro u oscuro">
+        <svg class="luna" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+        </svg>
+        <svg class="sol" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4" />
+        </svg>
+      </button>
+    </header>
+    <main>
+      {preview && <small class="aviso">No publicado</small>}
+      <slot />
+    </main>
+  </body>
+</html>
