@@ -64,7 +64,7 @@ secciones:
   preguntas:
     - tipo: interpretativa
       subtitulo: "¿Por qué la tierra estaba desordenada y vacía?"
-      texto: "El versículo describe cómo estaba, pero no dice por qué. Keil y Delitzsch ven la tierra recién creada, todavía sin forma; Scofield, el resultado de un juicio de Dios."
+      texto: "El versículo describe cómo estaba, pero no dice por qué. Keil y Delitzsch, comentaristas alemanes del siglo XIX, ven la tierra recién creada, todavía sin forma; C. I. Scofield, autor de una Biblia con notas, de 1909, ve el resultado de un juicio de Dios."
       atribucion: "Keil y Delitzsch, y C. I. Scofield"
       fuentes:
         - id: keil-delitzsch-1866
@@ -85,7 +85,7 @@ secciones:
           localizador: "s. v. תְּהוֹם"
     - tipo: interpretativa
       subtitulo: "¿Qué significa que el Espíritu se movía sobre las aguas?"
-      texto: "El hebreo dice que el [[tr:rûaḥ]] de Dios se cernía sobre el agua, y esa palabra (suena «ruaj») puede ser espíritu o viento. Calvino entiende el Espíritu, que sostiene lo creado; Ibn Ezra, un viento enviado por Dios para retirar el agua."
+      texto: "El hebreo dice que el [[tr:rûaḥ]] de Dios se cernía sobre el agua, y esa palabra (suena «ruaj») puede ser espíritu o viento. Juan Calvino, reformador del siglo XVI, entiende el Espíritu, que sostiene lo creado; Abraham Ibn Ezra, rabino español del siglo XII, un viento enviado por Dios para retirar el agua."
       atribucion: "Juan Calvino y Abraham Ibn Ezra"
       fuentes:
         - id: bdb-1906
@@ -96,7 +96,7 @@ secciones:
           localizador: "sobre 1:2"
     - tipo: interpretativa
       subtitulo: "¿Qué es la teoría de la brecha?"
-      texto: "Es la idea de que entre [[ref:Gen.1.1]] y este versículo hubo una primera creación que quedó arrasada. La defienden Scofield y Arthur Custance; la rechazan Keil y Delitzsch, y Skinner."
+      texto: "Es la idea de que entre [[ref:Gen.1.1]] y este versículo hubo una primera creación que quedó arrasada. La defienden Scofield y, en un estudio de 1970, Arthur Custance; la rechazan Keil y Delitzsch, y John Skinner, comentarista británico de 1910."
       atribucion: "C. I. Scofield y Arthur Custance; en contra, Keil y Delitzsch, y John Skinner"
       refs: ["Gen.1.1"]
       fuentes:
@@ -121,7 +121,7 @@ secciones:
           localizador: "Génesis 1:2"
     - tipo: linguistica
       subtitulo: "«Estaba» o «había llegado a estar»"
-      texto: "El verbo [[tr:hāyətâ]] puede expresar un estado o un cambio. Arthur Custance defiende el cambio, porque el hebreo suele omitir «era» cuando solo describe. Keil y Delitzsch prefieren «estaba», y el diccionario de Brown, Driver y Briggs clasifica así este versículo."
+      texto: "El verbo [[tr:hāyətâ]] puede expresar un estado o un cambio. Custance defiende el cambio, porque el hebreo suele omitir «era» cuando solo describe. Keil y Delitzsch prefieren «estaba», y el diccionario de Brown, Driver y Briggs clasifica así este versículo."
       fuentes:
         - id: custance-1970
           localizador: "resumen y cap. 2"
@@ -176,7 +176,7 @@ secciones:
           localizador: "nota a 1:2"
     - tipo: historica
       subtitulo: "El agua de abajo"
-      texto: "El mismo abismo, [[tr:təhôm]], vuelve en el diluvio: sus fuentes se rompen y el agua sube. Skinner lo entiende como un océano subterráneo. La nota de la Biblia católica estadounidense habla del océano primordial de los relatos semíticos."
+      texto: "El mismo abismo, [[tr:təhôm]], vuelve en el diluvio: sus fuentes se rompen y el agua sube. Skinner lo entiende como un océano subterráneo. La nota de la NABRE, una Biblia católica en inglés, habla del océano primordial de los relatos semíticos."
       refs: ["Gen.7.11", "Gen.8.2"]
       fuentes:
         - id: skinner-1910
@@ -185,7 +185,7 @@ secciones:
           localizador: "notas a 1:2"
     - tipo: historica
       subtitulo: "Babilonia: en qué se parecen"
-      texto: "El *Enuma elish* también empieza con agua. Apsu y Tiamat mezclan las suyas cuando el cielo y la tierra aún no tienen nombre. Además, *Tiamat* y [[tr:təhôm]] son palabras emparentadas."
+      texto: "El *Enuma elish*, el relato babilónico de la creación, también empieza con agua. Apsu y Tiamat mezclan las suyas cuando el cielo y la tierra aún no tienen nombre. Además, *Tiamat* y [[tr:təhôm]] son palabras emparentadas."
       fuentes:
         - id: enuma-elish-2024
           localizador: "p. 27 (tablilla I, 1-6)"
@@ -201,7 +201,7 @@ secciones:
           localizador: "p. 260"
     - tipo: historica
       subtitulo: "Las traducciones antiguas"
-      texto: "La versión griega de los Setenta dice que la tierra era «invisible y sin organizar». La Vulgata latina usa dos palabras que significan «vacía»."
+      texto: "Los Setenta, la antigua Biblia griega de los judíos, dicen que la tierra era «invisible y sin organizar». La Vulgata, la antigua Biblia latina, usa dos palabras que significan «vacía»."
       fuentes:
         - id: skinner-1910
           localizador: "pp. 16-18, sobre 1:2"
@@ -221,7 +221,7 @@ secciones:
       refs: ["Gen.1.2"]
     - tipo: interpretativa
       subtitulo: "El midrash lee aquí la historia de Israel"
-      texto: "Resh Lakish aplica las palabras del versículo a cuatro reinos que dominaron a Israel. El [[tr:rûaḥ]] que se mueve sobre el agua sería el espíritu del Mesías, por comparación con [[ref:Isa.11.2]]."
+      texto: "El midrash es la manera en que los rabinos antiguos explicaban la Biblia. Resh Lakish, maestro judío del siglo III, aplica las palabras del versículo a cuatro reinos que dominaron a Israel. El [[tr:rûaḥ]] que se mueve sobre el agua sería el espíritu del Mesías, por comparación con [[ref:Isa.11.2]]."
       atribucion: "Resh Lakish, en Bereshit Rabá"
       refs: ["Isa.11.2"]
       fuentes:
@@ -304,7 +304,7 @@ secciones:
       afirmaciones:
         - tipo: linguistica
           subtitulo: "Qué significa"
-          texto: "El hebreo usa la misma palabra para «aliento», «viento» y «espíritu». El diccionario de Brown, Driver y Briggs pone este versículo entre los del Espíritu de Dios, como energía que da vida."
+          texto: "El hebreo usa la misma palabra para «aliento», «viento» y «espíritu». El diccionario de hebreo de Brown, Driver y Briggs pone este versículo entre los del Espíritu de Dios, como energía que da vida."
           fuentes:
             - id: bdb-1906
               localizador: "s. v. רוּחַ, 9"
@@ -336,7 +336,7 @@ secciones:
           localizador: "sobre 1:2"
     - tipo: interpretativa
       subtitulo: "Lectura 2: una tierra sin habitantes"
-      texto: "No estaría revuelta, sino desierta. Rashbam la describe sin nadie que viva en ella. Roberto Ouro llega a lo mismo al comparar el resto de los pasajes con [[tr:tōhû]]: un lugar árido e improductivo, no un caos. Se apoya en estudios de David Tsumura."
+      texto: "No estaría revuelta, sino desierta. Rashbam, rabino francés del siglo XII, la describe sin nadie que viva en ella. Roberto Ouro, en un estudio de 1998, llega a lo mismo al comparar el resto de los pasajes con [[tr:tōhû]]: un lugar árido e improductivo, no un caos. Se apoya en estudios de David Tsumura."
       atribucion: "Rashbam, Roberto Ouro y David Tsumura, citado por Ouro"
       refs: ["Jer.4.23", "Isa.45.18"]
       fuentes:
@@ -346,14 +346,14 @@ secciones:
           localizador: "pp. 266-276"
     - tipo: interpretativa
       subtitulo: "Lectura 3: materia y forma"
-      texto: "Nahmánides entiende [[tr:tōhû]] como la materia prima, recién salida de la nada, y [[tr:bōhû]] como esa materia al recibir forma. En el resto del versículo encuentra el fuego, el agua y el aire."
+      texto: "Nahmánides, rabino del siglo XIII, de Girona, entiende [[tr:tōhû]] como la materia prima, recién salida de la nada, y [[tr:bōhû]] como esa materia al recibir forma. En el resto del versículo encuentra el fuego, el agua y el aire."
       atribucion: "Nahmánides"
       fuentes:
         - id: nahmanides-1971
           localizador: "sobre 1:1"
     - tipo: interpretativa
       subtitulo: "Lectura 4: asombro"
-      texto: "Rashi relaciona [[tr:tōhû]] con el asombro: quien viera aquel vacío se quedaría pasmado. En Bereshit Rabá, Rabí Abahu describe a la tierra sentada, aturdida."
+      texto: "Rashi, rabino francés del siglo XI, relaciona [[tr:tōhû]] con el asombro: quien viera aquel vacío se quedaría pasmado. En Bereshit Rabá, un antiguo comentario judío al Génesis, Rabí Abahu, maestro judío de los siglos III y IV, describe a la tierra sentada, aturdida."
       atribucion: "Rashi y Rabí Abahu, en Bereshit Rabá"
       fuentes:
         - id: rashi-1929
@@ -380,7 +380,7 @@ secciones:
           localizador: "3:7"
     - tipo: interpretativa
       subtitulo: "¿Hubo otro mundo antes? Quienes responden que no"
-      texto: "Para Keil y Delitzsch, las tres frases describen la tierra recién creada, y meter ahí a los ángeles caídos es un añadido arbitrario. Skinner también descarta la idea. Kline objeta que una catástrofe a medio camino rompe la armonía del relato."
+      texto: "Para Keil y Delitzsch, las tres frases describen la tierra recién creada, y meter ahí a los ángeles caídos es un añadido arbitrario. Skinner también descarta la idea. Meredith Kline, en un estudio de 1996, objeta que una catástrofe a medio camino rompe la armonía del relato."
       atribucion: "Keil y Delitzsch, John Skinner y Meredith Kline"
       fuentes:
         - id: keil-delitzsch-1866
@@ -391,7 +391,7 @@ secciones:
           localizador: "sección «Temporal Recapitulation»"
     - tipo: interpretativa
       subtitulo: "¿El abismo viene de Tiamat? Quienes responden que sí"
-      texto: "Hermann Gunkel propuso en 1895 que detrás de [[tr:təhôm]] está Tiamat, la diosa del mar. El versículo guardaría el recuerdo de una batalla entre el dios creador y el caos, y el viento sería el que Marduk lanza contra ella."
+      texto: "Hermann Gunkel, biblista alemán (1862-1932), propuso en 1895 que detrás de [[tr:təhôm]] está Tiamat, la diosa del mar. El versículo guardaría el recuerdo de una batalla entre el dios creador y el caos, y el viento sería el que Marduk lanza contra ella."
       atribucion: "Hermann Gunkel, citado por Ouro"
       fuentes:
         - id: ouro-1998
@@ -409,7 +409,7 @@ secciones:
           localizador: "pp. 16-18, sobre 1:2"
     - tipo: interpretativa
       subtitulo: "¿Espíritu o viento? Quienes leen «Espíritu»"
-      texto: "Basilio y Calvino ven al Espíritu de Dios, que sostiene y prepara la creación. Keil y Delitzsch alegan que el verbo no le cuadra al viento. Ouro añade que es un verbo de aves y que en este capítulo «Dios» siempre habla de Dios."
+      texto: "Basilio de Cesarea, obispo del siglo IV, y Calvino ven al Espíritu de Dios, que sostiene y prepara la creación. Keil y Delitzsch alegan que el verbo no le cuadra al viento. Ouro añade que es un verbo de aves y que en este capítulo «Dios» siempre habla de Dios."
       atribucion: "Basilio de Cesarea, Juan Calvino, Keil y Delitzsch, y Roberto Ouro"
       refs: ["Ps.104.30", "Deut.32.11"]
       fuentes:
@@ -423,7 +423,7 @@ secciones:
           localizador: "pp. 59-67"
     - tipo: interpretativa
       subtitulo: "¿Espíritu o viento? Quienes leen «viento»"
-      texto: "Ibn Ezra y Rashbam hablan del viento que Dios usa para retirar el agua. Rashbam lo compara con el del mar Rojo, y la nota de la NABRE, con el que seca la tierra tras el diluvio. Así traducen la JPS, «un viento de Dios», y la NABRE, «un viento poderoso»."
+      texto: "Ibn Ezra y Rashbam hablan del viento con que Dios retira el agua. Rashbam lo compara con el del mar Rojo, y la nota de la NABRE, con el que seca la tierra tras el diluvio. Así traducen la JPS, una Biblia judía en inglés («un viento de Dios»), y la NABRE («un viento poderoso»)."
       atribucion: "Abraham Ibn Ezra, Rashbam y las traducciones JPS y NABRE"
       refs: ["Exod.14.21", "Gen.8.1"]
       fuentes:
@@ -437,7 +437,7 @@ secciones:
           localizador: "1:2 y sus notas"
     - tipo: interpretativa
       subtitulo: "Un viento «tremendo»"
-      texto: "E. A. Speiser y Gerhard von Rad creen que «de Dios» puede ser aquí una manera de decir «enorme»: un viento imponente, una tormenta terrible."
+      texto: "E. A. Speiser, asiriólogo estadounidense del siglo XX, y Gerhard von Rad, biblista alemán del siglo XX, creen que «de Dios» puede ser aquí una manera de decir «enorme»: un viento imponente, una tormenta terrible."
       atribucion: "E. A. Speiser y Gerhard von Rad, citados por Ouro"
       fuentes:
         - id: ouro-2000

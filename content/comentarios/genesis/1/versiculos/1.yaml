@@ -57,7 +57,7 @@ secciones:
           localizador: "p. 4"
     - tipo: linguistica
       subtitulo: "Por qué aquí dice «creó»"
-      texto: "La edición impresa de 1909 dice «crió». Este sitio escribe «creó», la forma habitual hoy. El diccionario de la RAE todavía recoge «criar», del latín *creāre*, dicho de Dios que da existencia a algo."
+      texto: "La edición impresa de la Reina-Valera 1909, la Biblia que se cita en esta página, dice «crió». Este sitio escribe «creó», la forma habitual hoy. El diccionario de la RAE todavía recoge «criar», del latín *creāre*, dicho de Dios que da existencia a algo."
       fuentes:
         - id: rv1909
           localizador: "Génesis 1:1"
@@ -66,7 +66,7 @@ secciones:
   preguntas:
     - tipo: interpretativa
       subtitulo: "¿Quién creó a Dios?"
-      texto: "Génesis no cuenta ningún origen de Dios: cuando empieza el relato, ya está ahí. [[ref:Ps.90.2]] dice que existe desde siempre, y Teófilo de Antioquía, en el siglo II, lo llama «no creado»."
+      texto: "Génesis no cuenta ningún origen de Dios: cuando empieza el relato, ya está ahí. [[ref:Ps.90.2]] dice que existe desde siempre, y Teófilo de Antioquía, obispo del siglo II, lo llama «no creado»."
       atribucion: "Teófilo de Antioquía"
       refs: ["Ps.90.2"]
       fuentes:
@@ -76,7 +76,7 @@ secciones:
           localizador: "II, 4 y II, 10"
     - tipo: linguistica
       subtitulo: "¿Qué significa Elohim?"
-      texto: "Significa «Dios». Tiene forma de plural, pero aquí el verbo va en singular y habla de uno solo; la gramática de Gesenius lo llama plural de majestad."
+      texto: "Significa «Dios». Tiene forma de plural, pero aquí el verbo va en singular y habla de uno solo; la gramática hebrea de Gesenius lo llama plural de majestad."
       fuentes:
         - id: bdb-1906
           localizador: "s. v. אֱלֹהִים"
@@ -105,7 +105,7 @@ secciones:
           localizador: "p. 123"
     - tipo: linguistica
       subtitulo: "El artículo que falta"
-      texto: "El texto hebreo dice [[tr:bərēʾšît]], sin artículo. Con artículo sería [[tr:bārēʾšît]]. El detalle se ha usado a favor de «cuando Dios comenzó a crear», pero Skinner advierte que no decide la cuestión."
+      texto: "El texto hebreo dice [[tr:bərēʾšît]], sin artículo. Con artículo sería [[tr:bārēʾšît]]. El detalle se ha usado a favor de «cuando Dios comenzó a crear», pero John Skinner, comentarista británico de 1910, advierte que no decide la cuestión."
       fuentes:
         - id: skinner-1910
           localizador: "pp. 12-15, sobre 1:1"
@@ -113,7 +113,7 @@ secciones:
           localizador: "pp. 370-372"
     - tipo: linguistica
       subtitulo: "A favor de la oración completa"
-      texto: "Así la leen las traducciones antiguas. Además, [[ref:Isa.46.10]] usa [[tr:rēʾšît]] con sentido temporal y sin complemento, un dato que ya invocaba Nahmánides. Keil y Delitzsch añaden que una frase tan larga rompería el estilo sencillo del capítulo."
+      texto: "Así la leen las traducciones antiguas. Además, [[ref:Isa.46.10]] usa [[tr:rēʾšît]] con sentido temporal y sin complemento, un dato que ya invocaba Nahmánides, rabino del siglo XIII, de Girona. Keil y Delitzsch, comentaristas alemanes del siglo XIX, añaden que una frase tan larga rompería el estilo sencillo del capítulo."
       refs: ["Isa.46.10"]
       fuentes:
         - id: skinner-1910
@@ -124,7 +124,7 @@ secciones:
           localizador: "sobre 1:1"
     - tipo: linguistica
       subtitulo: "A favor de «cuando Dios comenzó a crear»"
-      texto: "Con sentido temporal, [[tr:rēʾšît]] casi siempre lleva un complemento: el principio *de algo*, como en [[ref:Jer.26.1]]. Rashi e Ibn Ezra comparan la construcción con [[ref:Hos.1.2]], donde una palabra parecida va seguida de un verbo."
+      texto: "Con sentido temporal, [[tr:rēʾšît]] casi siempre lleva un complemento: el principio *de algo*, como en [[ref:Jer.26.1]]. Rashi, rabino francés del siglo XI, y Abraham Ibn Ezra, rabino español del siglo XII, comparan la construcción con [[ref:Hos.1.2]], donde una palabra parecida va seguida de un verbo."
       refs: ["Jer.26.1", "Hos.1.2"]
       fuentes:
         - id: skinner-1910
@@ -152,7 +152,7 @@ secciones:
       refs: ["Gen.2.1", "Gen.2.4"]
     - tipo: interpretativa
       subtitulo: "Quién lo escribió: la tradición"
-      texto: "El versículo no nombra a su autor. Teófilo de Antioquía, en el siglo II, y Calvino, en el XVI, hablan de él como palabra de Moisés."
+      texto: "El versículo no nombra a su autor. Teófilo de Antioquía y Juan Calvino, reformador del siglo XVI, hablan de él como palabra de Moisés."
       atribucion: "Teófilo de Antioquía y Juan Calvino"
       fuentes:
         - id: teofilo-1885
@@ -161,7 +161,7 @@ secciones:
           localizador: "sobre 1:1"
     - tipo: interpretativa
       subtitulo: "Quién lo escribió: la crítica de fuentes"
-      texto: "Los estudiosos que distinguen varias fuentes en el Pentateuco asignan este relato a la *fuente sacerdotal*. También lo hace la nota de la Biblia católica estadounidense."
+      texto: "Los estudiosos que distinguen varias fuentes en el Pentateuco asignan este relato a la *fuente sacerdotal*. También lo hace la nota de la NABRE, una Biblia católica en inglés."
       atribucion: "John Skinner y las notas de la NABRE"
       fuentes:
         - id: skinner-1910
@@ -170,7 +170,7 @@ secciones:
           localizador: "nota a 1:1-2:3"
     - tipo: historica
       subtitulo: "Babilonia: en qué se parecen"
-      texto: "El *Enuma elish*, poema babilónico compuesto probablemente hacia el final del segundo milenio a. C., empieza cuando el cielo aún no tenía nombre. Comparte con Génesis 1 unas aguas primordiales y su separación."
+      texto: "El *Enuma elish*, el relato babilónico de la creación, es un poema compuesto probablemente hacia el final del segundo milenio a. C. Empieza cuando el cielo aún no tenía nombre. Comparte con Génesis 1 unas aguas primordiales y su separación."
       fuentes:
         - id: enuma-elish-2024
           localizador: "pp. 4, 7 y 27"
@@ -186,7 +186,7 @@ secciones:
           localizador: "pp. 7 y 41-47"
     - tipo: historica
       subtitulo: "Las traducciones antiguas"
-      texto: "Prácticamente todas leen una oración completa. La versión griega de los Setenta empieza con *en arjé*, «en el principio», también sin artículo."
+      texto: "Prácticamente todas leen una oración completa. Los Setenta, la antigua Biblia griega de los judíos, empiezan con *en arjé*, «en el principio», también sin artículo."
       fuentes:
         - id: strawn-2022
           localizador: "pp. 361-362, n. 12, y p. 370"
@@ -194,7 +194,7 @@ secciones:
           localizador: "pp. 12-15, sobre 1:1"
     - tipo: historica
       subtitulo: "Un relato del Talmud"
-      texto: "Cuenta que los sabios que tradujeron la Torá para el rey Ptolomeo cambiaron el orden: «Dios creó en el principio». La explicación que acompaña al texto es que nadie debía entender «Principio» como el nombre de otro dios."
+      texto: "El Talmud, la gran recopilación de enseñanzas de los rabinos antiguos, cuenta que los sabios que tradujeron la Torá, los cinco primeros libros de la Biblia, para el rey Ptolomeo cambiaron el orden: «Dios creó en el principio». Según la explicación que lo acompaña, nadie debía entender «Principio» como el nombre de otro dios."
       fuentes:
         - id: talmud-meguila-2014
           localizador: "9a"
@@ -221,7 +221,7 @@ secciones:
           localizador: "s. v. בָּרָא I, Qal"
     - tipo: interpretativa
       subtitulo: "Cómo los une el midrash"
-      texto: "Bereshit Rabá recoge una enseñanza según la cual esos cielos y esa tierra nuevos ya fueron creados en los seis días."
+      texto: "El midrash es la manera en que los rabinos antiguos explicaban la Biblia. Bereshit Rabá, un antiguo comentario judío al Génesis, recoge una enseñanza según la cual esos cielos y esa tierra nuevos ya fueron creados en los seis días."
       atribucion: "Rav Huna, en nombre de Rabí Eliezer hijo de Rabí Yosé el Galileo"
       refs: ["Isa.66.22"]
       fuentes:
@@ -335,7 +335,7 @@ secciones:
           localizador: "sobre 1:1"
     - tipo: interpretativa
       subtitulo: "Lectura 2: un título"
-      texto: "También es una oración completa, pero resume todo el capítulo. Skinner prefiere la lectura 3; aun así, dice que, si la oración es independiente, tiene que ser un encabezado. Van Wolde la ve como el rótulo de lo que se va a narrar."
+      texto: "También es una oración completa, pero resume todo el capítulo. Skinner prefiere la lectura 3; aun así, dice que, si la oración es independiente, tiene que ser un encabezado. Ellen van Wolde la ve como el rótulo de lo que se va a narrar."
       atribucion: "Ellen van Wolde, citada por Strawn, y John Skinner con reservas"
       fuentes:
         - id: skinner-1910
@@ -344,7 +344,7 @@ secciones:
           localizador: "pp. 361-362, n. 12"
     - tipo: interpretativa
       subtitulo: "Lectura 3: «cuando Dios comenzó a crear»"
-      texto: "La frase queda abierta. Rashi la completa con la luz de [[ref:Gen.1.3]]. Ibn Ezra también entiende «al principio de». Así traducen hoy la JPS judía y, de forma parecida, la NABRE católica."
+      texto: "La frase queda abierta. Rashi la completa con la luz de [[ref:Gen.1.3]]. Ibn Ezra también entiende «al principio de». Así traducen hoy la JPS, una Biblia judía en inglés, y, de forma parecida, la NABRE."
       atribucion: "Rashi, Abraham Ibn Ezra y las traducciones JPS y NABRE"
       refs: ["Gen.1.3"]
       fuentes:
@@ -358,7 +358,7 @@ secciones:
           localizador: "Génesis 1:1-3"
     - tipo: interpretativa
       subtitulo: "Lectura 4: «en el principio en que Dios…»"
-      texto: "Holmstedt sostiene que la gramática solo admite dos opciones: «en un principio» o «en el principio en que Dios…». Ninguna coincide con la traducción tradicional."
+      texto: "Robert Holmstedt, en un estudio de 2022, sostiene que la gramática solo admite dos opciones: «en un principio» o «en el principio en que Dios…». Ninguna coincide con la traducción tradicional."
       atribucion: "Robert Holmstedt"
       fuentes:
         - id: holmstedt-2022
@@ -388,7 +388,7 @@ secciones:
           localizador: "2 Macabeos 7:28 y su nota"
     - tipo: interpretativa
       subtitulo: "¿«Creó» o «separó»?"
-      texto: "Ellen van Wolde propone que el verbo significa «separar»: Dios separa el cielo y la tierra de las aguas iniciales. Ella misma reconoce que es una opinión minoritaria."
+      texto: "Van Wolde, en un estudio de 2026, propone que el verbo significa «separar»: Dios separa el cielo y la tierra de las aguas iniciales. Ella misma reconoce que es una opinión minoritaria."
       atribucion: "Ellen van Wolde"
       fuentes:
         - id: van-wolde-2026
@@ -397,14 +397,14 @@ secciones:
           localizador: "p. 2"
     - tipo: interpretativa
       subtitulo: "¿«Tierra» o «inframundo»?"
-      texto: "Noegel sostiene que aquí [[tr:ʾereṣ]] nombra el mundo de los muertos, porque ese sería el verdadero extremo opuesto de los cielos."
+      texto: "Scott Noegel, en un estudio de 2017, sostiene que aquí [[tr:ʾereṣ]] nombra el mundo de los muertos, porque ese sería el verdadero extremo opuesto de los cielos."
       atribucion: "Scott Noegel"
       fuentes:
         - id: noegel-2017
           localizador: "pp. 123-128"
     - tipo: interpretativa
       subtitulo: "¿El plural insinúa la Trinidad? Quienes responden que sí"
-      texto: "Matthew Henry, en 1706, ve en el plural las tres personas de Dios: Padre, Hijo y Espíritu Santo. Reconoce que el Antiguo Testamento solo lo deja entrever. El editor inglés de Calvino atribuye la misma idea al teólogo medieval Pedro Lombardo."
+      texto: "Matthew Henry, pastor en Inglaterra hacia 1700, ve en el plural las tres personas de Dios: Padre, Hijo y Espíritu Santo. Reconoce que el Antiguo Testamento solo lo deja entrever. El editor inglés de Calvino atribuye la misma idea a Pedro Lombardo, teólogo del siglo XII, obispo de París."
       atribucion: "Matthew Henry, y Pedro Lombardo según el editor inglés de Calvino"
       fuentes:
         - id: henry-1706
@@ -424,7 +424,7 @@ secciones:
           localizador: "1:7"
     - tipo: interpretativa
       subtitulo: "El «principio» como Torá o Sabiduría"
-      texto: "Bereshit Rabá une esta palabra con [[ref:Prov.8.22]] y dice que Dios miró la Torá y creó el mundo. El Targum Neofiti, traducción aramea, añade «con sabiduría»."
+      texto: "Bereshit Rabá une esta palabra con [[ref:Prov.8.22]] y dice que Dios miró la Torá y creó el mundo. El Targum Neofiti, una antigua traducción aramea de la Torá, añade «con sabiduría»."
       atribucion: "Bereshit Rabá y Targum Neofiti"
       refs: ["Prov.8.22"]
       fuentes:
@@ -434,7 +434,7 @@ secciones:
           localizador: "p. 365"
     - tipo: interpretativa
       subtitulo: "El «principio» como Cristo"
-      texto: "Orígenes identifica el principio con Cristo, por ser la sabiduría. Calvino rechaza esa explicación y entiende el comienzo del mundo."
+      texto: "Orígenes, teólogo cristiano de Alejandría, del siglo III, identifica el principio con Cristo, por ser la sabiduría. Calvino rechaza esa explicación y entiende el comienzo del mundo."
       atribucion: "Orígenes, citado por Strawn; en contra, Juan Calvino"
       fuentes:
         - id: strawn-2022
@@ -443,14 +443,14 @@ secciones:
           localizador: "sobre 1:1"
     - tipo: interpretativa
       subtitulo: "Un principio fuera del tiempo"
-      texto: "Filón de Alejandría no lo toma en sentido cronológico: antes del mundo no había tiempo. Lo entiende como orden, con el cielo en primer lugar."
+      texto: "Filón, filósofo judío de Alejandría, del siglo I, no lo toma en sentido cronológico: antes del mundo no había tiempo. Lo entiende como orden, con el cielo en primer lugar."
       atribucion: "Filón de Alejandría"
       fuentes:
         - id: filon-1854
           localizador: "§§ 26-27"
     - tipo: interpretativa
       subtitulo: "Varias lecturas a la vez"
-      texto: "Agustín enumera cinco maneras de entender el versículo. Admite que más de una puede ser verdadera y pide que la diferencia no rompa la concordia."
+      texto: "Agustín de Hipona, obispo de los siglos IV y V, enumera cinco maneras de entender el versículo. Admite que más de una puede ser verdadera y pide que la diferencia no rompa la concordia."
       atribucion: "Agustín de Hipona"
       fuentes:
         - id: agustin-1887

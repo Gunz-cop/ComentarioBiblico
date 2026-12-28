@@ -49,7 +49,7 @@ secciones:
   preguntas:
     - tipo: interpretativa
       subtitulo: "¿A qué luz se refiere Génesis 1:3?"
-      texto: "El versículo no lo aclara: solo dice que hubo luz. Keil y Delitzsch piensan en una luz distinta de los astros; Agustín duda entre una luz material y los ángeles."
+      texto: "El versículo no lo aclara: solo dice que hubo luz. Keil y Delitzsch, comentaristas alemanes del siglo XIX, piensan en una luz distinta de los astros; Agustín de Hipona, obispo de los siglos IV y V, duda entre una luz material y los ángeles."
       atribucion: "Keil y Delitzsch, y Agustín de Hipona"
       fuentes:
         - id: keil-delitzsch-1866
@@ -58,7 +58,7 @@ secciones:
           localizador: "XI, 7 y XI, 9"
     - tipo: interpretativa
       subtitulo: "¿Cómo había luz si el sol aparece el cuarto día?"
-      texto: "El texto no lo explica. Calvino responde que Dios puede dar luz sin el sol; Scofield, que el sol ya existía, oculto por el vapor; Kline, que el relato sigue un orden de temas y no de fechas."
+      texto: "El texto no lo explica. Para Juan Calvino, reformador del siglo XVI, Dios puede dar luz sin el sol. C. I. Scofield, autor de una Biblia con notas, de 1909, cree que el sol ya existía, oculto por el vapor. Meredith Kline, en un estudio de 1996, ve un orden de temas, no de fechas."
       atribucion: "Juan Calvino, C. I. Scofield y Meredith Kline"
       refs: ["Gen.1.14"]
       fuentes:
@@ -79,7 +79,7 @@ secciones:
   notasLinguisticas:
     - tipo: linguistica
       subtitulo: "Una orden en tercera persona"
-      texto: "[[tr:yəhî]] es una forma que expresa orden o deseo: «que haya». La gramática de Gesenius pone esta frase como ejemplo. El español hace algo parecido con «sea» o «haya»."
+      texto: "[[tr:yəhî]] es una forma que expresa orden o deseo: «que haya». La gramática hebrea de Gesenius pone esta frase como ejemplo. El español hace algo parecido con «sea» o «haya»."
       fuentes:
         - id: gkc-1910
           localizador: "§ 109, sobre el yusivo"
@@ -97,7 +97,7 @@ secciones:
           localizador: "Génesis 1:3-4"
     - tipo: interpretativa
       subtitulo: "Falta «y fue así»"
-      texto: "Otras órdenes del capítulo se cierran con «y fue así». Esta no. Nahmánides lo explica: aquella luz no se quedó como era al principio."
+      texto: "Otras órdenes del capítulo se cierran con «y fue así». Esta no. Nahmánides, rabino del siglo XIII, de Girona, lo explica: aquella luz no se quedó como era al principio."
       atribucion: "Nahmánides"
       refs: ["Gen.1.7", "Gen.1.9"]
       fuentes:
@@ -106,7 +106,7 @@ secciones:
   contexto:
     - tipo: interpretativa
       subtitulo: "Una respuesta a la oscuridad"
-      texto: "Rashbam une este versículo con el anterior: la tierra estaba a oscuras y la luz viene a remediarlo."
+      texto: "Rashbam, rabino francés del siglo XII, une este versículo con el anterior: la tierra estaba a oscuras y la luz viene a remediarlo."
       atribucion: "Rashbam"
       refs: ["Gen.1.2"]
       fuentes:
@@ -114,14 +114,14 @@ secciones:
           localizador: "sobre 1:3"
     - tipo: literaria
       subtitulo: "El primer día y el cuarto"
-      texto: "Las notas de la NABRE describen dos series de tres días que se corresponden. La luz del primero hace pareja con el sol y la luna del cuarto."
+      texto: "Las notas de la NABRE, una Biblia católica en inglés, describen dos series de tres días que se corresponden. La luz del primero hace pareja con el sol y la luna del cuarto."
       refs: ["Gen.1.14-Gen.1.19"]
       fuentes:
         - id: nabre-2011
           localizador: "nota a 1:1-2:3"
     - tipo: historica
       subtitulo: "La luz en otros relatos antiguos"
-      texto: "Skinner señala que varios relatos del origen del mundo ponen la luz al comienzo. No la encuentra, en cambio, en la leyenda babilónica que se conocía en su época."
+      texto: "John Skinner, comentarista británico de 1910, señala que varios relatos del origen del mundo ponen la luz al comienzo. No la encuentra, en cambio, en la leyenda babilónica que se conocía en su época."
       fuentes:
         - id: skinner-1910
           localizador: "p. 19, sobre 1:3"
@@ -217,7 +217,7 @@ secciones:
   otrasLecturas:
     - tipo: interpretativa
       subtitulo: "¿Qué luz era? 1: una luz anterior al sol"
-      texto: "Keil y Delitzsch distinguen la luz misma de los astros que la llevarán desde el cuarto día. Basilio dice que se extendía y se recogía a la medida de Dios. Skinner cree que el autor no veía dificultad en una luz sin astros."
+      texto: "Keil y Delitzsch distinguen la luz misma de los astros que la llevarán desde el cuarto día. Basilio de Cesarea, obispo del siglo IV, dice que se extendía y se recogía a la medida de Dios. Skinner cree que el autor no veía dificultad en una luz sin astros."
       atribucion: "Keil y Delitzsch, Basilio de Cesarea y John Skinner"
       fuentes:
         - id: keil-delitzsch-1866
@@ -236,7 +236,7 @@ secciones:
           localizador: "nota a 1:3"
     - tipo: interpretativa
       subtitulo: "3: el mismo hecho contado dos veces"
-      texto: "Para Meredith Kline, el primer día y el cuarto hablan de lo mismo: primero la luz, luego los astros que la producen. El orden sería por temas, no por fechas. Contra la lectura anterior, recuerda que el cuarto día Dios *hace* los astros."
+      texto: "Para Kline, el primer día y el cuarto hablan de lo mismo: primero la luz, luego los astros que la producen. El orden sería por temas, no por fechas. Contra la lectura anterior, recuerda que el cuarto día Dios *hace* los astros."
       atribucion: "Meredith Kline"
       refs: ["Gen.1.14-Gen.1.19"]
       fuentes:
@@ -244,7 +244,7 @@ secciones:
           localizador: "sección «Temporal Recapitulation»"
     - tipo: interpretativa
       subtitulo: "4: una luz guardada"
-      texto: "Rabí Elazar enseña en el Talmud que con ella se veía el mundo de un extremo a otro. Dios la escondió para los justos. Otros sabios responden allí mismo que eran los astros de siempre, creados el primer día y colgados el cuarto."
+      texto: "Rabí Elazar, maestro judío del siglo III, enseña en el Talmud, la gran recopilación de enseñanzas de los rabinos antiguos, que con ella se veía el mundo de un extremo a otro. Dios la escondió para los justos. Otros sabios responden que eran los mismos astros, creados el primer día y colgados el cuarto."
       atribucion: "Rabí Elazar y los sabios, en el Talmud de Babilonia"
       fuentes:
         - id: talmud-jaguiga-2014
@@ -260,7 +260,7 @@ secciones:
           localizador: "XI, 7 y XI, 9"
     - tipo: interpretativa
       subtitulo: "6: una luz para la mente"
-      texto: "Filón de Alejandría habla de una luz que ningún ojo ve. Sería el modelo del que toman la suya el sol y las estrellas."
+      texto: "Filón, filósofo judío de Alejandría, del siglo I, habla de una luz que ningún ojo ve. Sería el modelo del que toman la suya el sol y las estrellas."
       atribucion: "Filón de Alejandría"
       fuentes:
         - id: filon-1854
@@ -274,14 +274,14 @@ secciones:
           localizador: "sobre 1:3"
     - tipo: interpretativa
       subtitulo: "¿Primero la luz o el mundo?"
-      texto: "Bereshit Rabá recoge un debate. Rabí Yehuda pone la luz primero, como un rey que enciende lámparas antes de construir. Rabí Nehemías pone primero el mundo."
+      texto: "Bereshit Rabá, un antiguo comentario judío al Génesis, recoge un debate entre dos maestros judíos del siglo II. Rabí Yehuda pone la luz primero, como un rey que enciende lámparas antes de construir. Rabí Nehemías pone primero el mundo."
       atribucion: "Rabí Yehuda y Rabí Nehemías, en Bereshit Rabá"
       fuentes:
         - id: bereshit-raba-2022
           localizador: "3:1"
     - tipo: interpretativa
       subtitulo: "«Dijo»: sin esfuerzo"
-      texto: "Ibn Ezra lo compara con un rey y sus siervos: basta la palabra, no hay trabajo. Nahmánides entiende que «decir» es querer. Basilio tampoco piensa en una voz que suena, sino en una señal de la voluntad."
+      texto: "Abraham Ibn Ezra, rabino español del siglo XII, lo compara con un rey y sus siervos: basta la palabra, no hay trabajo. Nahmánides entiende que «decir» es querer. Basilio tampoco piensa en una voz que suena, sino en una señal de la voluntad."
       atribucion: "Abraham Ibn Ezra, Nahmánides y Basilio de Cesarea"
       refs: ["Ps.33.6"]
       fuentes:
@@ -293,7 +293,7 @@ secciones:
           localizador: "II, 7"
     - tipo: interpretativa
       subtitulo: "«Dijo»: la Palabra que es Cristo"
-      texto: "Calvino, Matthew Henry, y Keil y Delitzsch relacionan esta orden con el comienzo del Evangelio de Juan, donde todo se hace por la Palabra. Es una lectura cristiana, hecha desde el Nuevo Testamento."
+      texto: "Matthew Henry, pastor en Inglaterra hacia 1700, Calvino, y Keil y Delitzsch relacionan esta orden con el comienzo del Evangelio de Juan, donde todo se hace por la Palabra. Es una lectura cristiana, hecha desde el Nuevo Testamento."
       atribucion: "Juan Calvino, Matthew Henry, y Keil y Delitzsch"
       refs: ["John.1.1-John.1.3", "John.1.9"]
       fuentes:
@@ -305,7 +305,7 @@ secciones:
           localizador: "sobre 1:3"
     - tipo: interpretativa
       subtitulo: "El manto de Dios"
-      texto: "Rabí Shmuel bar Najmán enseña que Dios se envolvió en la luz como en un vestido y su brillo llenó el mundo. Parte de [[ref:Ps.104.2]]."
+      texto: "Rabí Shmuel bar Najmán, maestro judío de los siglos III y IV, enseña que Dios se envolvió en la luz como en un vestido y su brillo llenó el mundo. Parte de [[ref:Ps.104.2]]."
       atribucion: "Rabí Shmuel bar Najmán, en Bereshit Rabá"
       refs: ["Ps.104.2"]
       fuentes:
@@ -313,7 +313,7 @@ secciones:
           localizador: "3:4"
     - tipo: interpretativa
       subtitulo: "Cinco luces, cinco libros"
-      texto: "Rabí Simón une las cinco veces que sale «luz» en este día con los cinco libros de la Torá."
+      texto: "Rabí Simón, maestro judío del siglo III, une las cinco veces que sale «luz» en este día con la Torá, los cinco primeros libros de la Biblia."
       atribucion: "Rabí Simón, en Bereshit Rabá"
       fuentes:
         - id: bereshit-raba-2022
