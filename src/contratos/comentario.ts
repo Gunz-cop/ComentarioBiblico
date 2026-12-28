@@ -22,6 +22,9 @@ export const esquemaComentario = z.strictObject({
   fuentes: z.array(textoObligatorio),
   secciones: z.strictObject({
     explicacion: z.array(esquemaAfirmacion).optional(),
+    preguntas: z
+      .array(esquemaAfirmacion.required({ subtitulo: true }))
+      .optional(),
     notasLinguisticas: z.array(esquemaAfirmacion).optional(),
     contexto: z.array(esquemaAfirmacion).optional(),
     sucesos: z.array(esquemaAfirmacion).optional(),

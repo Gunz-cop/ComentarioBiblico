@@ -6,6 +6,8 @@
 
 Inicio, portales, libro, capítulo y versículo reúnen primero los enlaces disponibles y después el texto editorial neutral con fuentes. «Próximamente» aparece una sola vez por grupo de elementos sin enlace. El capítulo reúne el texto bíblico, la ficha de hebreo y los enlaces. El comentario completo se lee en un artículo independiente.
 
+Cuando un artículo tiene preguntas de lectores, «Preguntas frecuentes» figura después de «Explicación» en el índice y en la página. El enlace del índice apunta a `#preguntas`. El HTML inicial incluye cada pregunta como subtítulo y la respuesta completa, sin desplegables ni marcado `FAQPage`.
+
 Solo `src/dominio/rutas.ts` construye las direcciones. Se conserva la barra final antes de cualquier fragmento.
 
 | Nivel | Ejemplo |
@@ -22,6 +24,8 @@ El canon determina el portal y el slug del libro. Un deuterocanónico siempre de
 
 Cada versículo enlaza primero a su artículo, después al del rango que lo contiene y, en su defecto, al ancla del capítulo disponible. Sin destino se muestra texto plano. Dos rangos publicados no pueden compartir un versículo. Un rango tiene una sola URL bajo el capítulo inicial. Si cruza capítulos se incluye también el segundo número de capítulo, como en `genesis-1-31-2-3-el-septimo-dia`.
 
+El título de la ficha y la dirección se editan por separado. En Génesis 1:4, el cambio de `titulo` debe conservar el mismo `final` y la misma ruta del capítulo.
+
 **RF-012** protege las URL publicadas, incluidos los segmentos de los que dependen los descendientes. Si un cambio es inevitable, se requiere redirección 301.
 
 ## Una ficha por página
@@ -30,7 +34,7 @@ Guardar una pieza JSON o YAML en `content/fichas/`. El nombre del archivo facili
 
 | Campo | Regla |
 |---|---|
-| `pagina` | `inicio`, `antiguo`, `nuevo`, `apocrifos` o cita OSIS canónica de libro, capítulo, versículo o rango |
+| `pagina` | `inicio`, `antiguo`, `nuevo`, `apocrifos`, `metodologia`, `fuentes`, `acercaDe` o cita OSIS canónica de libro, capítulo, versículo o rango |
 | `final` | Obligatorio exclusivamente para capítulo y artículo. Se escribe a mano y se conserva al cambiar el título |
 | `titulo` | Único, hasta 60 caracteres |
 | `descripcion` | Única. Aprovecha entre 120 y 155 caracteres y nombra lo que se encuentra en la página |

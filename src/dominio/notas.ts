@@ -1,20 +1,31 @@
 import type { Portada } from "../contratos/portada.ts";
+
 type Afirmacion = Portada["afirmaciones"][number];
-export function anotar(grupo: Afirmacion[], fuentes: string[]) {
-  const bibliografia = fuentes.map((id) => ({
-    id,
-    retornos: [] as { id: string; localizador?: string }[],
-  }));
+interface Obra {
+  id: string;
+  n: number;
+  retornos: Map<string | undefined, { id: string; numero: number }[]>;
+  total: number;
+}
+
+export function anotar(grupo: Afirmacion[]) {
+  const obras = new Map<string, Obra>();
   const llamadas = new Map(
     grupo.map((a, i) => [
       a,
       (a.fuentes ?? []).map(({ id, localizador }, j) => {
-        const n = fuentes.indexOf(id) + 1;
-        const llamada = { n, id: "nota-" + i + "-" + j, localizador };
-        bibliografia[n - 1].retornos.push(llamada);
+        let obra = obras.get(id);
+        if (!obra) {
+          obra = { id, n: obras.size + 1, retornos: new Map(), total: 0 };
+          obras.set(id, obra);
+        }
+        const llamada = { n: obra.n, id: "nota-" + i + "-" + j, localizador };
+        const enlaces = obra.retornos.get(localizador) ?? [];
+        enlaces.push({ id: llamada.id, numero: ++obra.total });
+        obra.retornos.set(localizador, enlaces);
         return llamada;
       }),
     ]),
   );
-  return { llamadas, bibliografia };
+  return { llamadas, bibliografia: [...obras.values()] };
 }

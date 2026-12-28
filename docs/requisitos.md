@@ -146,7 +146,9 @@ Institucionales · Metodología · Fuentes · Acerca de
 
 **RF-029** Solo existe para versículos en estado `publicado` que cumplan los criterios de contenido sustancial (RE-030).
 
-**RF-030** El artículo de versículo o rango DEBE presentar primero la cita, el texto base, los enlaces de navegación y el hebreo. A continuación ofrece explicación, análisis por palabras del pasaje, notas lingüísticas, contexto, sucesos, profecía, otras lecturas atribuidas, referencias cruzadas con «citado en» calculado, fuentes y ficha editorial con estado, fecha de revisión y procedencia. Omite secciones vacías. Puede usar subtítulos para organizar artículos de hasta 6.000 palabras.
+**RF-030** El artículo de versículo o rango DEBE presentar primero la cita, el texto base, los enlaces de navegación y el hebreo. A continuación ofrece explicación, preguntas frecuentes, análisis por palabras del pasaje, notas lingüísticas, contexto, sucesos, profecía, otras lecturas atribuidas, referencias cruzadas con «citado en» calculado, fuentes y ficha editorial con estado, fecha de revisión y procedencia. Omite secciones vacías. Puede usar subtítulos para organizar artículos de hasta 6.000 palabras.
+
+Cuando hay preguntas, el índice DEBE enlazar a «Preguntas frecuentes» justo después de «Explicación». Cada pregunta y su respuesta se leen completas sin desplegables. Las fuentes se numeran por orden de primera aparición. Cada localizador se muestra una sola vez por obra en la bibliografía, seguido de los enlaces de regreso a sus llamadas.
 
 **RF-031** El artículo DEBE enlazar al capítulo y a los versículos anterior y siguiente al pasaje, cuando estén disponibles, según RF-014.
 
@@ -294,11 +296,13 @@ Por ejemplo, `בְּרֵאשִׁית` es un token con dos segmentos: la preposic
 | Literaria | «Gn 1 se organiza en seis días con un patrón repetido» | Estudio o análisis del propio texto (referencias OSIS) |
 | Interpretativa | «La tradición judía lee… ; muchos intérpretes cristianos leen…» | Fuentes que la sostienen, atribuidas |
 
-**RE-011** Una afirmación lingüística, histórica o interpretativa sin fuente DEBE hacer fallar la validación. Las afirmaciones literarias pueden apoyarse solo en referencias del propio texto.
+**RE-011** Una afirmación lingüística, histórica o interpretativa sin fuente DEBE hacer fallar la validación. Las afirmaciones literarias pueden apoyarse solo en referencias del propio texto. Estas reglas también rigen las respuestas a las preguntas frecuentes.
+
+**Excepción a RE-011.** Solo en Metodología, Fuentes y Acerca de, las afirmaciones sobre el propio sitio pueden usar el tipo `institucional` sin fuente ni cita bíblica. Las afirmaciones sobre el texto bíblico conservan las exigencias de RE-010 y RE-011 incluso en esas páginas.
 
 **RE-012** Lecturas distintas: cuando haya interpretaciones diferentes conocidas, se mencionan **brevemente** (orientación: una o dos frases cada una), atribuidas a quien las sostiene, sin argumentar ni concluir cuál es la correcta. La orientación de extensión puede superarse cuando simplificar daría una idea falsa (por ejemplo, Gn 1:1, 1:26 o 2:4).
 
-**RE-013** Las expresiones atribuidas DEBEN identificar al sujeto: "la tradición rabínica", "los Padres de la Iglesia", "parte de la crítica académica". Fórmulas vagas como "algunos dicen" están prohibidas.
+**RE-013** Las expresiones atribuidas DEBEN identificar al sujeto: "la tradición rabínica", "los Padres de la Iglesia", "parte de la crítica académica". Fórmulas vagas como "algunos dicen" están prohibidas. Se exceptúa únicamente el subtítulo que formula la pregunta en «Preguntas frecuentes». La respuesta y su atribución deben cumplir esta regla.
 
 ### 8.3 Fuentes
 
