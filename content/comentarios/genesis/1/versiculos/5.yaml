@@ -69,7 +69,7 @@ secciones:
   preguntas:
     - tipo: interpretativa
       subtitulo: "¿Qué creó Dios el primer día?"
-      texto: "La luz: Dios la separó de la oscuridad y les dio nombre, Día y Noche. El Talmud cuenta diez cosas creadas ese día, y entre ellas están también el cielo y la tierra."
+      texto: "La luz: Dios la separó de la oscuridad y les dio nombre, Día y Noche. El Talmud, la gran recopilación de enseñanzas de los rabinos antiguos, cuenta diez cosas creadas ese día, y entre ellas están también el cielo y la tierra."
       atribucion: "Talmud, tratado Jaguigá"
       refs: ["Gen.1.3", "Gen.1.4"]
       fuentes:
@@ -81,7 +81,7 @@ secciones:
       refs: ["Gen.1.31", "Gen.2.2", "Exod.20.11"]
     - tipo: interpretativa
       subtitulo: "¿Los días de la creación fueron de 24 horas?"
-      texto: "Basilio dice que sí, y Skinner también lee días corrientes. Hodge prefiere períodos largos, y Kline los toma como una imagen que deja abierta la duración."
+      texto: "Basilio de Cesarea, obispo del siglo IV, dice que sí, y John Skinner, comentarista británico de 1910, también lee días corrientes. Charles Hodge, teólogo presbiteriano estadounidense del siglo XIX, prefiere períodos largos, y Meredith Kline, en un estudio de 1996, los toma como una imagen que deja abierta la duración."
       atribucion: "Basilio de Cesarea, John Skinner, Charles Hodge y Meredith Kline"
       fuentes:
         - id: basilio-1895
@@ -94,7 +94,7 @@ secciones:
           localizador: "sección «Upper Register Time»"
     - tipo: interpretativa
       subtitulo: "¿Qué fue primero, el día o la noche?"
-      texto: "La oscuridad ya estaba en [[ref:Gen.1.2]], pero la luz recibe nombre primero. Las notas de la NABRE recuerdan que en el antiguo Israel el día empezaba al anochecer; Rashbam lee aquí que empezó con la luz."
+      texto: "La oscuridad ya estaba en [[ref:Gen.1.2]], pero la luz recibe nombre primero. Las notas de la NABRE, una Biblia católica en inglés, recuerdan que en el antiguo Israel el día empezaba al anochecer; Rashbam, rabino francés del siglo XII, lee aquí que empezó con la luz."
       atribucion: "Notas de la NABRE y Rashbam"
       refs: ["Gen.1.2"]
       fuentes:
@@ -105,7 +105,7 @@ secciones:
   notasLinguisticas:
     - tipo: linguistica
       subtitulo: "«Uno», no «primero»"
-      texto: "El hebreo dice [[tr:yôm ʾeḥād]], con el número uno. Los demás días llevan ordinal: segundo, tercero, cuarto. Según la gramática de Gesenius, el sentido de «primero» sale solo del contexto."
+      texto: "El hebreo dice [[tr:yôm ʾeḥād]], con el número uno. Los demás días llevan ordinal: segundo, tercero, cuarto. Según la gramática hebrea de Gesenius, el sentido de «primero» sale solo del contexto."
       fuentes:
         - id: gkc-1910
           localizador: "§ 98, sobre los ordinales"
@@ -144,7 +144,7 @@ secciones:
           localizador: "recuento propio del lema 7121"
     - tipo: historica
       subtitulo: "Tener nombre es existir"
-      texto: "El *Enuma elish* babilónico empieza cuando el cielo aún no tenía nombre. Skinner lo usa para explicar esta escena: en aquella mentalidad, el nombre forma parte de la existencia plena de una cosa."
+      texto: "El *Enuma elish*, el relato babilónico de la creación, empieza cuando el cielo aún no tenía nombre. Skinner lo usa para explicar esta escena: en aquella mentalidad, el nombre forma parte de la existencia plena de una cosa."
       fuentes:
         - id: enuma-elish-2024
           localizador: "p. 27 (tablilla I, 1)"
@@ -193,7 +193,7 @@ secciones:
       afirmaciones:
         - tipo: linguistica
           subtitulo: "Qué significa"
-          texto: "«Día». El diccionario distingue el día frente a la noche, la jornada de tarde y mañana, y un tiempo más amplio en algunas frases hechas."
+          texto: "«Día». El diccionario de hebreo de Brown, Driver y Briggs distingue el día frente a la noche, la jornada de tarde y mañana, y un tiempo más amplio en algunas frases hechas."
           refs: ["Gen.1.14", "Gen.2.4"]
           fuentes:
             - id: bdb-1906
@@ -217,7 +217,7 @@ secciones:
               localizador: "s. v. עֶרֶב"
         - tipo: interpretativa
           subtitulo: "Un juego de palabras"
-          texto: "Ibn Ezra relaciona [[tr:ʿereb]] con «mezclar», porque al anochecer las formas se confunden, y [[tr:bōqer]] con «distinguir», porque por la mañana se reconocen."
+          texto: "Abraham Ibn Ezra, rabino español del siglo XII, relaciona [[tr:ʿereb]] con «mezclar», porque al anochecer las formas se confunden, y [[tr:bōqer]] con «distinguir», porque por la mañana se reconocen."
           atribucion: "Abraham Ibn Ezra"
           fuentes:
             - id: ibn-ezra-1988
@@ -249,7 +249,7 @@ secciones:
   otrasLecturas:
     - tipo: interpretativa
       subtitulo: "¿Cuánto duró? Lectura 1: un día corriente"
-      texto: "Keil y Delitzsch hablan de días sencillos de la tierra. Skinner dice que el hebreo no permite leer aquí una era, y que se perdería la comparación con el sábado. Nahmánides habla de días con sus horas y minutos; Basilio, de veinticuatro horas; Steinmann, de días solares normales."
+      texto: "Keil y Delitzsch, comentaristas alemanes del siglo XIX, hablan de días terrestres sencillos. Skinner descarta una era por el texto hebreo y por la comparación con el sábado. Nahmánides, rabino del siglo XIII, de Girona, habla de horas y minutos; Basilio, de veinticuatro horas; Andrew Steinmann, en un estudio de 2002, de días solares normales."
       atribucion: "Keil y Delitzsch, John Skinner, Nahmánides, Basilio de Cesarea y Andrew Steinmann"
       refs: ["Exod.20.11"]
       fuentes:
@@ -265,7 +265,7 @@ secciones:
           localizador: "p. 584"
     - tipo: interpretativa
       subtitulo: "Lectura 2: un período largo"
-      texto: "Charles Hodge admite que, con este relato solo, lo natural es pensar en días corrientes. Pero «día» también nombra épocas en la Biblia, y así el relato concuerda con la geología. Scofield la ve posible: tarde y mañana serían el principio y el fin de cada época."
+      texto: "Hodge admite que, con este relato solo, lo natural es pensar en días corrientes. Pero «día» también nombra épocas en la Biblia, y así el relato concuerda con la geología. C. I. Scofield, autor de una Biblia con notas, de 1909, la ve posible: tarde y mañana serían principio y fin de cada época."
       atribucion: "Charles Hodge y C. I. Scofield"
       refs: ["Gen.2.4"]
       fuentes:
@@ -275,7 +275,7 @@ secciones:
           localizador: "nota a 1:5"
     - tipo: interpretativa
       subtitulo: "Lectura 3: una semana como imagen"
-      texto: "Meredith Kline cree que los seis días son una figura tomada de la vida humana para hablar del tiempo de Dios. Alega que el sol llega el cuarto día y que el séptimo no tiene tarde ni mañana. La duración queda abierta."
+      texto: "Kline cree que los seis días son una figura tomada de la vida humana para hablar del tiempo de Dios. Alega que el sol llega el cuarto día y que el séptimo no tiene tarde ni mañana. La duración queda abierta."
       atribucion: "Meredith Kline"
       refs: ["Gen.1.14", "Gen.2.2"]
       fuentes:
@@ -283,14 +283,14 @@ secciones:
           localizador: "secciones «Upper Register Time» y «Temporal Recapitulation»"
     - tipo: interpretativa
       subtitulo: "Lectura 4: no podemos saberlo"
-      texto: "Agustín dice que es muy difícil, o quizá imposible, imaginar qué clase de días eran. Propone un sentido espiritual: la tarde sería el conocimiento de las criaturas, y la mañana, el momento en que ese conocimiento se vuelve alabanza al Creador."
+      texto: "Agustín de Hipona, obispo de los siglos IV y V, dice que es muy difícil, o quizá imposible, imaginar qué clase de días eran. Propone un sentido espiritual: la tarde sería el conocimiento de las criaturas, y la mañana, el momento en que ese conocimiento se vuelve alabanza al Creador."
       atribucion: "Agustín de Hipona"
       fuentes:
         - id: agustin-ciudad-1887
           localizador: "XI, 6-7"
     - tipo: interpretativa
       subtitulo: "¿Cuándo empieza el día? Quienes dicen que al anochecer"
-      texto: "Las notas de la NABRE recuerdan que en el antiguo Israel el día empezaba al ponerse el sol. Calvino ve aquí esa costumbre. Amanda McGuire añade que en [[ref:Gen.1.2]] la oscuridad va antes que la luz."
+      texto: "Las notas de la NABRE recuerdan que en el antiguo Israel el día empezaba al ponerse el sol. Juan Calvino, reformador del siglo XVI, ve aquí esa costumbre. Amanda McGuire, en un estudio de 2008, añade que en [[ref:Gen.1.2]] la oscuridad va antes que la luz."
       atribucion: "Las notas de la NABRE, Juan Calvino y Amanda McGuire"
       refs: ["Gen.1.2", "Lev.23.32"]
       fuentes:
@@ -302,7 +302,7 @@ secciones:
           localizador: "pp. 204 y 213"
     - tipo: interpretativa
       subtitulo: "¿Cuándo empieza el día? Quienes dicen que al amanecer"
-      texto: "Rashbam lee en orden: hubo luz, cayó la tarde, llegó la mañana y ahí terminó el día. Coinciden Keil y Delitzsch, Skinner e Isaac Sassoon. Para Sassoon, contar desde la noche fue una reforma posterior, que se ve en Levítico y Éxodo."
+      texto: "Rashbam lee en orden: hubo luz, cayó la tarde, llegó la mañana y ahí terminó el día. Coinciden Keil y Delitzsch, Skinner y, en un estudio de 2018, Isaac Sassoon. Para Sassoon, contar desde la noche fue una reforma posterior, que se ve en Levítico y Éxodo."
       atribucion: "Rashbam, Keil y Delitzsch, John Skinner e Isaac Sassoon"
       refs: ["Lev.23.32", "Exod.12.18"]
       fuentes:
@@ -322,7 +322,7 @@ secciones:
           localizador: "sección «Ibn Ezra’s Curse to Protect the Shabbat»"
     - tipo: interpretativa
       subtitulo: "«Primer día»"
-      texto: "Así traducen la JPS y la NABRE. Keil y Delitzsch explican que «uno» puede abrir una serie en lugar de «primero», como en otros pasajes de Génesis."
+      texto: "Así traducen la JPS, una Biblia judía en inglés, y la NABRE. Keil y Delitzsch explican que «uno» puede abrir una serie en lugar de «primero», como en otros pasajes de Génesis."
       atribucion: "Las traducciones JPS y NABRE, y Keil y Delitzsch"
       refs: ["Gen.2.11", "Gen.8.5"]
       fuentes:
@@ -345,7 +345,7 @@ secciones:
           localizador: "II, 8"
     - tipo: interpretativa
       subtitulo: "«Uno» porque Dios estaba solo"
-      texto: "Rashi, con el midrash, responde que ese día Dios era el único: los ángeles se crearon el segundo. Nahmánides da otra razón: no se puede decir «primero» si todavía no hay un segundo."
+      texto: "El midrash es la manera en que los rabinos antiguos explicaban la Biblia. Rashi, rabino francés del siglo XI, lo sigue y responde que ese día Dios era el único: los ángeles se crearon el segundo. Nahmánides da otra razón: no se puede decir «primero» si todavía no hay un segundo."
       atribucion: "Rashi, Rabí Yudan en Bereshit Rabá, y Nahmánides"
       fuentes:
         - id: rashi-1929
@@ -356,7 +356,7 @@ secciones:
           localizador: "sobre 1:5"
     - tipo: interpretativa
       subtitulo: "«Uno» como unidad"
-      texto: "Para Filón, el número señala que el mundo de las ideas es único. Agustín cree que es el mismo día, que se repite hasta completar la semana."
+      texto: "Para Filón, filósofo judío de Alejandría, del siglo I, el número señala que el mundo de las ideas es único. Agustín cree que es el mismo día, que se repite hasta completar la semana."
       atribucion: "Filón de Alejandría y Agustín de Hipona"
       fuentes:
         - id: filon-1854
@@ -365,7 +365,7 @@ secciones:
           localizador: "XI, 9"
     - tipo: interpretativa
       subtitulo: "¿Para qué poner nombres?"
-      texto: "Matthew Henry ve a Dios como dueño de los dos, del día y de la noche. Keil y Delitzsch, el modo de expresar qué es cada cosa. Nahmánides, el de fijar sus límites."
+      texto: "Matthew Henry, pastor en Inglaterra hacia 1700, ve a Dios como dueño de los dos, del día y de la noche. Keil y Delitzsch, el modo de expresar qué es cada cosa. Nahmánides, el de fijar sus límites."
       atribucion: "Matthew Henry, Keil y Delitzsch, y Nahmánides"
       refs: ["Ps.74.16"]
       fuentes:
@@ -377,7 +377,7 @@ secciones:
           localizador: "sobre 1:5"
     - tipo: interpretativa
       subtitulo: "El nombre de Dios y la noche"
-      texto: "En la segunda mitad el hebreo dice solo «llamó», sin repetir «Dios». Rabí Elazar saca una enseñanza: Dios no une su nombre a lo malo."
+      texto: "En la segunda mitad el hebreo dice solo «llamó», sin repetir «Dios». Rabí Elazar, maestro judío del siglo III, saca una enseñanza: Dios no une su nombre a lo malo."
       atribucion: "Rabí Elazar, en Bereshit Rabá"
       fuentes:
         - id: bereshit-raba-2022
