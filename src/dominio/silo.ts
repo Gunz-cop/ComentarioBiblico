@@ -1,6 +1,6 @@
 import type { Canon } from "../contratos/canon.ts";
 import type { Comentario } from "../contratos/comentario.ts";
-import { portadas, type Ficha } from "../contratos/ficha.ts";
+import { fijas, institucionales, type Ficha } from "../contratos/ficha.ts";
 import {
   claveCapitulo,
   expandirRango,
@@ -16,7 +16,7 @@ export function rutaFicha(
   canon: Canon,
   fichas: ReadonlyMap<string, Ficha>,
 ) {
-  const portada = portadas.find((p) => p === ficha.pagina);
+  const portada = fijas.find((p) => p === ficha.pagina);
   if (portada) return rutasFijas[portada];
   const { inicio } = parsearOsis(ficha.pagina, canon);
   const libro = libroCanon(inicio, canon);
@@ -33,6 +33,7 @@ export function indexarRutas(
   fichas: readonly Ficha[],
   comentarios: readonly Comentario[],
   modo: Modo,
+  piezas: ReadonlyMap<string, { estado: Ficha["estado"] }> = new Map(),
 ) {
   const visibles = new Map(
     fichas.filter((f) => esPublicable(f, modo)).map((f) => [f.pagina, f]),
@@ -46,6 +47,10 @@ export function indexarRutas(
   const rangos = new Map<string, string>();
   for (const ficha of visibles.values()) {
     const { pagina } = ficha;
+    if (institucionales.some((p) => p === pagina)) {
+      const pieza = piezas.get(pagina);
+      if (!pieza || !esPublicable(pieza, modo)) continue;
+    }
     const ruta = rutaFicha(ficha, canon, visibles);
     if (!ruta) continue;
     if ("final" in ficha) {

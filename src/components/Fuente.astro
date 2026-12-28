@@ -1,0 +1,10 @@
+---
+import type { Fuente } from "../contratos/fuentes.ts";
+interface Props {
+  f: Fuente;
+}
+const { f } = Astro.props;
+---
+
+{f.autor}. <cite>{f.url ? <a href={f.url}>{f.titulo}</a> : f.titulo}</cite> (
+{f.anio}). {f.edicion} {f.editorial}

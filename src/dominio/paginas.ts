@@ -1,7 +1,8 @@
 import { cargarRepositorio, mostrarHallazgo } from "../validacion/archivos.ts";
 import { indexarRutas } from "./silo.ts";
-import { esPublicable } from "./publicacion.ts";
-import { formatearOsis } from "./osis.ts";
+import { esPublicable, tieneRutaPropia } from "./publicacion.ts";
+import type { Comentario } from "../contratos/comentario.ts";
+import { aUrl, libroCanon, parsearOsis, formatearOsis } from "./osis.ts";
 import type { Libro } from "../contratos/canon.ts";
 
 export const modo = import.meta.env.SITIO_MODO;
@@ -11,11 +12,55 @@ if (datos.hallazgos.length)
 export const libros = datos.canon.libros
   .filter((l) => !l.deuterocanonico)
   .sort((a, b) => a.orden - b.orden);
-// En esta fase solo se generan portadas, libros y capítulos.
-export const rutas = indexarRutas(datos.canon, datos.fichas, [], modo);
-export const paginas = datos.fichas.filter((f) => rutas.has(f.pagina));
-const titulos = new Map(paginas.map((f) => [f.pagina, f.titulo]));
+const comentarios = [...datos.redaccion.values()].filter(
+  (p): p is Comentario => "secciones" in p,
+);
+export const rutas = indexarRutas(
+  datos.canon,
+  datos.fichas,
+  comentarios,
+  modo,
+  datos.redaccion,
+);
+// Una ruta de respaldo hacia un rango no genera una segunda página.
+export const paginas = datos.fichas.filter((f) => {
+  if (!rutas.has(f.pagina) || !esPublicable(f, modo)) return false;
+  if (!("final" in f) || f.rotulo) return true;
+  const pieza = datos.redaccion.get(f.pagina);
+  return pieza && "secciones" in pieza && tieneRutaPropia(pieza, modo);
+});
+export const articulos = new Map<string, Comentario>();
+export const citadas = new Set<string>();
+for (const { pagina } of paginas) {
+  const pieza = datos.redaccion.get(pagina);
+  if (!pieza || !esPublicable(pieza, modo)) continue;
+  for (const id of pieza.fuentes) citadas.add(id);
+  if ("secciones" in pieza && tieneRutaPropia(pieza, modo))
+    articulos.set(pagina, pieza);
+}
+for (const { pieza } of datos.lemas.values()) {
+  if (esPublicable(pieza, modo))
+    for (const sentido of pieza.sentidos)
+      for (const id of sentido.fuentes) citadas.add(id);
+}
+const titulos = new Map(
+  paginas.map((f) => [f.pagina, "rotulo" in f ? f.rotulo : undefined]),
+);
+export function cita(osis: string) {
+  const { inicio, fin } = parsearOsis(osis, datos.canon);
+  let texto = libroCanon(inicio, datos.canon).nombre;
+  if (inicio.capitulo) texto += " " + inicio.capitulo;
+  if (inicio.versiculo) texto += ":" + inicio.versiculo;
+  if (inicio.capitulo !== fin.capitulo)
+    texto += "–" + fin.capitulo + (fin.versiculo ? ":" + fin.versiculo : "");
+  else if (inicio.versiculo !== fin.versiculo) texto += "–" + fin.versiculo;
+  return { texto, url: rutas.get(osis) ?? aUrl(inicio, rutas) };
+}
+
 export const nombres = {
+  metodologia: "Metodología",
+  fuentes: "Fuentes",
+  acercaDe: "Acerca de",
   inicio: "Inicio",
   antiguo: "Antiguo Testamento",
   nuevo: "Nuevo Testamento",

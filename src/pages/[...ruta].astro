@@ -1,4 +1,6 @@
 ---
+import Articulo from "../components/Articulo.astro";
+import Institucional from "../components/Institucional.astro";
 import Base from "../layouts/Base.astro";
 import Directorio from "../components/Directorio.astro";
 import Numeros from "../components/Numeros.astro";
@@ -6,6 +8,8 @@ import Lectura from "../components/Lectura.astro";
 import Editorial from "../components/Editorial.astro";
 import {
   paginas,
+  articulos,
+  cita,
   rutas,
   nombres,
   libros,
@@ -13,7 +17,7 @@ import {
   datos,
   versiculos,
 } from "../dominio/paginas.ts";
-import { portadas, type Ficha } from "../contratos/ficha.ts";
+import { fijas, institucionales, type Ficha } from "../contratos/ficha.ts";
 import { parsearOsis } from "../dominio/osis.ts";
 
 export function getStaticPaths() {
@@ -27,21 +31,28 @@ interface Props {
 }
 const { ficha } = Astro.props;
 const { pagina } = ficha;
-const portada = portadas.find((p) => p === pagina);
+const articulo = articulos.get(pagina);
+const institucional = institucionales.find((p) => p === pagina);
+const portada = fijas.find((p) => p === pagina);
 const ref = portada ? undefined : parsearOsis(pagina, datos.canon).inicio;
 const libro = libros.find((l) => l.osis === ref?.libro);
 const numero = ref?.capitulo;
-const titulo = portada
-  ? portada === "inicio"
-    ? "Explorar la Biblia"
-    : nombres[portada]
-  : [libro?.nombre, numero].filter(Boolean).join(" ");
+const titulo = articulo
+  ? cita(pagina).texto
+  : portada
+    ? portada === "inicio"
+      ? "Explorar la Biblia"
+      : nombres[portada]
+    : [libro?.nombre, numero].filter(Boolean).join(" ");
 const padres = [["inicio", nombres.inicio]];
 if (libro) padres.push([libro.testamento, nombres[libro.testamento]]);
 if (libro && numero) padres.push([libro.osis, libro.nombre]);
+if (articulo && libro)
+  padres.push([libro.osis + "." + numero, libro.nombre + " " + numero]);
 const lista = libro ? capitulos(libro) : [];
 const disponibles = lista.filter((c) => c.url);
-const versos = libro && numero ? versiculos(libro.osis, numero) : [];
+const versos =
+  !articulo && libro && numero ? versiculos(libro.osis, numero) : [];
 ---
 
 <Base ficha={ficha} lectura={!!numero}>
@@ -59,8 +70,13 @@ const versos = libro && numero ? versiculos(libro.osis, numero) : [];
     </nav>
   )}
   <div class="portada">
+    {articulo && (
+      <div class="rubrica">
+        Comentario <small>{articulo.estado}</small>
+      </div>
+    )}
     <h1>{titulo}</h1>
-    {numero && (
+    {numero && !articulo && (
       <details class="edicion">
         <summary>
           {datos.biblia?.nombre}
@@ -74,7 +90,11 @@ const versos = libro && numero ? versiculos(libro.osis, numero) : [];
       </details>
     )}
   </div>
-  {numero ? (
+  {articulo ? (
+    <Articulo pieza={articulo} />
+  ) : institucional ? (
+    <Institucional pagina={institucional} titulo={titulo} />
+  ) : numero ? (
     <Lectura
       titulo={titulo}
       ruta={rutas.get(pagina)!}

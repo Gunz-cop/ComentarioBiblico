@@ -1,0 +1,34 @@
+{
+  "pagina": "metodologia",
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null,
+  "fuentes": [],
+  "afirmaciones": [
+    {
+      "tipo": "literaria",
+      "subtitulo": "Cómo leemos el texto",
+      "texto": "En [[ref:Gen.1.1]] podemos preguntar quién realiza la acción y cómo empieza el relato. Nuestro enfoque es neutral y didáctico. Cuando hay distintas interpretaciones, las presentamos brevemente, identificamos a quien sostiene cada una y dejamos la conclusión al lector.",
+      "refs": ["Gen.1.1"]
+    },
+    {
+      "tipo": "literaria",
+      "subtitulo": "Qué respalda cada afirmación",
+      "texto": "Para observar cómo se repite una expresión en [[ref:Gen.1.1-Gen.1.5]], el análisis literario puede remitir al propio pasaje. Las afirmaciones lingüísticas, históricas e interpretativas necesitan fuentes. Las llamadas numeradas permiten consultar la obra citada.",
+      "refs": ["Gen.1.1-Gen.1.5"]
+    },
+    {
+      "tipo": "literaria",
+      "subtitulo": "De dónde vienen los datos",
+      "texto": "En [[ref:Gen.1.1]] distinguimos tres capas. El texto bíblico y los datos del corpus hebreo son importados. El código deriva la transliteración y el análisis gramatical. Las glosas y el comentario son trabajo editorial.",
+      "refs": ["Gen.1.1"]
+    },
+    {
+      "tipo": "literaria",
+      "subtitulo": "IA y revisión humana",
+      "texto": "Al comentar la apertura de [[ref:Gen.1]], la inteligencia artificial puede ayudar a preparar borradores de comentarios, notas y glosas. Los datos importados y derivados quedan fuera de esa tarea. Cada comentario indica si hubo asistencia de IA. Antes de publicar se requiere revisión humana y aprobación del propietario.",
+      "refs": ["Gen.1"]
+    }
+  ]
+}

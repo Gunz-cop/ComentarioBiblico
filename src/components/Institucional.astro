@@ -1,0 +1,62 @@
+---
+import { readFileSync, globSync } from "node:fs";
+import { datos, citadas, modo } from "../dominio/paginas.ts";
+import type { institucionales } from "../contratos/ficha.ts";
+import Editorial from "./Editorial.astro";
+import Fuente from "./Fuente.astro";
+interface Props {
+  pagina: (typeof institucionales)[number];
+  titulo: string;
+}
+const { pagina, titulo } = Astro.props;
+const registro = [...datos.fuentes.values()]
+  .filter((f) => modo !== "produccion" || citadas.has(f.id))
+  .sort((a, b) => a.autor.localeCompare(b.autor, "es"));
+const licencias = globSync("public/fonts/*-LICENSE.txt");
+---
+
+<div class="institucional">
+  <Editorial {pagina} {titulo} institucional />
+  {pagina === "fuentes" && registro.length > 0 && (
+    <ol class="obras">
+      {registro.map((f) => (
+        <li>
+          <Fuente {f} />
+        </li>
+      ))}
+    </ol>
+  )}
+  {pagina === "acercaDe" && (
+    <>
+      {[datos.biblia?.procedencia, datos.original].map(
+        (p) =>
+          p && (
+            <section>
+              <h2>
+                <a href={p.url}>{p.nombre}</a>
+              </h2>
+              <p>{p.atribucion}</p>
+              <p>
+                {p.licencia} {p.cambios}
+              </p>
+            </section>
+          ),
+      )}
+      <section>
+        <h2>Tipografías</h2>
+        {licencias.sort().map((ruta) => {
+          const [autor, , licencia] = readFileSync(ruta, "utf8").split(/\r?\n/);
+          return (
+            <p>
+              {autor} <a href={ruta.slice(6)}>{licencia}</a>
+            </p>
+          );
+        })}
+      </section>
+      <section>
+        <h2>Contenido propio</h2>
+        <p>La licencia del contenido editorial está pendiente de decisión.</p>
+      </section>
+    </>
+  )}
+</div>

@@ -1,81 +1,37 @@
 ---
-import { datos, rutas, modo } from "../dominio/paginas.ts";
+import { datos, modo } from "../dominio/paginas.ts";
 import { esPublicable } from "../dominio/publicacion.ts";
-import { analizarEnLinea } from "../dominio/en-linea.ts";
-import { aUrl, parsearOsis } from "../dominio/osis.ts";
+import Afirmaciones from "./Afirmaciones.astro";
+import Bibliografia from "./Bibliografia.astro";
+import { anotar } from "../dominio/notas.ts";
 interface Props {
   pagina: string;
   titulo: string;
+  institucional?: boolean;
 }
-const { pagina, titulo } = Astro.props;
+const { pagina, titulo, institucional } = Astro.props;
 const pieza = datos.redaccion.get(pagina);
 const visible = pieza && esPublicable(pieza, modo) ? pieza : undefined;
-const afirmaciones =
-  visible && "secciones" in visible
-    ? Object.values(visible.secciones).flatMap((grupo) =>
-        grupo.flatMap((a) => ("afirmaciones" in a ? a.afirmaciones : [a])),
-      )
-    : [];
+const grupo = !visible
+  ? []
+  : "afirmaciones" in visible
+    ? visible.afirmaciones
+    : Object.values(visible.secciones).flatMap((g) =>
+        g.flatMap((a) => ("afirmaciones" in a ? a.afirmaciones : [a])),
+      );
+const notas = anotar(grupo, visible?.fuentes ?? []);
 ---
 
-{visible && ("texto" in visible || afirmaciones.length) ? (
-  <section class="resumen">
-    <h2>Sobre {titulo}</h2>
-    {"texto" in visible ? (
-      <p>{visible.texto}</p>
-    ) : (
-      afirmaciones.map((a) => (
-        <>
-          {a.subtitulo && <h3>{a.subtitulo}</h3>}
-          <p>
-            {analizarEnLinea(a.texto).map(({ tipo, texto }) => {
-              if (tipo === "he")
-                return (
-                  <bdi lang="he" dir="rtl">
-                    {texto.replace(/[\u0591-\u05af]/gu, "")}
-                  </bdi>
-                );
-              if (tipo === "tr")
-                return (
-                  <bdi lang="he-Latn" dir="ltr">
-                    {texto}
-                  </bdi>
-                );
-              if (tipo === "cursiva") return <em>{texto}</em>;
-              if (tipo === "ref") {
-                const url = aUrl(parsearOsis(texto, datos.canon).inicio, rutas);
-                if (url) return <a href={url}>{texto}</a>;
-              }
-              return texto;
-            })}{" "}
-            {a.atribucion}{" "}
-            {a.fuentes?.map((f) => (
-              <sup>
-                [{visible.fuentes.indexOf(f.id) + 1}
-                {f.localizador && ", " + f.localizador}]
-              </sup>
-            ))}
-          </p>
-        </>
-      ))
-    )}
-    {visible.fuentes.length > 0 && (
-      <>
-        <h3>Fuentes</h3>
-        <ol>
-          {visible.fuentes.map((id, i) => {
-            const f = datos.fuentes.get(id)!;
-            return (
-              <li>
-                [{i + 1}] {f.autor}. <cite>{f.titulo}</cite> ({f.anio}).{" "}
-                {f.edicion}
-              </li>
-            );
-          })}
-        </ol>
-      </>
-    )}
-  </section>
+{grupo.length ? (
+  <div class:list={["prosa", { resumen: !institucional }]}>
+    {!institucional && <h2>Sobre {titulo}</h2>}
+    <Afirmaciones
+      nivel={institucional ? "h2" : "h3"}
+      grupo={grupo}
+      llamadas={notas.llamadas}
+    />
+    <Bibliografia notas={notas} />
+  </div>
 ) : (
   modo === "preview" && <small class="aviso">Texto pendiente</small>
 )}

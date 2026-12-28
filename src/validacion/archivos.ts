@@ -38,8 +38,7 @@ import { analizarPalabra } from "../dominio/derivacion/morfologia.ts";
 import { transliterarPalabra } from "../dominio/derivacion/transliteracion.ts";
 import { grafiasAntiguas } from "./ortografia.ts";
 import {
-  fuente,
-  validarRevision,
+  validarPortada,
   validarComentario,
   validarGlosas,
   validarOsis,
@@ -320,16 +319,7 @@ export function cargarRepositorio(
     const informar = informe(archivo);
     if (redaccion.has(pieza.pagina))
       informar("pagina", "CT-08", "Usa una sola pieza por portada.");
-    pieza.fuentes.forEach((id, i) =>
-      fuente(
-        id,
-        `fuentes.${i}`,
-        contexto,
-        informar,
-        pieza.estado !== "borrador",
-      ),
-    );
-    validarRevision(pieza, informar);
+    validarPortada(pieza, contexto, informar);
     redaccion.set(pieza.pagina, pieza);
   }
   const carpeta = join(raiz, "content/fichas");
@@ -404,9 +394,13 @@ export function cargarRepositorio(
         "Registra las glosas de todos los segmentos del versículo.",
       );
   }
+  const referencias = [];
   for (const archivo of listar(join(raiz, "data/referencias"))) {
     const pieza = leer(esquemaReferencia, archivo);
-    if (pieza) validarReferencia(pieza, contexto, informe(archivo));
+    if (pieza) {
+      referencias.push(pieza);
+      validarReferencia(pieza, contexto, informe(archivo));
+    }
   }
   return {
     hallazgos,
@@ -417,6 +411,8 @@ export function cargarRepositorio(
     glosas,
     interlineales,
     redaccion,
+    lemas,
+    referencias,
     fuentes,
     fichas: fichas.map(({ ficha }) => ficha),
   };

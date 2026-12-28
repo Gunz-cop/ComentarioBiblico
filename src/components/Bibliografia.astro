@@ -1,0 +1,34 @@
+---
+import Fuente from "./Fuente.astro";
+import { datos } from "../dominio/paginas.ts";
+import type { anotar } from "../dominio/notas.ts";
+interface Props {
+  notas: ReturnType<typeof anotar>;
+}
+const { bibliografia } = Astro.props.notas;
+---
+
+{bibliografia.length > 0 && (
+  <section id="fuentes">
+    <h2>Fuentes</h2>
+    <ol class="obras">
+      {bibliografia.map(({ id, retornos }, i) => (
+        <li id={"fuente" + (i + 1)}>
+          <Fuente f={datos.fuentes.get(id)!} />
+          {retornos.map(({ id, localizador }, j) => (
+            <span>
+              {" "}
+              <a href={"#" + id}>
+                ↩{" "}
+                <span class="sr">
+                  Volver a la llamada {i + 1}.{j + 1}{" "}
+                </span>
+                {localizador ?? j + 1}
+              </a>
+            </span>
+          ))}
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

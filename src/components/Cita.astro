@@ -1,0 +1,9 @@
+---
+import { cita } from "../dominio/paginas.ts";
+interface Props {
+  osis: string;
+}
+const { texto, url } = cita(Astro.props.osis);
+---
+
+{url ? <a href={url}>{texto}</a> : texto}

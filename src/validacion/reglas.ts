@@ -1,3 +1,4 @@
+import type { Portada } from "../contratos/portada.ts";
 import { anclaSegmento, type GlosasVersiculo } from "../contratos/glosas.ts";
 import { idLemaLexico, type Palabra } from "../contratos/interlineal.ts";
 import type { Canon } from "../contratos/canon.ts";
@@ -41,20 +42,22 @@ const palabras = (texto: string) =>
     .toLowerCase()
     .match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
 
+function ventanas(texto: string, umbral = 8) {
+  const lista = palabras(texto);
+  return Array.from(
+    { length: Math.max(0, lista.length - umbral + 1) },
+    (_, i) => lista.slice(i, i + umbral).join(" "),
+  );
+}
 export function incrustaTexto(
   afirmacion: string,
   versiculo: string,
   umbral = 8,
 ) {
-  const ventanas = (texto: string) => {
-    const lista = palabras(texto);
-    return Array.from(
-      { length: Math.max(0, lista.length - umbral + 1) },
-      (_, i) => lista.slice(i, i + umbral).join(" "),
-    );
-  };
-  const segmentos = new Set(ventanas(afirmacion));
-  return ventanas(versiculo).some((fragmento) => segmentos.has(fragmento));
+  const segmentos = new Set(ventanas(afirmacion, umbral));
+  return ventanas(versiculo, umbral).some((fragmento) =>
+    segmentos.has(fragmento),
+  );
 }
 
 export function validarOsis(
@@ -146,7 +149,6 @@ export function validarComentario(
     }
   }
 
-  const ids = new Set<string>();
   const { palabras: entradas = [], ...secciones } = pieza.secciones;
   const grupos = Object.entries(secciones);
   for (const [i, entrada] of entradas.entries()) {
@@ -167,9 +169,42 @@ export function validarComentario(
       );
     grupos.push([`palabras.${i}.afirmaciones`, entrada.afirmaciones]);
   }
+  validarAfirmaciones(
+    pieza,
+    grupos.map(([nombre, items]) => ["secciones." + nombre, items]),
+    contexto,
+    informar,
+  );
+  return ancla && formatearOsis(ancla);
+}
+
+export function validarPortada(
+  pieza: Portada,
+  contexto: ContextoValidacion,
+  informar: Informar,
+) {
+  validarAfirmaciones(
+    pieza,
+    [["afirmaciones", pieza.afirmaciones]],
+    contexto,
+    informar,
+  );
+}
+function validarAfirmaciones(
+  pieza: Comentario | Portada,
+  grupos: [string, Portada["afirmaciones"] | undefined][],
+  contexto: ContextoValidacion,
+  informar: Informar,
+) {
+  const ids = new Set<string>();
+  // RD-010: calcula las ventanas de cada versículo una vez por pieza.
+  const pasajes = Array.from(
+    contexto.textos ?? [],
+    ([ref, texto]) => [ref, ventanas(texto)] as const,
+  );
   for (const [seccion, afirmaciones] of grupos) {
     for (const [indice, afirmacion] of (afirmaciones ?? []).entries()) {
-      const campo = `secciones.${seccion}.${indice}`;
+      const campo = `${seccion}.${indice}`;
       if (
         !afirmacion.fuentes?.length &&
         (afirmacion.tipo !== "literaria" || !afirmacion.refs?.length)
@@ -234,8 +269,9 @@ export function validarComentario(
             "RE-013",
             "Sustituye la fórmula vaga por una atribución concreta.",
           );
-        for (const [referencia, textoBiblico] of contexto.textos ?? []) {
-          if (incrustaTexto(texto, textoBiblico)) {
+        const segmentos = new Set(ventanas(texto));
+        for (const [referencia, fragmentos] of pasajes) {
+          if (fragmentos.some((f) => segmentos.has(f))) {
             informar(
               `${campo}.${nombre}`,
               "RD-010",
@@ -258,9 +294,7 @@ export function validarComentario(
     );
   }
   validarRevision(pieza, informar);
-  return ancla && formatearOsis(ancla);
 }
-
 export function validarLexico(
   pieza: EntradaLexico,
   contexto: ContextoValidacion,
