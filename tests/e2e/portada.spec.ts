@@ -2,6 +2,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "@playwright/test";
 import { globSync } from "node:fs";
 import { rutasFijas } from "../../src/dominio/rutas.ts";
+import { canon } from "../fixtures/f1a/datos.ts";
+
+// Un localizador bibliográfico como III.4 no es una cita OSIS.
+const libros = canon.libros.map(({ osis }) => osis).join("|");
+const citaOsis = new RegExp(String.raw`\b(?:${libros})\.\d+(?:\.\d+)?\b`);
 
 const archivos = globSync("**/*.html", { cwd: "dist" }).map(
   (f) => "/" + f.replace(/index\.html$/, ""),
@@ -25,9 +30,7 @@ test.describe("sin JavaScript", () => {
       );
       const todos = ids.get(ruta)!;
       expect(new Set(todos).size, ruta).toBe(todos.length);
-      expect(await page.locator("body").innerText()).not.toMatch(
-        /\b[1-4]?[A-Z][A-Za-z]+\.\d+(?:\.\d+)?\b/,
-      );
+      expect(await page.locator("body").innerText()).not.toMatch(citaOsis);
       expect(
         await page.locator(".llamada").evaluateAll((els) =>
           els.every((a) => {
