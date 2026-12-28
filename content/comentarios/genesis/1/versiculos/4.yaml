@@ -54,7 +54,7 @@ secciones:
       refs: ["Gen.1.4", "Gen.1.7", "Gen.1.14"]
     - tipo: interpretativa
       subtitulo: "¿Por qué separó Dios la luz de las tinieblas?"
-      texto: "El versículo no da el motivo. Rashi explica que no convenía verlas mezcladas y que cada una recibió su tiempo; Agustín ve una figura de los ángeles fieles y los caídos."
+      texto: "El versículo no da el motivo. Rashi, rabino francés del siglo XI, explica que no convenía verlas mezcladas y que cada una recibió su tiempo; Agustín de Hipona, obispo de los siglos IV y V, ve una figura de los ángeles fieles y los caídos."
       atribucion: "Rashi y Agustín de Hipona"
       fuentes:
         - id: rashi-1929
@@ -63,7 +63,7 @@ secciones:
           localizador: "XI, 19-20"
     - tipo: interpretativa
       subtitulo: "¿Quién creó la oscuridad?"
-      texto: "Génesis no lo cuenta, porque la oscuridad ya aparece en [[ref:Gen.1.2]]. En [[ref:Isa.45.7]] YHWH dice que la creó él, y el Talmud la incluye en el primer día; para Matthew Henry era solo falta de luz."
+      texto: "Génesis no lo cuenta, porque la oscuridad ya aparece en [[ref:Gen.1.2]]. En [[ref:Isa.45.7]] YHWH dice que la creó él, y el Talmud, la gran recopilación de enseñanzas de los rabinos antiguos, la incluye en el primer día; para Matthew Henry, pastor en Inglaterra hacia 1700, era solo falta de luz."
       atribucion: "Talmud, tratado Jaguigá, y Matthew Henry"
       refs: ["Gen.1.2", "Isa.45.7"]
       fuentes:
@@ -74,7 +74,7 @@ secciones:
   notasLinguisticas:
     - tipo: linguistica
       subtitulo: "Primero la luz, luego la opinión"
-      texto: "El orden hebreo es «vio Dios la luz, que buena». Pone delante lo que se mira y después lo que se piensa de ello. La gramática de Gesenius cita este versículo como ejemplo de una construcción frecuente con «ver»."
+      texto: "El orden hebreo es «vio Dios la luz, que buena». Pone delante lo que se mira y después lo que se piensa de ello. La gramática hebrea de Gesenius cita este versículo como ejemplo de una construcción frecuente con «ver»."
       fuentes:
         - id: gkc-1910
           localizador: "§ 117 h"
@@ -109,7 +109,7 @@ secciones:
           localizador: "s. v. בָּדַל, Hifil"
     - tipo: linguistica
       subtitulo: "La luz tiene su casa"
-      texto: "En [[ref:Job.38.19]] la luz y la oscuridad viven cada una en su sitio. Skinner ve aquí la misma idea: separarlas es darles lugares distintos."
+      texto: "En [[ref:Job.38.19]] la luz y la oscuridad viven cada una en su sitio. John Skinner, comentarista británico de 1910, ve aquí la misma idea: separarlas es darles lugares distintos."
       refs: ["Job.38.19"]
       fuentes:
         - id: skinner-1910
@@ -125,7 +125,7 @@ secciones:
       refs: ["Gen.1.4"]
     - tipo: interpretativa
       subtitulo: "La oscuridad se queda"
-      texto: "Keil y Delitzsch subrayan que las tinieblas no desaparecen. Desde ahora alternan con la luz."
+      texto: "Keil y Delitzsch, comentaristas alemanes del siglo XIX, subrayan que las tinieblas no desaparecen. Desde ahora alternan con la luz."
       atribucion: "Keil y Delitzsch"
       refs: ["Gen.1.5"]
       fuentes:
@@ -173,7 +173,7 @@ secciones:
       afirmaciones:
         - tipo: linguistica
           subtitulo: "Qué significa"
-          texto: "«Buena». El adjetivo vale para lo agradable, lo útil, lo valioso y lo moralmente recto. El diccionario de Brown, Driver y Briggs pone este versículo bajo «excelente en su clase»."
+          texto: "«Buena». El adjetivo vale para lo agradable, lo útil, lo valioso y lo moralmente recto. El diccionario de hebreo de Brown, Driver y Briggs pone este versículo bajo «excelente en su clase»."
           refs: ["Gen.1.10", "Gen.1.12", "Gen.1.31"]
           fuentes:
             - id: bdb-1906
@@ -207,7 +207,7 @@ secciones:
   otrasLecturas:
     - tipo: interpretativa
       subtitulo: "¿Dios no lo sabía? Lectura 1: lo aprueba"
-      texto: "Para Agustín, Dios no descubre nada nuevo: ver que es bueno es aprobar lo que ya conocía. Calvino coincide y añade que el texto habla así por nosotros, para que valoremos la obra."
+      texto: "Para Agustín, Dios no descubre nada nuevo: ver que es bueno es aprobar lo que ya conocía. Juan Calvino, reformador del siglo XVI, coincide y añade que el texto habla así por nosotros, para que valoremos la obra."
       atribucion: "Agustín de Hipona y Juan Calvino"
       fuentes:
         - id: agustin-ciudad-1887
@@ -216,14 +216,14 @@ secciones:
           localizador: "sobre 1:4"
     - tipo: interpretativa
       subtitulo: "Lectura 2: lo quiere conservar"
-      texto: "Nahmánides entiende que Dios quiso que la luz permaneciera. Que algo siga existiendo depende de esa voluntad."
+      texto: "Nahmánides, rabino del siglo XIII, de Girona, entiende que Dios quiso que la luz permaneciera. Que algo siga existiendo depende de esa voluntad."
       atribucion: "Nahmánides"
       fuentes:
         - id: nahmanides-1971
           localizador: "sobre 1:4"
     - tipo: interpretativa
       subtitulo: "Lectura 3: ver con la mente"
-      texto: "Ibn Ezra recuerda que «ver» también es comprender, como en [[ref:Eccl.2.13]]."
+      texto: "Abraham Ibn Ezra, rabino español del siglo XII, recuerda que «ver» también es comprender, como en [[ref:Eccl.2.13]]."
       atribucion: "Abraham Ibn Ezra"
       refs: ["Eccl.2.13"]
       fuentes:
@@ -248,7 +248,7 @@ secciones:
           localizador: "sobre 1:4"
     - tipo: interpretativa
       subtitulo: "Lectura 3: Dios hizo las dos"
-      texto: "El Talmud cuenta la oscuridad entre las diez cosas creadas el primer día. Amanda McGuire también sostiene que Dios la creó, antes que la luz. [[ref:Isa.45.7]] lo dice de YHWH. Skinner responde que esa idea no está en Génesis."
+      texto: "El Talmud cuenta la oscuridad entre las diez cosas creadas el primer día. Amanda McGuire, en un estudio de 2008, también sostiene que Dios la creó, antes que la luz. [[ref:Isa.45.7]] lo dice de YHWH. Skinner responde que esa idea no está en Génesis."
       atribucion: "El Talmud de Babilonia y Amanda McGuire; en contra, John Skinner"
       refs: ["Isa.45.7"]
       fuentes:
@@ -277,7 +277,7 @@ secciones:
           localizador: "sobre 1:4"
     - tipo: interpretativa
       subtitulo: "Lectura 3: con una frontera"
-      texto: "Filón las describe como enemigas. Dios puso entre ellas dos límites, el amanecer y el atardecer, para que no chocaran."
+      texto: "Filón, filósofo judío de Alejandría, del siglo I, las describe como enemigas. Dios puso entre ellas dos límites, el amanecer y el atardecer, para que no chocaran."
       atribucion: "Filón de Alejandría"
       fuentes:
         - id: filon-1854
@@ -293,7 +293,7 @@ secciones:
           localizador: "12a"
     - tipo: interpretativa
       subtitulo: "Dos comandantes"
-      texto: "Rabí Yohanan y Resh Lakish cuentan una parábola: dos comandantes discutían porque ambos querían mandar de día. El rey le dio a uno el día y al otro la noche."
+      texto: "Rabí Yohanan y Resh Lakish, maestros judíos del siglo III, cuentan una parábola: dos comandantes discutían porque ambos querían mandar de día. El rey le dio a uno el día y al otro la noche."
       atribucion: "Rabí Yohanan y Resh Lakish, en Bereshit Rabá"
       fuentes:
         - id: bereshit-raba-2022

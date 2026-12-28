@@ -15,6 +15,14 @@ La primera vez que un nombre sale en la página, lleva su presentación. Despué
 | Rav | maestro judío del siglo III |
 | Rabí Meír | maestro judío del siglo II |
 | Filón | filósofo judío de Alejandría, del siglo I |
+| Rabí Yehuda | maestro judío del siglo II |
+| Rabí Nehemías | maestro judío del siglo II |
+| Rabí Yohanan | maestro judío del siglo III |
+| Resh Lakish | maestro judío del siglo III |
+| Rabí Elazar | maestro judío del siglo III |
+| Rabí Simón | maestro judío del siglo III |
+| Rabí Abahu | maestro judío de los siglos III y IV |
+| Rabí Shmuel bar Najmán | maestro judío de los siglos III y IV |
 
 ## Cristianos
 
@@ -28,8 +36,19 @@ La primera vez que un nombre sale en la página, lleva su presentación. Despué
 | Keil y Delitzsch | comentaristas alemanes del siglo XIX |
 | C. I. Scofield | autor de una Biblia con notas, de 1909 |
 | John Skinner | comentarista británico de 1910 |
+| Orígenes | teólogo cristiano de Alejandría, del siglo III |
+| Pedro Lombardo | teólogo del siglo XII, obispo de París |
+| Charles Hodge | teólogo presbiteriano estadounidense del siglo XIX |
 
 Los estudiosos recientes se presentan con su nombre completo y el año del trabajo citado: «Paul Seely, en un estudio de 1991».
+
+## Estudiosos modernos
+
+| Nombre | Presentación |
+|---|---|
+| Hermann Gunkel | biblista alemán (1862-1932) |
+| Gerhard von Rad | biblista alemán del siglo XX |
+| E. A. Speiser | asiriólogo estadounidense del siglo XX |
 
 ## Obras y versiones
 
@@ -45,3 +64,6 @@ Los estudiosos recientes se presentan con su nombre completo y el año del traba
 | Brown, Driver y Briggs | un diccionario de hebreo |
 | Gesenius | una gramática hebrea |
 | Enuma Elish | el relato babilónico de la creación |
+| los Setenta | la antigua Biblia griega de los judíos |
+| Targum Neofiti | una antigua traducción aramea de la Torá |
+| midrash | la manera en que los rabinos antiguos explicaban la Biblia |
