@@ -84,7 +84,7 @@ test.describe("sin JavaScript", () => {
   test("comentario, hebreo y fuentes sin scripts", async ({ page }) => {
     await page.goto("/");
     await page.locator(".directo").click();
-    await expect(page.getByText("Comentario", { exact: true })).toHaveCount(5);
+    await expect(page.getByText("Comentario", { exact: true })).toHaveCount(6);
     const segundo = await page
       .locator("#v2")
       .getByText("Comentario")
