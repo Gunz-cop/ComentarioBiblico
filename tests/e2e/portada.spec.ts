@@ -2,6 +2,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "@playwright/test";
 import { globSync } from "node:fs";
 import { rutasFijas } from "../../src/dominio/rutas.ts";
+import { canon } from "../fixtures/f1a/datos.ts";
+
+// Un localizador bibliográfico como III.4 no es una cita OSIS.
+const libros = canon.libros.map(({ osis }) => osis).join("|");
+const citaOsis = new RegExp(String.raw`\b(?:${libros})\.\d+(?:\.\d+)?\b`);
 
 const archivos = globSync("**/*.html", { cwd: "dist" }).map(
   (f) => "/" + f.replace(/index\.html$/, ""),
@@ -25,9 +30,7 @@ test.describe("sin JavaScript", () => {
       );
       const todos = ids.get(ruta)!;
       expect(new Set(todos).size, ruta).toBe(todos.length);
-      expect(await page.locator("body").innerText()).not.toMatch(
-        /\b[1-4]?[A-Z][A-Za-z]+\.\d+(?:\.\d+)?\b/,
-      );
+      expect(await page.locator("body").innerText()).not.toMatch(citaOsis);
       expect(
         await page.locator(".llamada").evaluateAll((els) =>
           els.every((a) => {
@@ -81,11 +84,29 @@ test.describe("sin JavaScript", () => {
   test("comentario, hebreo y fuentes sin scripts", async ({ page }) => {
     await page.goto("/");
     await page.locator(".directo").click();
-    await expect(page.getByText("Comentario", { exact: true })).toHaveCount(1);
+    await expect(page.getByText("Comentario", { exact: true })).toHaveCount(5);
+    const segundo = await page
+      .locator("#v2")
+      .getByText("Comentario")
+      .getAttribute("href");
     await page.locator("#v1").getByText("Comentario").click();
     await expect(page.locator("h1")).toHaveText("Génesis 1:1");
     await expect(page.locator(".termino")).toHaveCount(7);
-    await expect(page.locator(".obras li")).toHaveCount(25);
+    const fuentes = page.locator(".obras li");
+    const destinos = await page
+      .locator(".llamada")
+      .evaluateAll((enlaces) => [
+        ...new Set(enlaces.map((a) => (a as HTMLAnchorElement).hash)),
+      ]);
+    expect(destinos).toEqual(
+      await fuentes.evaluateAll((obras) => obras.map((obra) => "#" + obra.id)),
+    );
+    await expect(page.locator(".obras")).not.toContainText(/\b[0-9a-f]{40}\b/i);
+    const skinner = fuentes.filter({ hasText: "John Skinner" });
+    const localizador = "pp. 12-15, sobre 1:1";
+    const grupo = skinner.locator("div").filter({ hasText: localizador });
+    await expect(grupo).toHaveCount(1);
+    expect(await grupo.locator("a").count()).toBeGreaterThan(1);
     await expect(
       page.locator(".prosa").getByText("Génesis 2:3", { exact: true }).first(),
     ).toHaveAttribute("href", /#v3$/);
@@ -93,7 +114,8 @@ test.describe("sin JavaScript", () => {
     await page.locator("#fuente1 a[href^='#']").first().click();
     await expect(page.locator(".llamada:target")).toHaveCount(1);
     await page.locator("[rel=next]").click();
-    await expect(page.locator("#v2:target")).toHaveCount(1);
+    expect(new URL(page.url()).pathname).toBe(segundo);
+    await expect(page.locator("h1")).toHaveText("Génesis 1:2");
   });
   test("teclado, foco y orden hebreo", async ({ page }) => {
     await page.goto(rutasFijas.inicio);

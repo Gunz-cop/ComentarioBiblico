@@ -4,7 +4,10 @@ interface Props {
   f: Fuente;
 }
 const { f } = Astro.props;
+const esCommitOSHB =
+  (f.id === "oshb" || f.id === "oshb-hebrewlexicon") &&
+  /^[a-f0-9]{40}$/i.test(f.edicion);
 ---
 
 {f.autor}. <cite>{f.url ? <a href={f.url}>{f.titulo}</a> : f.titulo}</cite> (
-{f.anio}). {f.edicion} {f.editorial}
+{f.anio}). {!esCommitOSHB && f.edicion} {f.editorial}

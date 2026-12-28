@@ -76,6 +76,7 @@ export function prepararArticulo(pieza: Comentario) {
   });
   const bloques = [
     ["explicacion", "Explicación", s.explicacion],
+    ["preguntas", "Preguntas frecuentes", s.preguntas],
     [
       "palabras",
       "Palabra por palabra",
@@ -90,14 +91,7 @@ export function prepararArticulo(pieza: Comentario) {
   const secciones = bloques.flatMap(([id, titulo, grupo]) =>
     grupo?.length ? [{ id, titulo, grupo }] : [],
   );
-  const todas = secciones.flatMap((b) => b.grupo);
-  const usadas = new Set(
-    todas.flatMap((a) => a.fuentes?.map((f) => f.id) ?? []),
-  );
-  const notas = anotar(
-    todas,
-    pieza.fuentes.filter((id) => usadas.has(id)),
-  );
+  const notas = anotar(secciones.flatMap((b) => b.grupo));
   const indice: { id: string; titulo: string }[] = secciones.map(
     ({ id, titulo }) => ({ id, titulo }),
   );

@@ -19,7 +19,7 @@ const grupo = !visible
     : Object.values(visible.secciones).flatMap((g) =>
         g.flatMap((a) => ("afirmaciones" in a ? a.afirmaciones : [a])),
       );
-const notas = anotar(grupo, visible?.fuentes ?? []);
+const notas = anotar(grupo);
 ---
 
 {grupo.length ? (

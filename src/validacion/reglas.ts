@@ -206,6 +206,7 @@ function validarAfirmaciones(
     for (const [indice, afirmacion] of (afirmaciones ?? []).entries()) {
       const campo = `${seccion}.${indice}`;
       if (
+        afirmacion.tipo !== "institucional" &&
         !afirmacion.fuentes?.length &&
         (afirmacion.tipo !== "literaria" || !afirmacion.refs?.length)
       ) {
@@ -263,7 +264,9 @@ function validarAfirmaciones(
         } catch (error) {
           informar(`${campo}.${nombre}`, "CT-06", (error as Error).message);
         }
-        if (prohibida(texto))
+        const esPregunta =
+          seccion === "secciones.preguntas" && nombre === "subtitulo";
+        if (!esPregunta && prohibida(texto))
           informar(
             `${campo}.${nombre}`,
             "RE-013",

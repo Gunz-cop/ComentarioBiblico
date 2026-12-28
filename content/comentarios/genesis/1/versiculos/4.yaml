@@ -1,0 +1,300 @@
+# Borrador del comentario de Génesis 1:4. Pendiente de revisión humana.
+versionEsquema: 1
+estado: borrador
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+tipo: versiculo
+ancla: Gen.1.4
+asistidoPorIA: true
+fuentes:
+  - oshb
+  - skinner-1910
+  - agustin-ciudad-1887
+  - gkc-1910
+  - bdb-1906
+  - keil-delitzsch-1866
+  - calvino-1847
+  - nahmanides-1971
+  - ibn-ezra-1988
+  - henry-1706
+  - talmud-jaguiga-2014
+  - mcguire-2008
+  - rashi-1929
+  - filon-1854
+  - bereshit-raba-2022
+secciones:
+  explicacion:
+    - tipo: linguistica
+      subtitulo: "En pocas palabras"
+      texto: "Dios hace dos cosas: aprueba la luz y la separa de la oscuridad. Es la primera vez que la Biblia dice que algo es bueno."
+      refs: ["Gen.1.4"]
+      fuentes:
+        - id: oshb
+          localizador: "Génesis 1:4"
+    - tipo: linguistica
+      subtitulo: "Qué papel cumple"
+      texto: "Estrena una frase que marca el ritmo del capítulo. Siete veces el texto cuenta que Dios vio lo que había hecho. La última, en [[ref:Gen.1.31]], ya no es «bueno», sino «muy bueno»."
+      refs: ["Gen.1.31"]
+      fuentes:
+        - id: oshb
+          localizador: "recuento propio de «y vio Dios» en Génesis 1"
+    - tipo: literaria
+      subtitulo: "Lo más discutido"
+      texto: "Solo la luz recibe el elogio. La oscuridad se queda sin él. Los comentaristas preguntan por qué, y también qué quiere decir que Dios las separó."
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 19-20, sobre 1:4"
+        - id: agustin-ciudad-1887
+          localizador: "XI, 20"
+  preguntas:
+    - tipo: literaria
+      subtitulo: "¿Qué separó Dios el primer día?"
+      texto: "La luz de la oscuridad. El segundo día separó las aguas, y el cuarto encargó a los astros separar el día de la noche."
+      refs: ["Gen.1.4", "Gen.1.7", "Gen.1.14"]
+    - tipo: interpretativa
+      subtitulo: "¿Por qué separó Dios la luz de las tinieblas?"
+      texto: "El versículo no da el motivo. Rashi explica que no convenía verlas mezcladas y que cada una recibió su tiempo; Agustín ve una figura de los ángeles fieles y los caídos."
+      atribucion: "Rashi y Agustín de Hipona"
+      fuentes:
+        - id: rashi-1929
+          localizador: "sobre 1:4"
+        - id: agustin-ciudad-1887
+          localizador: "XI, 19-20"
+    - tipo: interpretativa
+      subtitulo: "¿Quién creó la oscuridad?"
+      texto: "Génesis no lo cuenta, porque la oscuridad ya aparece en [[ref:Gen.1.2]]. En [[ref:Isa.45.7]] YHWH dice que la creó él, y el Talmud la incluye en el primer día; para Matthew Henry era solo falta de luz."
+      atribucion: "Talmud, tratado Jaguigá, y Matthew Henry"
+      refs: ["Gen.1.2", "Isa.45.7"]
+      fuentes:
+        - id: talmud-jaguiga-2014
+          localizador: "12a"
+        - id: henry-1706
+          localizador: "sobre 1:2"
+  notasLinguisticas:
+    - tipo: linguistica
+      subtitulo: "Primero la luz, luego la opinión"
+      texto: "El orden hebreo es «vio Dios la luz, que buena». Pone delante lo que se mira y después lo que se piensa de ello. La gramática de Gesenius cita este versículo como ejemplo de una construcción frecuente con «ver»."
+      fuentes:
+        - id: gkc-1910
+          localizador: "§ 117 h"
+    - tipo: linguistica
+      subtitulo: "«Entre… y entre…»"
+      texto: "Para «apartar una cosa de otra» el hebreo repite la preposición: separa «entre la luz y entre la oscuridad». Es una construcción habitual de este verbo."
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. בָּדַל, Hifil"
+        - id: oshb
+          localizador: "Génesis 1:4"
+    - tipo: linguistica
+      subtitulo: "«Dios», dos veces"
+      texto: "El versículo tiene doce palabras y nombra a Dios en cada mitad. Cada verbo lleva su sujeto: Dios vio, Dios separó."
+      fuentes:
+        - id: oshb
+          localizador: "Génesis 1:4"
+  contexto:
+    - tipo: linguistica
+      subtitulo: "Un capítulo de separaciones"
+      texto: "El verbo «separar» sale cinco veces en Génesis 1. Separa la luz de la oscuridad, unas aguas de otras, y el día de la noche."
+      refs: ["Gen.1.6", "Gen.1.7", "Gen.1.14", "Gen.1.18"]
+      fuentes:
+        - id: oshb
+          localizador: "recuento propio del lema 914"
+    - tipo: linguistica
+      subtitulo: "Un verbo del culto"
+      texto: "Levítico usa el mismo verbo para la tarea de los sacerdotes: distinguir lo santo de lo común y lo puro de lo impuro."
+      refs: ["Lev.10.10", "Lev.11.47"]
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. בָּדַל, Hifil"
+    - tipo: linguistica
+      subtitulo: "La luz tiene su casa"
+      texto: "En [[ref:Job.38.19]] la luz y la oscuridad viven cada una en su sitio. Skinner ve aquí la misma idea: separarlas es darles lugares distintos."
+      refs: ["Job.38.19"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 19-20, sobre 1:4"
+    - tipo: literaria
+      subtitulo: "El cuarto día repite la tarea"
+      texto: "Los astros reciben el mismo encargo que aquí cumple Dios: separar la luz de la oscuridad."
+      refs: ["Gen.1.18"]
+  sucesos:
+    - tipo: literaria
+      subtitulo: "Dos acciones"
+      texto: "Dios mira y separa. No crea nada nuevo en este versículo."
+      refs: ["Gen.1.4"]
+    - tipo: interpretativa
+      subtitulo: "La oscuridad se queda"
+      texto: "Keil y Delitzsch subrayan que las tinieblas no desaparecen. Desde ahora alternan con la luz."
+      atribucion: "Keil y Delitzsch"
+      refs: ["Gen.1.5"]
+      fuentes:
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:4"
+    - tipo: literaria
+      subtitulo: "Qué viene después"
+      texto: "En [[ref:Gen.1.5]] cada una recibe su nombre: Día y Noche."
+      refs: ["Gen.1.5"]
+  profecia:
+    - tipo: literaria
+      subtitulo: "No contiene una profecía"
+      texto: "Cuenta una decisión de Dios al comienzo del mundo. No anuncia nada."
+      refs: ["Gen.1.4"]
+    - tipo: literaria
+      subtitulo: "La separación como imagen moral"
+      texto: "Isaías reprocha a quienes cambian la luz por tinieblas y las tinieblas por luz. Pablo pregunta qué tienen en común las dos. Ambos hablan de conducta, no del origen del mundo."
+      refs: ["Isa.5.20", "2Cor.6.14"]
+  palabras:
+    - idOrigen: "01USR" # וַיַּרְא wayyarʾ
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Y vio». Es el verbo corriente para ver. Con él empieza la fórmula de aprobación de todo el capítulo."
+          fuentes:
+            - id: oshb
+              localizador: "Génesis 1:4 y recuento propio"
+    - idOrigen: "015SS" # אֶת ʾet
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Para qué sirve"
+          texto: "No se traduce. Avisa de que lo siguiente, «la luz», es lo que Dios ve."
+          fuentes:
+            - id: gkc-1910
+              localizador: "§ 117, párrafo inicial"
+    - idOrigen: "01GzE" # הָאוֹר hāʾôr
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«La luz». Ahora lleva artículo, porque ya se ha hablado de ella en 1:3."
+          fuentes:
+            - id: oshb
+              localizador: "Génesis 1:3-4"
+    - idOrigen: "01g2y" # טוֹב ṭôb
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Buena». El adjetivo vale para lo agradable, lo útil, lo valioso y lo moralmente recto. El diccionario de Brown, Driver y Briggs pone este versículo bajo «excelente en su clase»."
+          refs: ["Gen.1.10", "Gen.1.12", "Gen.1.31"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. טוֹב, 3"
+    - idOrigen: "01jQb" # וַיַּבְדֵּל wayyabdēl
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Y separó» o «y distinguió». En otros libros Dios separa a Israel de los demás pueblos y a los levitas para su servicio."
+          refs: ["Lev.20.24", "Deut.10.8"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. בָּדַל, Hifil"
+    - idOrigen: "01CsU" # בֵּין bên
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Entre». Sale dos veces, una delante de cada cosa separada."
+          fuentes:
+            - id: oshb
+              localizador: "Génesis 1:4"
+    - idOrigen: "01dBc" # הַחֹשֶׁךְ haḥōšek
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«La oscuridad», la que cubría el abismo en [[ref:Gen.1.2]]. En la Biblia es lo opuesto a la luz, y a veces figura del mal o de la desgracia."
+          refs: ["Gen.1.2", "Prov.2.13"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. חֹשֶׁךְ"
+  otrasLecturas:
+    - tipo: interpretativa
+      subtitulo: "¿Dios no lo sabía? Lectura 1: lo aprueba"
+      texto: "Para Agustín, Dios no descubre nada nuevo: ver que es bueno es aprobar lo que ya conocía. Calvino coincide y añade que el texto habla así por nosotros, para que valoremos la obra."
+      atribucion: "Agustín de Hipona y Juan Calvino"
+      fuentes:
+        - id: agustin-ciudad-1887
+          localizador: "XI, 21"
+        - id: calvino-1847
+          localizador: "sobre 1:4"
+    - tipo: interpretativa
+      subtitulo: "Lectura 2: lo quiere conservar"
+      texto: "Nahmánides entiende que Dios quiso que la luz permaneciera. Que algo siga existiendo depende de esa voluntad."
+      atribucion: "Nahmánides"
+      fuentes:
+        - id: nahmanides-1971
+          localizador: "sobre 1:4"
+    - tipo: interpretativa
+      subtitulo: "Lectura 3: ver con la mente"
+      texto: "Ibn Ezra recuerda que «ver» también es comprender, como en [[ref:Eccl.2.13]]."
+      atribucion: "Abraham Ibn Ezra"
+      refs: ["Eccl.2.13"]
+      fuentes:
+        - id: ibn-ezra-1988
+          localizador: "sobre 1:4"
+    - tipo: interpretativa
+      subtitulo: "¿Por qué solo la luz? Lectura 1: la oscuridad representa el mal"
+      texto: "Agustín lee aquí la separación de los ángeles fieles y los caídos. Por eso el elogio va solo con la luz. Cuando los astros separan el día de la noche, en cambio, todo se aprueba, porque ahí no hay culpa."
+      atribucion: "Agustín de Hipona"
+      refs: ["Gen.1.18"]
+      fuentes:
+        - id: agustin-ciudad-1887
+          localizador: "XI, 19-20"
+    - tipo: interpretativa
+      subtitulo: "Lectura 2: la oscuridad es solo ausencia"
+      texto: "Matthew Henry dice que Dios no creó la oscuridad: era falta de luz. Nahmánides también la entiende aquí como ausencia. Así, no hay nada malo que condenar ni nada que elogiar."
+      atribucion: "Matthew Henry y Nahmánides"
+      fuentes:
+        - id: henry-1706
+          localizador: "sobre 1:2"
+        - id: nahmanides-1971
+          localizador: "sobre 1:4"
+    - tipo: interpretativa
+      subtitulo: "Lectura 3: Dios hizo las dos"
+      texto: "El Talmud cuenta la oscuridad entre las diez cosas creadas el primer día. Amanda McGuire también sostiene que Dios la creó, antes que la luz. [[ref:Isa.45.7]] lo dice de YHWH. Skinner responde que esa idea no está en Génesis."
+      atribucion: "El Talmud de Babilonia y Amanda McGuire; en contra, John Skinner"
+      refs: ["Isa.45.7"]
+      fuentes:
+        - id: talmud-jaguiga-2014
+          localizador: "12a"
+        - id: mcguire-2008
+          localizador: "p. 213"
+        - id: skinner-1910
+          localizador: "p. 19, sobre 1:3"
+    - tipo: interpretativa
+      subtitulo: "¿Cómo las separó? Lectura 1: por turnos"
+      texto: "Rashi da como sentido sencillo que no convenía verlas mezcladas, y cada una recibió su tiempo: el día y la noche. Matthew Henry lo dice igual: Dios repartió el tiempo entre las dos."
+      atribucion: "Rashi y Matthew Henry"
+      fuentes:
+        - id: rashi-1929
+          localizador: "sobre 1:4"
+        - id: henry-1706
+          localizador: "sobre 1:3-5"
+    - tipo: interpretativa
+      subtitulo: "Lectura 2: con el nombre"
+      texto: "Ibn Ezra cree que la separación consiste en ponerles nombres distintos, lo que se cuenta en el versículo siguiente."
+      atribucion: "Abraham Ibn Ezra"
+      refs: ["Gen.1.5"]
+      fuentes:
+        - id: ibn-ezra-1988
+          localizador: "sobre 1:4"
+    - tipo: interpretativa
+      subtitulo: "Lectura 3: con una frontera"
+      texto: "Filón las describe como enemigas. Dios puso entre ellas dos límites, el amanecer y el atardecer, para que no chocaran."
+      atribucion: "Filón de Alejandría"
+      fuentes:
+        - id: filon-1854
+          localizador: "§§ 33-34"
+    - tipo: interpretativa
+      subtitulo: "Una luz para los justos"
+      texto: "Rashi recoge también una enseñanza antigua: los malvados no merecían aquella luz, y Dios la apartó para los justos en el mundo venidero."
+      atribucion: "Rashi y el Talmud de Babilonia"
+      fuentes:
+        - id: rashi-1929
+          localizador: "sobre 1:4"
+        - id: talmud-jaguiga-2014
+          localizador: "12a"
+    - tipo: interpretativa
+      subtitulo: "Dos comandantes"
+      texto: "Rabí Yohanan y Resh Lakish cuentan una parábola: dos comandantes discutían porque ambos querían mandar de día. El rey le dio a uno el día y al otro la noche."
+      atribucion: "Rabí Yohanan y Resh Lakish, en Bereshit Rabá"
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "3:6"

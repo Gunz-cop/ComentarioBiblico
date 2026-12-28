@@ -7,28 +7,24 @@
   "fuentes": [],
   "afirmaciones": [
     {
-      "tipo": "literaria",
+      "tipo": "institucional",
       "subtitulo": "Cómo leemos el texto",
-      "texto": "En [[ref:Gen.1.1]] podemos preguntar quién realiza la acción y cómo empieza el relato. Nuestro enfoque es neutral y didáctico. Cuando hay distintas interpretaciones, las presentamos brevemente, identificamos a quien sostiene cada una y dejamos la conclusión al lector.",
-      "refs": ["Gen.1.1"]
+      "texto": "Comentamos el texto con un enfoque neutral y didáctico. Preguntamos, por ejemplo, quién realiza la acción y cómo empieza el relato. Si hay varias interpretaciones, resumimos cada una, indicamos quién la sostiene y dejamos la conclusión al lector."
     },
     {
-      "tipo": "literaria",
+      "tipo": "institucional",
       "subtitulo": "Qué respalda cada afirmación",
-      "texto": "Para observar cómo se repite una expresión en [[ref:Gen.1.1-Gen.1.5]], el análisis literario puede remitir al propio pasaje. Las afirmaciones lingüísticas, históricas e interpretativas necesitan fuentes. Las llamadas numeradas permiten consultar la obra citada.",
-      "refs": ["Gen.1.1-Gen.1.5"]
+      "texto": "Las observaciones literarias, como la repetición de una expresión, pueden apoyarse en el propio pasaje. Las afirmaciones lingüísticas, históricas e interpretativas necesitan fuentes. Las llamadas numeradas enlazan con las obras citadas."
     },
     {
-      "tipo": "literaria",
+      "tipo": "institucional",
       "subtitulo": "De dónde vienen los datos",
-      "texto": "En [[ref:Gen.1.1]] distinguimos tres capas. El texto bíblico y los datos del corpus hebreo son importados. El código deriva la transliteración y el análisis gramatical. Las glosas y el comentario son trabajo editorial.",
-      "refs": ["Gen.1.1"]
+      "texto": "Importamos el texto bíblico y los datos del corpus hebreo. El código genera la transliteración y el análisis gramatical. Las glosas y los comentarios son trabajo editorial."
     },
     {
-      "tipo": "literaria",
+      "tipo": "institucional",
       "subtitulo": "IA y revisión humana",
-      "texto": "Al comentar la apertura de [[ref:Gen.1]], la inteligencia artificial puede ayudar a preparar borradores de comentarios, notas y glosas. Los datos importados y derivados quedan fuera de esa tarea. Cada comentario indica si hubo asistencia de IA. Antes de publicar se requiere revisión humana y aprobación del propietario.",
-      "refs": ["Gen.1"]
+      "texto": "La inteligencia artificial puede ayudar a preparar borradores de comentarios, notas y glosas. No interviene en la importación ni en la derivación de los datos. Cada comentario indica si se usó IA. Antes de publicar, se requieren una revisión humana y la aprobación del propietario."
     }
   ]
 }

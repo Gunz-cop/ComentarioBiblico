@@ -12,20 +12,24 @@ const { bibliografia } = Astro.props.notas;
   <section id="fuentes">
     <h2>Fuentes</h2>
     <ol class="obras">
-      {bibliografia.map(({ id, retornos }, i) => (
-        <li id={"fuente" + (i + 1)}>
+      {bibliografia.map(({ id, retornos, n }) => (
+        <li id={"fuente" + n}>
           <Fuente f={datos.fuentes.get(id)!} />
-          {retornos.map(({ id, localizador }, j) => (
-            <span>
-              {" "}
-              <a href={"#" + id}>
-                ↩{" "}
-                <span class="sr">
-                  Volver a la llamada {i + 1}.{j + 1}{" "}
-                </span>
-                {localizador ?? j + 1}
-              </a>
-            </span>
+          {Array.from(retornos, ([localizador, enlaces]) => (
+            <div>
+              {localizador}
+              {enlaces.map(({ id, numero }) => (
+                <>
+                  {" "}
+                  <a
+                    href={"#" + id}
+                    aria-label={`Volver a la llamada ${n}.${numero}`}
+                  >
+                    ↩{numero}
+                  </a>
+                </>
+              ))}
+            </div>
           ))}
         </li>
       ))}

@@ -259,6 +259,11 @@ secciones:
     - texto: "…"           # sintaxis en línea restringida (abajo)
       tipo: literaria      # linguistica | historica | literaria | interpretativa (RE-010)
       refs: [Gen.1.1, Gen.2.1]
+  preguntas:
+    - subtitulo: "¿Por qué se dice…?"
+      texto: "…"
+      tipo: linguistica
+      fuentes: [{ id: bdb, localizador: "s.v. ברא" }]
   palabras:
     - idOrigen: "01xeN"
       afirmaciones:
@@ -278,6 +283,7 @@ secciones:
 ```
 
 - F3a amplía v1 con campos opcionales. Cada entrada de `palabras` enlaza por `idOrigen` a OSHB dentro del pasaje y lleva una o más afirmaciones. `sucesos` y `profecia` son listas de afirmaciones como `contexto`. Cada afirmación admite `subtitulo` para organizar hasta 6.000 palabras. Texto y subtítulo pasan por el mismo analizador. Las fuentes anidadas forman parte de la unión de RD-012.
+- En F3c, `secciones.preguntas` es una lista opcional de afirmaciones de CT-06. En cada entrada, `subtitulo` es la pregunta obligatoria y `texto` es la respuesta. La respuesta cumple RE-011 según su tipo y sus fuentes cuentan para RD-012. Solo el subtítulo de esta sección queda exento de RE-013. Se mantienen las comprobaciones de marcas, referencias OSIS e incrustación en ambos campos.
 - **Sintaxis en línea restringida**, con analizador propio y probado, sin HTML crudo: `*cursiva*`, `[[he:…]]` (→ `<span lang="he" dir="rtl">`, RNF-001), `[[tr:…]]` (→ `lang="he-Latn"`) y `[[ref:Gen.1.1]]` (→ enlace según RF-014 si hay destino en el sitio, o texto sin enlace según Q-05). Cualquier otro marcado es un error. Así se evita la inyección de HTML y se cumple RNF-001 de forma verificable.
 - **Validaciones (todas bloqueantes):**
   - RE-011: `linguistica`, `historica` e `interpretativa` sin `fuentes` → error. `literaria` exige `refs` o `fuentes`.
@@ -289,13 +295,18 @@ secciones:
 ### 3.6 CT-07 — Fuentes, léxico y referencias cruzadas
 
 - **Fuente:** `{ id, tipo (RD-021), autor, titulo, edicion, anio, editorial?, url?, licencia?, verificadaPor, fechaVerificacion }`. RE-021: `verificadaPor` es obligatorio para que una fuente pueda citarse en contenido `aprobado` o `publicado`.
+- Al recorrer las afirmaciones visibles en orden de lectura, la primera cita de cada obra determina su número. La bibliografía agrupa las llamadas por obra y localizador en orden de aparición, con un grupo para las que carecen de localizador. Cada llamada mantiene su enlace de regreso. En OSHB y su léxico el hash de la revisión se conserva en `edicion` y en el enlace al original, pero se omite del texto visible.
 - **Léxico (RD-020):** `{ lema: IdLema, forma, sentidos: [{ id, glosa, notas?, fuentes }], estado }`. El `IdLema` depende del corpus ⟂ INV-001; el contrato exige que sea estable y que se resuelva. La entrada de léxico es una pieza editorial y pasa por `esPublicable` antes de exponerse; resolver un ID en el corpus no publica su entrada editorial.
 - **Referencia cruzada (RD-014):** `{ origen: Osis, destino: Osis, tipo: cita|alusion|paralelo|tematica, procedencia: editorial|importada, fuentes?, nota? }`. Las referencias inversas se calculan en `src/dominio/referencias.ts` y nunca se escriben (CA-07).
 - **Q-05.** Una referencia a un pasaje que aún no está disponible en el sitio se muestra como texto sin enlace (p. ej., Jn 1:1). Cuando el pasaje está disponible en un capítulo y carece de página propia, se enlaza a su ancla (RF-014).
 
 ### 3.7 CT-08 — Estados y publicación
 
-**Portadas e institucionales.** Una pieza por clave fija de CT-10 en `content/portadas/`, independiente de la ficha. Incluye `pagina`, los cuatro campos de revisión, `afirmaciones` (una o más con esquemaAfirmacion de CT-06, subtítulos y marcas en línea) y `fuentes` (unión sin duplicados de las citas por afirmación). Comparte validación con comentarios, incluidas RE-011, RD-013 y verificación de fuentes para aprobar. La huella común protege todo el contenido y la CLI registra la revisión. Libro y capítulo conservan CT-06. En las cuatro portadas la pieza es opcional y sin texto visible solo se indica «Texto pendiente» en preview.
+**Portadas e institucionales.** Una pieza por clave fija de CT-10 en `content/portadas/`, independiente de la ficha. Incluye `pagina`, los cuatro campos de revisión, `afirmaciones` (una o más con esquemaAfirmacion de CT-06, subtítulos y marcas en línea) y `fuentes` (unión sin duplicados de las citas por afirmación). Comparte la validación de comentarios, incluidas RD-013 y la verificación de fuentes para aprobar.
+
+**Excepción a RE-011.** El contrato de portada distingue la clave `pagina`. Solo `metodologia`, `fuentes` y `acercaDe` admiten `tipo: institucional` para describir el propio sitio sin `fuentes` ni `refs` en la afirmación. La lista global de fuentes puede quedar vacía. Los cuatro tipos de CT-06 siguen sujetos a RE-011 en todas las páginas. El esquema rechaza el tipo institucional en las demás portadas y en cualquier comentario.
+
+La huella común protege todo el contenido y la CLI registra la revisión. Libro y capítulo conservan CT-06. En las cuatro portadas la pieza es opcional y sin texto visible solo se indica «Texto pendiente» en preview.
 
 
 ```ts
@@ -546,6 +557,11 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 - El propietario autoriza la parte 1 tras F3a (DEC-018). También autoriza la parte 2 (artículos, institucionales, portadas por afirmaciones y borradores de Génesis 1:1). Primer corte Gn 1:1–5 (Q-07).
 - Layouts, páginas de CT-10, ficha de hebreo accesible, artículos independientes, CSS nativo, tipografías OFL locales, migas y navegación.
 - Aceptación mediante CA-08, CA-09 y CA-10, medición de RNF-032 y E2E de RF-014 y RF-031.
+
+#### F3c — Preguntas de lectores y fuentes
+
+- Cuando hay preguntas, el artículo y su índice incluyen «Preguntas frecuentes» después de «Explicación». Cada pregunta se presenta como un `h3` seguido de la respuesta en HTML inicial, sin desplegables ni marcado `FAQPage`. La respuesta nombra a sus autores en la prosa. Se conserva y valida `atribucion` en los datos, pero solo se muestra en una línea aparte en las demás secciones.
+- La aceptación incluye pruebas de RE-011 y RE-013, orden de las fuentes, enlaces de regreso y E2E con axe a 360 y 1280 px. Se mantiene el límite de 200 000 bytes por página para HTML y CSS comprimidos con gzip.
 
 #### F4 — SEO y agent-native
 

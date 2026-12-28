@@ -7,10 +7,9 @@
   "fuentes": [],
   "afirmaciones": [
     {
-      "tipo": "literaria",
+      "tipo": "institucional",
       "subtitulo": "Versículo Interlineal",
-      "texto": "El proyecto ofrece una lectura en español con el hebreo y comentarios por pasaje. El recorrido comienza con el relato de la creación en [[ref:Gen.1]].",
-      "refs": ["Gen.1"]
+      "texto": "Versículo Interlineal reúne el texto bíblico en español, el hebreo y los comentarios por pasaje. El recorrido comienza con el relato de la creación en el primer capítulo de Génesis."
     }
   ]
 }

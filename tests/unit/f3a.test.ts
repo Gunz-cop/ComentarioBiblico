@@ -181,6 +181,17 @@ describe("RF-014 · enlaces", () => {
     ).toBe("/libros-apocrifos/tobias/");
     expect(aUrl({ libro: "Gen", capitulo: 6 }, rutas)).toBeUndefined();
   });
+  it("conserva la dirección del artículo al cambiar solo el título de la ficha", () => {
+    for (const titulo of [art.titulo, "Otro título"]) {
+      const rutas = indexarRutas(
+        canon,
+        [...base, { ...art, titulo }],
+        [anexoA],
+        "preview",
+      );
+      expect(rutas.get(art.pagina)).toBe(ruta + "genesis-1-1-en-el-principio/");
+    }
+  });
   it("prefiere el individual, después el rango inclusivo y al final el ancla", () => {
     const ambos = [anexoA, rango].map((c) => revisada(c, "publicado"));
     const rutas = indexarRutas(canon, fichas, ambos, "produccion");

@@ -1,3 +1,4 @@
+import { copiarSitio } from "../fixtures/copiar-sitio.ts";
 import { esquemaComentario } from "../../src/contratos/comentario.ts";
 import { gzipSync } from "node:zlib";
 import { fuente, revisada } from "../fixtures/f1a/datos.ts";
@@ -7,7 +8,6 @@ import { leerArchivo } from "../../src/validacion/archivos.ts";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
-  cp,
   mkdir,
   writeFile,
   readdir,
@@ -124,17 +124,7 @@ test("producción real solo contiene la 404, sin URLs del silo", async () => {
 test("producción aislada publica solo fichas y textos revisados y publicados", async () => {
   const raiz = await mkdtemp(".dist-verificacion-");
   try {
-    for (const ruta of [
-      "src",
-      "scripts",
-      "data",
-      "content",
-      "public",
-      "package.json",
-      "astro.config.ts",
-      "tsconfig.json",
-    ])
-      await cp(ruta, join(raiz, ruta), { recursive: true });
+    await copiarSitio(raiz);
     const guardar = async (ruta: string, dato: unknown) =>
       writeFile(join(raiz, ruta + ".json"), JSON.stringify(dato));
     for (const pagina of [
@@ -344,10 +334,14 @@ test("presupuesto por página y estimación de Génesis 1, HTML y CSS con paisaj
     const archivos = [Buffer.from(pagina), ...recursos];
     const gzip = archivos.reduce((t, b) => t + gzipSync(b).length, 0);
     if (pagina.includes('class="pieza"'))
-      console.log("Artículo 1:1", {
-        gzip,
-        bytes: Buffer.concat(archivos).length,
-      });
+      console.log(
+        "Artículo",
+        pagina.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1]?.trim(),
+        {
+          gzip,
+          bytes: Buffer.concat(archivos).length,
+        },
+      );
     assert.ok(gzip < 200000);
   }
   const html = htmls.find((h) => h.includes('data-osis="Gen.1.1"'))!;
@@ -359,10 +353,7 @@ test("presupuesto por página y estimación de Génesis 1, HTML y CSS con paisaj
   );
   const articulos = html.match(/<article .*?<\/article>/gs)!;
   const muestra = articulos.slice(0, 5).join("");
-  const base = html.replace(
-    /<div class="acciones">.*?<\/section>\s*<\/div>/gs,
-    "",
-  );
+  const base = html.replace(/<section popover.*?<\/section>/gs, "");
   assert.ok(!base.includes("<section popover"));
   const peso = (texto: string) => gzipSync(texto).length;
   const total = peso(html) + peso(css.toString());
