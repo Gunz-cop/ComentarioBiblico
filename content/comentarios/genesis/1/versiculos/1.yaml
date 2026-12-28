@@ -84,7 +84,7 @@ secciones:
           localizador: "§ 124 g"
     - tipo: linguistica
       subtitulo: "¿Qué significa Bereshit?"
-      texto: "Significa «en el principio». Es la primera palabra de la Biblia hebrea, y por eso la tradición judía llama así al libro del Génesis."
+      texto: "Significa «en el principio». Es la primera palabra de la Biblia hebrea, la Biblia judía, base del Antiguo Testamento. Por eso la tradición judía llama así al libro del Génesis."
       fuentes:
         - id: bdb-1906
           localizador: "s. v. רֵאשִׁית"
