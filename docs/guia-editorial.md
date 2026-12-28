@@ -1,6 +1,6 @@
 # Guía editorial de los artículos
 
-**Estado:** propuesta, pendiente de aprobación del propietario. Responde a [RE-040](requisitos.md#85-estilo). Modelo de estilo elegido por el propietario: el comentario de Génesis 1:1.
+**Estado:** aprobada por el propietario el 2026-12-28. Responde a [RE-040](requisitos.md#85-estilo). Modelo de estilo elegido por el propietario: el comentario de Génesis 1:1.
 
 **Principio:** el ser humano no lee, escanea. Cada subtítulo dice de qué trata su párrafo. Cada párrafo se entiende solo y a la primera.
 

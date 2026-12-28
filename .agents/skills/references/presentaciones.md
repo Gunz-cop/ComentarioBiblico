@@ -1,6 +1,6 @@
 # Presentaciones de autores y obras
 
-**Estado:** propuesta, pendiente de aprobación del propietario. Se aprueba una vez y se repite igual en todos los artículos.
+**Estado:** aprobada por el propietario el 2026-12-28. Cada fila nueva necesita su aprobación. Se aprueba una vez y se repite igual en todos los artículos.
 
 La primera vez que un nombre sale en la página, lleva su presentación. Después, solo el nombre. Siglos y oficios son de conocimiento general: quien añada una fila nueva la comprueba en una enciclopedia.
 
