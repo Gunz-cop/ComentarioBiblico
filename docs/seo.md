@@ -33,7 +33,7 @@ Guardar una pieza JSON o YAML en `content/fichas/`. El nombre del archivo facili
 | `pagina` | `inicio`, `antiguo`, `nuevo`, `apocrifos` o cita OSIS canónica de libro, capítulo, versículo o rango |
 | `final` | Obligatorio exclusivamente para capítulo y artículo. Se escribe a mano y se conserva al cambiar el título |
 | `titulo` | Único, hasta 60 caracteres |
-| `descripcion` | Única, hasta 155 caracteres. Explica qué encontrará la persona sin prometer contenido ausente |
+| `descripcion` | Única. Aprovecha entre 120 y 155 caracteres y nombra lo que se encuentra en la página |
 | `principal` | Palabra clave principal obligatoria |
 | `secundarias` | Lista opcional de otras palabras clave |
 | `estado`, `revisadoPor`, `fechaRevision`, `huellaRevisada` | Al crear la ficha, `borrador` y tres valores `null` |
@@ -46,18 +46,18 @@ Una ficha puede preceder al artículo. Para registrar la revisión humana se usa
 
 ## Borradores iniciales
 
-| Página | Principal | Final |
-|---|---|---|
-| Inicio | comentario bíblico | — |
-| Antiguo | antiguo testamento | — |
-| Nuevo | nuevo testamento | — |
-| Apócrifos | libros apócrifos | — |
-| Gen | libro de génesis | — |
-| Gen.1 | génesis 1 | genesis-1-la-creacion |
-| Gen.2 | génesis 2 | genesis-2-jardin-del-eden |
-| Gen.3 | adán y eva | genesis-3-adan-y-eva |
-| Gen.4 | caín y abel | genesis-4-cain-y-abel |
-| Gen.5 | génesis 5 | genesis-5-descendientes-de-adan |
-| Gen.1.1 | génesis 1 1 | genesis-1-1-en-el-principio |
+| Página | Principal | Secundarias | Final |
+|---|---|---|---|
+| Inicio | biblia interlineal | comentario bíblico; biblia interlineal hebreo español | — |
+| Antiguo | antiguo testamento | libros del antiguo testamento; cuántos libros tiene el antiguo testamento | — |
+| Nuevo | nuevo testamento | libros del nuevo testamento | — |
+| Apócrifos | libros apócrifos | libros apócrifos de la biblia; libros deuterocanónicos | — |
+| Gen | libro de génesis | génesis biblia; quién escribió el libro de génesis; resumen del libro de génesis | — |
+| Gen.1 | génesis 1 | la creación del mundo; génesis 1 explicación | genesis-1-la-creacion |
+| Gen.2 | génesis 2 | jardín del edén; génesis 2 explicación | genesis-2-jardin-del-eden |
+| Gen.3 | adán y eva | génesis 3; génesis 3 explicación | genesis-3-adan-y-eva |
+| Gen.4 | caín y abel | génesis 4; génesis 4 explicación | genesis-4-cain-y-abel |
+| Gen.5 | génesis 5 | descendientes de adán y eva; génesis 5 explicación | genesis-5-descendientes-de-adan |
+| Gen.1.1 | génesis 1 1 | — | genesis-1-1-en-el-principio |
 
-Los [títulos y descripciones propuestos](https://github.com/Gunz-cop/ComentarioBiblico/pull/24) quedan sujetos a revisión editorial.
+Los [títulos y descripciones](../content/fichas/) quedan sujetos a revisión editorial.

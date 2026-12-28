@@ -1,9 +1,10 @@
 {
   "pagina": "Gen.3",
   "final": "genesis-3-adan-y-eva",
-  "titulo": "Adán y Eva en Génesis 3",
-  "descripcion": "Lee el diálogo con la serpiente y la salida del Edén.",
+  "titulo": "Génesis 3: Adán y Eva y la salida del Edén",
+  "descripcion": "Lee Génesis 3 completo en español, con el hebreo palabra por palabra: Adán y Eva, la serpiente, el fruto prohibido y la salida del jardín.",
   "principal": "adán y eva",
+  "secundarias": ["génesis 3", "génesis 3 explicación"],
   "estado": "borrador",
   "revisadoPor": null,
   "fechaRevision": null,

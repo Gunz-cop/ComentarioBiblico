@@ -1,13 +1,18 @@
+import { URL_CANONICA } from "../../src/dominio/identidad.ts";
+
 export const URL_DE_PRUEBA = "https://example.invalid";
 
 export function resolverModo(modo = "produccion", sitioUrl?: string) {
   switch (modo) {
     case "produccion": {
-      const url = sitioUrl ? URL.parse(sitioUrl) : null;
-      if (sitioUrl && (!url || !["https:", "http:"].includes(url.protocol))) {
-        throw new Error("SITIO_URL debe ser una URL absoluta HTTP o HTTPS.");
+      if (
+        sitioUrl &&
+        sitioUrl !== URL_CANONICA &&
+        sitioUrl !== URL_CANONICA + "/"
+      ) {
+        throw new Error(`En producción SITIO_URL debe ser ${URL_CANONICA}.`);
       }
-      return { modo, site: url?.href, sitemap: true };
+      return { modo, site: sitioUrl ? URL_CANONICA : undefined, sitemap: true };
     }
     case "preview":
       return { modo, site: URL_DE_PRUEBA, sitemap: false };

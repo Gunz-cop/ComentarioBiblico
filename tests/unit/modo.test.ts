@@ -1,13 +1,24 @@
 import { describe, expect, it } from "vitest";
 import { resolverModo } from "../../scripts/verificar/modo.ts";
+import { URL_CANONICA } from "../../src/dominio/identidad.ts";
 
 describe("modos de compilación", () => {
   it("usa producción por defecto y conserva la URL configurada", () => {
-    expect(resolverModo(undefined, "https://comentario.example/")).toEqual({
+    expect(resolverModo(undefined, URL_CANONICA)).toEqual({
       modo: "produccion",
-      site: "https://comentario.example/",
+      site: URL_CANONICA,
       sitemap: true,
     });
+  });
+
+  it.each([
+    "https://comentario.example",
+    "https://example.invalid",
+    URL_CANONICA.replace("https://", "https://www."),
+    URL_CANONICA.replace("https:", "http:"),
+    URL_CANONICA + "/otra/",
+  ])("rechaza %s en producción", (url) => {
+    expect(() => resolverModo("produccion", url)).toThrow("SITIO_URL");
   });
 
   it("deja la URL sin definir si falta, para que el build pueda rechazarla", () => {

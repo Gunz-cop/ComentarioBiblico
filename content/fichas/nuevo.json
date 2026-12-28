@@ -1,8 +1,9 @@
 {
   "pagina": "nuevo",
-  "titulo": "Nuevo Testamento por libros",
-  "descripcion": "Consulta la lista de libros por sección.",
+  "titulo": "Nuevo Testamento: los 27 libros y sus secciones",
+  "descripcion": "Los 27 libros del Nuevo Testamento ordenados por sección, con su número de capítulos y el contexto histórico en que se escribieron.",
   "principal": "nuevo testamento",
+  "secundarias": ["libros del nuevo testamento"],
   "estado": "borrador",
   "revisadoPor": null,
   "fechaRevision": null,

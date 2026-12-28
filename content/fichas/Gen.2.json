@@ -1,9 +1,10 @@
 {
   "pagina": "Gen.2",
   "final": "genesis-2-jardin-del-eden",
-  "titulo": "Génesis 2 · El jardín del Edén",
-  "descripcion": "Lee el relato del jardín y consulta cada versículo en hebreo.",
+  "titulo": "Génesis 2: el jardín del Edén, versículo por versículo",
+  "descripcion": "Lee Génesis 2 completo en español, con el hebreo palabra por palabra: el séptimo día, el jardín del Edén, los dos árboles y la primera pareja.",
   "principal": "génesis 2",
+  "secundarias": ["jardín del edén", "génesis 2 explicación"],
   "estado": "borrador",
   "revisadoPor": null,
   "fechaRevision": null,

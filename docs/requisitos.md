@@ -443,7 +443,7 @@ borrador ──(revisión humana)──▶ aprobado ──(despliegue)──▶ 
 | PEND-07 | Contenido de la página del Nuevo Testamento en el MVP: introducción completa o mínima | No | Durante la redacción |
 | PEND-08 | **Delimitación de perícopas** de Gn 1–5, especialmente la frontera de Gn 2:4 | No | Antes de redactar los comentarios |
 | PEND-09 | Límite exacto de archivos por despliegue de Cloudflare (Pages o Workers) | No en el MVP | Antes de pasar de unos pocos libros |
-| PEND-10 | Nombre del sitio y dominio | No | Antes de publicar |
+| PEND-10 | **Cerrada**. Versículo Interlineal en https://versiculointerlineal.com. [DEC-020](decisiones/registro.md#dec-020) | — | 2026-12-28 |
 
 ---
 

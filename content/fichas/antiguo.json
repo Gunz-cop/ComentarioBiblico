@@ -1,8 +1,12 @@
 {
   "pagina": "antiguo",
-  "titulo": "Antiguo Testamento por libros",
-  "descripcion": "Explora los libros por sección y entra en Génesis.",
+  "titulo": "Antiguo Testamento: los 39 libros y sus secciones",
+  "descripcion": "Cuántos libros tiene el Antiguo Testamento y cómo se agrupan: Pentateuco, históricos, poéticos y proféticos. Elige un libro y empieza a leer.",
   "principal": "antiguo testamento",
+  "secundarias": [
+    "libros del antiguo testamento",
+    "cuántos libros tiene el antiguo testamento"
+  ],
   "estado": "borrador",
   "revisadoPor": null,
   "fechaRevision": null,

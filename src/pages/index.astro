@@ -1,4 +1,6 @@
 ---
+import { NOMBRE_SITIO } from "../dominio/identidad.ts";
+
 const esPreview = import.meta.env.SITIO_MODO === "preview";
 const canonica = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
@@ -8,14 +10,14 @@ const canonica = Astro.site && new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Comentario Bíblico</title>
+    <title>{NOMBRE_SITIO}</title>
     {canonica && <link rel="canonical" href={canonica} />}
     {esPreview && <meta name="robots" content="noindex" />}
   </head>
   <body>
     <main>
       {esPreview && <p>No publicado</p>}
-      <h1>Comentario Bíblico</h1>
+      <h1>{NOMBRE_SITIO}</h1>
     </main>
   </body>
 </html>

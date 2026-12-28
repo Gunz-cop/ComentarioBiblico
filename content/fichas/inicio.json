@@ -1,8 +1,9 @@
 {
   "pagina": "inicio",
-  "titulo": "Comentario bíblico en español",
-  "descripcion": "Elige una sección o empieza por Génesis 1.",
-  "principal": "comentario bíblico",
+  "titulo": "Biblia interlineal en español con comentario bíblico",
+  "descripcion": "Lee la Biblia versículo por versículo, con el hebreo palabra por palabra y un comentario neutral que cita sus fuentes. Empieza por Génesis 1.",
+  "principal": "biblia interlineal",
+  "secundarias": ["comentario bíblico", "biblia interlineal hebreo español"],
   "estado": "borrador",
   "revisadoPor": null,
   "fechaRevision": null,
