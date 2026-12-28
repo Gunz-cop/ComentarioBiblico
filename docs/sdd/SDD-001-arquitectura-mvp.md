@@ -47,7 +47,7 @@
 | `typescript` | 7.0.2 (`latest`) / 6.0.3 | **6.0.x** | `@astrojs/check` 0.9.10 declara `typescript: ^5 \|\| ^6` |
 | `@astrojs/check` | 0.9.10 | `astro check` en CI | |
 | `zod` | 4.6.7 | Vía `astro/zod` (sin dependencia directa) | Evita dos copias de Zod |
-| `tailwindcss`, `@tailwindcss/vite` | 4.3.3 | Layout y componentes (DEC-011) | |
+| `tailwindcss`, `@tailwindcss/vite` | 4.3.3 | Disponible si hace falta (DEC-011), sin instalar | |
 | `@astrojs/sitemap` | 3.7.4 | Sitemap filtrado | Genera `sitemap-0.xml`, el nombre que espera SDI |
 | `vitest` | 5.0.4 | Pruebas unitarias y de integración | |
 | `@playwright/test` / `@axe-core/playwright` | 1.64.0 / 4.13.0 | E2E, JS desactivado, axe | |
@@ -121,7 +121,7 @@
 │   ├── validacion/           # reglas de integridad y editoriales
 │   ├── content.config.ts
 │   ├── pages/ · layouts/ · components/   # F3b
-│   └── styles/               # tokens + CSS editorial + Tailwind (F3b)
+│   └── styles/               # CSS nativo de UX-002
 ├── public/                   # fuentes tipográficas, robots, clave IndexNow (F5)
 ├── tests/
 │   ├── unit/ · integracion/ · dist/ · e2e/
@@ -140,7 +140,7 @@
 
 | Comportamiento | `produccion` | `preview` | `test` |
 |---|---|---|---|
-| Estados renderizados | `publicado`; glosas revisadas según §3.7 | `publicado` + `aprobado` + `borrador`, con banda visible «No publicado» y acceso restringido (Q-02) | fixtures |
+| Estados renderizados | `publicado`; glosas revisadas según §3.7 | `publicado` + `aprobado` + `borrador`, con banda visible «No publicado» y acceso restringido (Q-02) | todo el contenido del repositorio |
 | `<meta name="robots" content="noindex">` y `X-Robots-Tag` | **prohibido** (prueba CI) | obligatorio | n/a |
 | Sitemap y `llms.txt` | sí | no | sí |
 | SDI | sí (F5) | **nunca** | nunca |
@@ -295,6 +295,9 @@ secciones:
 
 ### 3.7 CT-08 — Estados y publicación
 
+**Propuesta F3b para las cuatro portadas.** Una pieza opcional por `pagina` (clave de portada CT-10) en `content/portadas/`, independiente de la ficha SEO. Incluye `texto` plano no vacío, `fuentes` (uno o más ID únicos registrados, verificados para aprobar) y los cuatro campos de revisión CT-08. La huella común protege página, texto y fuentes. Se valida y aprueba con la misma CLI. Libro y capítulo conservan CT-06. Sin pieza visible se omite la sección, salvo «Texto pendiente» en preview.
+
+
 ```ts
 esPublicable(pieza: PiezaEditorial, modo: Modo, palabras?: readonly Palabra[]): boolean
 tieneRutaPropia(v: Versiculo, modo): boolean     // RF-029 + RE-030
@@ -380,10 +383,10 @@ Formato Markdown: propósito, metodología resumida (enlace a `/metodologia/`), 
 
 ## 4. Presentación (F3b)
 
-DEC-018 adopta los dos HTML finales de [UX-002](https://github.com/Gunz-cop/ComentarioBiblico/pull/23). Se ocultan los teamim solo en presentación.
+DEC-018 adopta las portadas de Inicio, Antiguo Testamento y Génesis y los dos HTML finales de [UX-002](https://github.com/Gunz-cop/ComentarioBiblico/pull/23). Se ocultan los teamim solo en presentación.
 
-- HTML semántico (RNF-012), `<details>`/`<summary>` para la ficha de hebreo (RF-026), sin islas ni frameworks (DEC-011).
-- **CSS nativo** para prosa, hebreo, RTL y tipografía; **Tailwind 4** para layout y componentes (DEC-011). Nada de clases utilitarias dentro del contenido.
+- HTML semántico (RNF-012), `popover` nativo y `<details>`/`<summary>` para la ficha de hebreo (RF-026), sin islas ni frameworks (DEC-011).
+- CSS nativo de UX-002 también para layout y componentes. DEC-011 mantiene Tailwind 4 disponible cuando haga falta. En esta parte no se instala.
 - Interlineal: DOM en orden lógico, `lang="he" dir="rtl"`, transliteración con `lang="he-Latn"` (RNF-001, RNF-004).
 - Tipografía hebrea OFL servida desde el propio sitio (RNF-002), subconjunto y `font-display: swap`. La selección corresponde a F3b.
 - Procedencia distinguible sin depender del color (RF-040; WCAG 1.4.1).
@@ -540,8 +543,8 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 
 #### F3b — Presentación
 
-- Depende de F3a y autorización del propietario. Base visual DEC-018. Primer corte Gn 1:1–5 (Q-07).
-- Layouts, páginas de CT-10, ficha de hebreo accesible, artículos independientes, CSS editorial y Tailwind 4, tipografías OFL locales, migas y navegación.
+- El propietario autoriza la parte 1 tras F3a (DEC-018). Los artículos y páginas institucionales quedan para la parte 2. Primer corte Gn 1:1–5 (Q-07).
+- Layouts, páginas de CT-10, ficha de hebreo accesible, artículos independientes, CSS nativo, tipografías OFL locales, migas y navegación.
 - Aceptación mediante CA-08, CA-09 y CA-10, medición de RNF-032 y E2E de RF-014 y RF-031.
 
 #### F4 — SEO y agent-native
@@ -551,6 +554,8 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 - **Aceptación F4:** CA-05 y CA-11 en verde; pruebas de recuperación en HTML con preguntas reales sobre Gn 1:1 y 1:3 (cita exacta, análisis morfológico y fuente), documentadas.
 
 #### F5 — Infraestructura
+
+- El despliegue debe rechazar cualquier artefacto sin Inicio (`dist/index.html`), aunque la compilación sea válida.
 
 - **F5a (sin recursos):** puede hacerse en paralelo desde F0, cuando INFRA-001 tenga propuesta. Incluye `wrangler.jsonc`, `_headers`, `_redirects`, workflows `preview` y `deploy` desactivados o en modo de prueba, `sdi.config.mjs` y `sdi run --dry-run` local contra `dist/`.
 - **F5b (con recursos):** **depende de la resolución de INFRA-001 y de una autorización explícita del propietario** para crear el token, el Worker, Access y los secretos. Incluye la primera vista previa y el ensayo de despliegue fuera de producción si INFRA-001 lo define.
@@ -618,7 +623,7 @@ Ejemplo seguro con tres agentes después de F1a: carril C (F2, si INV-001 está 
 |---|---|---|---|
 | BL-01 | Resuelto. SDD aprobada el 2026-12-27 | — | Propietario |
 | BL-02 | PEND-01, PEND-02 y PEND-05 (INV-001 #7) | F1b, F2 y todo lo que dependa | Propietario, con la investigación |
-| BL-03 | Autorización de presentación con DEC-018 | F3b | Propietario |
+| BL-03 | Autorizada la parte 1 con DEC-018. Pendiente la parte 2 | F3b | Propietario |
 | BL-04 | INFRA-001 (#9) + autorización para crear recursos en Cloudflare | F5b | Propietario |
 | BL-05 | Guía de estilo (RE-040) y PEND-08 | Redacción masiva (F6b) | Propietario + carril G |
 | BL-06 | PEND-06 (licencia) | Lanzamiento | Propietario |

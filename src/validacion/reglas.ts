@@ -73,7 +73,7 @@ export function validarOsis(
   }
 }
 
-function fuente(
+export function fuente(
   id: string,
   campo: string,
   contexto: ContextoValidacion,

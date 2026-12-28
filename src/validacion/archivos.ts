@@ -1,3 +1,6 @@
+import { esquemaPortada, type Portada } from "../contratos/portada.ts";
+import type { GlosasVersiculo } from "../contratos/glosas.ts";
+import type { Comentario } from "../contratos/comentario.ts";
 import { esquemaFicha, type Ficha } from "../contratos/ficha.ts";
 import {
   claveCapitulo,
@@ -35,6 +38,8 @@ import { analizarPalabra } from "../dominio/derivacion/morfologia.ts";
 import { transliterarPalabra } from "../dominio/derivacion/transliteracion.ts";
 import { grafiasAntiguas } from "./ortografia.ts";
 import {
+  fuente,
+  validarRevision,
   validarComentario,
   validarGlosas,
   validarOsis,
@@ -96,6 +101,12 @@ function listar(ruta: string): string[] {
 }
 
 export function validarRepositorio(
+  ...args: Parameters<typeof cargarRepositorio>
+) {
+  return cargarRepositorio(...args).hallazgos;
+}
+
+export function cargarRepositorio(
   raiz: string,
   entradas: Omit<ContextoValidacion, "canon" | "fuentes"> &
     Pick<Canon, "versificacion"> & { exigirCorteF2b?: boolean } = {},
@@ -143,6 +154,11 @@ export function validarRepositorio(
     libros,
     versificacion: entradas.versificacion ?? versificacion,
   };
+  const lectura = new Map<string, string>();
+  const redaccion = new Map<string, Comentario | Portada>();
+  const glosas = new Map<string, GlosasVersiculo>();
+  let biblia: z.infer<typeof esquemaEdicion> | undefined;
+  let original: z.infer<typeof esquemaProcedencia> | undefined;
   const textos = new Map(entradas.textos);
   const capitulos = new Set<string>();
   const ediciones = new Set<string>();
@@ -187,6 +203,8 @@ export function validarRepositorio(
       const visible = textoVisible(versiculo, edicion.politicaOrtografica);
       textos.set(`${versiculo.osis} (${edicion.id}, visible)`, visible);
       if (edicion.id === "rv1909") {
+        biblia = edicion;
+        lectura.set(versiculo.osis, visible);
         for (const grafia of grafiasAntiguas(visible)) {
           informe(ruta)(
             "textoVisible",
@@ -208,7 +226,7 @@ export function validarRepositorio(
   const archivosInterlineales = listar(join(directorioOshb, "normalizado"));
   if (archivosInterlineales.length) {
     const meta = join(directorioOshb, "meta.json");
-    if (existsSync(meta)) leer(esquemaProcedencia, meta);
+    if (existsSync(meta)) original = leer(esquemaProcedencia, meta);
     else
       informe(meta)("$", "RL-001", "Registra la procedencia del corpus OSHB.");
   }
@@ -284,6 +302,7 @@ export function validarRepositorio(
         publicados.set(osis, archivo);
       }
     }
+    redaccion.set(ancla, pieza);
     const clave = `${pieza.tipo}:${ancla}`;
     const anterior = comentarios.get(clave);
     if (anterior) {
@@ -295,6 +314,24 @@ export function validarRepositorio(
     } else comentarios.set(clave, archivo);
   }
 
+  for (const archivo of listar(join(raiz, "content/portadas"))) {
+    const pieza = leer(esquemaPortada, archivo);
+    if (!pieza) continue;
+    const informar = informe(archivo);
+    if (redaccion.has(pieza.pagina))
+      informar("pagina", "CT-08", "Usa una sola pieza por portada.");
+    pieza.fuentes.forEach((id, i) =>
+      fuente(
+        id,
+        `fuentes.${i}`,
+        contexto,
+        informar,
+        pieza.estado !== "borrador",
+      ),
+    );
+    validarRevision(pieza, informar);
+    redaccion.set(pieza.pagina, pieza);
+  }
   const carpeta = join(raiz, "content/fichas");
   const fichas: { ficha: Ficha; informar: Informar }[] = [];
   for (const archivo of listar(carpeta)) {
@@ -338,19 +375,19 @@ export function validarRepositorio(
   const corteF2b = entradas.exigirCorteF2b
     ? new Set(Array.from({ length: 5 }, (_, i) => `Gen.1.${i + 1}`))
     : new Set<string>();
-  const glosasPorVersiculo = new Set<string>();
+
   for (const archivo of listar(join(raiz, "content/glosas"))) {
     const pieza = leer(esquemaGlosas, archivo);
     if (!pieza) continue;
     const informar = informe(archivo);
     validarOsis(pieza.osis, "osis", canon, informar);
-    if (glosasPorVersiculo.has(pieza.osis))
+    if (glosas.has(pieza.osis))
       informar(
         "osis",
         "CT-08",
         "Reúne las glosas en un solo archivo por versículo.",
       );
-    glosasPorVersiculo.add(pieza.osis);
+    glosas.set(pieza.osis, pieza);
     validarGlosas(
       pieza,
       interlineales.get(pieza.osis)?.palabras,
@@ -360,7 +397,7 @@ export function validarRepositorio(
     );
   }
   for (const osis of corteF2b) {
-    if (!glosasPorVersiculo.has(osis))
+    if (!glosas.has(osis))
       informe(join(raiz, "content/glosas", `${osis}.json`))(
         "glosas",
         "CT-08",
@@ -371,5 +408,16 @@ export function validarRepositorio(
     const pieza = leer(esquemaReferencia, archivo);
     if (pieza) validarReferencia(pieza, contexto, informe(archivo));
   }
-  return hallazgos;
+  return {
+    hallazgos,
+    canon,
+    lectura,
+    biblia,
+    original,
+    glosas,
+    interlineales,
+    redaccion,
+    fuentes,
+    fichas: fichas.map(({ ficha }) => ficha),
+  };
 }

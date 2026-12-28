@@ -1,3 +1,4 @@
+import { esquemaPortada } from "../../src/contratos/portada.ts";
 import {
   readFileSync,
   realpathSync,
@@ -35,19 +36,21 @@ function aprobar() {
   const archivo = realpathSync(positionals[0]);
   const ruta = relative(process.cwd(), archivo).split(sep).join("/");
   const esquema =
-    ruta.startsWith("content/fichas/") && /\.(?:json|ya?ml)$/u.test(ruta)
-      ? esquemaFicha
-      : ruta.startsWith("content/comentarios/") && /\.ya?ml$/u.test(ruta)
-        ? esquemaComentario
-        : ruta.startsWith("data/lexico/") && /\.(?:json|ya?ml)$/u.test(ruta)
-          ? esquemaLexico
-          : ruta.startsWith("content/glosas/") &&
-              /\.(?:json|ya?ml)$/u.test(ruta)
-            ? esquemaGlosas
-            : undefined;
+    ruta.startsWith("content/portadas/") && /\.(?:json|ya?ml)$/u.test(ruta)
+      ? esquemaPortada
+      : ruta.startsWith("content/fichas/") && /\.(?:json|ya?ml)$/u.test(ruta)
+        ? esquemaFicha
+        : ruta.startsWith("content/comentarios/") && /\.ya?ml$/u.test(ruta)
+          ? esquemaComentario
+          : ruta.startsWith("data/lexico/") && /\.(?:json|ya?ml)$/u.test(ruta)
+            ? esquemaLexico
+            : ruta.startsWith("content/glosas/") &&
+                /\.(?:json|ya?ml)$/u.test(ruta)
+              ? esquemaGlosas
+              : undefined;
   if (!esquema)
     throw new Error(
-      "Selecciona una ficha, un comentario YAML, una entrada de léxico o un conjunto de glosas.",
+      "Selecciona un texto de portada, una ficha, un comentario YAML, una entrada de léxico o un conjunto de glosas.",
     );
 
   const original = readFileSync(archivo, "utf8");

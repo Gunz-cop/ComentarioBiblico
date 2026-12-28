@@ -1,0 +1,76 @@
+---
+import { tokensGraficos, type Palabra } from "../contratos/interlineal.ts";
+import { anclaSegmento, type GlosasVersiculo } from "../contratos/glosas.ts";
+import { analizarPalabra } from "../dominio/derivacion/morfologia.ts";
+import { transliterarPalabra } from "../dominio/derivacion/transliteracion.ts";
+interface Props {
+  palabras: Palabra[];
+  glosas: GlosasVersiculo;
+  numero: number;
+  cita: string;
+  texto: string;
+}
+const { palabras, glosas, numero, cita, texto } = Astro.props;
+const id = "f" + numero;
+const sentidos = new Map(glosas.glosas.map((g) => [anclaSegmento(g), g.texto]));
+const visible = (s: string) => s.replace(/[\u0591-\u05af]/gu, "");
+---
+
+<button popovertarget={id} class="abrir">
+  Hebreo <span class="sr">de {cita}</span>
+  <svg aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M6 18 18 6M7 6h11v11" />
+  </svg>
+</button>
+<section popover id={id} aria-labelledby={"titulo" + id}>
+  <div class="barra">
+    <h2 id={"titulo" + id}>Hebreo · {cita}</h2>
+    <button
+      autofocus
+      popovertarget={id}
+      popovertargetaction="hide"
+      aria-label="Cerrar hebreo"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M5 5l14 14M5 19 19 5" />
+      </svg>
+    </button>
+  </div>
+  <p class="espanol">{texto}</p>
+  <p class="original" dir="rtl" lang="he">
+    {visible(tokensGraficos(palabras).join(" "))}
+  </p>
+  <div class="rotulo">
+    Glosas editoriales {glosas.estado === "borrador" && <small>Borrador</small>}
+  </div>
+  <ol dir="rtl" aria-label={"Palabras de " + cita}>
+    {palabras.map((p) => (
+      <li dir="ltr">
+        <details class="palabra" id={p.id}>
+          <summary>
+            <span dir="rtl" lang="he">
+              {visible(p.superficie)}
+            </span>
+            <span class="sentido">
+              {p.segmentos
+                .map((s) => sentidos.get(anclaSegmento(s.procedencia)))
+                .join(" ")}
+            </span>
+            <span lang="he-Latn" dir="ltr">
+              {transliterarPalabra(p)}
+            </span>
+            <span class="mas" aria-hidden="true"></span>
+            <span class="sr">Análisis gramatical</span>
+          </summary>
+          <div class="analisis">
+            <strong>Análisis gramatical</strong>
+            {analizarPalabra(p)}
+          </div>
+        </details>
+      </li>
+    ))}
+  </ol>
+  <p>
+    Hebreo importado de OSHB. Transliteración y análisis derivados de sus datos.
+  </p>
+</section>
