@@ -21,7 +21,7 @@
 - **Arquitectura en capas:** canon → textos → original → léxico → comentario → fuentes → referencias → presentación (requisitos §7.1). Cada capa tiene un esquema Zod versionado y un directorio propio.
 - **Una sola función decide qué pieza editorial se publica** (`esPublicable`): comentarios, glosas, léxico y textos de portada, testamento, libro y páginas institucionales, entre otras piezas. La consumen el HTML, las rutas, el sitemap, el JSON-LD y `llms.txt`. En producción se omite el interlineal entero si alguna glosa del versículo falta o está sin aprobar (§3.7).
 - **Un solo artefacto `dist/`** se construye una vez, se prueba, se despliega y se entrega a SDI.
-- **Siete fases (F0–F6).** F0 y F1a no dependen de ninguna investigación abierta y pueden empezar en cuanto se apruebe esta SDD. F1b y F2 esperan a INV-001; F3 espera a UX-001; F5 espera a INFRA-001 y a la autorización de recursos en Cloudflare.
+- **Siete fases (F0–F6).** F0 y F1a no dependen de ninguna investigación abierta y pueden empezar en cuanto se apruebe esta SDD. F1b y F2 esperan a INV-001; F3 se divide en contratos (F3a) y presentación (F3b); F5 espera a INFRA-001 y a la autorización de recursos en Cloudflare.
 - **Paralelismo:** carriles con propiedad de directorios explícita, y contratos que se congelan antes de que dependan de ellos otros carriles (§9).
 
 ---
@@ -33,6 +33,7 @@
 | `AGENTS.md` | Flujo SDD → auditoría → aprobación → implementación; reglas de ingeniería y editoriales |
 | `docs/requisitos.md` (v0.1) | Base oficial (Q-01). RF/RNF/RE/RL/RD, PEND-01…10, CA-01…15 |
 | `docs/decisiones/registro.md` | DEC-001…012; PROP-002 y PROP-004 siguen como propuestas |
+| DEC-018 y DEC-019 | Diseño de UX-002, artículos independientes y rutas del silo (F3a y F3b) |
 | DEC-013 ([PR #13](https://github.com/Gunz-cop/ComentarioBiblico/pull/13)) | Palabra como unidad de análisis; token gráfico con maqaf; conservación de la segmentación del corpus (CT-05) |
 | ADR-001 (#2) | Stack aprobado; vistas previas no indexables; estado SDI en rama dedicada; ruta de datos reservada para después del MVP (Q-08) |
 | Repositorio [Gunz-cop/SDI](https://github.com/Gunz-cop/SDI) | Contrato de `sdi-cli@0.1.0`: `output: "static"`, mismo `dist/`, `baseline --confirm`, `run`, persistencia de `.sdi/state.json`, entrypoint directo |
@@ -111,6 +112,7 @@
 │   ├── fuentes/              # registro de fuentes (RD-021, RE-021)
 │   └── referencias/          # referencias cruzadas directas (RD-014)
 ├── content/                  # RNF-040: contenido editorial
+│   ├── fichas/               # una ficha editorial por página del silo (CT-10)
 │   └── comentarios/genesis/  # libro · capitulos · pericopas · versiculos
 ├── scripts/                  # importar/, verificar/ (Node, sin red en CI salvo indicación)
 ├── src/
@@ -118,8 +120,8 @@
 │   ├── dominio/              # osis, canon, publicacion, derivacion/, referencias
 │   ├── validacion/           # reglas de integridad y editoriales
 │   ├── content.config.ts
-│   ├── pages/ · layouts/ · components/   # F3 ⟂ UX-001
-│   └── styles/               # tokens + CSS editorial + Tailwind (F3) ⟂ UX-001
+│   ├── pages/ · layouts/ · components/   # F3b
+│   └── styles/               # tokens + CSS editorial + Tailwind (F3b)
 ├── public/                   # fuentes tipográficas, robots, clave IndexNow (F5)
 ├── tests/
 │   ├── unit/ · integracion/ · dist/ · e2e/
@@ -160,7 +162,7 @@ Los contratos son los puntos de encuentro entre carriles (§9). Cada uno tiene u
 | CT-07 | Fuentes, léxico y referencias cruzadas | `src/contratos/{fuentes,lexico,referencias}.ts` | B | F1a | — |
 | CT-08 | Estados editoriales y `esPublicable` | `src/dominio/publicacion.ts` | B | F1a | — |
 | CT-09 | Huella de revisión (RE-051/052) | `src/dominio/huella.ts` | B | F1a | — |
-| CT-10 | Rutas y slugs | §3.10 | D | F1a (tabla) / F3 (páginas) | — |
+| CT-10 | Rutas y slugs | §3.10 | D | F1a (tabla) / F3a (rutas) / F3b (páginas) | — |
 | CT-11 | Ruta reservada `/datos/v1/` | — | — | Fuera del MVP | Q-08 |
 | CT-12 | JSON-LD | `src/contratos/jsonld.ts` | E | F4 | — |
 | CT-13 | `llms.txt` | §3.13 | E | F4 | — |
@@ -231,7 +233,7 @@ Segmento = {
 ```
 
 - El ID interno deriva de OSIS y posición. La procedencia de cada segmento lleva el ID de origen de la palabra y el índice del segmento OSHB a partir de cero. Se admiten palabras sin base y sufijos sin lema. `LemaImportado` conserva el código OSHB entero, incluida su letra (por ejemplo, `1254 a`) y el `+` final que señala la continuación de un nombre (por ejemplo, `8423+`). La clave `IdLema` del léxico se obtiene quitando únicamente ese `+` final. Los códigos de prefijos se conservan como datos importados y quedan fuera del léxico.
-- `signos` guarda paseq (U+05C0), sof pasuq (U+05C3), pe (פ) y samekh (ס) en el orden de origen y es `[]` en su ausencia. Los tokens gráficos incluyen paseq y sof pasuq. Pe y samekh se reservan para delimitar párrafos. El maqaf se representa con `enlaceSiguiente`; permite derivar el token gráfico y conservar el signo visible. Se guardan las marcas y los teamim en el orden de origen, sin NFC. PEND-04 rige la presentación.
+- `signos` guarda paseq (U+05C0), sof pasuq (U+05C3), pe (פ) y samekh (ס) en el orden de origen y es `[]` en su ausencia. Los tokens gráficos incluyen paseq y sof pasuq. Pe y samekh se reservan para delimitar párrafos. El maqaf se representa con `enlaceSiguiente`; permite derivar el token gráfico y conservar el signo visible. Se guardan las marcas y los teamim en el orden de origen, sin NFC. DEC-018 cierra PEND-04 y oculta los teamim en la presentación.
 - El sistema de etiquetas es OSHB y conserva la distinción entre mayúsculas y minúsculas, incluidos los códigos verbales N, P y H. La tabla de análisis en español se incorpora en F2. La transliteración SBL académica usa YHWH ([DEC-016](../decisiones/registro.md#dec-016)); su generador se incorpora en F2. La guía de lectura se deriva por separado y depende de PEND-03.
 - Si hay interlineales, se exige `data/original/oshb/meta.json` con `Procedencia`. Registra el commit, el SHA-256 de `wlc/Gen.xml`, la atribución de OSHB, CC BY 4.0 para lemas y morfología, dominio público para el texto WLC y la declaración de cambios. Se comprueba la huella antes de leer los datos.
 - F2a persiste un interlineal por versículo de Gn 1:1–5. El importador lee y valida las 1.815 palabras de Gn 1–5 en memoria y omite las notas `note`. Para las diferencias de codificación u orden frente a los ejemplos de INV-001 mandan los bytes de OSHB. En Gn 4:13, conserva U+05BA. En Gn 2:10 y 4:18 se preservan las grafías del manuscrito transmitidas por OSHB.
@@ -257,6 +259,13 @@ secciones:
     - texto: "…"           # sintaxis en línea restringida (abajo)
       tipo: literaria      # linguistica | historica | literaria | interpretativa (RE-010)
       refs: [Gen.1.1, Gen.2.1]
+  palabras:
+    - idOrigen: "01xeN"
+      afirmaciones:
+        - subtitulo: "…"
+          texto: "…"
+          tipo: literaria
+          refs: [Gen.1.1]
   notasLinguisticas:
     - texto: "En Qal, [[tr:bārāʾ]] …"
       tipo: linguistica
@@ -268,6 +277,7 @@ secciones:
       fuentes: [{ id: rashi-gen }]
 ```
 
+- F3a amplía v1 con campos opcionales. Cada entrada de `palabras` enlaza por `idOrigen` a OSHB dentro del pasaje y lleva una o más afirmaciones. `sucesos` y `profecia` son listas de afirmaciones como `contexto`. Cada afirmación admite `subtitulo` para organizar hasta 6.000 palabras. Texto y subtítulo pasan por el mismo analizador. Las fuentes anidadas forman parte de la unión de RD-012.
 - **Sintaxis en línea restringida**, con analizador propio y probado, sin HTML crudo: `*cursiva*`, `[[he:…]]` (→ `<span lang="he" dir="rtl">`, RNF-001), `[[tr:…]]` (→ `lang="he-Latn"`) y `[[ref:Gen.1.1]]` (→ enlace según RF-014 si hay destino en el sitio, o texto sin enlace según Q-05). Cualquier otro marcado es un error. Así se evita la inyección de HTML y se cumple RNF-001 de forma verificable.
 - **Validaciones (todas bloqueantes):**
   - RE-011: `linguistica`, `historica` e `interpretativa` sin `fuentes` → error. `literaria` exige `refs` o `fuentes`.
@@ -325,19 +335,23 @@ Las reglas bloquean la fusión en CI. El job `datos` ejecuta `npm run validar` p
 | Huella de revisión y metadatos completos | RE-051, RE-052, CA-13 | F1a |
 | Desvío de glosa marcado y justificado | RD-020 | F2 |
 | Parches de corpus vigentes | RD-003 | F2a |
+| Fichas únicas por página, URL, título y descripción. Cobertura de portales, libros y capítulos con texto y artículos. Cita, palabras, límites y revisión según [SEO](../seo.md) | CT-08, CT-10, RNF-020 | F3a |
+| Palabra dentro del pasaje, afirmaciones anidadas y ausencia de solapamiento entre perícopas publicadas | CT-06, RF-014 | F3a |
 | Determinismo de la importación (`--check`) | §6.2 | F2a |
 
 ### 3.10 CT-10 — Rutas
 
-Tabla de requisitos §4.2, generada con `getStaticPaths` **solo** a partir del canon, de las ediciones y de `esPublicable`. Ninguna ruta se escribe a mano (RF-002).
+Solo `src/dominio/rutas.ts` construye direcciones según requisitos §4.2. `content/fichas/` guarda una pieza CT-08 por página del silo ([contrato SEO](../seo.md)). La clave es la portada o la cita OSIS canónica. La edición RV1909 determina la cobertura de capítulos. Una ficha puede reservar un artículo antes de redactarlo. Una perícopa cubre dos o más versículos. Si cruza capítulos, su cita incluye ambos números de capítulo.
+
+En F3b, `getStaticPaths` usará las fichas validadas y visibles con `esPublicable`. Para generar una página se toma la ruta de su ficha. Para enlazar, `indexarRutas` añade alias de perícopa para cada versículo cubierto y da prioridad al individual. `aUrl` cae en el ancla del capítulo disponible o devuelve `undefined` fuera del sitio. Los alias nunca generan páginas.
 
 | Página | Ruta | Existe si |
 |---|---|---|
-| Home | `/` | siempre |
-| Testamento | `/antiguo-testamento/`, `/nuevo-testamento/` | siempre (contenido del NT ⟂ PEND-07) |
-| Libro | `/{slug}/` | el libro tiene al menos un capítulo con texto cargado |
-| Capítulo | `/{slug}/{c}/` | la edición por defecto tiene el capítulo |
-| Versículo | `/{slug}/{c}/{v}/` | `tieneRutaPropia` (RF-029) |
+| Inicio y portales | `/`, `/antiguo-testamento/`, `/nuevo-testamento/`, `/libros-apocrifos/` | ficha visible |
+| Libro | `/{portal}/{slug}/` | ficha visible y texto disponible |
+| Capítulo | `/{portal}/{slug}/{finalCapitulo}/` | ficha visible y texto disponible |
+| Versículo o perícopa | `/{portal}/{slug}/{finalCapitulo}/{finalArticulo}/` | fichas visibles del capítulo inicial y artículo, comentario sustancial y visible |
+
 | Institucionales | `/metodologia/`, `/fuentes/`, `/acerca-de/` | siempre |
 | Glosario gramatical | `/glosario/` (RF-044, PUEDE) | se propone en F3 |
 | 404 | `/404.html` | siempre |
@@ -365,14 +379,14 @@ Formato Markdown: propósito, metodología resumida (enlace a `/metodologia/`), 
 
 ---
 
-## 4. Presentación ⟂ UX-001
+## 4. Presentación (F3b)
 
-Esta SDD **no elige** dirección visual, tipografía ni tokens: eso lo decide UX-001 (#8, PR #10). Solo fija los requisitos que cualquier dirección debe cumplir:
+DEC-018 adopta los dos HTML finales de [UX-002](https://github.com/Gunz-cop/ComentarioBiblico/pull/23). Se ocultan los teamim solo en presentación.
 
-- HTML semántico (RNF-012), `<details>`/`<summary>` para comentario e interlineal (RF-026), sin islas ni frameworks (DEC-011).
+- HTML semántico (RNF-012), `<details>`/`<summary>` para la ficha de hebreo (RF-026), sin islas ni frameworks (DEC-011).
 - **CSS nativo** para prosa, hebreo, RTL y tipografía; **Tailwind 4** para layout y componentes (DEC-011). Nada de clases utilitarias dentro del contenido.
 - Interlineal: DOM en orden lógico, `lang="he" dir="rtl"`, transliteración con `lang="he-Latn"` (RNF-001, RNF-004).
-- Tipografía hebrea OFL servida desde el propio sitio (RNF-002), subconjunto y `font-display: swap`. La fuente concreta ⟂ UX-001.
+- Tipografía hebrea OFL servida desde el propio sitio (RNF-002), subconjunto y `font-display: swap`. La selección corresponde a F3b.
 - Procedencia distinguible sin depender del color (RF-040; WCAG 1.4.1).
 - Presupuesto de 200 KB transferidos por capítulo con el interlineal plegado y sin fuentes (RNF-032), medido en CI.
 - JS: ninguno obligatorio. Cualquier script progresivo necesita justificación en su PR.
@@ -469,7 +483,7 @@ Invariantes, tomadas del repositorio oficial de SDI y de ADR-001:
 ### 8.1 Grafo de dependencias
 
 ```
-F0 → F1a → F1b (PEND-01, PEND-02, PEND-05) → F2 → F3 (UX-001) → F4
+F0 → F1a → F1b (PEND-01, PEND-02, PEND-05) → F2 → F3a → F3b → F4
        └→ F6a ────────────────────────────────────────────────────┐
 F0 → F5a → F5b (INFRA-001 + autorización) ──────────────────────────┤
                                                                   ▼
@@ -520,16 +534,20 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 - **Fases posteriores:** guía de lectura sujeta a PEND-03, más cortes del interlineal y sus glosas.
 - **Aceptación F2:** CA-01, CA-03 y CA-02 (estructura) comprobados para cada corte. La regeneración debe coincidir con los datos versionados y los casos RNF-005 de dagesh, maqaf, sof pasuq y normalización deben pasar. Las glosas pueden estar en borrador hasta su revisión.
 
-#### F3 — Presentación
+#### F3a — Contratos y rutas del silo
 
-- **Depende de:** F1a (rutas y contratos), F2 (datos reales; puede empezar con fixtures) y **aprobación del propietario de UX-001** (#8/PR #10), como exige ese Issue.
-- **Entregables:** layouts, páginas de CT-10, interlineal accesible, CSS editorial + Tailwind 4, tipografías OFL servidas localmente, migas de pan y navegación anterior/siguiente.
-- **Aceptación F3:** CA-08, CA-09 y CA-10 comprobados en las páginas y los versículos del corte; RNF-032 medido; criterios UX-CA aprobados en UX-001; RF-014 y RF-031 comprobados con un E2E.
-- El primer corte Gn 1:1–5 pasa por F3 tras la aprobación de UX-001 (Q-07).
+- Tras F2, el propietario autoriza CT-06, CT-08 y CT-10 con DEC-018 y DEC-019. Incluye fichas en borrador, validación, aprobación por CLI y pruebas unitarias. Se excluyen páginas, presentación y despliegue.
+- Aceptación mediante las reglas de §3.9 y pruebas de prioridad de enlaces, publicación y cobertura de Génesis 1–5.
+
+#### F3b — Presentación
+
+- Depende de F3a y autorización del propietario. Base visual DEC-018. Primer corte Gn 1:1–5 (Q-07).
+- Layouts, páginas de CT-10, ficha de hebreo accesible, artículos independientes, CSS editorial y Tailwind 4, tipografías OFL locales, migas y navegación.
+- Aceptación mediante CA-08, CA-09 y CA-10, medición de RNF-032 y E2E de RF-014 y RF-031.
 
 #### F4 — SEO y agent-native
 
-- **Depende de:** F3 (HTML) y F1a (contratos).
+- **Depende de:** F3b (HTML) y F1a (contratos).
 - **Entregables:** metadatos (RNF-020), JSON-LD (CT-12), sitemap filtrado, `robots.txt` y `llms.txt` (CT-13).
 - **Aceptación F4:** CA-05 y CA-11 en verde; pruebas de recuperación en HTML con preguntas reales sobre Gn 1:1 y 1:3 (cita exacta, análisis morfológico y fuente), documentadas.
 
@@ -548,7 +566,7 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 
 ### 8.3 Camino crítico
 
-`SDD aprobada → F0 → F1a → [INV-001] → F1b → F2 → [UX-001] → F3 → F4 → F6b (con F5b para la vista previa) → verificar Gn 1:1–5 → completar Gn 1 → completar Gn 2–5 → lanzamiento`. INV-001 es la espera más larga y más incierta: conviene que avance ya, en paralelo con esta SDD, como prevé #7.
+`SDD aprobada → F0 → F1a → [INV-001] → F1b → F2 → F3a → F3b → F4 → F6b (con F5b para la vista previa) → verificar Gn 1:1–5 → completar Gn 1 → completar Gn 2–5 → lanzamiento`. INV-001 es la espera más larga y más incierta: conviene que avance ya, en paralelo con esta SDD, como prevé #7.
 
 ---
 
@@ -582,7 +600,7 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 | | F0 | F1a | F1b | F2 | F3 | F4 | F5a | F6a |
 |---|---|---|---|---|---|---|---|---|
 | **INV-001 (#7)** | ✅ | ✅ | ⛔ (lo necesita) | ⛔ | ✅ | ✅ | ✅ | ✅ |
-| **UX-001 (#8)** | ✅ | ✅ | ✅ | ✅ | ⛔ (lo necesita) | ✅ | ✅ | ✅ |
+| **UX-002 (DEC-018)** | ✅ | ✅ | ✅ | ✅ | ✅ (base de F3b) | ✅ | ✅ | ✅ |
 | **INFRA-001 (#9)** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ propuesta | ✅ |
 | **F1a** | ⛔ | — | | | | | | |
 | **F2** | ⛔ | ⛔ | ⛔ | — | | | | |
@@ -601,7 +619,7 @@ Ejemplo seguro con tres agentes después de F1a: carril C (F2, si INV-001 está 
 |---|---|---|---|
 | BL-01 | Resuelto. SDD aprobada el 2026-12-27 | — | Propietario |
 | BL-02 | PEND-01, PEND-02 y PEND-05 (INV-001 #7) | F1b, F2 y todo lo que dependa | Propietario, con la investigación |
-| BL-03 | Aprobación de UX-001 (#8, PR #10) | F3 | Propietario |
+| BL-03 | Autorización de presentación con DEC-018 | F3b | Propietario |
 | BL-04 | INFRA-001 (#9) + autorización para crear recursos en Cloudflare | F5b | Propietario |
 | BL-05 | Guía de estilo (RE-040) y PEND-08 | Redacción masiva (F6b) | Propietario + carril G |
 | BL-06 | PEND-06 (licencia) y PEND-10 (dominio) | Lanzamiento; `siteUrl` de SDI y canónicas de producción | Propietario |

@@ -30,7 +30,7 @@ function leerExtremo(texto: string): ReferenciaOsis {
   return ref;
 }
 
-function libroCanon(ref: ReferenciaOsis, canon: Canon) {
+export function libroCanon(ref: ReferenciaOsis, canon: Canon) {
   const libro = canon.libros.find(({ osis }) => osis === ref.libro);
   if (!libro) throw new Error("Usa un identificador de libro del canon.");
   return libro;
@@ -142,24 +142,16 @@ export function aSlug(ref: ReferenciaOsis, canon: Canon) {
   return libroCanon(ref, canon).slug;
 }
 
+export function claveCapitulo({ libro, capitulo }: ReferenciaOsis) {
+  return formatearOsis({ libro, capitulo });
+}
+
 export function aUrl(
   ref: ReferenciaOsis,
-  canon: Canon,
-  publicados: ReadonlySet<string>,
+  rutas: ReadonlyMap<string, string>,
 ): string | undefined {
-  const slug = aSlug(ref, canon);
-  if (ref.capitulo === undefined) {
-    return publicados.has(ref.libro) ? rutasBiblicas.libro(slug) : undefined;
-  }
-  if (ref.versiculo !== undefined && publicados.has(formatearOsis(ref))) {
-    return rutasBiblicas.versiculo(slug, ref.capitulo, ref.versiculo);
-  }
-  if (
-    !publicados.has(formatearOsis({ libro: ref.libro, capitulo: ref.capitulo }))
-  ) {
-    return undefined;
-  }
-  return ref.versiculo === undefined
-    ? rutasBiblicas.capitulo(slug, ref.capitulo)
-    : rutasBiblicas.ancla(slug, ref.capitulo, ref.versiculo);
+  const propia = rutas.get(formatearOsis(ref));
+  if (propia || ref.versiculo === undefined) return propia;
+  const capitulo = rutas.get(claveCapitulo(ref));
+  return capitulo && rutasBiblicas.ancla(capitulo, ref.versiculo);
 }

@@ -8,6 +8,7 @@ import {
 import { relative, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { parseDocument } from "yaml";
+import { esquemaFicha } from "../../src/contratos/ficha.ts";
 import { esquemaComentario } from "../../src/contratos/comentario.ts";
 import { esquemaGlosas } from "../../src/contratos/glosas.ts";
 import { esquemaLexico } from "../../src/contratos/lexico.ts";
@@ -34,16 +35,19 @@ function aprobar() {
   const archivo = realpathSync(positionals[0]);
   const ruta = relative(process.cwd(), archivo).split(sep).join("/");
   const esquema =
-    ruta.startsWith("content/comentarios/") && /\.ya?ml$/u.test(ruta)
-      ? esquemaComentario
-      : ruta.startsWith("data/lexico/") && /\.(?:json|ya?ml)$/u.test(ruta)
-        ? esquemaLexico
-        : ruta.startsWith("content/glosas/") && /\.(?:json|ya?ml)$/u.test(ruta)
-          ? esquemaGlosas
-          : undefined;
+    ruta.startsWith("content/fichas/") && /\.(?:json|ya?ml)$/u.test(ruta)
+      ? esquemaFicha
+      : ruta.startsWith("content/comentarios/") && /\.ya?ml$/u.test(ruta)
+        ? esquemaComentario
+        : ruta.startsWith("data/lexico/") && /\.(?:json|ya?ml)$/u.test(ruta)
+          ? esquemaLexico
+          : ruta.startsWith("content/glosas/") &&
+              /\.(?:json|ya?ml)$/u.test(ruta)
+            ? esquemaGlosas
+            : undefined;
   if (!esquema)
     throw new Error(
-      "Selecciona un comentario YAML, una entrada de léxico o un conjunto de glosas.",
+      "Selecciona una ficha, un comentario YAML, una entrada de léxico o un conjunto de glosas.",
     );
 
   const original = readFileSync(archivo, "utf8");

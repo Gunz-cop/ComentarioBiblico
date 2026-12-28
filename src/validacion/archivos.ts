@@ -1,3 +1,11 @@
+import { esquemaFicha, type Ficha } from "../contratos/ficha.ts";
+import {
+  claveCapitulo,
+  expandirRango,
+  formatearOsis,
+  parsearOsis,
+} from "../dominio/osis.ts";
+import { validarFichas } from "./silo.ts";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { parseDocument } from "yaml";
@@ -136,6 +144,7 @@ export function validarRepositorio(
     versificacion: entradas.versificacion ?? versificacion,
   };
   const textos = new Map(entradas.textos);
+  const capitulos = new Set<string>();
   const ediciones = new Set<string>();
   for (const archivo of listar(join(raiz, "data/ediciones")).filter(
     (ruta) => basename(ruta) === "meta.json",
@@ -160,7 +169,9 @@ export function validarRepositorio(
     for (const ruta of listar(join(dirname(archivo), "texto"))) {
       const versiculo = leer(esquemaVersiculoTexto, ruta);
       if (!versiculo) continue;
-      validarOsis(versiculo.osis, "osis", canon, informe(ruta));
+      const rango = validarOsis(versiculo.osis, "osis", canon, informe(ruta));
+      if (rango && edicion.id === "rv1909")
+        capitulos.add(claveCapitulo(rango.inicio));
       if (vistos.has(versiculo.osis))
         informe(ruta)(
           "osis",
@@ -191,7 +202,7 @@ export function validarRepositorio(
     string,
     { palabras: Palabra[]; archivo: string }
   >();
-  const palabrasOrigen = new Set<string>();
+  const palabrasOrigen = new Map<string, string>();
   const registroLemas = new Set(entradas.lemas);
   const directorioOshb = join(raiz, "data/original/oshb");
   const archivosInterlineales = listar(join(directorioOshb, "normalizado"));
@@ -217,7 +228,7 @@ export function validarRepositorio(
     for (const [i, palabra] of palabras.entries()) {
       if (palabrasOrigen.has(palabra.idOrigen))
         informar(`${i}.idOrigen`, "RD-001", "Usa un ID de origen único.");
-      palabrasOrigen.add(palabra.idOrigen);
+      palabrasOrigen.set(palabra.idOrigen, osis);
       for (const [regla, derivar] of [
         ["CT-05", transliterarPalabra],
         ["CA-03", analizarPalabra],
@@ -241,17 +252,38 @@ export function validarRepositorio(
 
   const contexto: ContextoValidacion = {
     ...entradas,
+    palabrasOrigen,
     canon,
     textos,
     lemas: registroLemas,
     fuentes,
   };
+  const articulos = new Set<string>();
+  const publicados = new Map<string, string>();
   const comentarios = new Map<string, string>();
   for (const archivo of listar(join(raiz, "content/comentarios"))) {
     const pieza = leer(esquemaComentario, archivo);
     if (!pieza) continue;
     const ancla = validarComentario(pieza, contexto, informe(archivo));
     if (!ancla) continue;
+    if (pieza.tipo === "versiculo" || pieza.tipo === "pericopa")
+      articulos.add(ancla);
+    if (pieza.tipo === "pericopa" && pieza.estado === "publicado") {
+      const rango = parsearOsis(ancla, canon);
+      for (const ref of expandirRango(rango, canon)) {
+        const osis = formatearOsis(ref);
+        const otra = publicados.get(osis);
+        if (otra) {
+          informe(archivo)(
+            "ancla",
+            "CT-10",
+            `Evita el solapamiento con ${otra} en ${osis}.`,
+          );
+          break;
+        }
+        publicados.set(osis, archivo);
+      }
+    }
     const clave = `${pieza.tipo}:${ancla}`;
     const anterior = comentarios.get(clave);
     if (anterior) {
@@ -262,6 +294,14 @@ export function validarRepositorio(
       );
     } else comentarios.set(clave, archivo);
   }
+
+  const carpeta = join(raiz, "content/fichas");
+  const fichas: { ficha: Ficha; informar: Informar }[] = [];
+  for (const archivo of listar(carpeta)) {
+    const ficha = leer(esquemaFicha, archivo);
+    if (ficha) fichas.push({ ficha, informar: informe(archivo) });
+  }
+  validarFichas(canon, fichas, capitulos, articulos, informe(carpeta));
 
   const lemas = new Map<string, { pieza: EntradaLexico; archivo: string }>();
   for (const archivo of listar(join(raiz, "data/lexico"))) {

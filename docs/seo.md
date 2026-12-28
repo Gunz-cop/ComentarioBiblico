@@ -1,0 +1,63 @@
+# Direcciones y fichas del silo
+
+[DEC-018](decisiones/registro.md#dec-018) y [DEC-019](decisiones/registro.md#dec-019) · [Requisitos §4 y §5](requisitos.md#4-arquitectura-de-información-y-urls)
+
+## Recorrido
+
+Inicio, portales, libro, capítulo y versículo reúnen primero los enlaces disponibles y después el texto editorial neutral con fuentes. «Próximamente» aparece una sola vez por grupo de elementos sin enlace. El capítulo reúne el texto bíblico, la ficha de hebreo y los enlaces. El comentario completo se lee en un artículo independiente.
+
+Solo `src/dominio/rutas.ts` construye las direcciones. Se conserva la barra final antes de cualquier fragmento.
+
+| Nivel | Ejemplo |
+|---|---|
+| Inicio | `/` |
+| Portales | `/antiguo-testamento/`, `/nuevo-testamento/`, `/libros-apocrifos/` |
+| Libro | `/antiguo-testamento/genesis/` |
+| Capítulo | `/antiguo-testamento/genesis/genesis-1-la-creacion/` |
+| Artículo | `/antiguo-testamento/genesis/genesis-1-la-creacion/genesis-1-1-en-el-principio/` |
+| Rango ilustrativo | `/antiguo-testamento/genesis/genesis-1-la-creacion/genesis-1-4-5-dia-y-noche/` |
+| Ancla | `/antiguo-testamento/genesis/genesis-1-la-creacion/#v3` |
+
+El canon determina el portal y el slug del libro. Un deuterocanónico siempre depende de Libros apócrifos. El MVP conserva los 66 libros y solo carga texto de Génesis 1–5. Génesis 6–50 queda sin ficha ni página.
+
+Cada versículo enlaza primero a su artículo, después al del rango que lo contiene y, en su defecto, al ancla del capítulo disponible. Sin destino se muestra texto plano. Dos rangos publicados no pueden compartir un versículo. Un rango tiene una sola URL bajo el capítulo inicial. Si cruza capítulos se incluye también el segundo número de capítulo, como en `genesis-1-31-2-3-el-septimo-dia`.
+
+**RF-012** protege las URL publicadas, incluidos los segmentos de los que dependen los descendientes. Si un cambio es inevitable, se requiere redirección 301.
+
+## Una ficha por página
+
+Guardar una pieza JSON o YAML en `content/fichas/`. El nombre del archivo facilita la búsqueda. La clave es `pagina`.
+
+| Campo | Regla |
+|---|---|
+| `pagina` | `inicio`, `antiguo`, `nuevo`, `apocrifos` o cita OSIS canónica de libro, capítulo, versículo o rango |
+| `final` | Obligatorio exclusivamente para capítulo y artículo. Se escribe a mano y se conserva al cambiar el título |
+| `titulo` | Único, hasta 60 caracteres |
+| `descripcion` | Única, hasta 155 caracteres. Explica qué encontrará la persona sin prometer contenido ausente |
+| `principal` | Palabra clave principal obligatoria |
+| `secundarias` | Lista opcional de otras palabras clave |
+| `estado`, `revisadoPor`, `fechaRevision`, `huellaRevisada` | Al crear la ficha, `borrador` y tres valores `null` |
+
+El final empieza por el slug del libro y los números exactos de la cita. Siguen de dos a cinco palabras en minúsculas de la a a la z, sin tildes ni eñes. Separar cada elemento con un guion simple.
+
+`npm run validar` comprueba la cobertura de inicio, portales, libros y capítulos con texto y de cada artículo, incluidos los borradores. Rechaza citas y finales incompatibles, páginas o direcciones repetidas, títulos y descripciones duplicados o demasiado largos. Para detectar duplicados normaliza mayúsculas, espacios y Unicode NFC.
+
+Una ficha puede preceder al artículo. Para registrar la revisión humana se usa `npm run editorial:aprobar -- content/fichas/Gen.1.json --revisor "Nombre"`. Un cambio sustancial requiere volver a borrador y renovar la revisión. En producción `esPublicable` exige estado `publicado`. El artículo requiere además un comentario sustancial publicado y la ficha publicada del capítulo inicial.
+
+## Borradores iniciales
+
+| Página | Principal | Final |
+|---|---|---|
+| Inicio | comentario bíblico | — |
+| Antiguo | antiguo testamento | — |
+| Nuevo | nuevo testamento | — |
+| Apócrifos | libros apócrifos | — |
+| Gen | libro de génesis | — |
+| Gen.1 | génesis 1 | genesis-1-la-creacion |
+| Gen.2 | génesis 2 | genesis-2-jardin-del-eden |
+| Gen.3 | adán y eva | genesis-3-adan-y-eva |
+| Gen.4 | caín y abel | genesis-4-cain-y-abel |
+| Gen.5 | génesis 5 | genesis-5-descendientes-de-adan |
+| Gen.1.1 | génesis 1 1 | genesis-1-1-en-el-principio |
+
+Los [títulos y descripciones propuestos](https://github.com/Gunz-cop/ComentarioBiblico/pull/24) quedan sujetos a revisión editorial.

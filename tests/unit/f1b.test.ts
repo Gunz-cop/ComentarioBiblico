@@ -417,6 +417,9 @@ describe("CT-08, CT-09 y CA-15", () => {
     const raiz = mkdtempSync(resolve(ruta, ".temporal-"));
     try {
       cpSync("data", resolve(raiz, "data"), { recursive: true });
+      cpSync("content/fichas", resolve(raiz, "content/fichas"), {
+        recursive: true,
+      });
       const oshb = resolve(raiz, "data/original/oshb");
       const base = palabrasOshb.find(({ idOrigen }) => idOrigen === "01Nvj")!;
       // El recorte tiene una sola palabra para que 8423+ sea la única fuente de la clave 8423.

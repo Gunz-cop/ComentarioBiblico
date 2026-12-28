@@ -1,6 +1,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import {
   copyFileSync,
+  cpSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -112,14 +113,13 @@ describe("CT-01 y CT-10", () => {
   it("resuelve las rutas desde el canon y la disponibilidad", () => {
     const { inicio } = parsearOsis("Gen.1.3", canon);
     expect(aSlug(inicio, canon)).toBe("genesis");
-    expect(aUrl(inicio, canon, new Set())).toBeUndefined();
-    expect(aUrl(inicio, canon, new Set(["Gen.1"]))).toBe("/genesis/1/#v3");
-    expect(aUrl(inicio, canon, new Set(["Gen.1", "Gen.1.3"]))).toBe(
-      "/genesis/1/3/",
-    );
-    expect(
-      aUrl(parsearOsis("John.1", canon).inicio, canon, new Set(["Gen.1"])),
-    ).toBeUndefined();
+    const ruta = "/antiguo-testamento/genesis/genesis-1-la-creacion/";
+    const rutas = new Map([["Gen.1", ruta]]);
+    expect(aUrl(inicio, new Map())).toBeUndefined();
+    expect(aUrl(inicio, rutas)).toBe(ruta + "#v3");
+    rutas.set("Gen.1.3", ruta + "genesis-1-3-sea-la-luz/");
+    expect(aUrl(inicio, rutas)).toBe(rutas.get("Gen.1.3"));
+    expect(aUrl(parsearOsis("John.1", canon).inicio, rutas)).toBeUndefined();
   });
 });
 
@@ -361,6 +361,8 @@ describe("archivos y editorial:aprobar", () => {
     }
     copyFileSync("data/canon/libros.json", `${raiz}/data/canon/libros.json`);
     writeFileSync(`${raiz}/data/fuentes/prueba.json`, JSON.stringify(fuente));
+    for (const dir of ["data/ediciones", "content/fichas"])
+      cpSync(dir, resolve(raiz, dir), { recursive: true });
     return raiz;
   }
 
@@ -379,7 +381,9 @@ describe("archivos y editorial:aprobar", () => {
         encoding: "utf8",
       });
     expect(validar().status).toBe(0);
-    writeFileSync(archivo, stringify({ ...comentario, ancla: "Gen.1.2" }));
+    const editado = structuredClone(comentario);
+    editado.secciones.explicacion![0].texto = "Cambio de contenido.";
+    writeFileSync(archivo, stringify(editado));
     writeFileSync(rutaLexico, JSON.stringify({ ...entrada, forma: "cambio" }));
     const resultado = validar();
     expect(resultado.status).toBe(1);
@@ -413,7 +417,10 @@ describe("archivos y editorial:aprobar", () => {
     };
 
     writeFileSync(comentario, stringify(anexoA));
-    writeFileSync(otroComentario, stringify({ ...anexoA, tipo: "pericopa" }));
+    writeFileSync(
+      otroComentario,
+      stringify({ ...anexoA, tipo: "capitulo", ancla: "Gen.1" }),
+    );
     writeFileSync(entrada, JSON.stringify(lexico));
     writeFileSync(otraEntrada, JSON.stringify({ ...lexico, lema: otroLema }));
     expect(validarRepositorio(raiz, insumosDuplicados)).toEqual([]);

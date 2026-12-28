@@ -7,7 +7,12 @@ import type { EntradaLexico } from "../contratos/lexico.ts";
 import type { ReferenciaCruzada } from "../contratos/referencias.ts";
 import { analizarEnLinea } from "../dominio/en-linea.ts";
 import { huella, type Revision } from "../dominio/huella.ts";
-import { expandirRango, formatearOsis, parsearOsis } from "../dominio/osis.ts";
+import {
+  contiene,
+  expandirRango,
+  formatearOsis,
+  parsearOsis,
+} from "../dominio/osis.ts";
 
 export interface Hallazgo {
   archivo: string;
@@ -26,6 +31,7 @@ export interface ContextoValidacion {
   fuentes: ReadonlyMap<string, Fuente>;
   lemas?: ReadonlySet<string>;
   textos?: ReadonlyMap<string, string>;
+  palabrasOrigen?: ReadonlyMap<string, string>;
   formulasProhibidas?: readonly string[];
 }
 const formulas = ["algunos dicen", "se dice", "hay quienes"];
@@ -129,7 +135,7 @@ export function validarComentario(
     const individual = formatearOsis(inicio) === formatearOsis(fin);
     if (
       pieza.tipo === "pericopa"
-        ? nivel !== "versiculo"
+        ? nivel !== "versiculo" || individual
         : nivel !== pieza.tipo || !individual
     ) {
       informar(
@@ -141,7 +147,27 @@ export function validarComentario(
   }
 
   const ids = new Set<string>();
-  for (const [seccion, afirmaciones] of Object.entries(pieza.secciones)) {
+  const { palabras: entradas = [], ...secciones } = pieza.secciones;
+  const grupos = Object.entries(secciones);
+  for (const [i, entrada] of entradas.entries()) {
+    const osis = contexto.palabrasOrigen?.get(entrada.idOrigen);
+    const origen =
+      osis &&
+      validarOsis(
+        osis,
+        "secciones.palabras." + i + ".idOrigen",
+        contexto.canon,
+        informar,
+      );
+    if (!origen || !ancla?.inicio.versiculo || !contiene(ancla, origen.inicio))
+      informar(
+        `secciones.palabras.${i}.idOrigen`,
+        "CT-06",
+        "Elige una palabra del versículo o rango del artículo.",
+      );
+    grupos.push([`palabras.${i}.afirmaciones`, entrada.afirmaciones]);
+  }
+  for (const [seccion, afirmaciones] of grupos) {
     for (const [indice, afirmacion] of (afirmaciones ?? []).entries()) {
       const campo = `secciones.${seccion}.${indice}`;
       if (
@@ -184,35 +210,38 @@ export function validarComentario(
         validarOsis(ref, `${campo}.refs.${i}`, contexto.canon, informar),
       );
 
-      let texto = afirmacion.texto;
-      try {
-        const fragmentos = analizarEnLinea(texto);
-        for (const fragmento of fragmentos) {
-          if (fragmento.tipo === "ref")
-            validarOsis(
-              fragmento.texto,
-              `${campo}.texto`,
-              contexto.canon,
-              informar,
-            );
+      for (const nombre of ["texto", "subtitulo"] as const) {
+        let texto = afirmacion[nombre];
+        if (!texto) continue;
+        try {
+          const fragmentos = analizarEnLinea(texto);
+          for (const fragmento of fragmentos) {
+            if (fragmento.tipo === "ref")
+              validarOsis(
+                fragmento.texto,
+                `${campo}.${nombre}`,
+                contexto.canon,
+                informar,
+              );
+          }
+          texto = fragmentos.map((fragmento) => fragmento.texto).join("");
+        } catch (error) {
+          informar(`${campo}.${nombre}`, "CT-06", (error as Error).message);
         }
-        texto = fragmentos.map((fragmento) => fragmento.texto).join("");
-      } catch (error) {
-        informar(`${campo}.texto`, "CT-06", (error as Error).message);
-      }
-      if (prohibida(texto))
-        informar(
-          `${campo}.texto`,
-          "RE-013",
-          "Sustituye la fórmula vaga por una atribución concreta.",
-        );
-      for (const [referencia, textoBiblico] of contexto.textos ?? []) {
-        if (incrustaTexto(texto, textoBiblico)) {
+        if (prohibida(texto))
           informar(
-            `${campo}.texto`,
-            "RD-010",
-            `Reformula la cita extensa y referencia ${referencia} por OSIS.`,
+            `${campo}.${nombre}`,
+            "RE-013",
+            "Sustituye la fórmula vaga por una atribución concreta.",
           );
+        for (const [referencia, textoBiblico] of contexto.textos ?? []) {
+          if (incrustaTexto(texto, textoBiblico)) {
+            informar(
+              `${campo}.${nombre}`,
+              "RD-010",
+              `Reformula la cita extensa y referencia ${referencia} por OSIS.`,
+            );
+          }
         }
       }
     }

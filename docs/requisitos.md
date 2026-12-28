@@ -77,37 +77,40 @@ El proyecto se aleja de teorías sin fundamento y de la polémica. Donde existan
 
 ### 4.1 Jerarquía
 
+Según [DEC-018](decisiones/registro.md#dec-018) y [DEC-019](decisiones/registro.md#dec-019), inicio, testamento o portal, libro, capítulo y versículo forman clusters. Cada nivel ofrece primero enlaces a contenido disponible y debajo texto editorial neutral, con fuentes. El capítulo reúne lectura, ficha de hebreo y enlaces a artículos individuales o de rango.
+
 ```
-Home
+Inicio
 ├── Antiguo Testamento
 │   └── Génesis
-│       └── Capítulo 1 … 5        ← experiencia principal de lectura
-│           ├── Perícopas (secciones dentro del capítulo, sin URL propia en el MVP)
-│           └── Versículo n        ← página propia solo si está publicado
-└── Nuevo Testamento              ← página introductoria (ver PEND-07)
-Páginas institucionales: Metodología · Fuentes · Acerca de
+│       └── Capítulos 1–5
+│           └── Artículos de versículo o perícopa
+├── Nuevo Testamento (PEND-07)
+└── Libros apócrifos (portal introductorio)
+Institucionales · Metodología · Fuentes · Acerca de
 ```
 
 ### 4.2 URLs
 
-| Página | URL | Ejemplo |
-|---|---|---|
-| Home | `/` | `/` |
-| Testamento | `/antiguo-testamento/`, `/nuevo-testamento/` | |
-| Libro | `/{libro}/` | `/genesis/` |
-| Capítulo | `/{libro}/{capitulo}/` | `/genesis/1/` |
-| Versículo | `/{libro}/{capitulo}/{versiculo}/` | `/genesis/1/1/` |
-| Ancla de versículo en el capítulo | `/{libro}/{capitulo}/#v{n}` | `/genesis/1/#v3` |
+| Página | Ejemplo |
+|---|---|
+| Inicio | `/` |
+| Portales | `/antiguo-testamento/`, `/nuevo-testamento/`, `/libros-apocrifos/` |
+| Libro | `/antiguo-testamento/genesis/` |
+| Capítulo | `/antiguo-testamento/genesis/genesis-1-la-creacion/` |
+| Versículo | `/antiguo-testamento/genesis/genesis-1-la-creacion/genesis-1-1-en-el-principio/` |
+| Rango (ejemplo) | `/antiguo-testamento/genesis/genesis-1-la-creacion/genesis-1-4-5-dia-y-noche/` |
+| Ancla | `/antiguo-testamento/genesis/genesis-1-la-creacion/#v3` |
 
-**RF-010** El slug del libro DEBE estar en español, en minúsculas, sin tildes ni eñes (`genesis`, `exodo`, `1-samuel`, `cantares`). La tabla de slugs de los 66 libros forma parte de los datos del canon.
+**RF-010** El canon DEBE conservar los slugs españoles de los 66 libros, en minúsculas, sin tildes ni eñes. Cada capítulo o artículo DEBE tener en su ficha un final escrito con la cita seguida de dos a cinco palabras de búsqueda bajo las mismas reglas. Véase [SEO](seo.md).
 
-**RF-011** La URL del libro NO DEBE incluir el testamento, para que sea corta y estable.
+**RF-011** La URL DEBE incluir el portal del libro y todos los niveles anteriores. Los deuterocanónicos corresponden a Libros apócrifos. Un rango tiene un solo artículo bajo su capítulo inicial.
 
 **RF-012** Una URL publicada NO DEBE cambiar. Si fuera inevitable, DEBE existir una redirección 301.
 
 **RF-013** Internamente, toda referencia bíblica DEBE expresarse con identificadores OSIS (`Gen.1.1`, `Gen.1.1-Gen.2.3`). El slug solo se usa en presentación.
 
-**RF-014** Los versículos sin página publicada DEBEN enlazarse a su ancla dentro del capítulo, nunca a una URL inexistente.
+**RF-014** Cada versículo DEBE enlazar, por orden de preferencia, a su artículo publicado, al artículo publicado del rango que lo contiene o a su ancla en el capítulo. Dos perícopas publicadas NO DEBEN solaparse.
 
 ---
 
@@ -115,27 +118,27 @@ Páginas institucionales: Metodología · Fuentes · Acerca de
 
 ### 5.1 Home
 
-**RF-020** DEBE incluir: presentación del proyecto, enfoque (neutral y didáctico), introducción breve a la Biblia, acceso a los dos testamentos y un acceso directo a "Empezar a leer: Génesis 1".
+**RF-020** El inicio DEBE ofrecer los tres portales y acceso directo a Génesis 1. Debajo DEBE presentar el proyecto, su enfoque y una introducción breve a la Biblia.
 
-### 5.2 Testamento
+### 5.2 Testamento y portales
 
-**RF-021** DEBE incluir: introducción, contexto histórico general, organización en secciones (Pentateuco, históricos, poéticos, proféticos…) y la lista de libros.
+**RF-021** Los testamentos DEBEN listar los libros por sección y después presentar su organización y contexto histórico general (PEND-07). El portal de apócrifos introduce el término y las diferencias entre tradiciones sin ampliar el canon del MVP.
 
-**RF-022** Los libros sin contenido publicado DEBEN mostrarse como texto, sin enlace, y marcados como "próximamente".
+**RF-022** Los libros y capítulos sin contenido publicado DEBEN figurar como texto sin enlace, con «Próximamente» una sola vez por grupo.
 
 ### 5.3 Libro
 
-**RF-023** DEBE incluir, cuando aporte valor: título en español y en el idioma original, autoría según la tradición y la investigación (atribuidas), fecha, propósito, estructura, temas principales y lista de capítulos.
+**RF-023** El libro DEBE listar los capítulos primero. Debajo incluye, cuando aporten valor, título en español y en el idioma original, autoría según la tradición y la investigación (atribuidas), fecha, propósito, estructura y temas principales. Génesis 6–50 carecen de ficha y página en el MVP.
 
 ### 5.4 Capítulo (experiencia principal)
 
-**RF-024** DEBE mostrar el capítulo completo en la traducción base, con el número de cada versículo y un ancla `#v{n}`.
+**RF-024** El capítulo DEBE reunir el texto completo de la traducción base, números, anclas `#v{n}` y enlaces de cada versículo.
 
-**RF-025** DEBE incluir introducción, resumen y estructura del capítulo, y DEBE mostrar los comentarios de perícopa en su sección correspondiente.
+**RF-025** La introducción, el resumen y la estructura DEBEN seguir al bloque de lectura y enlaces. El comentario de una perícopa se lee en su artículo.
 
-**RF-026** Cada versículo DEBE poder desplegar su comentario y su interlineal con `<details>`/`<summary>` o un equivalente que funcione sin JavaScript.
+**RF-026** Cada versículo DEBE ofrecer su ficha de hebreo con el interlineal desplegable mediante `<details>` y `<summary>` o equivalente sin JavaScript.
 
-**RF-027** Los versículos con página propia DEBEN enlazar a ella ("comentario completo").
+**RF-027** El capítulo DEBE enlazar a los comentarios disponibles según RF-014. El comentario completo se lee en página independiente.
 
 **RF-028** DEBE haber navegación al capítulo anterior y al siguiente.
 
@@ -143,20 +146,11 @@ Páginas institucionales: Metodología · Fuentes · Acerca de
 
 **RF-029** Solo existe para versículos en estado `publicado` que cumplan los criterios de contenido sustancial (RE-030).
 
-**RF-030** Debe incluir, en este orden y omitiendo las secciones vacías:
+**RF-030** El artículo de versículo o rango DEBE presentar primero la cita, el texto base, los enlaces de navegación y el hebreo. A continuación ofrece explicación, análisis por palabras del pasaje, notas lingüísticas, contexto, sucesos, profecía, otras lecturas atribuidas, referencias cruzadas con «citado en» calculado, fuentes y ficha editorial con estado, fecha de revisión y procedencia. Omite secciones vacías. Puede usar subtítulos para organizar artículos de hasta 6.000 palabras.
 
-1. Referencia y texto en la traducción base.
-2. Interlineal completo (sección 6).
-3. Explicación: sentido literal y contexto.
-4. Notas lingüísticas.
-5. Otras lecturas, si las hay (RE-012).
-6. Referencias cruzadas, con las "citado en" calculadas automáticamente.
-7. Fuentes.
-8. Ficha editorial: estado, fecha de revisión y procedencia de los datos.
+**RF-031** El artículo DEBE enlazar al capítulo y a los versículos anterior y siguiente al pasaje, cuando estén disponibles, según RF-014.
 
-**RF-031** DEBE tener navegación al versículo anterior y al siguiente (a su página o a su ancla, según RF-014), y un enlace de vuelta al capítulo.
-
-**RF-032** DEBE mostrar el enlace a la perícopa que lo contiene, en lugar de repetir el comentario de esa perícopa.
+**RF-032** El artículo individual DEBE enlazar a la perícopa publicada que lo contiene sin repetir su comentario. Un artículo de rango DEBE enlazar a los comentarios individuales disponibles.
 
 ### 5.6 Páginas institucionales
 
@@ -224,7 +218,7 @@ Por ejemplo, `בְּרֵאשִׁית` es un token con dos segmentos: la preposic
 
 **RNF-002** Se DEBE usar una tipografía hebrea con licencia libre (OFL), servida desde el propio sitio.
 
-**RNF-003** Se DEBEN mostrar las vocales (niqud). Mostrar los acentos de cantilación (teamim) es [PENDIENTE] (PEND-04).
+**RNF-003** Se DEBEN mostrar las vocales (niqud). Los acentos de cantilación (teamim) DEBEN conservarse en los datos y ocultarse en la presentación (DEC-018).
 
 **RNF-004** El orden de lectura del interlineal DEBE ser correcto en móvil y en lectores de pantalla: los tokens siguen el orden del texto aunque la disposición visual sea de derecha a izquierda.
 
@@ -443,7 +437,7 @@ borrador ──(revisión humana)──▶ aprobado ──(despliegue)──▶ 
 | PEND-01 | **Cerrada**. Texto hebreo y morfología de OSHB. [DEC-015](decisiones/registro.md#dec-015) | — | 2026-12-27 |
 | PEND-02 | **Cerrada**. SBL académica, con YHWH. [DEC-016](decisiones/registro.md#dec-016) | — | 2026-12-27 |
 | PEND-03 | **Guía de lectura**: convención didáctica (sílabas, acento, pronunciación sefardí o israelí moderna como base) | No (puede cerrarse en paralelo) | Antes de implementar el interlineal |
-| PEND-04 | Mostrar o no los acentos de cantilación (teamim) | No | Antes del diseño visual |
+| PEND-04 | **Cerrada**. Se conservan en datos y se ocultan en pantalla. [DEC-018](decisiones/registro.md#dec-018) | — | 2026-12-27 |
 | PEND-05 | **Cerrada**. RV1909 de eBible.org, ortografía actualizada. [DEC-017](decisiones/registro.md#dec-017) | — | 2026-12-27 |
 | PEND-06 | Licencia del contenido propio (CC BY-SA, CC BY-NC, todos los derechos reservados…) | No | Antes de publicar |
 | PEND-07 | Contenido de la página del Nuevo Testamento en el MVP: introducción completa o mínima | No | Durante la redacción |
