@@ -1,15 +1,16 @@
 ---
 import type { Comentario } from "../contratos/comentario.ts";
 import { cita, datos } from "../dominio/paginas.ts";
-import { prepararArticulo } from "../dominio/articulo.ts";
+import type { prepararArticulo } from "../dominio/articulo.ts";
 import Cita from "./Cita.astro";
 import Hebreo from "./Hebreo.astro";
 import Afirmaciones from "./Afirmaciones.astro";
 import Bibliografia from "./Bibliografia.astro";
 interface Props {
   pieza: Comentario;
+  preparado: ReturnType<typeof prepararArticulo>;
 }
-const { pieza } = Astro.props;
+const { pieza, preparado } = Astro.props;
 const {
   versos,
   capitulos,
@@ -22,7 +23,7 @@ const {
   secciones,
   notas,
   indice,
-} = prepararArticulo(pieza);
+} = preparado;
 ---
 
 <article class="pieza">

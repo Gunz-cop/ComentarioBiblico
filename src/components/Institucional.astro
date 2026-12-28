@@ -1,6 +1,7 @@
 ---
 import { readFileSync, globSync } from "node:fs";
 import { datos, citadas, modo } from "../dominio/paginas.ts";
+import { LICENCIA_PROPIA } from "../dominio/identidad.ts";
 import type { institucionales } from "../contratos/ficha.ts";
 import Editorial from "./Editorial.astro";
 import Fuente from "./Fuente.astro";
@@ -55,7 +56,7 @@ const licencias = globSync("public/fonts/*-LICENSE.txt");
       </section>
       <section>
         <h2>Contenido propio</h2>
-        <p>La licencia del contenido editorial está pendiente de decisión.</p>
+        <p>{LICENCIA_PROPIA}</p>
       </section>
     </>
   )}

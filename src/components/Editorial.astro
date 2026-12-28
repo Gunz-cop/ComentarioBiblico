@@ -1,25 +1,15 @@
 ---
-import { datos, modo } from "../dominio/paginas.ts";
-import { esPublicable } from "../dominio/publicacion.ts";
+import { modo } from "../dominio/paginas.ts";
+import { redaccionVisible } from "../dominio/redaccion.ts";
 import Afirmaciones from "./Afirmaciones.astro";
 import Bibliografia from "./Bibliografia.astro";
-import { anotar } from "../dominio/notas.ts";
 interface Props {
   pagina: string;
   titulo: string;
   institucional?: boolean;
 }
 const { pagina, titulo, institucional } = Astro.props;
-const pieza = datos.redaccion.get(pagina);
-const visible = pieza && esPublicable(pieza, modo) ? pieza : undefined;
-const grupo = !visible
-  ? []
-  : "afirmaciones" in visible
-    ? visible.afirmaciones
-    : Object.values(visible.secciones).flatMap((g) =>
-        g.flatMap((a) => ("afirmaciones" in a ? a.afirmaciones : [a])),
-      );
-const notas = anotar(grupo);
+const { grupo, notas } = redaccionVisible(pagina);
 ---
 
 {grupo.length ? (

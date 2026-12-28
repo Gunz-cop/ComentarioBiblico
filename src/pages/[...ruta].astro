@@ -19,6 +19,9 @@ import {
 } from "../dominio/paginas.ts";
 import { fijas, institucionales, type Ficha } from "../contratos/ficha.ts";
 import { parsearOsis } from "../dominio/osis.ts";
+import { prepararArticulo } from "../dominio/articulo.ts";
+import { redaccionVisible } from "../dominio/redaccion.ts";
+import { construirJsonLd } from "../seo/jsonld.ts";
 
 export function getStaticPaths() {
   return paginas.map((ficha) => ({
@@ -53,9 +56,42 @@ const lista = libro ? capitulos(libro) : [];
 const disponibles = lista.filter((c) => c.url);
 const versos =
   !articulo && libro && numero ? versiculos(libro.osis, numero) : [];
+const preparado = articulo && prepararArticulo(articulo);
+const redaccion = preparado
+  ? { pieza: articulo, notas: preparado.notas }
+  : redaccionVisible(pagina);
+const obras = redaccion.notas.bibliografia.flatMap(
+  ({ id }) => datos.fuentes.get(id) ?? [],
+);
+const jsonld =
+  Astro.site &&
+  construirJsonLd(Astro.site, {
+    ficha,
+    migas: [
+      ...(pagina === "inicio" ? [] : padres).flatMap(([id, nombre]) => {
+        const ruta = rutas.get(id);
+        return ruta ? [{ nombre, ruta }] : [];
+      }),
+      {
+        nombre: pagina === "inicio" ? nombres.inicio : titulo,
+        ruta: rutas.get(pagina)!,
+      },
+    ],
+    articulo: portada
+      ? undefined
+      : {
+          edicion: datos.biblia!,
+          fuentes: obras,
+          fechas: [
+            ficha,
+            redaccion.pieza,
+            ...(preparado?.versos ?? versos).map((v) => v.hebreo?.glosas),
+          ].map((pieza) => pieza?.fechaRevision),
+        },
+  });
 ---
 
-<Base ficha={ficha} lectura={!!numero}>
+<Base ficha={ficha} lectura={!!numero} {jsonld}>
   {numero && <Numeros slot="numeros" lista={disponibles} actual={numero} />}
   {pagina !== "inicio" && (
     <nav class="migas" aria-label="Migas de pan">
@@ -90,8 +126,8 @@ const versos =
       </details>
     )}
   </div>
-  {articulo ? (
-    <Articulo pieza={articulo} />
+  {articulo && preparado ? (
+    <Articulo pieza={articulo} {preparado} />
   ) : institucional ? (
     <Institucional pagina={institucional} titulo={titulo} />
   ) : numero ? (

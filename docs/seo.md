@@ -48,6 +48,18 @@ El final empieza por el slug del libro y los números exactos de la cita. Siguen
 
 Una ficha puede preceder al artículo. Para registrar la revisión humana se usa `npm run editorial:aprobar -- content/fichas/Gen.1.json --revisor "Nombre"`. Un cambio sustancial requiere volver a borrador y renovar la revisión. En producción `esPublicable` exige estado `publicado`. El artículo requiere además un comentario sustancial publicado y la ficha publicada del capítulo inicial.
 
+## Lo que leen buscadores y asistentes
+
+| Salida | Contenido | Cuándo existe |
+|---|---|---|
+| Metadatos | Título, descripción, canónica y Open Graph básico, desde la ficha | En cada página, salvo la 404 |
+| JSON-LD | Migas en todas. `Article` en libro, capítulo y versículo, con fecha de revisión, edición y fuentes citadas ([CT-12](sdd/SDD-001-arquitectura-mvp.md#312-ct-12--json-ld)) | En cada página, salvo la 404 |
+| `sitemap-index.xml` y `sitemap-0.xml` | Las páginas publicadas | Con alguna página publicada y fuera de `preview` |
+| `robots.txt` | Permite rastrear y anuncia el mapa del sitio si existe | Siempre |
+| `llms.txt` | Propósito, metodología, libros, capítulos y licencias ([CT-13](sdd/SDD-001-arquitectura-mvp.md#313-ct-13--llmstxt)) | Con Inicio publicado y fuera de `preview` |
+
+Todas salen de las mismas piezas visibles que el HTML. Cambiar el título o la descripción de una ficha los actualiza en la página, en Open Graph, en el JSON-LD y en `llms.txt`.
+
 ## Borradores iniciales
 
 | Página | Principal | Secundarias | Final |

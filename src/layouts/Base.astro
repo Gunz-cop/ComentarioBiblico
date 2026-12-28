@@ -1,15 +1,20 @@
 ---
 import "../styles/silo.css";
 import { NOMBRE_SITIO } from "../dominio/identidad.ts";
-import { institucionales } from "../contratos/ficha.ts";
+import { fijas, institucionales } from "../contratos/ficha.ts";
 import { modo, rutas, nombres } from "../dominio/paginas.ts";
 import type { Ficha } from "../contratos/ficha.ts";
+import type { JsonLd } from "../contratos/jsonld.ts";
+import { serializarJsonLd } from "../seo/jsonld.ts";
 interface Props {
   ficha?: Ficha;
   lectura?: boolean;
+  jsonld?: JsonLd;
 }
-const { ficha, lectura } = Astro.props;
+const { ficha, lectura, jsonld } = Astro.props;
 const ruta = ficha && rutas.get(ficha.pagina);
+const canonica = ruta && Astro.site && new URL(ruta, Astro.site).href;
+const portada = fijas.some((p) => p === ficha?.pagina);
 const preview = modo === "preview";
 ---
 
@@ -20,10 +25,25 @@ const preview = modo === "preview";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{ficha?.titulo??"Página no encontrada"}</title>
     {ficha && <meta name="description" content={ficha.descripcion} />}
-    {ruta && Astro.site && (
-      <link rel="canonical" href={new URL(ruta, Astro.site)} />
+    {ficha && canonica && (
+      <>
+        <link rel="canonical" href={canonica} />
+        <meta property="og:site_name" content={NOMBRE_SITIO} />
+        <meta property="og:locale" content="es_LA" />
+        <meta property="og:type" content={portada ? "website" : "article"} />
+        <meta property="og:title" content={ficha.titulo} />
+        <meta property="og:description" content={ficha.descripcion} />
+        <meta property="og:url" content={canonica} />
+      </>
     )}
     {preview && <meta name="robots" content="noindex" />}
+    {jsonld && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={serializarJsonLd(jsonld)}
+      />
+    )}
     <script is:inline>
       try {
         const raiz = document.documentElement;

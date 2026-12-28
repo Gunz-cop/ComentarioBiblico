@@ -1,0 +1,134 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+import { esquemaJsonLd } from "../../src/contratos/jsonld.ts";
+import { NOMBRE_SITIO, URL_CANONICA } from "../../src/dominio/identidad.ts";
+import { URL_DE_PRUEBA } from "../../scripts/verificar/modo.ts";
+import {
+  canonica,
+  decodificar,
+  leerJsonLd,
+  leerMapa,
+  leerPaginas,
+  meta,
+  textoPlano,
+} from "../fixtures/leer-dist.ts";
+
+const sitio = process.env.SITIO_MODO === "test" ? URL_DE_PRUEBA : URL_CANONICA;
+const paginas = await leerPaginas("dist");
+const url = (ruta: string) => new URL(ruta, sitio).href;
+
+test("CA-05: el sitemap contiene exactamente las páginas compiladas", async () => {
+  assert.deepEqual(
+    await leerMapa("dist"),
+    paginas.map(({ ruta }) => url(ruta)).sort(),
+  );
+});
+
+test("CA-11 y RNF-020: metadatos completos y únicos en cada página", () => {
+  assert.ok(paginas.length);
+  const titulos = new Set<string>();
+  const descripciones = new Set<string>();
+  for (const { ruta, html } of paginas) {
+    const titulo = decodificar(/<title>(.*?)<\/title>/s.exec(html)?.[1] ?? "");
+    const descripcion = meta(html, "description");
+    assert.ok(titulo && titulo.length <= 60, ruta);
+    assert.ok(descripcion && descripcion.length <= 155, ruta);
+    titulos.add(titulo);
+    descripciones.add(descripcion);
+    assert.match(html, /<html lang="es"/, ruta);
+    assert.equal(html.match(/rel="canonical"/g)?.length, 1, ruta);
+    assert.equal(canonica(html), url(ruta));
+    assert.equal(meta(html, "og:title"), titulo, ruta);
+    assert.equal(meta(html, "og:description"), descripcion, ruta);
+    assert.equal(meta(html, "og:url"), url(ruta), ruta);
+    assert.equal(meta(html, "og:site_name"), NOMBRE_SITIO, ruta);
+    assert.equal(meta(html, "og:locale"), "es_LA", ruta);
+  }
+  assert.equal(titulos.size, paginas.length);
+  assert.equal(descripciones.size, paginas.length);
+});
+
+test("CA-11 y CT-12: un JSON-LD válido y coherente con lo visible en cada página", () => {
+  const rutas = new Set(paginas.map(({ ruta }) => url(ruta)));
+  for (const { ruta, html } of paginas) {
+    const bloques = leerJsonLd(html);
+    assert.equal(bloques.length, 1, ruta);
+    const [migas, articulo] = esquemaJsonLd.parse(bloques[0])["@graph"];
+    const pasos = migas.itemListElement;
+    assert.equal(pasos[0].item, url("/"), ruta);
+    assert.equal(pasos.at(-1)!.item, url(ruta));
+    for (const { item } of pasos) assert.ok(rutas.has(item), item);
+
+    const nav = /<nav class="migas".*?<\/nav>/s.exec(html)?.[0];
+    assert.equal(!nav, ruta === "/");
+    if (nav) {
+      const visibles = [...nav.matchAll(/<(a|span)\b[^>]*>(.*?)<\/\1>/gs)].map(
+        ([, , nombre]) => textoPlano(nombre),
+      );
+      assert.deepEqual(
+        pasos.map(({ name }) => name),
+        visibles,
+        ruta,
+      );
+    }
+
+    // Portales e institucionales tienen un solo segmento. Libro, capítulo y versículo, más.
+    const esArticulo = ruta.split("/").length > 3;
+    assert.equal(!!articulo, esArticulo, ruta);
+    assert.equal(
+      meta(html, "og:type"),
+      esArticulo ? "article" : "website",
+      ruta,
+    );
+    if (!articulo) continue;
+    assert.equal(articulo.headline, meta(html, "og:title"));
+    const bibliografia = /<section id="fuentes">.*?<\/section>/s.exec(html);
+    const citadas = [
+      ...(bibliografia?.[0] ?? "").matchAll(/<cite>(.*?)<\/cite>/gs),
+    ].map(([, titulo]) => textoPlano(titulo));
+    assert.deepEqual(
+      (articulo.citation ?? []).map(({ name }) => name),
+      citadas,
+      ruta,
+    );
+  }
+});
+
+test("las preguntas frecuentes van sin marcado FAQPage", () => {
+  for (const { ruta, html } of paginas)
+    assert.doesNotMatch(html, /FAQPage/, ruta);
+});
+
+test("robots.txt permite rastrear y anuncia un mapa del sitio que existe", async () => {
+  assert.equal(
+    await readFile("dist/robots.txt", "utf8"),
+    `User-agent: *\nAllow: /\n\nSitemap: ${url("/sitemap-index.xml")}\n`,
+  );
+  assert.ok(
+    (await readFile("dist/sitemap-index.xml", "utf8")).includes(
+      url("/sitemap-0.xml"),
+    ),
+  );
+});
+
+test("CT-13: llms.txt enlaza todos los libros y capítulos, y nada que no exista", async () => {
+  const llms = await readFile("dist/llms.txt", "utf8");
+  assert.ok(llms.startsWith(`# ${NOMBRE_SITIO}\n\n> `));
+  assert.match(llms, /\n## Metodología\n/);
+  assert.match(llms, /\n## Licencias\n/);
+  assert.match(llms, /pendiente de decisión/);
+  const enlaces = [...llms.matchAll(/\]\((.*?)\)/g)].map(([, e]) => e);
+  assert.equal(new Set(enlaces).size, enlaces.length);
+  const rutas = new Set(paginas.map(({ ruta }) => url(ruta)));
+  for (const enlace of enlaces)
+    assert.ok(
+      rutas.has(enlace) || enlace === url("/sitemap-index.xml"),
+      enlace,
+    );
+  for (const { ruta } of paginas) {
+    const niveles = ruta.split("/").length - 2;
+    if (niveles === 2 || niveles === 3)
+      assert.ok(enlaces.includes(url(ruta)), ruta);
+  }
+});

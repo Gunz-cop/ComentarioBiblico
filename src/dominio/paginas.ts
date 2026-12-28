@@ -29,6 +29,8 @@ export const paginas = datos.fichas.filter((f) => {
   const pieza = datos.redaccion.get(f.pagina);
   return pieza && "secciones" in pieza && tieneRutaPropia(pieza, modo);
 });
+const visibles = new Map(paginas.map((f) => [f.pagina, f]));
+export const fichaDe = (pagina: string) => visibles.get(pagina);
 export const articulos = new Map<string, Comentario>();
 export const citadas = new Set<string>();
 for (const { pagina } of paginas) {
