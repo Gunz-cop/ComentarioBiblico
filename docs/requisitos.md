@@ -337,6 +337,8 @@ El punto 4 lo verifica el revisor; los puntos 1 a 3 son automatizables.
 - La terminología gramatical.
 - La extensión orientativa de cada sección.
 
+**RE-040 cumplido.** El propietario aprobó la [guía editorial](guia-editorial.md) el 2026-12-28 ([DEC-021](decisiones/registro.md#dec-021)).
+
 ---
 
 ## 9. Flujo editorial y estados
@@ -600,5 +602,5 @@ Casos del modelo que valida este ejemplo:
 
 1. Auditoría independiente de este documento: requisitos ambiguos, inconsistentes o no verificables.
 2. Resolver los pendientes bloqueantes: PEND-01, PEND-02 y PEND-05.
-3. Redactar la guía de estilo editorial (RE-040).
+3. [x] Redactar la [guía editorial](guia-editorial.md) (RE-040).
 4. Plan de implementación, especificación técnica (SDD), auditoría de la especificación y tareas.
