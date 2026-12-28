@@ -1,0 +1,287 @@
+{
+  "osis": "Gen.1.28",
+  "glosas": [
+    {
+      "idPalabra": "01RuM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01RuM",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "bendijo",
+      "sentido": "bendecir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01WFU",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01WFU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a ellos"
+    },
+    {
+      "idPalabra": "01BJv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01ExP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01ExP",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01ypu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01ypu",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ellos"
+    },
+    {
+      "idPalabra": "01mP3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01V8b",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dad fruto",
+      "sentido": "dar-fruto",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01suQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01suQ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "multiplicaos",
+      "sentido": "multiplicarse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "011Su",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "011Su",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "llenad",
+      "sentido": "llenar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01MEz",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01Q2u",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01Q2u",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01yT5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01yT5",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "someted",
+      "sentido": "someter",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01yT5",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "a ella"
+    },
+    {
+      "idPalabra": "01b5Q",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01b5Q",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dominad",
+      "sentido": "dominar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01F88",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre (los)"
+    },
+    {
+      "idPalabra": "01F88",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "peces",
+      "sentido": "pez",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01AXb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01AXb",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mar",
+      "sentido": "mar"
+    },
+    {
+      "idPalabra": "01Wjz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Wjz",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sobre (las)"
+    },
+    {
+      "idPalabra": "01Wjz",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "aves",
+      "sentido": "ave",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01bPJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "los"
+    },
+    {
+      "idPalabra": "01bPJ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cielos",
+      "sentido": "cielos",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01hS1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01hS1",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sobre"
+    },
+    {
+      "idPalabra": "01hS1",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "01h53",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ser vivo",
+      "sentido": "ser-vivo"
+    },
+    {
+      "idPalabra": "01vpK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01vpK",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "que se mueve",
+      "sentido": "moverse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01G6E",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre",
+      "sentido": "sobre"
+    },
+    {
+      "idPalabra": "014vX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "014vX",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,148 @@
+{
+  "osis": "Gen.1.9",
+  "glosas": [
+    {
+      "idPalabra": "01nLp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01nLp",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01PzC",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01NPq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "reúnanse",
+      "sentido": "reunir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01d5m",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "las"
+    },
+    {
+      "idPalabra": "01d5m",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "aguas",
+      "sentido": "agua",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01BYa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "por"
+    },
+    {
+      "idPalabra": "01BYa",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "debajo",
+      "sentido": "debajo"
+    },
+    {
+      "idPalabra": "01LJh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "los"
+    },
+    {
+      "idPalabra": "01LJh",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cielos",
+      "sentido": "cielos",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01tRR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01Q7E",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "lugar",
+      "sentido": "lugar"
+    },
+    {
+      "idPalabra": "01dv1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "uno",
+      "sentido": "uno"
+    },
+    {
+      "idPalabra": "01QwM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01QwM",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "aparezca",
+      "sentido": "aparecer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01a62",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "lo"
+    },
+    {
+      "idPalabra": "01a62",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "seco",
+      "sentido": "seco"
+    },
+    {
+      "idPalabra": "01KvD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01KvD",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01GLz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "así",
+      "sentido": "asi"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

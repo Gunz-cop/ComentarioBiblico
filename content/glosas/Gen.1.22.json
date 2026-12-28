@@ -1,0 +1,167 @@
+{
+  "osis": "Gen.1.22",
+  "glosas": [
+    {
+      "idPalabra": "01kDf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01kDf",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "bendijo",
+      "sentido": "bendecir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "0163G",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "0163G",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a ellos"
+    },
+    {
+      "idPalabra": "01WPn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "011jv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "al"
+    },
+    {
+      "idPalabra": "011jv",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "decir",
+      "sentido": "decir"
+    },
+    {
+      "idPalabra": "01cK8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dad fruto",
+      "sentido": "dar-fruto",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01DDb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01DDb",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "multiplicaos",
+      "sentido": "multiplicarse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01RCg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01RCg",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "llenad",
+      "sentido": "llenar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "015KE",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01qVd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "las"
+    },
+    {
+      "idPalabra": "01qVd",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "aguas",
+      "sentido": "agua",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01koG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en los"
+    },
+    {
+      "idPalabra": "01koG",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mares",
+      "sentido": "mar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01e6B",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01e6B",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01e6B",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "ave",
+      "sentido": "ave"
+    },
+    {
+      "idPalabra": "018GY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "multiplíquese",
+      "sentido": "multiplicarse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01GpK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en la"
+    },
+    {
+      "idPalabra": "01GpK",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

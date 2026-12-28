@@ -1,0 +1,215 @@
+{
+  "osis": "Gen.1.25",
+  "glosas": [
+    {
+      "idPalabra": "01ZpQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01ZpQ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hizo",
+      "sentido": "hacer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "019gS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01LAe",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01qK3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "animal",
+      "sentido": "animal"
+    },
+    {
+      "idPalabra": "011Cv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "011Cv",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01PBQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "según"
+    },
+    {
+      "idPalabra": "01PBQ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "clase",
+      "sentido": "clase"
+    },
+    {
+      "idPalabra": "01PBQ",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01mr5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01mr5",
+      "indice": 1,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01QDu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01QDu",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ganado",
+      "sentido": "ganado"
+    },
+    {
+      "idPalabra": "01PbY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "según"
+    },
+    {
+      "idPalabra": "01PbY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "clase",
+      "sentido": "clase"
+    },
+    {
+      "idPalabra": "01PbY",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01Ew6",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Ew6",
+      "indice": 1,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "0174R",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "016zt",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "animal rastrero",
+      "sentido": "animal-rastrero"
+    },
+    {
+      "idPalabra": "01zEm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01zEm",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    },
+    {
+      "idPalabra": "012dm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "según"
+    },
+    {
+      "idPalabra": "012dm",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "clase",
+      "sentido": "clase"
+    },
+    {
+      "idPalabra": "012dm",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01uYh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01uYh",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vio",
+      "sentido": "ver",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01YxK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01aSJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01Kz2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "bueno",
+      "sentido": "bueno"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

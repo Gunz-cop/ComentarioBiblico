@@ -6,6 +6,11 @@
       "id": "ver",
       "glosa": "ver",
       "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "aparecer",
+      "glosa": "aparecer",
+      "fuentes": ["oshb-hebrewlexicon"]
     }
   ],
   "estado": "borrador",

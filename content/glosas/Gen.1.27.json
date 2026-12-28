@@ -1,0 +1,151 @@
+{
+  "osis": "Gen.1.27",
+  "glosas": [
+    {
+      "idPalabra": "01jjy",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01jjy",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "creó",
+      "sentido": "crear",
+      "flexion": true
+    },
+    {
+      "idPalabra": "0179E",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01Zuo",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01LXS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01LXS",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01mR4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01mR4",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "imagen",
+      "sentido": "imagen"
+    },
+    {
+      "idPalabra": "01mR4",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01MC8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01MC8",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "imagen",
+      "sentido": "imagen"
+    },
+    {
+      "idPalabra": "01BnR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01PUg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "creó",
+      "sentido": "crear",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01pUN",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01pUN",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a él"
+    },
+    {
+      "idPalabra": "01gc8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "macho",
+      "sentido": "macho"
+    },
+    {
+      "idPalabra": "01Lsp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Lsp",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hembra",
+      "sentido": "hembra"
+    },
+    {
+      "idPalabra": "01SAE",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "creó",
+      "sentido": "crear",
+      "flexion": true
+    },
+    {
+      "idPalabra": "013gY",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "013gY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a ellos"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

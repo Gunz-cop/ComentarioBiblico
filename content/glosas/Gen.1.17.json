@@ -1,0 +1,103 @@
+{
+  "osis": "Gen.1.17",
+  "glosas": [
+    {
+      "idPalabra": "01B6c",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01B6c",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "puso",
+      "sentido": "poner",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01bju",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01bju",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a ellas"
+    },
+    {
+      "idPalabra": "01cn3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "017mS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en (la)"
+    },
+    {
+      "idPalabra": "017mS",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "expansión",
+      "sentido": "expansion"
+    },
+    {
+      "idPalabra": "01dJe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "los"
+    },
+    {
+      "idPalabra": "01dJe",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cielos",
+      "sentido": "cielos",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01WvG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01WvG",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "alumbrar",
+      "sentido": "alumbrar"
+    },
+    {
+      "idPalabra": "01RXg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre",
+      "sentido": "sobre"
+    },
+    {
+      "idPalabra": "01pqY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01pqY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

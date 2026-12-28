@@ -1,0 +1,164 @@
+{
+  "osis": "Gen.1.24",
+  "glosas": [
+    {
+      "idPalabra": "01ErQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01ErQ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "014fv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01yDv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "haga salir",
+      "sentido": "salir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01jyT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01jyT",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01Unh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ser",
+      "sentido": "ser"
+    },
+    {
+      "idPalabra": "01QH2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "vivo",
+      "sentido": "vivo"
+    },
+    {
+      "idPalabra": "01xxn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "según"
+    },
+    {
+      "idPalabra": "01xxn",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "clase",
+      "sentido": "clase"
+    },
+    {
+      "idPalabra": "01xxn",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01ou4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ganado",
+      "sentido": "ganado"
+    },
+    {
+      "idPalabra": "013KZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "013KZ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "animal rastrero",
+      "sentido": "animal-rastrero"
+    },
+    {
+      "idPalabra": "01jNE",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01jNE",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "animal",
+      "sentido": "animal"
+    },
+    {
+      "idPalabra": "01hj3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01iDs",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "según"
+    },
+    {
+      "idPalabra": "01iDs",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "clase",
+      "sentido": "clase"
+    },
+    {
+      "idPalabra": "01iDs",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "016Lo",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "016Lo",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01JZq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "así",
+      "sentido": "asi"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

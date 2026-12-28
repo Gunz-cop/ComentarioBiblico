@@ -1,0 +1,160 @@
+{
+  "osis": "Gen.1.18",
+  "glosas": [
+    {
+      "idPalabra": "01n9v",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01n9v",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01n9v",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "gobernar",
+      "sentido": "gobernar"
+    },
+    {
+      "idPalabra": "01gYe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre el"
+    },
+    {
+      "idPalabra": "01gYe",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01eXj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01eXj",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sobre la"
+    },
+    {
+      "idPalabra": "01eXj",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "noche",
+      "sentido": "noche"
+    },
+    {
+      "idPalabra": "018ro",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "018ro",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "018ro",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "separar",
+      "sentido": "separar"
+    },
+    {
+      "idPalabra": "01v5z",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "entre",
+      "sentido": "entre"
+    },
+    {
+      "idPalabra": "01bCC",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01bCC",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "luz",
+      "sentido": "luz"
+    },
+    {
+      "idPalabra": "016By",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "016By",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "entre",
+      "sentido": "entre"
+    },
+    {
+      "idPalabra": "01CZB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01CZB",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "oscuridad",
+      "sentido": "oscuridad"
+    },
+    {
+      "idPalabra": "01VTb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01VTb",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vio",
+      "sentido": "ver",
+      "flexion": true
+    },
+    {
+      "idPalabra": "016qf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01efz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01QG5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "bueno",
+      "sentido": "bueno"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
