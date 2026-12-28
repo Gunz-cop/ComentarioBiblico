@@ -55,6 +55,7 @@ Los estudiosos recientes se presentan con su nombre completo y el año del traba
 | Nombre | Presentación |
 |---|---|
 | Reina-Valera 1909 | la Biblia que se cita en esta página |
+| Biblia hebrea | la Biblia judía, base del Antiguo Testamento |
 | Vulgata | la antigua Biblia latina |
 | NABRE | una Biblia católica en inglés |
 | JPS | una Biblia judía en inglés |

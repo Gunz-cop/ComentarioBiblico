@@ -141,14 +141,14 @@ secciones:
           localizador: "sobre 1:6"
     - tipo: linguistica
       subtitulo: "La misma palabra en otros libros"
-      texto: "[[tr:rāqîaʿ]] sale diecisiete veces en la Biblia hebrea, nueve de ellas en este capítulo. El profeta Ezequiel la usa al contar una visión: una expansión como de cristal, con un trono encima. En [[ref:Ps.19.1]], la expansión anuncia la obra de Dios."
+      texto: "[[tr:rāqîaʿ]] sale diecisiete veces en la Biblia hebrea, la Biblia judía, base del Antiguo Testamento: nueve son de este capítulo. El profeta Ezequiel usa la palabra al contar una visión: una expansión como de cristal, con un trono encima. En [[ref:Ps.19.1]], la expansión anuncia la obra de Dios."
       refs: ["Ezek.1.22-Ezek.1.26", "Ps.19.1"]
       fuentes:
         - id: oshb
           localizador: "recuento propio del lema 7549"
     - tipo: historica
       subtitulo: "El cielo levantado en otros pueblos"
-      texto: "La idea de separar el cielo y la tierra a la fuerza está muy extendida, dice Skinner. En dibujos egipcios, el dios Shu sostiene en alto a la diosa del cielo. Skinner relaciona además este versículo con el relato babilónico de la creación, aunque con un «quizá»."
+      texto: "Skinner dice que la idea de separar el cielo y la tierra a la fuerza está muy extendida. En dibujos egipcios, el dios Shu sostiene en alto a la diosa del cielo. Skinner relaciona además este versículo con el relato babilónico de la creación, aunque con un «quizá»."
       fuentes:
         - id: skinner-1910
           localizador: "p. 22, sobre 1:6-8"
