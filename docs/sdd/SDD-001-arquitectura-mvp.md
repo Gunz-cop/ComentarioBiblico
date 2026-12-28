@@ -378,6 +378,9 @@ La ruta queda reservada para después del MVP (Q-08).
 ### 3.12 CT-12 — JSON-LD
 
 - `BreadcrumbList` en todas las páginas (RNF-021). `Article` en libro, capítulo y versículo, con `dateModified` = la `fechaRevision` publicada más reciente de la página (nunca la fecha de compilación), `inLanguage: "es"`, `isBasedOn` (la edición) y `citation` (las fuentes).
+- `src/contratos/jsonld.ts` fija un bloque por página con `@graph`: las migas y, cuando corresponde, el artículo. Cada miga lleva dirección. Un nivel sin página visible se omite y la última miga es la propia página. En Inicio la lista tiene un solo elemento.
+- Una página sin revisión registrada, como un borrador en `preview` o `test`, omite `dateModified`. Las obras de `isBasedOn` y `citation` son `CreativeWork` con `name`, `creditText` (la autoría tal como consta en el registro) y `url`.
+- El contrato rechaza cualquier otro campo. Quedan fuera `FAQPage` y los nombres de personas del proyecto.
 - Se valida contra un esquema propio en `tests/dist/` (CA-11). La validación con herramientas externas de Google es manual y opcional.
 
 ### 3.13 CT-13 — `llms.txt`
