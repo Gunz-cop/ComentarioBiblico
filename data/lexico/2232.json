@@ -1,0 +1,20 @@
+{
+  "lema": "2232",
+  "forma": "זָרַע",
+  "sentidos": [
+    {
+      "id": "sembrar",
+      "glosa": "sembrar",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "dar-semilla",
+      "glosa": "dar (semilla)",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,20 @@
+{
+  "lema": "5315",
+  "forma": "נֶפֶשׁ",
+  "sentidos": [
+    {
+      "id": "ser",
+      "glosa": "ser",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "aliento",
+      "glosa": "aliento",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

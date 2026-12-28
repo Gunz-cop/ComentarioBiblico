@@ -93,7 +93,7 @@ export async function generar(raiz: string, comprobar: boolean) {
   for (const texto of corpus.textos) {
     const osis = texto.osis;
     datos.set(`${rv1909}/texto/${osis}.json`, texto);
-    if (/^Gen\.1\.[1-5]$/u.test(osis))
+    if (/^Gen\.1\.\d+$/u.test(osis))
       datos.set(`${oshb}/normalizado/${osis}.json`, corpus.hebreo.get(osis));
   }
 
