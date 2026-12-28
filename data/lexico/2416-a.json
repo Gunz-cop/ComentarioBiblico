@@ -1,0 +1,20 @@
+{
+  "lema": "2416 a",
+  "forma": "חַי",
+  "sentidos": [
+    {
+      "id": "vivo",
+      "glosa": "vivo",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "ser-vivo",
+      "glosa": "ser vivo",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,15 @@
+{
+  "lema": "120",
+  "forma": "אָדָם",
+  "sentidos": [
+    {
+      "id": "ser-humano",
+      "glosa": "ser humano",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

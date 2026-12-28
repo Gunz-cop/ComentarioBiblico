@@ -383,7 +383,7 @@ export function cargarRepositorio(
       interlineales.get(pieza.osis)?.palabras,
       lemas,
       informar,
-      corteF2b.has(pieza.osis),
+      entradas.exigirCorteF2b,
     );
   }
   for (const osis of corteF2b) {
