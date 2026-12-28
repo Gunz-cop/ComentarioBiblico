@@ -171,6 +171,23 @@ describe("F2b · glosas y validar", () => {
     );
   });
 
+  it("exige las glosas de los 31 versículos de Génesis 1", () => {
+    const archivo = new URL(
+      "../../content/glosas/Gen.1.31.json",
+      import.meta.url,
+    ).pathname;
+    const sin = { archivo, dato: { ...glosas, osis: "Gen.1.30" } };
+    expect(
+      validarRepositorio(".", { exigirCorteF2b: true }, sin),
+    ).toContainEqual(
+      expect.objectContaining({
+        regla: "CT-08",
+        archivo: expect.stringMatching(/Gen\.1\.31\.json$/u) as string,
+        correccion: expect.stringContaining("todos los segmentos") as string,
+      }),
+    );
+  });
+
   it("falla ante un código morfológico sin entrada", () => {
     const archivo = new URL(
       "../../data/original/oshb/normalizado/Gen.1.3.json",
