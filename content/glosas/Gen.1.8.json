@@ -1,0 +1,107 @@
+{
+  "osis": "Gen.1.8",
+  "glosas": [
+    {
+      "idPalabra": "01YUq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01YUq",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "llamó",
+      "sentido": "llamar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01fQr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01L7t",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a la"
+    },
+    {
+      "idPalabra": "01L7t",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "expansión",
+      "sentido": "expansion"
+    },
+    {
+      "idPalabra": "01A74",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cielos",
+      "sentido": "cielos",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01dNE",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01dNE",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue / hubo",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01xdF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tarde",
+      "sentido": "tarde"
+    },
+    {
+      "idPalabra": "01AYg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01AYg",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue / hubo",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Ls9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "mañana",
+      "sentido": "manana"
+    },
+    {
+      "idPalabra": "01Snp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "0187B",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "segundo",
+      "sentido": "segundo"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

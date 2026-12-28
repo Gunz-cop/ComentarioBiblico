@@ -1,0 +1,201 @@
+{
+  "osis": "Gen.1.11",
+  "glosas": [
+    {
+      "idPalabra": "01cpb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01cpb",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01zio",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01Qsh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "haga brotar",
+      "sentido": "brotar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01zTj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01zTj",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01fPi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hierba",
+      "sentido": "hierba"
+    },
+    {
+      "idPalabra": "01GYe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "planta",
+      "sentido": "planta"
+    },
+    {
+      "idPalabra": "01Bbz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que da",
+      "sentido": "dar-semilla",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01VA9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "semilla",
+      "sentido": "semilla"
+    },
+    {
+      "idPalabra": "01fV3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "árbol",
+      "sentido": "arbol"
+    },
+    {
+      "idPalabra": "01Sov",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "fruto",
+      "sentido": "fruto"
+    },
+    {
+      "idPalabra": "01V27",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que produce",
+      "sentido": "producir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01ifp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "fruto",
+      "sentido": "fruto"
+    },
+    {
+      "idPalabra": "017ZG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "según"
+    },
+    {
+      "idPalabra": "017ZG",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "clase",
+      "sentido": "clase"
+    },
+    {
+      "idPalabra": "017ZG",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01B2d",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01ewe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "semilla",
+      "sentido": "semilla"
+    },
+    {
+      "idPalabra": "01ewe",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01SV6",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "01SV6",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01G83",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre",
+      "sentido": "sobre"
+    },
+    {
+      "idPalabra": "01vzS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01vzS",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01Gq9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Gq9",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "013y8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "así",
+      "sentido": "asi"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

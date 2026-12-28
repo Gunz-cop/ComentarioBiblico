@@ -1,0 +1,65 @@
+{
+  "osis": "Gen.1.19",
+  "glosas": [
+    {
+      "idPalabra": "013k3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "013k3",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue / hubo",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "011rL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tarde",
+      "sentido": "tarde"
+    },
+    {
+      "idPalabra": "01W2c",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01W2c",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue / hubo",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01mL3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "mañana",
+      "sentido": "manana"
+    },
+    {
+      "idPalabra": "01zfc",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01sYp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cuarto",
+      "sentido": "cuarto"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

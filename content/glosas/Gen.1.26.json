@@ -1,0 +1,276 @@
+{
+  "osis": "Gen.1.26",
+  "glosas": [
+    {
+      "idPalabra": "01YhQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01YhQ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01azZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01oiy",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hagamos",
+      "sentido": "hacer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01gPX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01gtq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01gtq",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "imagen",
+      "sentido": "imagen"
+    },
+    {
+      "idPalabra": "01gtq",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "nuestra"
+    },
+    {
+      "idPalabra": "01HSQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "como"
+    },
+    {
+      "idPalabra": "01HSQ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "semejanza",
+      "sentido": "semejanza"
+    },
+    {
+      "idPalabra": "01HSQ",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "nuestra"
+    },
+    {
+      "idPalabra": "01fbB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01fbB",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dominen",
+      "sentido": "dominar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01k1L",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre (los)"
+    },
+    {
+      "idPalabra": "01k1L",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "peces",
+      "sentido": "pez",
+      "flexion": true
+    },
+    {
+      "idPalabra": "012tS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "012tS",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mar",
+      "sentido": "mar"
+    },
+    {
+      "idPalabra": "01EVu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01EVu",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sobre (las)"
+    },
+    {
+      "idPalabra": "01EVu",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "aves",
+      "sentido": "ave",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01ygU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "los"
+    },
+    {
+      "idPalabra": "01ygU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cielos",
+      "sentido": "cielos",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01swV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01swV",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sobre el"
+    },
+    {
+      "idPalabra": "01swV",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "ganado",
+      "sentido": "ganado"
+    },
+    {
+      "idPalabra": "01HjU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01HjU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sobre"
+    },
+    {
+      "idPalabra": "01HjU",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "toda",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01d3U",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01d3U",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01NtK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01NtK",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sobre"
+    },
+    {
+      "idPalabra": "01NtK",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "01U94",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01U94",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "animal rastrero",
+      "sentido": "animal-rastrero"
+    },
+    {
+      "idPalabra": "01zqr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01zqr",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "que se arrastra",
+      "sentido": "arrastrarse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "016JA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre",
+      "sentido": "sobre"
+    },
+    {
+      "idPalabra": "01JyD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01JyD",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

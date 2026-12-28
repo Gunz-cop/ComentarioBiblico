@@ -1,0 +1,65 @@
+{
+  "osis": "Gen.1.23",
+  "glosas": [
+    {
+      "idPalabra": "0168C",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "0168C",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue / hubo",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01CMz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tarde",
+      "sentido": "tarde"
+    },
+    {
+      "idPalabra": "01D4c",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01D4c",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue / hubo",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01ta1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "mañana",
+      "sentido": "manana"
+    },
+    {
+      "idPalabra": "01JnD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01jfz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "quinto",
+      "sentido": "quinto"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

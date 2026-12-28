@@ -1,0 +1,256 @@
+{
+  "osis": "Gen.1.21",
+  "glosas": [
+    {
+      "idPalabra": "016kU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "016kU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "creó",
+      "sentido": "crear",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01qry",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01bvP",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01wjj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "los"
+    },
+    {
+      "idPalabra": "01wjj",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "monstruos marinos",
+      "sentido": "monstruo-marino",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Tn7",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "los"
+    },
+    {
+      "idPalabra": "01Tn7",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "grandes",
+      "sentido": "grande",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01hEs",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01hEs",
+      "indice": 1,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01xAF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "01qg1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ser",
+      "sentido": "ser"
+    },
+    {
+      "idPalabra": "016w9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "016w9",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vivo",
+      "sentido": "vivo"
+    },
+    {
+      "idPalabra": "01wA4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01wA4",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "que se mueve",
+      "sentido": "moverse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01ibe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01v8V",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "pulularon",
+      "sentido": "pulular",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01T2S",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "las"
+    },
+    {
+      "idPalabra": "01T2S",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "aguas",
+      "sentido": "agua",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01tkJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "según"
+    },
+    {
+      "idPalabra": "01tkJ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "clase",
+      "sentido": "clase"
+    },
+    {
+      "idPalabra": "01tkJ",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01EXL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01EXL",
+      "indice": 1,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01ZPN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "toda",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01q1G",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ave",
+      "sentido": "ave"
+    },
+    {
+      "idPalabra": "01bYD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ala",
+      "sentido": "ala"
+    },
+    {
+      "idPalabra": "01v2F",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "según"
+    },
+    {
+      "idPalabra": "01v2F",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "clase",
+      "sentido": "clase"
+    },
+    {
+      "idPalabra": "01v2F",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "017vt",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "017vt",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vio",
+      "sentido": "ver",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01kDm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01doW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01eRa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "bueno",
+      "sentido": "bueno"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

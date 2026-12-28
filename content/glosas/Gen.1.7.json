@@ -1,0 +1,202 @@
+{
+  "osis": "Gen.1.7",
+  "glosas": [
+    {
+      "idPalabra": "01bmv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01bmv",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hizo",
+      "sentido": "hacer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01FV9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01Xm1",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01UE6",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01UE6",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "expansión",
+      "sentido": "expansion"
+    },
+    {
+      "idPalabra": "01goK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01goK",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "separó",
+      "sentido": "separar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01CyH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "entre",
+      "sentido": "entre"
+    },
+    {
+      "idPalabra": "01A4a",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "las"
+    },
+    {
+      "idPalabra": "01A4a",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "aguas",
+      "sentido": "agua",
+      "flexion": true
+    },
+    {
+      "idPalabra": "015Pr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01L4k",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "por"
+    },
+    {
+      "idPalabra": "01L4k",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "debajo",
+      "sentido": "debajo"
+    },
+    {
+      "idPalabra": "01Mnv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de la"
+    },
+    {
+      "idPalabra": "01Mnv",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "expansión",
+      "sentido": "expansion"
+    },
+    {
+      "idPalabra": "01mwU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01mwU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "entre",
+      "sentido": "entre"
+    },
+    {
+      "idPalabra": "01tKT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "las"
+    },
+    {
+      "idPalabra": "01tKT",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "aguas",
+      "sentido": "agua",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01NRT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01sRU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "por"
+    },
+    {
+      "idPalabra": "01sRU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "encima",
+      "sentido": "sobre",
+      "desvio": {
+        "motivo": "Con מִן delante y לְ detrás, la locución significa «por encima de»."
+      }
+    },
+    {
+      "idPalabra": "01Wxq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de la"
+    },
+    {
+      "idPalabra": "01Wxq",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "expansión",
+      "sentido": "expansion"
+    },
+    {
+      "idPalabra": "019qY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "019qY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01n5f",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "así",
+      "sentido": "asi"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

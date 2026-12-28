@@ -1,0 +1,224 @@
+{
+  "osis": "Gen.1.16",
+  "glosas": [
+    {
+      "idPalabra": "01CQo",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01CQo",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hizo",
+      "sentido": "hacer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01XyU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01BG4",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01YHH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dos",
+      "sentido": "dos"
+    },
+    {
+      "idPalabra": "01sHf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "las"
+    },
+    {
+      "idPalabra": "01sHf",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "luminarias",
+      "sentido": "luminaria",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01iee",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "las"
+    },
+    {
+      "idPalabra": "01iee",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "grandes",
+      "sentido": "grande",
+      "flexion": true
+    },
+    {
+      "idPalabra": "013eS",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01ddd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01ddd",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "luminaria",
+      "sentido": "luminaria"
+    },
+    {
+      "idPalabra": "01hxo",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01hxo",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "grande",
+      "sentido": "grande"
+    },
+    {
+      "idPalabra": "01TW6",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para (el)"
+    },
+    {
+      "idPalabra": "01TW6",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "gobierno",
+      "sentido": "gobierno"
+    },
+    {
+      "idPalabra": "01PVx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01PVx",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01PGK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01PGK",
+      "indice": 1,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01U4a",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01U4a",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "luminaria",
+      "sentido": "luminaria"
+    },
+    {
+      "idPalabra": "01dSQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01dSQ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "pequeña",
+      "sentido": "pequeno",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Qbs",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para (el)"
+    },
+    {
+      "idPalabra": "01Qbs",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "gobierno",
+      "sentido": "gobierno"
+    },
+    {
+      "idPalabra": "01ndZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01ndZ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "noche",
+      "sentido": "noche"
+    },
+    {
+      "idPalabra": "01Xa1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Xa1",
+      "indice": 1,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "013yJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "las"
+    },
+    {
+      "idPalabra": "013yJ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "estrellas",
+      "sentido": "estrella",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

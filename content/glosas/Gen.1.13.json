@@ -1,0 +1,65 @@
+{
+  "osis": "Gen.1.13",
+  "glosas": [
+    {
+      "idPalabra": "013Lj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "013Lj",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue / hubo",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Qa3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tarde",
+      "sentido": "tarde"
+    },
+    {
+      "idPalabra": "01WTe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01WTe",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue / hubo",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "016VM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "mañana",
+      "sentido": "manana"
+    },
+    {
+      "idPalabra": "01sKn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01oAj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tercero",
+      "sentido": "tercero"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
