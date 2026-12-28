@@ -363,7 +363,7 @@ export function cargarRepositorio(
   }
 
   const corteF2b = entradas.exigirCorteF2b
-    ? new Set(Array.from({ length: 5 }, (_, i) => `Gen.1.${i + 1}`))
+    ? new Set(Array.from({ length: 31 }, (_, i) => `Gen.1.${i + 1}`))
     : new Set<string>();
 
   for (const archivo of listar(join(raiz, "content/glosas"))) {
@@ -383,7 +383,7 @@ export function cargarRepositorio(
       interlineales.get(pieza.osis)?.palabras,
       lemas,
       informar,
-      corteF2b.has(pieza.osis),
+      entradas.exigirCorteF2b,
     );
   }
   for (const osis of corteF2b) {

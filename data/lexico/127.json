@@ -1,0 +1,15 @@
+{
+  "lema": "127",
+  "forma": "אֲדָמָה",
+  "sentidos": [
+    {
+      "id": "suelo",
+      "glosa": "suelo",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -121,7 +121,11 @@ test.describe("sin JavaScript", () => {
     await page.goto(rutasFijas.inicio);
     await page.locator(".directo").click();
     const botones = page.locator(".abrir");
-    await expect(botones).toHaveCount(5);
+    // Hay una ficha de hebreo por cada versículo con glosas.
+    test.slow();
+    await expect(botones).toHaveCount(
+      globSync("content/glosas/Gen.1.*.json").length,
+    );
     for (const [i, boton] of (await botones.all()).entries()) {
       await boton.focus();
       await page.keyboard.press("Enter");

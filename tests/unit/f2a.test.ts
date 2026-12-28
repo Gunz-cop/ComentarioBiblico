@@ -151,13 +151,13 @@ describe("OSHB de Gn 1–5 en memoria", () => {
     ]).toThrow(/<intruso>/u);
   });
 
-  it("resuelve los 29 lemas del corte interlineal", () => {
+  it("resuelve los 97 lemas de Génesis 1", () => {
     const registrados = readdirSync("data/lexico").map((archivo) =>
       esquemaLexico.parse(leerArchivo(`data/lexico/${archivo}`)),
     );
     const lemas = new Set<string>();
     for (const [osis, palabras] of corpus.hebreo) {
-      if (!/^Gen\.1\.[1-5]$/u.test(osis)) continue;
+      if (!/^Gen\.1\.\d+$/u.test(osis)) continue;
       for (const { segmentos } of palabras) {
         for (const segmento of segmentos) {
           if ("lema" in segmento && segmento.lema)
@@ -165,7 +165,7 @@ describe("OSHB de Gn 1–5 en memoria", () => {
         }
       }
     }
-    expect(lemas.size).toBe(29);
+    expect(lemas.size).toBe(97);
     expect(new Set(registrados.map(({ lema }) => lema))).toEqual(lemas);
   });
 });

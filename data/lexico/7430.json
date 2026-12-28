@@ -1,0 +1,20 @@
+{
+  "lema": "7430",
+  "forma": "רָמַשׂ",
+  "sentidos": [
+    {
+      "id": "arrastrarse",
+      "glosa": "arrastrarse",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "moverse",
+      "glosa": "moverse",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

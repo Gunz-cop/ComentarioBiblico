@@ -1,0 +1,123 @@
+{
+  "osis": "Gen.1.6",
+  "glosas": [
+    {
+      "idPalabra": "017am",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "017am",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01hh7",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01BsK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sea / haya",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01fsu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "expansión",
+      "sentido": "expansion"
+    },
+    {
+      "idPalabra": "018M6",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "018M6",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "medio",
+      "sentido": "medio"
+    },
+    {
+      "idPalabra": "01wM5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "las"
+    },
+    {
+      "idPalabra": "01wM5",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "aguas",
+      "sentido": "agua",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01qty",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01qty",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sea",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "015gQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "separando",
+      "sentido": "separar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Xw6",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "entre",
+      "sentido": "entre"
+    },
+    {
+      "idPalabra": "01eHJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "aguas",
+      "sentido": "agua",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01H6L",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01H6L",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "aguas",
+      "sentido": "agua",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

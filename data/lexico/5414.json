@@ -1,0 +1,20 @@
+{
+  "lema": "5414",
+  "forma": "נָתַן",
+  "sentidos": [
+    {
+      "id": "dar",
+      "glosa": "dar",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "poner",
+      "glosa": "poner",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

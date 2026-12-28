@@ -480,10 +480,13 @@ test("presupuesto por página y estimación de Génesis 1, HTML y CSS con paisaj
   const peso = (texto: string) => gzipSync(texto).length;
   const total = peso(html) + peso(css.toString());
   const sinFichas = peso(base) + peso(css.toString());
-  const estimacion = sinFichas + ((total - sinFichas) * articulos.length) / 5;
+  const fichas = articulos.filter((a) => a.includes("<section popover")).length;
+  const estimacion =
+    sinFichas + ((total - sinFichas) * articulos.length) / fichas;
   console.log({
     bytesSinComprimir: Buffer.byteLength(html) + css.length,
     gzip: total,
+    fichas,
     bloque1a5: peso(muestra),
     estimacion31: Math.round(estimacion),
   });
