@@ -31,16 +31,14 @@ test.describe("sin JavaScript", () => {
         visitar.add(url.pathname);
         enlaces.push(url);
       }
-      for (const v of await page
-        .locator("article")
-        .evaluateAll((els) =>
-          els.map((el) => ({
-            osis: el.dataset.osis,
-            id: el.id,
-            href: el.querySelector("a")?.hash,
-            texto: el.querySelector(".verso")?.textContent,
-          })),
-        )) {
+      for (const v of await page.locator("article").evaluateAll((els) =>
+        els.map((el) => ({
+          osis: el.dataset.osis,
+          id: el.id,
+          href: el.querySelector("a")?.hash,
+          texto: el.querySelector(".verso")?.textContent,
+        })),
+      )) {
         expect(v.id).toBe("v" + v.osis?.split(".").at(-1));
         expect(v.href).toBe("#" + v.id);
         expect(v.texto).toBeTruthy();
