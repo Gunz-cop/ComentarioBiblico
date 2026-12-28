@@ -55,6 +55,12 @@ Antes de actuar, **comprobar la rama, el estado del repo, los PR abiertos y la v
 - El texto bíblico no se incrusta en los comentarios; se referencia por OSIS.
 - Respetar estados `borrador`, `aprobado`, `publicado`; solo publicar tras revisión humana y según reglas de requisitos.
 - Resolver pendientes bloqueantes del documento de requisitos antes de implementar los componentes afectados.
+- **Flujo por versículo:** brief → auditoría del brief → redacción → auditoría final → lectura y aprobación del propietario. Cada paso tiene su skill en `.agents/skills/`: `preparar-brief-versiculo`, `auditar-brief-versiculo`, `redactar-versiculo` y `auditar-versiculo`. Reglas comunes en `.agents/skills/references/flujo-editorial.md`.
+- Quien escribe no audita y quien audita no corrige. Cada auditoría la hace otra sesión u otro subagente.
+- El estilo de los artículos está en `docs/guia-editorial.md`.
+- Los papeles de trabajo de cada versículo van en `editorial/<OSIS>/`. No se publican.
+- Ningún agente rellena `verificadaPor`, `fechaVerificacion`, `revisadoPor`, `fechaRevision` ni `huellaRevisada` sin el sí escrito del propietario para esa fuente o esa pieza.
+- Si tu herramienta no carga `.agents/skills/` sola, abre el `SKILL.md` del paso y síguelo.
 
 ## 7. SDI y agent-native
 - Integrar SDI desde el diseño; evitar duplicar su núcleo. Publicación verificable antes de notificar URLs.
@@ -69,4 +75,4 @@ Antes de actuar, **comprobar la rama, el estado del repo, los PR abiertos y la v
 - Entregar un resumen corto: qué cambió, Issue/PR, pruebas, decisiones pendientes y riesgos.
 - Si un hallazgo es menor y no bloquea, registrarlo y avanzar: **calidad sin parálisis**.
 
-Documentos de consulta: `docs/requisitos.md`, `docs/decisiones/registro.md`, `docs/decisiones/README.md`, `docs/arquitectura-y-referencias.md`.
+Documentos de consulta: `docs/requisitos.md`, `docs/decisiones/registro.md`, `docs/decisiones/README.md`, `docs/arquitectura-y-referencias.md`, `docs/guia-editorial.md`.
