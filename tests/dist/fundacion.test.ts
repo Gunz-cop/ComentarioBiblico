@@ -353,10 +353,7 @@ test("presupuesto por página y estimación de Génesis 1, HTML y CSS con paisaj
   );
   const articulos = html.match(/<article .*?<\/article>/gs)!;
   const muestra = articulos.slice(0, 5).join("");
-  const base = html.replace(
-    /<div class="acciones">.*?<\/section>\s*<\/div>/gs,
-    "",
-  );
+  const base = html.replace(/<section popover.*?<\/section>/gs, "");
   assert.ok(!base.includes("<section popover"));
   const peso = (texto: string) => gzipSync(texto).length;
   const total = peso(html) + peso(css.toString());

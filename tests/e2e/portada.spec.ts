@@ -81,9 +81,11 @@ test.describe("sin JavaScript", () => {
   test("comentario, hebreo y fuentes sin scripts", async ({ page }) => {
     await page.goto("/");
     await page.locator(".directo").click();
+    await expect(page.getByText("Comentario", { exact: true })).toHaveCount(5);
     const segundo = await page
-      .locator("#v2 .acciones a")
-      .evaluateAll((enlaces) => enlaces[0]?.getAttribute("href"));
+      .locator("#v2")
+      .getByText("Comentario")
+      .getAttribute("href");
     await page.locator("#v1").getByText("Comentario").click();
     await expect(page.locator("h1")).toHaveText("Génesis 1:1");
     await expect(page.locator(".termino")).toHaveCount(7);
@@ -109,12 +111,8 @@ test.describe("sin JavaScript", () => {
     await page.locator("#fuente1 a[href^='#']").first().click();
     await expect(page.locator(".llamada:target")).toHaveCount(1);
     await page.locator("[rel=next]").click();
-    if (segundo) {
-      expect(new URL(page.url()).pathname).toBe(segundo);
-      await expect(page.locator("h1")).toHaveText("Génesis 1:2");
-    } else {
-      await expect(page.locator("#v2:target")).toHaveCount(1);
-    }
+    expect(new URL(page.url()).pathname).toBe(segundo);
+    await expect(page.locator("h1")).toHaveText("Génesis 1:2");
   });
   test("teclado, foco y orden hebreo", async ({ page }) => {
     await page.goto(rutasFijas.inicio);

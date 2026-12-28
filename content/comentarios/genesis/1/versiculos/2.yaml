@@ -1,0 +1,467 @@
+# Borrador del comentario de Génesis 1:2. Pendiente de revisión humana.
+versionEsquema: 1
+estado: borrador
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+tipo: versiculo
+ancla: Gen.1.2
+asistidoPorIA: true
+fuentes:
+  - skinner-1910
+  - bdb-1906
+  - scofield-1909
+  - ouro-1998
+  - ouro-2000
+  - dle-rae
+  - keil-delitzsch-1866
+  - oshb
+  - custance-1970
+  - nabre-2011
+  - enuma-elish-2024
+  - bereshit-raba-2022
+  - calvino-1847
+  - rashbam-2003
+  - nahmanides-1971
+  - rashi-1929
+  - kline-1996
+  - ouro-1999
+  - basilio-1895
+  - ibn-ezra-1988
+  - jps-2023
+secciones:
+  explicacion:
+    - tipo: linguistica
+      subtitulo: "En pocas palabras"
+      texto: "Así estaba la tierra antes de la primera orden de Dios: desolada, vacía, a oscuras y cubierta de agua. Sobre esas aguas se mueve el [[tr:rûaḥ]] de Dios, una palabra que puede ser «espíritu» o «viento»."
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 16-18, sobre 1:2"
+        - id: bdb-1906
+          localizador: "s. v. רוּחַ"
+    - tipo: literaria
+      subtitulo: "Qué papel cumple"
+      texto: "Es el punto de partida. Los seis días responden a lo que aquí falta: llega la luz, se apartan las aguas, asoma el suelo seco y la tierra se llena de vida."
+      refs: ["Gen.1.3", "Gen.1.9", "Gen.1.11", "Gen.1.20"]
+    - tipo: literaria
+      subtitulo: "Lo más discutido"
+      texto: "Los comentaristas se dividen en cuatro puntos: cómo entender «desordenada y vacía», si antes hubo otro mundo, si el abismo tiene que ver con los mitos de Babilonia, y si lo que se mueve es el Espíritu o un viento. Cada respuesta está más abajo, en «Otras lecturas»."
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 16-18, sobre 1:2"
+        - id: scofield-1909
+          localizador: "nota a 1:2"
+        - id: ouro-1998
+          localizador: "pp. 259-261"
+        - id: ouro-2000
+          localizador: "pp. 59-67"
+    - tipo: linguistica
+      subtitulo: "Por qué aquí dice «la haz»"
+      texto: "No es una errata. «Haz» viene del latín *facies*, «cara», y nombra la superficie de algo. La RAE recoge todavía «haz de la tierra»."
+      fuentes:
+        - id: dle-rae
+          localizador: "s. v. haz, tercera entrada"
+  preguntas:
+    - tipo: interpretativa
+      subtitulo: "¿Por qué la tierra estaba desordenada y vacía?"
+      texto: "El versículo describe cómo estaba, pero no dice por qué. Keil y Delitzsch ven la tierra recién creada, todavía sin forma; Scofield, el resultado de un juicio de Dios."
+      atribucion: "Keil y Delitzsch, y C. I. Scofield"
+      fuentes:
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:2"
+        - id: scofield-1909
+          localizador: "nota a 1:2"
+    - tipo: linguistica
+      subtitulo: "¿Qué significa tohu va bohu?"
+      texto: "Es la expresión hebrea que aquí se traduce «desordenada y vacía». [[tr:tōhû]] nombra lo desolado o informe, y [[tr:bōhû]], lo vacío."
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. תֹּהוּ y בֹּהוּ"
+    - tipo: linguistica
+      subtitulo: "¿Qué significa «abismo» en Génesis 1:2?"
+      texto: "Es agua muy profunda: el océano que lo cubría todo al principio. En hebreo se llama [[tr:təhôm]]."
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. תְּהוֹם"
+    - tipo: interpretativa
+      subtitulo: "¿Qué significa que el Espíritu se movía sobre las aguas?"
+      texto: "El hebreo dice que el [[tr:rûaḥ]] de Dios se cernía sobre el agua, y esa palabra (suena «ruaj») puede ser espíritu o viento. Calvino entiende el Espíritu, que sostiene lo creado; Ibn Ezra, un viento enviado por Dios para retirar el agua."
+      atribucion: "Juan Calvino y Abraham Ibn Ezra"
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. רוּחַ y רָחַף II"
+        - id: calvino-1847
+          localizador: "sobre 1:2"
+        - id: ibn-ezra-1988
+          localizador: "sobre 1:2"
+    - tipo: interpretativa
+      subtitulo: "¿Qué es la teoría de la brecha?"
+      texto: "Es la idea de que entre [[ref:Gen.1.1]] y este versículo hubo una primera creación que quedó arrasada. La defienden Scofield y Arthur Custance; la rechazan Keil y Delitzsch, y Skinner."
+      atribucion: "C. I. Scofield y Arthur Custance; en contra, Keil y Delitzsch, y John Skinner"
+      refs: ["Gen.1.1"]
+      fuentes:
+        - id: scofield-1909
+          localizador: "notas a 1:2 y 1:11"
+        - id: custance-1970
+          localizador: "resumen"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:2"
+        - id: skinner-1910
+          localizador: "p. 14, n. 1"
+  notasLinguisticas:
+    - tipo: linguistica
+      subtitulo: "Tres frases en paralelo"
+      texto: "El versículo tiene catorce palabras y tres partes: la tierra, la oscuridad y el [[tr:rûaḥ]] de Dios. En hebreo las tres empiezan por «y» más el sujeto. Es la forma de describir una situación, no de contar la acción siguiente."
+      fuentes:
+        - id: ouro-1998
+          localizador: "pp. 261-262"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:2"
+        - id: oshb
+          localizador: "Génesis 1:2"
+    - tipo: linguistica
+      subtitulo: "«Estaba» o «había llegado a estar»"
+      texto: "El verbo [[tr:hāyətâ]] puede expresar un estado o un cambio. Arthur Custance defiende el cambio, porque el hebreo suele omitir «era» cuando solo describe. Keil y Delitzsch prefieren «estaba», y el diccionario de Brown, Driver y Briggs clasifica así este versículo."
+      fuentes:
+        - id: custance-1970
+          localizador: "resumen y cap. 2"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:2"
+        - id: bdb-1906
+          localizador: "s. v. הָיָה, II y III.4"
+    - tipo: linguistica
+      subtitulo: "Una pareja de palabras"
+      texto: "[[tr:tōhû wābōhû]] ha pasado a otros idiomas como «tohu va bohu». La segunda palabra nunca aparece sin la primera. Van juntas aquí, en [[ref:Jer.4.23]] y en [[ref:Isa.34.11]]."
+      refs: ["Jer.4.23", "Isa.34.11"]
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. בֹּהוּ"
+        - id: skinner-1910
+          localizador: "pp. 16-18, sobre 1:2"
+    - tipo: linguistica
+      subtitulo: "Un abismo sin artículo"
+      texto: "El hebreo dice «sobre la superficie de abismo», sin «el». Así se usan los nombres propios. Keil y Delitzsch y Skinner lo notan, y Skinner aclara que eso no convierte al abismo en un personaje."
+      fuentes:
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:2"
+        - id: skinner-1910
+          localizador: "pp. 16-18, sobre 1:2"
+    - tipo: linguistica
+      subtitulo: "Un verbo poco frecuente"
+      texto: "[[tr:məraḥepet]] está en una conjugación del hebreo llamada Piel. En ella, este verbo solo vuelve a salir en [[ref:Deut.32.11]], donde un águila revolotea sobre sus crías."
+      refs: ["Deut.32.11"]
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. רָחַף II"
+        - id: skinner-1910
+          localizador: "pp. 16-18, sobre 1:2"
+  contexto:
+    - tipo: linguistica
+      subtitulo: "Jeremías ve el mundo al revés"
+      texto: "Cuando el profeta imagina su país arrasado, ve la tierra [[tr:tōhû wābōhû]] y el cielo sin luz. Repite la pareja de este versículo."
+      refs: ["Jer.4.23"]
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. תֹּהוּ"
+        - id: skinner-1910
+          localizador: "pp. 16-18, sobre 1:2"
+    - tipo: linguistica
+      subtitulo: "Isaías y la tierra habitada"
+      texto: "[[ref:Isa.45.18]] dice que Dios no creó la tierra [[tr:tōhû]], sino para que alguien viviera en ella. Es un texto clave: lo citan lecturas opuestas de este versículo."
+      refs: ["Isa.45.18"]
+      fuentes:
+        - id: ouro-1998
+          localizador: "pp. 267-268"
+        - id: scofield-1909
+          localizador: "nota a 1:2"
+    - tipo: historica
+      subtitulo: "El agua de abajo"
+      texto: "El mismo abismo, [[tr:təhôm]], vuelve en el diluvio: sus fuentes se rompen y el agua sube. Skinner lo entiende como un océano subterráneo. La nota de la Biblia católica estadounidense habla del océano primordial de los relatos semíticos."
+      refs: ["Gen.7.11", "Gen.8.2"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 16-18, sobre 1:2"
+        - id: nabre-2011
+          localizador: "notas a 1:2"
+    - tipo: historica
+      subtitulo: "Babilonia: en qué se parecen"
+      texto: "El *Enuma elish* también empieza con agua. Apsu y Tiamat mezclan las suyas cuando el cielo y la tierra aún no tienen nombre. Además, *Tiamat* y [[tr:təhôm]] son palabras emparentadas."
+      fuentes:
+        - id: enuma-elish-2024
+          localizador: "p. 27 (tablilla I, 1-6)"
+        - id: skinner-1910
+          localizador: "pp. 16-18, sobre 1:2"
+    - tipo: historica
+      subtitulo: "Babilonia: en qué se distinguen"
+      texto: "Tiamat es un personaje: da a luz a los dioses y el dios Marduk la vence en combate. En Génesis el abismo no habla ni pelea."
+      fuentes:
+        - id: enuma-elish-2024
+          localizador: "p. 27 (tablilla I, 4)"
+        - id: ouro-1998
+          localizador: "p. 260"
+    - tipo: historica
+      subtitulo: "Las traducciones antiguas"
+      texto: "La versión griega de los Setenta dice que la tierra era «invisible y sin organizar». La Vulgata latina usa dos palabras que significan «vacía»."
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 16-18, sobre 1:2"
+  sucesos:
+    - tipo: literaria
+      subtitulo: "Una escena, no una acción"
+      texto: "Nadie habla todavía y nada cambia. Lo único que se mueve es el [[tr:rûaḥ]] de Dios."
+      refs: ["Gen.1.2"]
+    - tipo: literaria
+      subtitulo: "Qué viene después"
+      texto: "En [[ref:Gen.1.3]] Dios habla por primera vez y la oscuridad deja de cubrirlo todo."
+      refs: ["Gen.1.3"]
+  profecia:
+    - tipo: literaria
+      subtitulo: "No contiene una profecía"
+      texto: "Describe un comienzo. No anuncia ni promete nada."
+      refs: ["Gen.1.2"]
+    - tipo: interpretativa
+      subtitulo: "El midrash lee aquí la historia de Israel"
+      texto: "Resh Lakish aplica las palabras del versículo a cuatro reinos que dominaron a Israel. El [[tr:rûaḥ]] que se mueve sobre el agua sería el espíritu del Mesías, por comparación con [[ref:Isa.11.2]]."
+      atribucion: "Resh Lakish, en Bereshit Rabá"
+      refs: ["Isa.11.2"]
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "2:4"
+  palabras:
+    - idOrigen: "01LN3" # וְהָאָרֶץ wəhāʾāreṣ
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Y la tierra». Es la última palabra de 1:1 y la primera de este versículo, ahora con «y» delante. El relato deja a un lado el cielo."
+          fuentes:
+            - id: oshb
+              localizador: "Génesis 1:1-2"
+    - idOrigen: "01Qzf" # הָיְתָה hāyətâ
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Era» o «estaba». Está en femenino porque «tierra» también es femenino en hebreo."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. הָיָה, III.4"
+            - id: ouro-1998
+              localizador: "p. 262, n. 13"
+    - idOrigen: "01aPd" # תֹהוּ tōhû
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "Lo informe, vacío o irreal. Puede ser un desierto sin caminos o una ciudad en ruinas. En sentido figurado, algo que no vale nada, como los ídolos."
+          refs: ["Deut.32.10", "Isa.24.10", "1Sam.12.21"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. תֹּהוּ"
+        - tipo: linguistica
+          subtitulo: "Dónde más aparece"
+          texto: "Sale veinte veces en la Biblia hebrea. Once están en Isaías."
+          fuentes:
+            - id: ouro-1998
+              localizador: "p. 266"
+    - idOrigen: "01eYX" # וָבֹהוּ wābōhû
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Y vacío». Solo aparece tres veces en la Biblia hebrea y siempre junto a [[tr:tōhû]]. Por eso su sentido exacto es difícil de fijar."
+          refs: ["Jer.4.23", "Isa.34.11"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. בֹּהוּ"
+            - id: skinner-1910
+              localizador: "pp. 16-18, sobre 1:2"
+    - idOrigen: "01C5U" # וְחֹשֶׁךְ wəḥōšek
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Y oscuridad», lo contrario de la luz. Otros pasajes la usan como imagen de angustia, de ignorancia o de maldad."
+          refs: ["Isa.9.2", "Isa.5.20"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. חֹשֶׁךְ"
+    - idOrigen: "01EVS" # פְּנֵי pənê
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "Literalmente «caras de»; aquí, la superficie. Sale dos veces y une las dos últimas frases: la oscuridad sobre el abismo, el [[tr:rûaḥ]] sobre las aguas."
+          fuentes:
+            - id: ouro-1998
+              localizador: "p. 263"
+            - id: oshb
+              localizador: "Génesis 1:2"
+    - idOrigen: "01PB6" # תְהוֹם təhôm
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Abismo», agua muy profunda. Puede ser la que está bajo la tierra, el fondo del mar o, como aquí, el océano del principio."
+          refs: ["Gen.7.11", "Exod.15.5", "Prov.8.27"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. תְּהוֹם"
+    - idOrigen: "0137c" # וְרוּחַ wərûaḥ
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "El hebreo usa la misma palabra para «aliento», «viento» y «espíritu». El diccionario de Brown, Driver y Briggs pone este versículo entre los del Espíritu de Dios, como energía que da vida."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. רוּחַ, 9"
+    - idOrigen: "01yNB" # מְרַחֶפֶת məraḥepet
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Se cernía» o «revoloteaba». El diccionario lo compara con un verbo siríaco que significa moverse con suavidad y también empollar."
+          refs: ["Deut.32.11"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. רָחַף II"
+    - idOrigen: "01TZE" # הַמָּיִם hammāyim
+      afirmaciones:
+        - tipo: literaria
+          subtitulo: "Qué son"
+          texto: "«Las aguas». Lo cubren todo hasta que Dios las divide, en [[ref:Gen.1.6]], y las reúne en mares, en [[ref:Gen.1.9]]."
+          refs: ["Gen.1.6", "Gen.1.9"]
+  otrasLecturas:
+    - tipo: interpretativa
+      subtitulo: "«Desordenada y vacía», lectura 1: un caos"
+      texto: "La materia existe, pero revuelta y sin forma. Skinner imagina una masa de agua a oscuras y toma como guía la visión de Jeremías. Calvino habla de un caos confuso y sin forma."
+      atribucion: "John Skinner y Juan Calvino"
+      refs: ["Jer.4.23"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 16-18, sobre 1:2"
+        - id: calvino-1847
+          localizador: "sobre 1:2"
+    - tipo: interpretativa
+      subtitulo: "Lectura 2: una tierra sin habitantes"
+      texto: "No estaría revuelta, sino desierta. Rashbam la describe sin nadie que viva en ella. Roberto Ouro llega a lo mismo al comparar el resto de los pasajes con [[tr:tōhû]]: un lugar árido e improductivo, no un caos. Se apoya en estudios de David Tsumura."
+      atribucion: "Rashbam, Roberto Ouro y David Tsumura, citado por Ouro"
+      refs: ["Jer.4.23", "Isa.45.18"]
+      fuentes:
+        - id: rashbam-2003
+          localizador: "sobre 1:2"
+        - id: ouro-1998
+          localizador: "pp. 266-276"
+    - tipo: interpretativa
+      subtitulo: "Lectura 3: materia y forma"
+      texto: "Nahmánides entiende [[tr:tōhû]] como la materia prima, recién salida de la nada, y [[tr:bōhû]] como esa materia al recibir forma. En el resto del versículo encuentra el fuego, el agua y el aire."
+      atribucion: "Nahmánides"
+      fuentes:
+        - id: nahmanides-1971
+          localizador: "sobre 1:1"
+    - tipo: interpretativa
+      subtitulo: "Lectura 4: asombro"
+      texto: "Rashi relaciona [[tr:tōhû]] con el asombro: quien viera aquel vacío se quedaría pasmado. En Bereshit Rabá, Rabí Abahu describe a la tierra sentada, aturdida."
+      atribucion: "Rashi y Rabí Abahu, en Bereshit Rabá"
+      fuentes:
+        - id: rashi-1929
+          localizador: "sobre 1:2"
+        - id: bereshit-raba-2022
+          localizador: "2:2"
+    - tipo: interpretativa
+      subtitulo: "¿Hubo otro mundo antes? Quienes responden que sí"
+      texto: "Es la llamada teoría del intervalo. Scofield dice que la tierra quedó así por un juicio de Dios. Cita a Jeremías e Isaías, lo relaciona con la caída de los ángeles y sitúa los fósiles en aquella primera creación. Custance llega a la misma idea por la gramática."
+      atribucion: "C. I. Scofield y Arthur Custance"
+      refs: ["Jer.4.23-Jer.4.26", "Isa.24.1", "Isa.45.18"]
+      fuentes:
+        - id: scofield-1909
+          localizador: "notas a 1:2 y 1:11"
+        - id: custance-1970
+          localizador: "resumen"
+    - tipo: interpretativa
+      subtitulo: "Una idea parecida en el midrash"
+      texto: "Rabí Abahu enseña que Dios creó mundos y los destruyó, hasta que hizo este y dijo: «Este me agrada»."
+      atribucion: "Rabí Abahu, en Bereshit Rabá"
+      refs: ["Gen.1.31"]
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "3:7"
+    - tipo: interpretativa
+      subtitulo: "¿Hubo otro mundo antes? Quienes responden que no"
+      texto: "Para Keil y Delitzsch, las tres frases describen la tierra recién creada, y meter ahí a los ángeles caídos es un añadido arbitrario. Skinner también descarta la idea. Kline objeta que una catástrofe a medio camino rompe la armonía del relato."
+      atribucion: "Keil y Delitzsch, John Skinner y Meredith Kline"
+      fuentes:
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:2"
+        - id: skinner-1910
+          localizador: "p. 14, n. 1"
+        - id: kline-1996
+          localizador: "sección «Temporal Recapitulation»"
+    - tipo: interpretativa
+      subtitulo: "¿El abismo viene de Tiamat? Quienes responden que sí"
+      texto: "Hermann Gunkel propuso en 1895 que detrás de [[tr:təhôm]] está Tiamat, la diosa del mar. El versículo guardaría el recuerdo de una batalla entre el dios creador y el caos, y el viento sería el que Marduk lanza contra ella."
+      atribucion: "Hermann Gunkel, citado por Ouro"
+      fuentes:
+        - id: ouro-1998
+          localizador: "pp. 259-260"
+        - id: ouro-2000
+          localizador: "p. 59"
+    - tipo: interpretativa
+      subtitulo: "¿El abismo viene de Tiamat? Quienes responden que no"
+      texto: "Ouro sostiene que las reglas del idioma impiden derivar una palabra de la otra: las dos vendrían de una raíz común que significa «océano». Skinner acepta el parentesco, pero no ve en el relato un ser mitológico."
+      atribucion: "Roberto Ouro y John Skinner"
+      fuentes:
+        - id: ouro-1999
+          localizador: "pp. 39-53"
+        - id: skinner-1910
+          localizador: "pp. 16-18, sobre 1:2"
+    - tipo: interpretativa
+      subtitulo: "¿Espíritu o viento? Quienes leen «Espíritu»"
+      texto: "Basilio y Calvino ven al Espíritu de Dios, que sostiene y prepara la creación. Keil y Delitzsch alegan que el verbo no le cuadra al viento. Ouro añade que es un verbo de aves y que en este capítulo «Dios» siempre habla de Dios."
+      atribucion: "Basilio de Cesarea, Juan Calvino, Keil y Delitzsch, y Roberto Ouro"
+      refs: ["Ps.104.30", "Deut.32.11"]
+      fuentes:
+        - id: basilio-1895
+          localizador: "II, 6"
+        - id: calvino-1847
+          localizador: "sobre 1:2"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:2"
+        - id: ouro-2000
+          localizador: "pp. 59-67"
+    - tipo: interpretativa
+      subtitulo: "¿Espíritu o viento? Quienes leen «viento»"
+      texto: "Ibn Ezra y Rashbam hablan del viento que Dios usa para retirar el agua. Rashbam lo compara con el del mar Rojo, y la nota de la NABRE, con el que seca la tierra tras el diluvio. Así traducen la JPS, «un viento de Dios», y la NABRE, «un viento poderoso»."
+      atribucion: "Abraham Ibn Ezra, Rashbam y las traducciones JPS y NABRE"
+      refs: ["Exod.14.21", "Gen.8.1"]
+      fuentes:
+        - id: ibn-ezra-1988
+          localizador: "sobre 1:2"
+        - id: rashbam-2003
+          localizador: "sobre 1:2"
+        - id: jps-2023
+          localizador: "Génesis 1:2"
+        - id: nabre-2011
+          localizador: "1:2 y sus notas"
+    - tipo: interpretativa
+      subtitulo: "Un viento «tremendo»"
+      texto: "E. A. Speiser y Gerhard von Rad creen que «de Dios» puede ser aquí una manera de decir «enorme»: un viento imponente, una tormenta terrible."
+      atribucion: "E. A. Speiser y Gerhard von Rad, citados por Ouro"
+      fuentes:
+        - id: ouro-2000
+          localizador: "nn. 16 y 18"
+    - tipo: interpretativa
+      subtitulo: "El trono sobre el agua"
+      texto: "Rashi imagina el Trono de la Gloria suspendido sobre las aguas. Lo sostiene el aliento de Dios, como una paloma sobre su nido."
+      atribucion: "Rashi"
+      fuentes:
+        - id: rashi-1929
+          localizador: "sobre 1:2"
+    - tipo: interpretativa
+      subtitulo: "¿Volaba o empollaba?"
+      texto: "Basilio cuenta que un sirio le explicó el verbo con la imagen de un ave que da calor a sus huevos. Skinner se pregunta si queda ahí un rastro del mito del huevo del mundo, pero no lo da por seguro."
+      atribucion: "Basilio de Cesarea y John Skinner"
+      fuentes:
+        - id: basilio-1895
+          localizador: "II, 6"
+        - id: skinner-1910
+          localizador: "pp. 16-18, sobre 1:2"
+    - tipo: interpretativa
+      subtitulo: "¿Eran malas las tinieblas?"
+      texto: "Basilio responde a quienes veían en ellas un poder maligno. Para él, la oscuridad es solo falta de luz, y el abismo, mucha agua."
+      atribucion: "Basilio de Cesarea"
+      fuentes:
+        - id: basilio-1895
+          localizador: "II, 4-5"

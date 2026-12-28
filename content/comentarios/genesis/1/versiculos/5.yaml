@@ -1,0 +1,386 @@
+# Borrador del comentario de Génesis 1:5. Pendiente de revisión humana.
+versionEsquema: 1
+estado: borrador
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+tipo: versiculo
+ancla: Gen.1.5
+asistidoPorIA: true
+fuentes:
+  - bdb-1906
+  - oshb
+  - steinmann-2002
+  - skinner-1910
+  - mcguire-2008
+  - gkc-1910
+  - keil-delitzsch-1866
+  - enuma-elish-2024
+  - ibn-ezra-1988
+  - nahmanides-1971
+  - basilio-1895
+  - hodge-1871
+  - scofield-1909
+  - kline-1996
+  - agustin-ciudad-1887
+  - nabre-2011
+  - calvino-1847
+  - rashbam-2003
+  - sassoon-2018
+  - jps-2023
+  - rashi-1929
+  - bereshit-raba-2022
+  - filon-1854
+  - henry-1706
+  - talmud-jaguiga-2014
+secciones:
+  explicacion:
+    - tipo: linguistica
+      subtitulo: "En pocas palabras"
+      texto: "Dios da nombre a la luz y a la oscuridad: Día y Noche. Pasan una tarde y una mañana, y se completa el primer día."
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. יוֹם, 1 y 2"
+    - tipo: linguistica
+      subtitulo: "Qué papel cumple"
+      texto: "Cierra el primer día. La frase de la tarde y la mañana vuelve al final de cada uno de los seis días, como un estribillo."
+      refs: ["Gen.1.8", "Gen.1.13", "Gen.1.19", "Gen.1.23", "Gen.1.31"]
+      fuentes:
+        - id: oshb
+          localizador: "recuento propio de «y fue tarde, y fue mañana»"
+    - tipo: linguistica
+      subtitulo: "Una palabra, dos sentidos"
+      texto: "«Día» nombra primero las horas de luz. Al final del versículo nombra la jornada completa, con su tarde y su mañana."
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. יוֹם, 1 y 2"
+        - id: steinmann-2002
+          localizador: "p. 583"
+    - tipo: literaria
+      subtitulo: "Lo más discutido"
+      texto: "Hay tres preguntas: cuánto duró ese día, si empezaba al anochecer o al amanecer, y si hay que traducir «un día» o «el primer día». Las respuestas están en «Otras lecturas»."
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 20-21, sobre 1:5"
+        - id: steinmann-2002
+          localizador: "pp. 577-584"
+        - id: mcguire-2008
+          localizador: "pp. 201-214"
+  preguntas:
+    - tipo: interpretativa
+      subtitulo: "¿Qué creó Dios el primer día?"
+      texto: "La luz: Dios la separó de la oscuridad y les dio nombre, Día y Noche. El Talmud cuenta diez cosas creadas ese día, y entre ellas están también el cielo y la tierra."
+      atribucion: "Talmud, tratado Jaguigá"
+      refs: ["Gen.1.3", "Gen.1.4"]
+      fuentes:
+        - id: talmud-jaguiga-2014
+          localizador: "12a"
+    - tipo: literaria
+      subtitulo: "¿Cuántos días duró la creación?"
+      texto: "Seis. El séptimo Dios descansó, y el mandamiento del sábado recuerda esa semana."
+      refs: ["Gen.1.31", "Gen.2.2", "Exod.20.11"]
+    - tipo: interpretativa
+      subtitulo: "¿Los días de la creación fueron de 24 horas?"
+      texto: "Basilio dice que sí, y Skinner también lee días corrientes. Hodge prefiere períodos largos, y Kline los toma como una imagen que deja abierta la duración."
+      atribucion: "Basilio de Cesarea, John Skinner, Charles Hodge y Meredith Kline"
+      fuentes:
+        - id: basilio-1895
+          localizador: "II, 8"
+        - id: skinner-1910
+          localizador: "pp. 20-21, sobre 1:5"
+        - id: hodge-1871
+          localizador: "pp. 570-574"
+        - id: kline-1996
+          localizador: "sección «Upper Register Time»"
+    - tipo: interpretativa
+      subtitulo: "¿Qué fue primero, el día o la noche?"
+      texto: "La oscuridad ya estaba en [[ref:Gen.1.2]], pero la luz recibe nombre primero. Las notas de la NABRE recuerdan que en el antiguo Israel el día empezaba al anochecer; Rashbam lee aquí que empezó con la luz."
+      atribucion: "Notas de la NABRE y Rashbam"
+      refs: ["Gen.1.2"]
+      fuentes:
+        - id: nabre-2011
+          localizador: "nota a 1:5"
+        - id: rashbam-2003
+          localizador: "sobre 1:5"
+  notasLinguisticas:
+    - tipo: linguistica
+      subtitulo: "«Uno», no «primero»"
+      texto: "El hebreo dice [[tr:yôm ʾeḥād]], con el número uno. Los demás días llevan ordinal: segundo, tercero, cuarto. Según la gramática de Gesenius, el sentido de «primero» sale solo del contexto."
+      fuentes:
+        - id: gkc-1910
+          localizador: "§ 98, sobre los ordinales"
+        - id: oshb
+          localizador: "Génesis 1:5-31"
+    - tipo: linguistica
+      subtitulo: "Cómo se pone un nombre"
+      texto: "El hebreo dice «llamó *a* la luz día». Esa construcción, el verbo «llamar» con la preposición [[tr:lə]], es la habitual para dar nombre."
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. קָרָא, 6"
+    - tipo: linguistica
+      subtitulo: "Fue tarde, fue mañana"
+      texto: "El verbo se repite: [[tr:wayəhî ʿereb wayəhî bōqer]]. El diccionario de Brown, Driver y Briggs lo explica así: con la tarde acaba el día, y con la mañana, la noche."
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. בֹּקֶר, 1"
+        - id: oshb
+          localizador: "Génesis 1:5"
+    - tipo: linguistica
+      subtitulo: "El artículo llega el sexto día"
+      texto: "Del segundo al quinto el hebreo escribe «día segundo», «día tercero», sin artículo. Solo el sexto lo lleva: [[tr:yôm haššiššî]], «el día sexto»."
+      refs: ["Gen.1.31"]
+      fuentes:
+        - id: oshb
+          localizador: "Génesis 1:5-31"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:5"
+  contexto:
+    - tipo: linguistica
+      subtitulo: "Cinco nombres"
+      texto: "En este relato Dios nombra cinco cosas: el día, la noche, el cielo, la tierra y los mares. Después será el ser humano quien ponga nombre a los animales."
+      refs: ["Gen.1.8", "Gen.1.10", "Gen.2.19"]
+      fuentes:
+        - id: oshb
+          localizador: "recuento propio del lema 7121"
+    - tipo: historica
+      subtitulo: "Tener nombre es existir"
+      texto: "El *Enuma elish* babilónico empieza cuando el cielo aún no tenía nombre. Skinner lo usa para explicar esta escena: en aquella mentalidad, el nombre forma parte de la existencia plena de una cosa."
+      fuentes:
+        - id: enuma-elish-2024
+          localizador: "p. 27 (tablilla I, 1)"
+        - id: skinner-1910
+          localizador: "pp. 20-21, sobre 1:5"
+    - tipo: literaria
+      subtitulo: "Tres días sin sol"
+      texto: "Hay tarde y mañana tres veces antes de que aparezcan los astros, en [[ref:Gen.1.14]]. De ahí nace buena parte del debate sobre estos días."
+      refs: ["Gen.1.8", "Gen.1.13", "Gen.1.14"]
+    - tipo: literaria
+      subtitulo: "La semana de Israel"
+      texto: "El mandamiento del sábado toma estos días como modelo: seis de trabajo y uno de descanso."
+      refs: ["Exod.20.9-Exod.20.11", "Gen.2.2"]
+  sucesos:
+    - tipo: literaria
+      subtitulo: "Qué ocurre"
+      texto: "Dios pone dos nombres. Después pasan la primera tarde y la primera mañana."
+      refs: ["Gen.1.5"]
+    - tipo: literaria
+      subtitulo: "Qué viene después"
+      texto: "El segundo día Dios separa las aguas con el firmamento."
+      refs: ["Gen.1.6", "Gen.1.8"]
+  profecia:
+    - tipo: literaria
+      subtitulo: "No contiene una profecía"
+      texto: "Cuenta cómo terminó el primer día. No anuncia nada."
+      refs: ["Gen.1.5"]
+    - tipo: literaria
+      subtitulo: "El día y la noche como garantía"
+      texto: "Jeremías compara la promesa hecha a David con el orden del día y la noche: es igual de firme."
+      refs: ["Jer.33.20-Jer.33.21"]
+    - tipo: literaria
+      subtitulo: "Un día sin noche"
+      texto: "Zacarías anuncia un día único, sin alternancia de día y noche, con luz al caer la tarde. El Apocalipsis describe una ciudad donde ya no habrá noche."
+      refs: ["Zech.14.7", "Rev.21.25"]
+  palabras:
+    - idOrigen: "01nAB" # וַיִּקְרָא wayyiqrāʾ
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Y llamó». El mismo verbo sirve para gritar, convocar o leer en voz alta. Con un nombre detrás, significa ponerlo."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. קָרָא"
+    - idOrigen: "01wrL" # יוֹם yôm
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Día». El diccionario distingue el día frente a la noche, la jornada de tarde y mañana, y un tiempo más amplio en algunas frases hechas."
+          refs: ["Gen.1.14", "Gen.2.4"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. יוֹם"
+    - idOrigen: "01sMn" # לָיְלָה lāylâ
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Noche», lo opuesto al día. El diccionario cita este versículo para el turno de día y noche que Dios establece."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. לַיְלָה"
+    - idOrigen: "01NQN" # עֶרֶב ʿereb
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Tarde». Es, ante todo, la puesta del sol."
+          refs: ["Gen.8.11", "Gen.24.63"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. עֶרֶב"
+        - tipo: interpretativa
+          subtitulo: "Un juego de palabras"
+          texto: "Ibn Ezra relaciona [[tr:ʿereb]] con «mezclar», porque al anochecer las formas se confunden, y [[tr:bōqer]] con «distinguir», porque por la mañana se reconocen."
+          atribucion: "Abraham Ibn Ezra"
+          fuentes:
+            - id: ibn-ezra-1988
+              localizador: "sobre 1:5"
+    - idOrigen: "01kA7" # בֹקֶר bōqer
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Mañana». Es el momento en que la noche acaba y amanece, no toda la mañana hasta el mediodía."
+          refs: ["Exod.10.13"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. בֹּקֶר, 1"
+    - idOrigen: "01NFp" # אֶחָד ʾeḥād
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Uno». El diccionario de Brown, Driver y Briggs pone este versículo entre los casos en que vale por «primero»."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. אֶחָד, 7"
+        - tipo: linguistica
+          subtitulo: "Dónde más aparece"
+          texto: "[[tr:yôm ʾeḥād]] sale otras dos veces en Génesis, en [[ref:Gen.27.45]] y [[ref:Gen.33.13]]. Allí significa «un solo día»."
+          refs: ["Gen.27.45", "Gen.33.13"]
+          fuentes:
+            - id: oshb
+              localizador: "recuento propio de la pareja en Génesis"
+  otrasLecturas:
+    - tipo: interpretativa
+      subtitulo: "¿Cuánto duró? Lectura 1: un día corriente"
+      texto: "Keil y Delitzsch hablan de días sencillos de la tierra. Skinner dice que el hebreo no permite leer aquí una era, y que se perdería la comparación con el sábado. Nahmánides habla de días con sus horas y minutos; Basilio, de veinticuatro horas; Steinmann, de días solares normales."
+      atribucion: "Keil y Delitzsch, John Skinner, Nahmánides, Basilio de Cesarea y Andrew Steinmann"
+      refs: ["Exod.20.11"]
+      fuentes:
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:5"
+        - id: skinner-1910
+          localizador: "pp. 20-21, sobre 1:5"
+        - id: nahmanides-1971
+          localizador: "sobre 1:3 y 1:5"
+        - id: basilio-1895
+          localizador: "II, 8"
+        - id: steinmann-2002
+          localizador: "p. 584"
+    - tipo: interpretativa
+      subtitulo: "Lectura 2: un período largo"
+      texto: "Charles Hodge admite que, con este relato solo, lo natural es pensar en días corrientes. Pero «día» también nombra épocas en la Biblia, y así el relato concuerda con la geología. Scofield la ve posible: tarde y mañana serían el principio y el fin de cada época."
+      atribucion: "Charles Hodge y C. I. Scofield"
+      refs: ["Gen.2.4"]
+      fuentes:
+        - id: hodge-1871
+          localizador: "pp. 570-574"
+        - id: scofield-1909
+          localizador: "nota a 1:5"
+    - tipo: interpretativa
+      subtitulo: "Lectura 3: una semana como imagen"
+      texto: "Meredith Kline cree que los seis días son una figura tomada de la vida humana para hablar del tiempo de Dios. Alega que el sol llega el cuarto día y que el séptimo no tiene tarde ni mañana. La duración queda abierta."
+      atribucion: "Meredith Kline"
+      refs: ["Gen.1.14", "Gen.2.2"]
+      fuentes:
+        - id: kline-1996
+          localizador: "secciones «Upper Register Time» y «Temporal Recapitulation»"
+    - tipo: interpretativa
+      subtitulo: "Lectura 4: no podemos saberlo"
+      texto: "Agustín dice que es muy difícil, o quizá imposible, imaginar qué clase de días eran. Propone un sentido espiritual: la tarde sería el conocimiento de las criaturas, y la mañana, el momento en que ese conocimiento se vuelve alabanza al Creador."
+      atribucion: "Agustín de Hipona"
+      fuentes:
+        - id: agustin-ciudad-1887
+          localizador: "XI, 6-7"
+    - tipo: interpretativa
+      subtitulo: "¿Cuándo empieza el día? Quienes dicen que al anochecer"
+      texto: "Las notas de la NABRE recuerdan que en el antiguo Israel el día empezaba al ponerse el sol. Calvino ve aquí esa costumbre. Amanda McGuire añade que en [[ref:Gen.1.2]] la oscuridad va antes que la luz."
+      atribucion: "Las notas de la NABRE, Juan Calvino y Amanda McGuire"
+      refs: ["Gen.1.2", "Lev.23.32"]
+      fuentes:
+        - id: nabre-2011
+          localizador: "nota a 1:5"
+        - id: calvino-1847
+          localizador: "sobre 1:5"
+        - id: mcguire-2008
+          localizador: "pp. 204 y 213"
+    - tipo: interpretativa
+      subtitulo: "¿Cuándo empieza el día? Quienes dicen que al amanecer"
+      texto: "Rashbam lee en orden: hubo luz, cayó la tarde, llegó la mañana y ahí terminó el día. Coinciden Keil y Delitzsch, Skinner e Isaac Sassoon. Para Sassoon, contar desde la noche fue una reforma posterior, que se ve en Levítico y Éxodo."
+      atribucion: "Rashbam, Keil y Delitzsch, John Skinner e Isaac Sassoon"
+      refs: ["Lev.23.32", "Exod.12.18"]
+      fuentes:
+        - id: rashbam-2003
+          localizador: "sobre 1:5"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:5"
+        - id: skinner-1910
+          localizador: "pp. 20-21, sobre 1:5"
+        - id: sassoon-2018
+          localizador: "secciones «Change Afoot in P» y «Shabbat and Genesis 1»"
+    - tipo: historica
+      subtitulo: "Por qué importa"
+      texto: "El sábado judío empieza el viernes al anochecer. Según Sassoon, Ibn Ezra maldijo la explicación de Rashbam por miedo a que alguien empezara el sábado por la mañana."
+      fuentes:
+        - id: sassoon-2018
+          localizador: "sección «Ibn Ezra’s Curse to Protect the Shabbat»"
+    - tipo: interpretativa
+      subtitulo: "«Primer día»"
+      texto: "Así traducen la JPS y la NABRE. Keil y Delitzsch explican que «uno» puede abrir una serie en lugar de «primero», como en otros pasajes de Génesis."
+      atribucion: "Las traducciones JPS y NABRE, y Keil y Delitzsch"
+      refs: ["Gen.2.11", "Gen.8.5"]
+      fuentes:
+        - id: jps-2023
+          localizador: "Génesis 1:5"
+        - id: nabre-2011
+          localizador: "Génesis 1:5"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:5"
+    - tipo: interpretativa
+      subtitulo: "«Un día»"
+      texto: "Skinner lo ve quizá mejor. Steinmann lo defiende: el versículo define qué es un día, la suma de una tarde y una mañana. Basilio ya decía que aquí se fija la medida del día con su noche."
+      atribucion: "John Skinner, Andrew Steinmann y Basilio de Cesarea"
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 20-21, sobre 1:5"
+        - id: steinmann-2002
+          localizador: "pp. 583-584"
+        - id: basilio-1895
+          localizador: "II, 8"
+    - tipo: interpretativa
+      subtitulo: "«Uno» porque Dios estaba solo"
+      texto: "Rashi, con el midrash, responde que ese día Dios era el único: los ángeles se crearon el segundo. Nahmánides da otra razón: no se puede decir «primero» si todavía no hay un segundo."
+      atribucion: "Rashi, Rabí Yudan en Bereshit Rabá, y Nahmánides"
+      fuentes:
+        - id: rashi-1929
+          localizador: "sobre 1:5"
+        - id: bereshit-raba-2022
+          localizador: "3:8"
+        - id: nahmanides-1971
+          localizador: "sobre 1:5"
+    - tipo: interpretativa
+      subtitulo: "«Uno» como unidad"
+      texto: "Para Filón, el número señala que el mundo de las ideas es único. Agustín cree que es el mismo día, que se repite hasta completar la semana."
+      atribucion: "Filón de Alejandría y Agustín de Hipona"
+      fuentes:
+        - id: filon-1854
+          localizador: "§ 35"
+        - id: agustin-ciudad-1887
+          localizador: "XI, 9"
+    - tipo: interpretativa
+      subtitulo: "¿Para qué poner nombres?"
+      texto: "Matthew Henry ve a Dios como dueño de los dos, del día y de la noche. Keil y Delitzsch, el modo de expresar qué es cada cosa. Nahmánides, el de fijar sus límites."
+      atribucion: "Matthew Henry, Keil y Delitzsch, y Nahmánides"
+      refs: ["Ps.74.16"]
+      fuentes:
+        - id: henry-1706
+          localizador: "sobre 1:3-5"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:5"
+        - id: nahmanides-1971
+          localizador: "sobre 1:5"
+    - tipo: interpretativa
+      subtitulo: "El nombre de Dios y la noche"
+      texto: "En la segunda mitad el hebreo dice solo «llamó», sin repetir «Dios». Rabí Elazar saca una enseñanza: Dios no une su nombre a lo malo."
+      atribucion: "Rabí Elazar, en Bereshit Rabá"
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "3:6"
+        - id: oshb
+          localizador: "Génesis 1:5"

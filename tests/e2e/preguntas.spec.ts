@@ -80,3 +80,34 @@ test("preguntas visibles e indexadas en móvil y escritorio con axe", async ({
     await rm(raiz, { recursive: true, force: true });
   }
 });
+
+test("Génesis 1:1 muestra la respuesta justo después de la pregunta y conserva las atribuciones en otras lecturas", async ({
+  page,
+}) => {
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await page.locator(".directo").click();
+    await page.locator("#v1").getByText("Comentario").click();
+    await expect(page.locator("h1")).toHaveText("Génesis 1:1");
+    await page.getByRole("link", { name: "Preguntas frecuentes" }).click();
+    const bloque = page.locator("#explicacion + #preguntas:target");
+    await expect(bloque.locator("h2")).toHaveText("Preguntas frecuentes");
+    await expect(bloque.locator("h3")).toHaveCount(4);
+    await expect(bloque.locator("h3 + p")).toHaveCount(4);
+    await expect(bloque.locator(".atribucion, details")).toHaveCount(0);
+    await expect(
+      bloque.getByRole("heading", { name: "¿Quién creó a Dios?" }),
+    ).toBeVisible();
+    const respuesta = bloque.locator("p").first();
+    await expect(respuesta).toBeVisible();
+    await expect(respuesta).toContainText("Teófilo de Antioquía");
+    await expect(
+      page
+        .locator("#lecturas .atribucion")
+        .filter({ hasText: "Teófilo de Antioquía" }),
+    ).toBeVisible();
+    expect(await page.content()).not.toContain("FAQPage");
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  }
+});

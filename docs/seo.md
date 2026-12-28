@@ -24,7 +24,7 @@ El canon determina el portal y el slug del libro. Un deuterocanónico siempre de
 
 Cada versículo enlaza primero a su artículo, después al del rango que lo contiene y, en su defecto, al ancla del capítulo disponible. Sin destino se muestra texto plano. Dos rangos publicados no pueden compartir un versículo. Un rango tiene una sola URL bajo el capítulo inicial. Si cruza capítulos se incluye también el segundo número de capítulo, como en `genesis-1-31-2-3-el-septimo-dia`.
 
-El título de la ficha y la dirección se editan por separado. En Génesis 1:4, el cambio de `titulo` debe conservar el mismo `final` y la misma ruta del capítulo.
+El título de la ficha y la dirección se editan por separado. El título «Génesis 1:4, apartó la luz de las tinieblas: significado» conserva el final `genesis-1-4-aparto-las-tinieblas` bajo el mismo capítulo.
 
 **RF-012** protege las URL publicadas, incluidos los segmentos de los que dependen los descendientes. Si un cambio es inevitable, se requiere redirección 301.
 
@@ -62,6 +62,10 @@ Una ficha puede preceder al artículo. Para registrar la revisión humana se usa
 | Gen.3 | adán y eva | génesis 3; génesis 3 explicación | genesis-3-adan-y-eva |
 | Gen.4 | caín y abel | génesis 4; génesis 4 explicación | genesis-4-cain-y-abel |
 | Gen.5 | génesis 5 | descendientes de adán y eva; génesis 5 explicación | genesis-5-descendientes-de-adan |
-| Gen.1.1 | génesis 1 1 | — | genesis-1-1-en-el-principio |
+| Gen.1.1 | génesis 1 1 | quién creó a Dios; elohim significado; bereshit significado; en el principio; génesis 1 1 explicación | genesis-1-1-en-el-principio |
+| Gen.1.2 | génesis 1 2 | tohu va bohu; ruaj significado; qué significa abismo; teoría de la brecha | genesis-1-2-desordenada-y-vacia |
+| Gen.1.3 | génesis 1 3 | qué luz creó Dios el primer día; sea la luz en hebreo | genesis-1-3-sea-la-luz |
+| Gen.1.4 | génesis 1 4 | qué separó Dios el primer día | genesis-1-4-aparto-las-tinieblas |
+| Gen.1.5 | génesis 1 5 | qué creó Dios el primer día; los días de la creación; cuántos días duró la creación | genesis-1-5-dia-y-noche |
 
 Los [títulos y descripciones](../content/fichas/) quedan sujetos a revisión editorial.

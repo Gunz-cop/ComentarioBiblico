@@ -101,7 +101,11 @@ const {
               </>
             ))
           ) : (
-            <Afirmaciones {grupo} llamadas={notas.llamadas} />
+            <Afirmaciones
+              {grupo}
+              llamadas={notas.llamadas}
+              mostrarAtribucion={id !== "preguntas"}
+            />
           )}
         </section>
       ))}

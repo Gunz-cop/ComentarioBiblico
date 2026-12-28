@@ -560,7 +560,7 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 
 #### F3c — Preguntas de lectores y fuentes
 
-- Cuando hay preguntas, el artículo y su índice incluyen «Preguntas frecuentes» después de «Explicación». Cada pregunta se presenta como un `h3` seguido de la respuesta en HTML inicial, sin desplegables ni marcado `FAQPage`.
+- Cuando hay preguntas, el artículo y su índice incluyen «Preguntas frecuentes» después de «Explicación». Cada pregunta se presenta como un `h3` seguido de la respuesta en HTML inicial, sin desplegables ni marcado `FAQPage`. La respuesta nombra a sus autores en la prosa. Se conserva y valida `atribucion` en los datos, pero solo se muestra en una línea aparte en las demás secciones.
 - La aceptación incluye pruebas de RE-011 y RE-013, orden de las fuentes, enlaces de regreso y E2E con axe a 360 y 1280 px. Se mantiene el límite de 200 000 bytes por página para HTML y CSS comprimidos con gzip.
 
 #### F4 — SEO y agent-native

@@ -1,0 +1,320 @@
+# Borrador del comentario de Génesis 1:3. Pendiente de revisión humana.
+versionEsquema: 1
+estado: borrador
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+tipo: versiculo
+ancla: Gen.1.3
+asistidoPorIA: true
+fuentes:
+  - gkc-1910
+  - oshb
+  - nahmanides-1971
+  - rashbam-2003
+  - nabre-2011
+  - skinner-1910
+  - bdb-1906
+  - keil-delitzsch-1866
+  - basilio-1895
+  - scofield-1909
+  - kline-1996
+  - talmud-jaguiga-2014
+  - bereshit-raba-2022
+  - agustin-ciudad-1887
+  - filon-1854
+  - calvino-1847
+  - ibn-ezra-1988
+  - henry-1706
+secciones:
+  explicacion:
+    - tipo: linguistica
+      subtitulo: "En pocas palabras"
+      texto: "Es la primera orden de Dios en la Biblia. Habla, y aparece la luz. En hebreo la orden solo tiene dos palabras, [[tr:yəhî ʾôr]], y el resultado repite las mismas dos."
+      fuentes:
+        - id: gkc-1910
+          localizador: "§ 109, sobre el yusivo"
+        - id: oshb
+          localizador: "Génesis 1:3"
+    - tipo: linguistica
+      subtitulo: "Qué papel cumple"
+      texto: "Abre el primer día y estrena una fórmula: «y dijo Dios» suena nueve veces en el capítulo. Casi todo lo que aparece llega así, por una orden."
+      fuentes:
+        - id: oshb
+          localizador: "recuento propio de «y dijo Dios» en Génesis 1"
+    - tipo: literaria
+      subtitulo: "Lo más discutido"
+      texto: "El sol, la luna y las estrellas no llegan hasta [[ref:Gen.1.14]], tres días después. ¿Qué luz es esta, entonces? En «Otras lecturas» hay seis respuestas."
+      refs: ["Gen.1.14", "Gen.1.16"]
+  preguntas:
+    - tipo: interpretativa
+      subtitulo: "¿A qué luz se refiere Génesis 1:3?"
+      texto: "El versículo no lo aclara: solo dice que hubo luz. Keil y Delitzsch piensan en una luz distinta de los astros; Agustín duda entre una luz material y los ángeles."
+      atribucion: "Keil y Delitzsch, y Agustín de Hipona"
+      fuentes:
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:3"
+        - id: agustin-ciudad-1887
+          localizador: "XI, 7 y XI, 9"
+    - tipo: interpretativa
+      subtitulo: "¿Cómo había luz si el sol aparece el cuarto día?"
+      texto: "El texto no lo explica. Calvino responde que Dios puede dar luz sin el sol; Scofield, que el sol ya existía, oculto por el vapor; Kline, que el relato sigue un orden de temas y no de fechas."
+      atribucion: "Juan Calvino, C. I. Scofield y Meredith Kline"
+      refs: ["Gen.1.14"]
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 1:3"
+        - id: scofield-1909
+          localizador: "nota a 1:3"
+        - id: kline-1996
+          localizador: "sección «Temporal Recapitulation»"
+    - tipo: linguistica
+      subtitulo: "¿Cómo es «sea la luz» en hebreo?"
+      texto: "Es [[tr:yəhî ʾôr]] y suena, más o menos, «yehí or». Son dos palabras: «que haya» y «luz»."
+      fuentes:
+        - id: oshb
+          localizador: "Génesis 1:3"
+        - id: gkc-1910
+          localizador: "§ 109, sobre el yusivo"
+  notasLinguisticas:
+    - tipo: linguistica
+      subtitulo: "Una orden en tercera persona"
+      texto: "[[tr:yəhî]] es una forma que expresa orden o deseo: «que haya». La gramática de Gesenius pone esta frase como ejemplo. El español hace algo parecido con «sea» o «haya»."
+      fuentes:
+        - id: gkc-1910
+          localizador: "§ 109, sobre el yusivo"
+    - tipo: linguistica
+      subtitulo: "La orden y su eco"
+      texto: "Se manda [[tr:yəhî ʾôr]] y sucede [[tr:wayəhî ʾôr]]. Entre una frase y otra apenas cambia el comienzo. El versículo entero tiene seis palabras."
+      fuentes:
+        - id: oshb
+          localizador: "Génesis 1:3"
+    - tipo: linguistica
+      subtitulo: "Sin artículo"
+      texto: "El hebreo dice «luz», no «la luz». El artículo llega en el versículo siguiente, cuando la luz ya existe."
+      fuentes:
+        - id: oshb
+          localizador: "Génesis 1:3-4"
+    - tipo: interpretativa
+      subtitulo: "Falta «y fue así»"
+      texto: "Otras órdenes del capítulo se cierran con «y fue así». Esta no. Nahmánides lo explica: aquella luz no se quedó como era al principio."
+      atribucion: "Nahmánides"
+      refs: ["Gen.1.7", "Gen.1.9"]
+      fuentes:
+        - id: nahmanides-1971
+          localizador: "sobre 1:3"
+  contexto:
+    - tipo: interpretativa
+      subtitulo: "Una respuesta a la oscuridad"
+      texto: "Rashbam une este versículo con el anterior: la tierra estaba a oscuras y la luz viene a remediarlo."
+      atribucion: "Rashbam"
+      refs: ["Gen.1.2"]
+      fuentes:
+        - id: rashbam-2003
+          localizador: "sobre 1:3"
+    - tipo: literaria
+      subtitulo: "El primer día y el cuarto"
+      texto: "Las notas de la NABRE describen dos series de tres días que se corresponden. La luz del primero hace pareja con el sol y la luna del cuarto."
+      refs: ["Gen.1.14-Gen.1.19"]
+      fuentes:
+        - id: nabre-2011
+          localizador: "nota a 1:1-2:3"
+    - tipo: historica
+      subtitulo: "La luz en otros relatos antiguos"
+      texto: "Skinner señala que varios relatos del origen del mundo ponen la luz al comienzo. No la encuentra, en cambio, en la leyenda babilónica que se conocía en su época."
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 19, sobre 1:3"
+    - tipo: literaria
+      subtitulo: "Crear con la palabra"
+      texto: "Los salmos resumen así la creación: Dios habla y las cosas existen."
+      refs: ["Ps.33.6", "Ps.33.9", "Ps.148.5"]
+  sucesos:
+    - tipo: literaria
+      subtitulo: "Qué ocurre"
+      texto: "Dios da una orden y se cumple en la misma frase. El texto no menciona materiales, ayudantes ni esfuerzo."
+      refs: ["Gen.1.3"]
+    - tipo: literaria
+      subtitulo: "Qué viene después"
+      texto: "En [[ref:Gen.1.4]] Dios aprueba la luz y la separa de la oscuridad. En [[ref:Gen.1.5]] les pone nombre."
+      refs: ["Gen.1.4", "Gen.1.5"]
+  profecia:
+    - tipo: literaria
+      subtitulo: "No contiene una profecía"
+      texto: "La orden se cumple en el acto. No queda nada pendiente para el futuro."
+      refs: ["Gen.1.3"]
+    - tipo: literaria
+      subtitulo: "Pablo la recuerda"
+      texto: "En [[ref:2Cor.4.6]], el Dios que hizo brillar la luz en las tinieblas es también el que ilumina el corazón."
+      refs: ["2Cor.4.6"]
+    - tipo: literaria
+      subtitulo: "El final de la Biblia"
+      texto: "El Apocalipsis describe una ciudad que ya no necesita sol ni lámpara, porque la alumbra Dios. También allí hay luz sin sol."
+      refs: ["Rev.21.23", "Rev.22.5"]
+  palabras:
+    - idOrigen: "01thY" # וַיֹּאמֶר wayyōʾmer
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Y dijo». El hebreo encadena así las acciones de un relato, una tras otra."
+          fuentes:
+            - id: gkc-1910
+              localizador: "§ 111, sobre el uso narrativo"
+        - tipo: literaria
+          subtitulo: "La primera voz"
+          texto: "Hasta aquí nadie había hablado en la Biblia."
+          refs: ["Gen.1.1-Gen.1.3"]
+    - idOrigen: "01JM7" # אֱלֹהִים ʾĕlōhîm
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Dios», el mismo nombre que en 1:1. El nombre propio YHWH no sale hasta [[ref:Gen.2.4]]."
+          refs: ["Gen.2.4"]
+          fuentes:
+            - id: oshb
+              localizador: "recuento propio de los lemas 430 y 3068"
+    - idOrigen: "01fpo" # יְהִי yəhî
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Que haya» o «sea». Es el verbo corriente para «ser». Aquí significa aparecer, empezar a existir."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. הָיָה, II.1"
+    - idOrigen: "01W26" # אוֹר ʾôr
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Luz». Según el pasaje, es la del día, la del amanecer, la de los astros, la de un rayo o la de una lámpara."
+          refs: ["Judg.19.26", "Ps.136.7", "Jer.25.10"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. אוֹר"
+        - tipo: linguistica
+          subtitulo: "En sentido figurado"
+          texto: "También nombra la vida, la prosperidad, la enseñanza o el favor de un rostro amable."
+          refs: ["Ps.56.13", "Prov.6.23", "Ps.4.6"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. אוֹר"
+        - tipo: linguistica
+          subtitulo: "Cuántas veces sale"
+          texto: "Aparece cinco veces entre este versículo y [[ref:Gen.1.5]]. En el resto del capítulo solo vuelve una vez, en [[ref:Gen.1.18]]."
+          refs: ["Gen.1.5", "Gen.1.18"]
+          fuentes:
+            - id: oshb
+              localizador: "recuento propio del lema 216"
+    - idOrigen: "01yw4" # וַיְהִי wayəhî
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Y hubo». Es el mismo verbo de la orden, ahora en la forma con que se narra: lo mandado ya sucedió."
+          fuentes:
+            - id: gkc-1910
+              localizador: "§ 111, sobre el uso narrativo"
+            - id: oshb
+              localizador: "Génesis 1:3"
+  otrasLecturas:
+    - tipo: interpretativa
+      subtitulo: "¿Qué luz era? 1: una luz anterior al sol"
+      texto: "Keil y Delitzsch distinguen la luz misma de los astros que la llevarán desde el cuarto día. Basilio dice que se extendía y se recogía a la medida de Dios. Skinner cree que el autor no veía dificultad en una luz sin astros."
+      atribucion: "Keil y Delitzsch, Basilio de Cesarea y John Skinner"
+      fuentes:
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:3"
+        - id: basilio-1895
+          localizador: "II, 7-8"
+        - id: skinner-1910
+          localizador: "pp. 19-20"
+    - tipo: interpretativa
+      subtitulo: "2: la luz del sol, tras la niebla"
+      texto: "Scofield responde que el sol existía desde 1:1. El vapor difundía su luz, y el cuarto día por fin se vio en un cielo despejado. Se apoya en que aquí no se usa el verbo «crear»."
+      atribucion: "C. I. Scofield"
+      refs: ["Gen.1.1", "Gen.1.16"]
+      fuentes:
+        - id: scofield-1909
+          localizador: "nota a 1:3"
+    - tipo: interpretativa
+      subtitulo: "3: el mismo hecho contado dos veces"
+      texto: "Para Meredith Kline, el primer día y el cuarto hablan de lo mismo: primero la luz, luego los astros que la producen. El orden sería por temas, no por fechas. Contra la lectura anterior, recuerda que el cuarto día Dios *hace* los astros."
+      atribucion: "Meredith Kline"
+      refs: ["Gen.1.14-Gen.1.19"]
+      fuentes:
+        - id: kline-1996
+          localizador: "sección «Temporal Recapitulation»"
+    - tipo: interpretativa
+      subtitulo: "4: una luz guardada"
+      texto: "Rabí Elazar enseña en el Talmud que con ella se veía el mundo de un extremo a otro. Dios la escondió para los justos. Otros sabios responden allí mismo que eran los astros de siempre, creados el primer día y colgados el cuarto."
+      atribucion: "Rabí Elazar y los sabios, en el Talmud de Babilonia"
+      fuentes:
+        - id: talmud-jaguiga-2014
+          localizador: "12a"
+        - id: bereshit-raba-2022
+          localizador: "3:6"
+    - tipo: interpretativa
+      subtitulo: "5: los ángeles"
+      texto: "Agustín duda. Pudo ser una luz material, en lo alto o en el lugar donde después ardería el sol. O pudo ser un nombre para los ángeles. Reconoce que cómo fue escapa a nuestros sentidos."
+      atribucion: "Agustín de Hipona"
+      fuentes:
+        - id: agustin-ciudad-1887
+          localizador: "XI, 7 y XI, 9"
+    - tipo: interpretativa
+      subtitulo: "6: una luz para la mente"
+      texto: "Filón de Alejandría habla de una luz que ningún ojo ve. Sería el modelo del que toman la suya el sol y las estrellas."
+      atribucion: "Filón de Alejandría"
+      fuentes:
+        - id: filon-1854
+          localizador: "§§ 29-31"
+    - tipo: interpretativa
+      subtitulo: "¿Por qué antes que el sol?"
+      texto: "Calvino saca una lección: Dios tiene la luz en su mano y puede darla sin sol ni luna."
+      atribucion: "Juan Calvino"
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 1:3"
+    - tipo: interpretativa
+      subtitulo: "¿Primero la luz o el mundo?"
+      texto: "Bereshit Rabá recoge un debate. Rabí Yehuda pone la luz primero, como un rey que enciende lámparas antes de construir. Rabí Nehemías pone primero el mundo."
+      atribucion: "Rabí Yehuda y Rabí Nehemías, en Bereshit Rabá"
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "3:1"
+    - tipo: interpretativa
+      subtitulo: "«Dijo»: sin esfuerzo"
+      texto: "Ibn Ezra lo compara con un rey y sus siervos: basta la palabra, no hay trabajo. Nahmánides entiende que «decir» es querer. Basilio tampoco piensa en una voz que suena, sino en una señal de la voluntad."
+      atribucion: "Abraham Ibn Ezra, Nahmánides y Basilio de Cesarea"
+      refs: ["Ps.33.6"]
+      fuentes:
+        - id: ibn-ezra-1988
+          localizador: "sobre 1:3"
+        - id: nahmanides-1971
+          localizador: "sobre 1:3"
+        - id: basilio-1895
+          localizador: "II, 7"
+    - tipo: interpretativa
+      subtitulo: "«Dijo»: la Palabra que es Cristo"
+      texto: "Calvino, Matthew Henry, y Keil y Delitzsch relacionan esta orden con el comienzo del Evangelio de Juan, donde todo se hace por la Palabra. Es una lectura cristiana, hecha desde el Nuevo Testamento."
+      atribucion: "Juan Calvino, Matthew Henry, y Keil y Delitzsch"
+      refs: ["John.1.1-John.1.3", "John.1.9"]
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 1:3"
+        - id: henry-1706
+          localizador: "sobre 1:3-5"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:3"
+    - tipo: interpretativa
+      subtitulo: "El manto de Dios"
+      texto: "Rabí Shmuel bar Najmán enseña que Dios se envolvió en la luz como en un vestido y su brillo llenó el mundo. Parte de [[ref:Ps.104.2]]."
+      atribucion: "Rabí Shmuel bar Najmán, en Bereshit Rabá"
+      refs: ["Ps.104.2"]
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "3:4"
+    - tipo: interpretativa
+      subtitulo: "Cinco luces, cinco libros"
+      texto: "Rabí Simón une las cinco veces que sale «luz» en este día con los cinco libros de la Torá."
+      atribucion: "Rabí Simón, en Bereshit Rabá"
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "3:5"
