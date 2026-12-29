@@ -1,6 +1,6 @@
 # Brief · Génesis 2:18 (Gen.2.18)
 
-**Fecha:** 2026-12-29 · **Commit del repo:** 8b7869f · **Estado:** sin auditar
+**Fecha:** 2026-12-29 · **Commit del repo:** 8b7869f · **Estado:** auditado el 2026-12-29 y corregido (ver `auditoria-brief.md`)
 
 ## 1. Bloqueos y decisiones
 
@@ -50,7 +50,7 @@ Por primera vez, algo «no es bueno»: que el hombre esté solo. Dios decide hac
 - 5828: 2 en el capítulo (Gen.2.18, Gen.2.20), 2 en Génesis.
 - 5048: 2 en el capítulo (Gen.2.18, Gen.2.20), 8 en Génesis.
 
-Que hay que explicar: `ʿēzer`, ayuda (21 veces en la Biblia hebrea; casi siempre de Dios, E9); `kənegdô`, «como frente a él», una combinación que solo sale aquí y en 2:20 (recuento propio); `lōʾ-ṭôb`, «no bueno», frente al «bueno» de 1:31; `ləbaddô`, «a solas»; `hāʾādām`, que aquí la RV1909 traduce «el hombre».
+Que hay que explicar: `ʿēzer`, ayuda (21 veces en la Biblia hebrea; fuera de este capítulo, 19, y 16 de ellas sobre la ayuda de Dios; las otras: Isaías 30:5, Ezequiel 12:14 y Daniel 11:34); `kənegdô`, «como frente a él», una combinación que solo sale aquí y en 2:20 (recuento propio); `lōʾ-ṭôb`, «no bueno», frente al «bueno» de 1:31; `ləbaddô`, «a solas»; `hāʾādām`, que aquí la RV1909 traduce «el hombre».
 
 ## 4. Búsquedas
 
@@ -86,16 +86,19 @@ Cómo se leyó: «pasaje» = párrafo entero en navegador; «cita» = citas lite
 | E6 | nahmanides-1971 | sobre 2:18 | No parece que fuera creado para estar solo y no tener hijos. «the good» significa existencia: no se puede decir «es bueno» de él solo, «for he will not be able to so exist». Según la idea de los dos rostros, convenía que la ayuda estuviera «facing him», para verla, separarse o unirse «at his will». | pasaje | la soledad; idónea |
 | E7 | calvino-1847 | sobre 2:18 | «man was formed to be a social animal». No vale solo para Adán: «a common law of man's vocation», salvo a quien Dios exime «by a special privilege». | pasaje | la soledad |
 | E8 | calvino-1847 | sobre 2:18 | «a kind of counterpart», porque ella «responds to him»; «Moses intended to note some equality». Rechaza que fuera hecha «only for the sake of propagation»: es «the inseparable associate of his life». | pasaje | idónea; para qué |
-| E9 | skinner-1910 | pp. 67 y 70, sobre 2:18 y su nota | `kənegdô`: «as in front of him», es decir, «corresponding to him». `ʿēzer`, aquí «helper», «is used elsewhere chiefly of God». Dios busca «a suitable companion». Los Setenta: «según él» y en 2:20 «semejante a él»; la Vulgata, «semejante a él». | pasaje | idónea; palabras |
+| E9 | skinner-1910 | p. 67, sobre 2:18 y su nota | `kənegdô`: «as in front of him», es decir, «corresponding to him». `ʿēzer`, aquí «helper», «is used elsewhere chiefly of God». Dios busca «a suitable companion». Los Setenta: «según él» y en 2:20 «semejante a él»; la Vulgata, «semejante a él». Las dos ponen también «hagamos». | pasaje | idónea; palabras |
 | E10 | nabre-2011 | nota a 2:18 | «lit., "a helper in accord with him." "Helper" need not imply subordination, for God is called a helper (Dt 33:7; Ps 46:2)». Sugiere «a profound affinity» y una relación «supportive and nurturing». | cita | idónea; por debajo |
 | E11 | keil-delitzsch-1866 | sobre 2:18 | «a help of his like»: un ser en el que, «as soon as he sees it, he may recognise himself» (Delitzsch). La necesitaba «not only to perpetuate and multiply his race, but to cultivate and govern the earth». | pasaje | idónea; para qué |
-| E12 | calvino-1847 | sobre 2:18 | «the order of nature implies that the woman should be the helper of the man». Rechaza el refrán de que es «a necessary evil»: es «a companion and an associate… to assist him to live well». «the obligation of both sexes is mutual», y el hombre ocupa «the place of her head and leader». Que la ayuda sea solo obedecer le parece una explicación «cold». | pasaje | por debajo |
+| E12 | calvino-1847 | sobre 2:18 | «the order of nature implies that the woman should be the helper of the man». Rechaza el refrán de que es «a necessary evil»: es «a companion and an associate… to assist him to live well». «the obligation of both sexes is mutual», y el hombre ocupa «the place of her head and leader». Que la ayuda sea solo obedecer le parece una explicación «cold». La mujer es imagen de Dios «though in the second degree». Sobre «haré»: con «hagamos» ya se honró «the common dignity of our whole nature». | pasaje | por debajo; notas |
 | E13 | henry-1706 | sobre 2:18-20 | «man is a sociable creature»; «two are better than one». «a help like him… one of the same nature and the same rank of beings», y cerca de él. | cita | la soledad; idónea |
 | E14 | henry-1706 | sobre 2:21-25 | «not made out of his head to rule over him, nor out of his feet to be trampled upon by him, but out of his side to be equal with him, under his arm to be protected». Con 1 Timoteo 2:13 da también razones para la sumisión. «If man is the head, she is the crown». | cita | por debajo |
-| E15 | skinner-1910 | p. 82, sobre 3:16 | El dominio del hombre en 3:16: «to the writer this is not the ideal relation of the sexes (compare 2:18, 23)». | pasaje | por debajo |
+| E15 | skinner-1910 | p. 83, sobre 3:16; p. 68, sobre 2:21-22 | El dominio del hombre en 3:16: «to the writer this is not the ideal relation of the sexes (compare 2:18, 23)». La costilla sugiere «the dependence of woman upon man, her close relationship to him» (cita a S. R. Driver). | pasaje | por debajo |
 | E16 | bdb-1906 | s. v. נֶגֶד, p. 617; עֵזֶר, p. 740 | `neged`: «in front of, in sight of, opposite to». `ʿēzer`: «help, succour»; en concreto, «one who helps». | BDB resumido | palabras; traducciones |
 | E17 | dle-rae | s. v. idóneo | «Adecuado y apropiado para algo». | cita | traducciones |
 | E18 | bereshit-raba-2022 | 17:4 | Dios le trajo los animales en parejas y Adán dijo: todos tienen pareja, y yo no. | pasaje | contexto |
+| E19 | keil-delitzsch-1866 | sobre 2:21-22 y sobre 2:23-24 | «By this the priority and superiority of the man, and the dependence of the woman upon the man, are established as an ordinance of divine creation»; de ahí nace el amor con que la ama «as himself». «celibacy is not a higher or holier state». | cita | por debajo; contexto |
+| E20 | filon-1854 | §§ 151-152 | Solo, el hombre «resembled… both the world and God». El amor los une para engendrar; el placer es «the beginning of iniquities». | pasaje | contexto |
+| E21 | jps-2023 | Génesis 2:18 | «a fitting counterpart for him». | cita | idónea |
 
 **Fuentes nuevas:** ninguna.
 
@@ -115,13 +118,16 @@ Cómo se leyó: «pasaje» = párrafo entero en navegador; «cita» = citas lite
 
 **P3. ¿Qué quiere decir «idónea para él»?**
 - Que le corresponde y es como él. *John Skinner* (académica, E9), *Keil y Delitzsch* (E11), *NABRE* (cristiana, E10), *Matthew Henry* (E13).
-- Que es su contraparte, con cierta igualdad. *Juan Calvino* (E8).
+- Que es su contraparte, con cierta igualdad. *Juan Calvino* (E8) y *JPS* (judía, E21).
 - Que está frente a él, cara a cara. *Nahmánides* (E6).
 - Ayuda o contraria, según él lo merezca. *Rashi* (E2) y *Bereshit Rabá* (E4).
 
-**P4. ¿«Ayuda» pone a la mujer por debajo?**
-- No por esa palabra. *NABRE* (Dios también es llamado ayuda, E10); *John Skinner* (el dominio de 3:16 no es lo ideal para el autor, E15).
-- Son iguales en naturaleza, con el hombre como cabeza. *Juan Calvino* (E12) y *Matthew Henry* (E14).
+**P4. ¿Queda la mujer por debajo del hombre?**
+- No por la palabra «ayuda». *NABRE* (E10).
+- Sí, por el orden de la creación. *Keil y Delitzsch* (E19).
+- Compañera, con el hombre como cabeza. *Juan Calvino* (E12): cierta igualdad, imagen de Dios «en segundo grado».
+- Igual en naturaleza, y sujeta a él. *Matthew Henry* (E13, E14).
+- El dominio viene después, en 3:16, y no es lo ideal; la costilla sí sugiere que depende de él. *John Skinner* (E15).
 
 **Cuadro:** P3, P4, P1 y P2, en ese orden: «ayuda idónea» es lo que más se busca.
 
@@ -155,17 +161,17 @@ Cómo se leyó: «pasaje» = párrafo entero en navegador; «cita» = citas lite
 
 | Destino (OSIS) | Tipo | Por qué está |
 |---|---|---|
-| Gen.2.20 | paralelo | Repite «ayuda idónea»: entre los animales no la hay |
+| Gen.2.20 | paralelo | Repite las dos palabras hebreas: entre los animales no la hay |
 | Gen.2.22 | paralelo | Dios hace a la mujer |
 | Gen.1.31 | tematica | Todo era «bueno en gran manera» |
 | Gen.1.27 | paralelo | El capítulo 1 cuenta que Dios los hizo varón y hembra |
 | Ps.121.2 | tematica | La misma palabra hebrea, para la ayuda de Dios |
 | Deut.33.7 | tematica | La misma palabra, en una bendición: Dios como ayuda |
 | Eccl.4.9 | tematica | «Mejores son dos que uno» |
-| 1Cor.11.9 | alusion | Pablo: la mujer fue creada por causa del varón |
+| 1Cor.11.9 | alusion | Pablo, sobre cubrirse la cabeza: la mujer fue creada por causa del varón |
 | 1Cor.11.11 | alusion | Pablo añade: ni el varón sin la mujer, ni la mujer sin el varón |
 | 1Cor.7.8 | tematica | Pablo dice que a los solteros les es bueno quedarse como él |
-| 1Tim.2.13 | alusion | Recuerda el orden: primero Adán, después Eva |
+| 1Tim.2.13 | alusion | Da como razón que Adán fue formado primero, al no permitir que la mujer enseñe ni tenga autoridad sobre el hombre (2:12) |
 
 ## 10. Ficha
 
@@ -177,4 +183,5 @@ Cómo se leyó: «pasaje» = párrafo entero en navegador; «cita» = citas lite
 ## 11. Lo que falta
 
 - Filón comenta este versículo en *Alegorías de las leyes* II, que no está registrada.
+- Las voces académicas son de 1910. No hay ningún estudio reciente sobre la palabra «ayuda» y la igualdad.
 - Una lectora: entre las fuentes registradas que comentan 2:18 no hay ninguna mujer. Ellen van Wolde estudia 1:26-27, no este versículo.

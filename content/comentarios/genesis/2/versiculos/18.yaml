@@ -1,0 +1,399 @@
+# Borrador del comentario de Génesis 2:18. Pendiente de revisión humana.
+versionEsquema: 1
+estado: borrador
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+tipo: versiculo
+ancla: Gen.2.18
+asistidoPorIA: true
+fuentes:
+  - keil-delitzsch-1866
+  - nabre-2011
+  - skinner-1910
+  - dle-rae
+  - oshb
+  - rv1909
+  - rvr1960
+  - nvi-2022
+  - pueblo-de-dios-1990
+  - dhh-1996
+  - ntv-2010
+  - tla-2000
+  - bdb-1906
+  - calvino-1847
+  - bereshit-raba-2022
+  - filon-1854
+  - jps-2023
+  - nahmanides-1971
+  - rashi-1929
+  - henry-1706
+  - ibn-ezra-1988
+secciones:
+  explicacion:
+    - tipo: literaria
+      subtitulo: "En pocas palabras"
+      texto: "Dios dice que no es bueno que el hombre siga solo. Decide hacerle una «ayuda idónea», es decir, una ayuda adecuada para él. Será la mujer, que aparece en [[ref:Gen.2.22]]."
+      refs: ["Gen.2.22"]
+    - tipo: literaria
+      subtitulo: "Qué papel cumple"
+      texto: "Hasta aquí, lo que Dios hacía era «bueno», y al final, «bueno en gran manera». Ahora, por primera vez, algo no es bueno. Todavía no llega la mujer: antes Dios trae los animales, y entre ellos no hay ayuda para él."
+      refs: ["Gen.1.31", "Gen.2.19", "Gen.2.20"]
+    - tipo: interpretativa
+      subtitulo: "Lo más discutido"
+      texto: "Si este relato pone a la mujer por debajo del hombre. Para Keil y Delitzsch, comentaristas alemanes del siglo XIX, sí hay un orden. La NABRE, una Biblia católica en inglés, dice que «ayuda» no obliga a pensarlo. Todas las respuestas están en «Otras lecturas»."
+      atribucion: "Keil y Delitzsch, y NABRE"
+      fuentes:
+        - id: keil-delitzsch-1866
+          localizador: "sobre 2:21-22"
+        - id: nabre-2011
+          localizador: "nota a 2:18"
+  preguntas:
+    - tipo: linguistica
+      subtitulo: "¿Qué significa «ayuda idónea»?"
+      texto: "Una ayuda adecuada. El hebreo dice, palabra por palabra, «una ayuda como frente a él». John Skinner, comentarista británico de 1910, lo explica como alguien que le corresponde."
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 67, sobre 2:18 y su nota"
+        - id: dle-rae
+          localizador: "s. v. idóneo"
+    - tipo: linguistica
+      subtitulo: "¿Cómo se dice «ayuda idónea» en hebreo?"
+      texto: "[[tr:ʿēzer kənegdô]]. La primera palabra es «ayuda». La segunda junta tres piezas: «como», «frente a» y «él»."
+      fuentes:
+        - id: oshb
+          localizador: "Génesis 2:18, palabras 01Zmd y 01Wyn"
+    - tipo: literaria
+      subtitulo: "¿Dónde dice «ayuda idónea» en la Biblia?"
+      texto: "En este versículo y, con palabras casi iguales, en [[ref:Gen.2.20]]. En hebreo, «como frente a él» no sale en ningún otro lugar de la Biblia."
+      refs: ["Gen.2.18", "Gen.2.20"]
+      fuentes:
+        - id: oshb
+          localizador: "recuento propio del lema 5048"
+    - tipo: literaria
+      subtitulo: "¿Quién es la ayuda idónea?"
+      texto: "La mujer que Dios hace en [[ref:Gen.2.22]]. Antes, el hombre pone nombre a los animales, pero ninguno es esa ayuda. El nombre de ella, Eva, no llega hasta [[ref:Gen.3.20]]."
+      refs: ["Gen.2.20", "Gen.2.22", "Gen.3.20"]
+  traducciones:
+    - idOrigen: "01Wyn" # כְּנֶגְדּוֹ kənegdô
+      versiones:
+        - expresion: "ayuda idónea para él"
+          biblias:
+            - id: rv1909
+              localizador: "Génesis 2:18"
+            - id: rvr1960
+              localizador: "Génesis 2:18"
+        - expresion: "una ayuda adecuada"
+          biblias:
+            - id: nvi-2022
+              localizador: "Génesis 2:18"
+            - id: pueblo-de-dios-1990
+              localizador: "Génesis 2:18"
+            - id: dhh-1996
+              localizador: "Génesis 2:18"
+        - expresion: "una ayuda ideal para él"
+          biblias:
+            - id: ntv-2010
+              localizador: "Génesis 2:18"
+        - expresion: "que lo acompañe y lo ayude"
+          biblias:
+            - id: tla-2000
+              localizador: "Génesis 2:18"
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "«Como frente a él» o «idónea»"
+          texto: "«Como frente a él» sigue el hebreo pieza por pieza. Brown, Driver y Briggs, un diccionario de hebreo, da para la pieza central «delante de» y «enfrente de». «Idónea» dice lo que esa imagen da a entender, según Skinner: que le corresponde."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. נֶגֶד, p. 617"
+            - id: skinner-1910
+              localizador: "p. 67, sobre 2:18"
+        - tipo: linguistica
+          subtitulo: "«Idónea» y «adecuada» dicen casi lo mismo"
+          texto: "El diccionario de la Real Academia Española define «idóneo» como «adecuado y apropiado para algo». La Reina-Valera 1909, la Biblia que se cita en esta página, y la Nueva Versión Internacional usan palabras distintas para una idea muy parecida."
+          fuentes:
+            - id: dle-rae
+              localizador: "s. v. idóneo"
+            - id: rv1909
+              localizador: "Génesis 2:18"
+            - id: nvi-2022
+              localizador: "Génesis 2:18"
+  notasLinguisticas:
+    - tipo: linguistica
+      subtitulo: "«El hombre» y «el ser humano»"
+      texto: "La palabra hebrea es la misma que en [[ref:Gen.1.27]] nombra al ser humano, varón y hembra. Aquí se refiere a uno solo, y la Reina-Valera 1909 dice «el hombre»."
+      refs: ["Gen.1.27"]
+      fuentes:
+        - id: oshb
+          localizador: "Génesis 1:27 y 2:18, lema 120"
+        - id: rv1909
+          localizador: "Génesis 2:18"
+    - tipo: interpretativa
+      subtitulo: "«Haré», no «hagamos»"
+      texto: "En [[ref:Gen.1.26]], Dios dice «hagamos». Aquí dice «haré». Para Juan Calvino, reformador del siglo XVI, no hacía falta repetir el plural: «hagamos» ya había honrado a todo el género humano, también a la mujer."
+      atribucion: "Juan Calvino"
+      refs: ["Gen.1.26"]
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 2:18"
+    - tipo: linguistica
+      subtitulo: "Cómo lo pusieron en griego y en latín"
+      texto: "Los Setenta, la antigua Biblia griega de los judíos, dicen aquí «una ayuda según él» y en [[ref:Gen.2.20]] «semejante a él». La Vulgata, la antigua Biblia latina, dice «semejante a él». Las dos escribieron «hagamos» también en este versículo."
+      refs: ["Gen.2.20"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 67, nota a 2:18"
+  contexto:
+    - tipo: interpretativa
+      subtitulo: "Los animales llegan en parejas"
+      texto: "Entre esta frase y la creación de la mujer, Dios trae los animales. Bereshit Rabá, un antiguo comentario judío al Génesis, imagina que pasaron de dos en dos. Entonces el hombre se quejó: todos tenían pareja menos él."
+      atribucion: "Bereshit Rabá"
+      refs: ["Gen.2.19", "Gen.2.20"]
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "17:4"
+    - tipo: linguistica
+      subtitulo: "Dios también es «ayuda»"
+      texto: "Moisés pide que Dios sea «ayuda» en [[ref:Deut.33.7]]. En [[ref:Ps.121.2]], la ayuda viene de Dios: ahí la Reina-Valera 1909 dice «socorro». En hebreo, las dos veces es la misma palabra de este versículo."
+      refs: ["Deut.33.7", "Ps.121.2"]
+      fuentes:
+        - id: oshb
+          localizador: "Deuteronomio 33:7 y Salmos 121:2, lema 5828"
+        - id: rv1909
+          localizador: "Salmos 121:2"
+    - tipo: literaria
+      subtitulo: "Dos mejor que uno"
+      texto: "[[ref:Eccl.4.9]] dice que dos están mejor que uno. Da ejemplos: si uno cae, el otro lo levanta; si duermen juntos, se dan calor."
+      refs: ["Eccl.4.9-Eccl.4.12"]
+    - tipo: interpretativa
+      subtitulo: "¿Y quien no se casa?"
+      texto: "En [[ref:1Cor.7.8]], Pablo dice a los solteros que les es bueno quedarse como él. Calvino aplica [[ref:Gen.2.18]] a todos, menos a quien Dios exime. Keil y Delitzsch concluyen que vivir sin casarse no es un estado superior."
+      atribucion: "Juan Calvino, y Keil y Delitzsch"
+      refs: ["1Cor.7.7", "1Cor.7.8"]
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 2:18"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 2:23-24"
+    - tipo: interpretativa
+      subtitulo: "Filón veía la soledad de otra manera"
+      texto: "Filón, filósofo judío de Alejandría, del siglo I, dice que el hombre, mientras estuvo solo, se parecía al mundo y a Dios. Con la mujer llegó el amor, que une a los dos para tener hijos. También el placer, donde para él empiezan las faltas."
+      atribucion: "Filón de Alejandría"
+      fuentes:
+        - id: filon-1854
+          localizador: "§§ 151-152"
+  sucesos:
+    - tipo: literaria
+      subtitulo: "Qué ocurre"
+      texto: "Dios habla, pero el texto no aclara a quién. Ve que algo falta y anuncia lo que va a hacer."
+      refs: ["Gen.2.18"]
+    - tipo: literaria
+      subtitulo: "Qué viene después"
+      texto: "Dios trae los animales y el hombre les pone nombre. Después Dios lo duerme y hace a la mujer de una de sus costillas. El hombre la reconoce como parte suya en [[ref:Gen.2.23]]."
+      refs: ["Gen.2.19-Gen.2.23"]
+  profecia:
+    - tipo: literaria
+      subtitulo: "No contiene una profecía"
+      texto: "Es una decisión de Dios, que se cumple pocos versículos después, en [[ref:Gen.2.22]]."
+      refs: ["Gen.2.22"]
+    - tipo: literaria
+      subtitulo: "Pablo recuerda este relato"
+      texto: "En [[ref:1Cor.11.9]] dice que la mujer fue creada por causa del varón, a quien antes llama «cabeza de la mujer». Habla de cubrirse la cabeza al orar. Después añade que, «en el Señor», ninguno existe sin el otro."
+      refs: ["1Cor.11.3", "1Cor.11.9", "1Cor.11.11", "1Cor.11.12"]
+    - tipo: literaria
+      subtitulo: "La primera carta a Timoteo"
+      texto: "[[ref:1Tim.2.12]] no permite que la mujer enseñe ni tenga autoridad sobre el hombre. Una de las razones que da sale de este relato: Adán fue formado antes que Eva."
+      refs: ["1Tim.2.12", "1Tim.2.13"]
+  palabras:
+    - idOrigen: "019jX" # טוֹב ṭôb
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Bueno». Es la palabra que se repite en el capítulo 1. Aquí va negada y abre la frase: «no bueno»."
+          refs: ["Gen.1.31"]
+          fuentes:
+            - id: oshb
+              localizador: "Génesis 1:31 y 2:18, lema 2896"
+    - idOrigen: "01Zmd" # עֵזֶר ʿēzer
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Ayuda». También puede ser quien ayuda. Sale 21 veces en la Biblia hebrea, la Biblia judía, base del Antiguo Testamento. Fuera de este capítulo son 19, y en 16 la ayuda es Dios o viene de él."
+          refs: ["Deut.33.7", "Ps.121.2"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. עֵזֶר, p. 740"
+            - id: oshb
+              localizador: "recuento propio del lema 5828"
+    - idOrigen: "01vL9" # לְבַדּוֹ ləbaddô
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«A solas». Brown, Driver y Briggs lo relacionan con la idea de separación: estar aparte, por sí mismo."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. בַּד, p. 94"
+            - id: oshb
+              localizador: "Génesis 2:18, palabra 01vL9"
+  otrasLecturas:
+    - tipo: interpretativa
+      pregunta: "¿Qué quiere decir «idónea para él»?"
+      subtitulo: "Que le corresponde y es como él"
+      texto: "Skinner lo explica como «que le corresponde». Keil y Delitzsch hablan de un ser en el que el hombre, al verlo, se reconoce. La nota de la NABRE habla de una afinidad profunda entre los dos."
+      atribucion: "John Skinner, Keil y Delitzsch, y NABRE"
+      autores: ["John Skinner", "Keil y Delitzsch", "NABRE"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 67, sobre 2:18"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 2:18"
+        - id: nabre-2011
+          localizador: "nota a 2:18"
+    - tipo: interpretativa
+      pregunta: "¿Qué quiere decir «idónea para él»?"
+      subtitulo: "Su contraparte"
+      texto: "Calvino dice que ella es una especie de contraparte, porque responde al hombre. Cree que la palabra apunta a cierta igualdad. La JPS, una Biblia judía en inglés, también traduce «contraparte»."
+      atribucion: "Juan Calvino y JPS"
+      autores: ["Juan Calvino", "JPS"]
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 2:18"
+        - id: jps-2023
+          localizador: "Génesis 2:18"
+    - tipo: interpretativa
+      pregunta: "¿Qué quiere decir «idónea para él»?"
+      subtitulo: "Frente a él, cara a cara"
+      texto: "Nahmánides, rabino del siglo XIII, de Girona, parte de la idea de que el primer ser humano tenía dos caras. Dios vio bueno que la ayuda estuviera delante de él: así podría verla, y separarse o unirse a ella."
+      atribucion: "Nahmánides"
+      autores: ["Nahmánides"]
+      refs: ["Gen.1.27"]
+      fuentes:
+        - id: nahmanides-1971
+          localizador: "sobre 2:18"
+    - tipo: interpretativa
+      pregunta: "¿Qué quiere decir «idónea para él»?"
+      subtitulo: "Ayuda o contraria, según él lo merezca"
+      texto: "Bereshit Rabá y Rashi, rabino francés del siglo XI, leen las dos palabras por separado: «ayuda» y «frente a él», es decir, en contra. Si el hombre lo merece, ella será su ayuda. Si no, se le opondrá."
+      atribucion: "Bereshit Rabá y Rashi"
+      autores: ["Bereshit Rabá", "Rashi"]
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "17:3"
+        - id: rashi-1929
+          localizador: "sobre 2:18"
+    - tipo: interpretativa
+      pregunta: "¿Queda la mujer por debajo del hombre?"
+      subtitulo: "No por la palabra «ayuda»"
+      texto: "La nota de la NABRE dice que «ayuda» no tiene por qué implicar subordinación, porque la Biblia también llama así a Dios. Ve aquí una relación en la que los dos se apoyan."
+      atribucion: "NABRE"
+      autores: ["NABRE"]
+      refs: ["Deut.33.7"]
+      fuentes:
+        - id: nabre-2011
+          localizador: "nota a 2:18"
+    - tipo: interpretativa
+      pregunta: "¿Queda la mujer por debajo del hombre?"
+      subtitulo: "Sí, por el orden de la creación"
+      texto: "Keil y Delitzsch se fijan en que la mujer sale del hombre. Ahí ven establecidas por Dios la superioridad de él y la dependencia de ella. De ese mismo orden, dicen, nace el amor con que él la ama como a sí mismo."
+      atribucion: "Keil y Delitzsch"
+      autores: ["Keil y Delitzsch"]
+      refs: ["Gen.2.21", "Gen.2.22"]
+      fuentes:
+        - id: keil-delitzsch-1866
+          localizador: "sobre 2:21-22"
+    - tipo: interpretativa
+      pregunta: "¿Queda la mujer por debajo del hombre?"
+      subtitulo: "Compañera, con el hombre como cabeza"
+      texto: "Para Calvino, los dos se deben el uno al otro. Ella es compañera de su vida, no un mal necesario, y también imagen de Dios, aunque «en segundo grado». El hombre ocupa el lugar de cabeza y guía."
+      atribucion: "Juan Calvino"
+      autores: ["Juan Calvino"]
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 2:18"
+    - tipo: interpretativa
+      pregunta: "¿Queda la mujer por debajo del hombre?"
+      subtitulo: "Igual en naturaleza, y sujeta a él"
+      texto: "Matthew Henry, pastor en Inglaterra hacia 1700, dice que ella tiene la misma naturaleza y el mismo rango. Salió del costado del hombre, no de la cabeza ni de los pies, para ser su igual. Pero, con Pablo, da también razones para que se someta."
+      atribucion: "Matthew Henry"
+      autores: ["Matthew Henry"]
+      refs: ["1Cor.11.8", "1Cor.11.9", "1Tim.2.13"]
+      fuentes:
+        - id: henry-1706
+          localizador: "sobre 2:18-20"
+        - id: henry-1706
+          localizador: "sobre 2:21-25"
+    - tipo: interpretativa
+      pregunta: "¿Queda la mujer por debajo del hombre?"
+      subtitulo: "El dominio del hombre viene después"
+      texto: "Skinner dice que el dominio de [[ref:Gen.3.16]] no es la relación ideal para el autor, y remite a este versículo. A la vez recoge, con palabras de otro autor, que la costilla sugiere dos cosas: que la mujer depende del hombre y que está muy unida a él."
+      atribucion: "John Skinner"
+      autores: ["John Skinner"]
+      refs: ["Gen.3.16", "Gen.2.22"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 83, sobre 3:16"
+        - id: skinner-1910
+          localizador: "p. 68, sobre 2:21-22"
+    - tipo: interpretativa
+      pregunta: "¿Por qué no era bueno que estuviera solo?"
+      subtitulo: "Está hecho para vivir con otros"
+      texto: "Calvino dice que el ser humano fue creado para vivir en sociedad, y que esto vale para todos. Henry añade que la soledad completa convertiría un paraíso en un desierto."
+      atribucion: "Juan Calvino y Matthew Henry"
+      autores: ["Juan Calvino", "Matthew Henry"]
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 2:18"
+        - id: henry-1706
+          localizador: "sobre 2:18-20"
+    - tipo: interpretativa
+      pregunta: "¿Por qué no era bueno que estuviera solo?"
+      subtitulo: "Solo no podía durar"
+      texto: "Para Nahmánides, «bueno» en la creación quiere decir que algo permanece. Del hombre solo no se podía decir, porque así no podría seguir existiendo."
+      atribucion: "Nahmánides"
+      autores: ["Nahmánides"]
+      refs: ["Gen.1.31"]
+      fuentes:
+        - id: nahmanides-1971
+          localizador: "sobre 2:18"
+    - tipo: interpretativa
+      pregunta: "¿Por qué no era bueno que estuviera solo?"
+      subtitulo: "Para que nadie lo tomara por un dios"
+      texto: "Rashi imagina lo que diría la gente: Dios está solo en el cielo, sin pareja, y el hombre está solo en la tierra, sin pareja. Creerían que hay dos dioses."
+      atribucion: "Rashi"
+      autores: ["Rashi"]
+      fuentes:
+        - id: rashi-1929
+          localizador: "sobre 2:18"
+    - tipo: interpretativa
+      pregunta: "¿Por qué no era bueno que estuviera solo?"
+      subtitulo: "Porque le faltaría casi todo lo bueno"
+      texto: "Bereshit Rabá recoge dichos de varios maestros. Quien no tiene mujer, dicen, vive sin ayuda, sin alegría, sin bendición y sin paz."
+      atribucion: "Bereshit Rabá"
+      autores: ["Bereshit Rabá"]
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "17:2"
+    - tipo: interpretativa
+      pregunta: "¿Para qué era la ayuda?"
+      subtitulo: "Para acompañarse"
+      texto: "Calvino rechaza que la mujer fuera hecha solo para tener hijos: es la compañera inseparable de la vida del hombre. Abraham Ibn Ezra, rabino español del siglo XII, explica la ayuda con [[ref:Eccl.4.9]]: dos están mejor que uno."
+      atribucion: "Juan Calvino y Abraham Ibn Ezra"
+      autores: ["Juan Calvino", "Abraham Ibn Ezra"]
+      refs: ["Eccl.4.9"]
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 2:18"
+        - id: ibn-ezra-1988
+          localizador: "sobre 2:18"
+    - tipo: interpretativa
+      pregunta: "¿Para qué era la ayuda?"
+      subtitulo: "Para tener hijos y cuidar la tierra"
+      texto: "A Nahmánides no le parece probable que el hombre fuera creado para estar solo y no tener hijos. Keil y Delitzsch suman otra tarea: con ella podría también cultivar y gobernar la tierra."
+      atribucion: "Nahmánides, y Keil y Delitzsch"
+      autores: ["Nahmánides", "Keil y Delitzsch"]
+      refs: ["Gen.1.28", "Gen.2.15"]
+      fuentes:
+        - id: nahmanides-1971
+          localizador: "sobre 2:18"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 2:18"
