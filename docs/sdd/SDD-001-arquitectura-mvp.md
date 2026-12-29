@@ -421,6 +421,7 @@ Formato Markdown: propósito, metodología resumida (enlace a `/metodologia/`), 
 - Sin artículos visibles o en `preview` se omiten ambas salidas y sus enlaces. Cuando existen, `llms.txt` explica la consulta y enlaza el índice y un Markdown de ejemplo. `robots.txt` declara `Content-Signal: search=yes, ai-input=yes, ai-train=no`.
 - El sitemap excluye Markdown e índice. Cada página usa para `lastmod` la última revisión visible de su ficha, redacción y glosas, compartida con CT-12. Se omite sin revisión y nunca se toma del reloj de compilación.
 - F5 debe configurar `_headers` para cada Markdown con `Content-Type: text/markdown; charset=utf-8`, `X-Robots-Tag: noindex` y `Link: <URL canónica HTML>; rel="canonical"`. Véase el [recorrido de consulta](../seo.md#buscar-leer-y-citar).
+- **Cambio aprobado, sin aplicar (DEC-027):** los Markdown pasan a `/agentes/` en un PR propio, antes del lanzamiento ([SDD-002 §6](SDD-002-panel.md#6-copia-para-ia-bajo-agentes)). Ese PR actualiza esta sección.
 
 ### 3.14 CT-15 — Artefacto y manifiesto
 
@@ -509,6 +510,7 @@ Esta sección solo fija las **invariantes** que vienen de ADR-001 y del contrato
 ### 7.1 Cloudflare Workers Static Assets (DEC-011)
 
 - Worker solo con assets: sin `main`, sin adaptador `@astrojs/cloudflare`, sin `run_worker_first` (evita coste y respeta «sin SSR»).
+- **Excepción:** el panel privado y su contador son otro Worker, con código y una base D1, aparte del sitio (DEC-027, [SDD-002](SDD-002-panel.md)). El Worker del sitio no cambia.
 - `_headers` (caché inmutable en `/_astro/*`, seguridad y CSP) y `_redirects` (RF-012) en `public/`.
 - 404 propia. El manejo de barras finales debe coincidir con `trailingSlash: "always"`.
 - **Invariantes:** solo se despliega `main` con la aprobación del propietario. Es posible volver atrás a la versión anterior. ⟂ INFRA-001 decide el procedimiento y su efecto sobre el estado de SDI.
@@ -629,6 +631,7 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 - **F5a (sin recursos):** puede hacerse en paralelo desde F0, cuando INFRA-001 tenga propuesta. Incluye `wrangler.jsonc`, `_headers`, `_redirects`, workflows `preview` y `deploy` desactivados o en modo de prueba, `sdi.config.mjs` y `sdi run --dry-run` local contra `dist/`.
 - **F5b (con recursos):** **depende de la resolución de INFRA-001 y de una autorización explícita del propietario** para crear el token, el Worker, Access y los secretos. Incluye la primera vista previa y el ensayo de despliegue fuera de producción si INFRA-001 lo define.
 - **Aceptación F5:** una vista previa protegida y `noindex`; despliegue confirmado por `build.json`; vuelta atrás ensayada; `sdi run --dry-run` correcto contra el artefacto; ningún secreto en logs ni en la rama de estado. **El despliegue de producción y el `baseline --confirm` no forman parte de F5**, sino del lanzamiento (F6b).
+- **Panel (DEC-027):** el contador y las pantallas se construyen en esta fase, en PR propios y con sus propias autorizaciones ([SDD-002 §9](SDD-002-panel.md#9-fases)). Deben estar listos al lanzar, porque las visitas que no se cuentan no se recuperan.
 
 #### F6 — Contenido editorial y lanzamiento
 
@@ -722,7 +725,7 @@ Ejemplo seguro con tres agentes después de F1a: carril C (F2, si INV-001 está 
 
 ## 12. Fuera de alcance
 
-Ampliar el MVP más allá de Gn 1–5; búsqueda; cuentas; MCP remoto y WebMCP (DEC-010: no son dependencia de la lectura humana); `/datos/v1/` (ruta reservada); base de datos, KV, D1 y R2; SSR o Worker con código; CMS; publicar contenido sin aprobación; desplegar a producción sin autorización; modificar el repositorio SDI.
+Ampliar el MVP más allá de Gn 1–5; búsqueda; cuentas; MCP remoto y WebMCP (DEC-010: no son dependencia de la lectura humana); `/datos/v1/` (ruta reservada); base de datos, KV, D1 y R2; SSR o Worker con código (única excepción para la base D1 y el código: el panel privado, aparte del sitio, DEC-027 y [SDD-002](SDD-002-panel.md)); CMS; publicar contenido sin aprobación; desplegar a producción sin autorización; modificar el repositorio SDI.
 
 ---
 
