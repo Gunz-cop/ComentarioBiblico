@@ -1,0 +1,102 @@
+{
+  "osis": "Gen.2.12",
+  "glosas": [
+    {
+      "idPalabra": "01dbM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01dbM",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "oro",
+      "sentido": "oro"
+    },
+    {
+      "idPalabra": "01Dqb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01Dqb",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01kCD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01kCD",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "aquella",
+      "sentido": "aquel",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01XgW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "bueno",
+      "sentido": "bueno"
+    },
+    {
+      "idPalabra": "016PV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "allí",
+      "sentido": "alli"
+    },
+    {
+      "idPalabra": "01qGs",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01qGs",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "bdelio",
+      "sentido": "bdelio"
+    },
+    {
+      "idPalabra": "01w7p",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01w7p",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "piedra",
+      "sentido": "piedra"
+    },
+    {
+      "idPalabra": "01k7H",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01k7H",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ónice",
+      "sentido": "onice"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

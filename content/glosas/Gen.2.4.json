@@ -1,0 +1,132 @@
+{
+  "osis": "Gen.2.4",
+  "glosas": [
+    {
+      "idPalabra": "01idA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "estas",
+      "sentido": "estos",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Z4D",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "generaciones",
+      "sentido": "generaciones"
+    },
+    {
+      "idPalabra": "01VMC",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "los"
+    },
+    {
+      "idPalabra": "01VMC",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cielos",
+      "sentido": "cielos",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01K8W",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01K8W",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01K8W",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "016RX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "al"
+    },
+    {
+      "idPalabra": "016RX",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser creados",
+      "sentido": "crear",
+      "flexion": true
+    },
+    {
+      "idPalabra": "016RX",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "ellos"
+    },
+    {
+      "idPalabra": "01bYm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en (el)"
+    },
+    {
+      "idPalabra": "01bYm",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01M7H",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hacer",
+      "sentido": "hacer"
+    },
+    {
+      "idPalabra": "01gcK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01p7s",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01ZBR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01ACh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01ACh",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cielos",
+      "sentido": "cielos",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,287 @@
+{
+  "osis": "Gen.2.19",
+  "glosas": [
+    {
+      "idPalabra": "01njg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01njg",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "formó",
+      "sentido": "formar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01L6G",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01EDP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01QUP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "01fv8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01fv8",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    },
+    {
+      "idPalabra": "012SX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "01pwZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "animal",
+      "sentido": "animal"
+    },
+    {
+      "idPalabra": "01KKJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01KKJ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "campo",
+      "sentido": "campo"
+    },
+    {
+      "idPalabra": "01U9v",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01U9v",
+      "indice": 1,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "013V4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "toda",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01gJ1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ave",
+      "sentido": "ave"
+    },
+    {
+      "idPalabra": "01rWk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "los"
+    },
+    {
+      "idPalabra": "01rWk",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cielos",
+      "sentido": "cielos",
+      "flexion": true
+    },
+    {
+      "idPalabra": "016gQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "016gQ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "trajo",
+      "sentido": "traer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01mSF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01awX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01awX",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01wik",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01wik",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ver",
+      "sentido": "ver"
+    },
+    {
+      "idPalabra": "01CVM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "qué",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01gbT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "llamaría",
+      "sentido": "llamar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01wMq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01wMq",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "012GY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "012GY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "01Doj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01m3h",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "llamara",
+      "sentido": "llamar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Djb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01Djb",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01F5r",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01F5r",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01V4p",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ser",
+      "sentido": "ser"
+    },
+    {
+      "idPalabra": "01HsZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "vivo",
+      "sentido": "vivo"
+    },
+    {
+      "idPalabra": "01DgA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "él",
+      "sentido": "el"
+    },
+    {
+      "idPalabra": "01QCa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "nombre",
+      "sentido": "nombre"
+    },
+    {
+      "idPalabra": "01QCa",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

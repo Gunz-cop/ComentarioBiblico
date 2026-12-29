@@ -1,0 +1,178 @@
+{
+  "osis": "Gen.2.7",
+  "glosas": [
+    {
+      "idPalabra": "01MDX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01MDX",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "formó",
+      "sentido": "formar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01pPp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01ieN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01Csj",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01rHn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01rHn",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01ViB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "polvo",
+      "sentido": "polvo"
+    },
+    {
+      "idPalabra": "01CFo",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "015Ja",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "015Ja",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    },
+    {
+      "idPalabra": "01UXS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01UXS",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sopló",
+      "sentido": "soplar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01YQ8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "01YQ8",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "nariz",
+      "sentido": "nariz"
+    },
+    {
+      "idPalabra": "01YQ8",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01Abd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hálito",
+      "sentido": "halito"
+    },
+    {
+      "idPalabra": "012UV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "vida",
+      "sentido": "vida"
+    },
+    {
+      "idPalabra": "01ZtS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01ZtS",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "se convirtió",
+      "sentido": "convertirse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01gMU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01gMU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01nWb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "01nWb",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser",
+      "sentido": "ser"
+    },
+    {
+      "idPalabra": "01GXk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "vivo",
+      "sentido": "vivo"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

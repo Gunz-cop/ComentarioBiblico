@@ -1,0 +1,229 @@
+{
+  "osis": "Gen.2.5",
+  "glosas": [
+    {
+      "idPalabra": "01mnL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01mnL",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "0189r",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "arbusto",
+      "sentido": "arbusto"
+    },
+    {
+      "idPalabra": "01GmF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01GmF",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "campo",
+      "sentido": "campo"
+    },
+    {
+      "idPalabra": "01fcv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todavía no",
+      "sentido": "todavia-no"
+    },
+    {
+      "idPalabra": "01knb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "había",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Qpj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en la"
+    },
+    {
+      "idPalabra": "01Qpj",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01MDS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01MDS",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "toda",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01YBx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "planta",
+      "sentido": "planta"
+    },
+    {
+      "idPalabra": "01kMZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01kMZ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "campo",
+      "sentido": "campo"
+    },
+    {
+      "idPalabra": "01uqC",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todavía no",
+      "sentido": "todavia-no"
+    },
+    {
+      "idPalabra": "01VY5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "crecía",
+      "sentido": "crecer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01WJY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "01brh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "no",
+      "sentido": "no"
+    },
+    {
+      "idPalabra": "01w1U",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "había hecho llover",
+      "sentido": "llover",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01aqT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01zXi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01H8a",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre",
+      "sentido": "sobre"
+    },
+    {
+      "idPalabra": "01Sjh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01Sjh",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01oYp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01oYp",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01Pht",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "no había",
+      "sentido": "no-haber",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01idy",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01idy",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cultivar",
+      "sentido": "cultivar"
+    },
+    {
+      "idPalabra": "01PU6",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01FCP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01FCP",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

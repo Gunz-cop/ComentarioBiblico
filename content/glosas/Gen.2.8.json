@@ -1,0 +1,126 @@
+{
+  "osis": "Gen.2.8",
+  "glosas": [
+    {
+      "idPalabra": "01TZa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01TZa",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "plantó",
+      "sentido": "plantar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "015qp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01uHZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01pAL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "huerto",
+      "sentido": "huerto"
+    },
+    {
+      "idPalabra": "01hSr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "01hSr",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "Edén",
+      "sentido": "eden"
+    },
+    {
+      "idPalabra": "01ZMk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "al"
+    },
+    {
+      "idPalabra": "01ZMk",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "oriente",
+      "sentido": "oriente"
+    },
+    {
+      "idPalabra": "01irW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01irW",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "puso",
+      "sentido": "poner",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01x72",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "allí",
+      "sentido": "alli"
+    },
+    {
+      "idPalabra": "01FYV",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01Uoo",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01Uoo",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01sC3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "014CS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "formó",
+      "sentido": "formar",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

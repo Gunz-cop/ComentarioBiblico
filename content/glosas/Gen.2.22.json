@@ -1,0 +1,145 @@
+{
+  "osis": "Gen.2.22",
+  "glosas": [
+    {
+      "idPalabra": "012oH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "012oH",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "construyó",
+      "sentido": "construir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01H3W",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01wQL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "014LW",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01q4j",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01q4j",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "costilla",
+      "sentido": "costilla"
+    },
+    {
+      "idPalabra": "01Jdu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01cgg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tomó",
+      "sentido": "tomar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01x5W",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "01s3h",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01s3h",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01ymv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "01ymv",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mujer",
+      "sentido": "mujer"
+    },
+    {
+      "idPalabra": "0162T",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "0162T",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "trajo",
+      "sentido": "traer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "0162T",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "a ella"
+    },
+    {
+      "idPalabra": "01NmZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01RD4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01RD4",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

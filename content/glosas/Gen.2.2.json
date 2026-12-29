@@ -1,0 +1,166 @@
+{
+  "osis": "Gen.2.2",
+  "glosas": [
+    {
+      "idPalabra": "01Hnw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Hnw",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "acabó",
+      "sentido": "acabar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01pXi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01Nq4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en el"
+    },
+    {
+      "idPalabra": "01Nq4",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01rZH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01rZH",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "séptimo",
+      "sentido": "septimo"
+    },
+    {
+      "idPalabra": "01GtT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "obra",
+      "sentido": "obra"
+    },
+    {
+      "idPalabra": "01GtT",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01kwz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01tc4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hizo",
+      "sentido": "hacer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01CMD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01CMD",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cesó",
+      "sentido": "cesar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "015eq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en el"
+    },
+    {
+      "idPalabra": "015eq",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01Cj2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01Cj2",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "séptimo",
+      "sentido": "septimo"
+    },
+    {
+      "idPalabra": "01Ttm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01Ttm",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "toda",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "016Vi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "obra",
+      "sentido": "obra"
+    },
+    {
+      "idPalabra": "016Vi",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01V8W",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01zg2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hizo",
+      "sentido": "hacer",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

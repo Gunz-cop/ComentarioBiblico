@@ -1,0 +1,141 @@
+{
+  "osis": "Gen.2.15",
+  "glosas": [
+    {
+      "idPalabra": "01LZU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01LZU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tomó",
+      "sentido": "tomar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01yHT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "019Dq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "017Vg",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "013LR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "013LR",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01vdQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01vdQ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "colocó",
+      "sentido": "colocar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01vdQ",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "a él"
+    },
+    {
+      "idPalabra": "01zAa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en (el)"
+    },
+    {
+      "idPalabra": "01zAa",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "huerto",
+      "sentido": "huerto"
+    },
+    {
+      "idPalabra": "01HK3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Edén",
+      "sentido": "eden"
+    },
+    {
+      "idPalabra": "01sCi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01sCi",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cultivar",
+      "sentido": "cultivar"
+    },
+    {
+      "idPalabra": "01sCi",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "a él"
+    },
+    {
+      "idPalabra": "01S3d",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01S3d",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01S3d",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "guardar",
+      "sentido": "guardar"
+    },
+    {
+      "idPalabra": "01S3d",
+      "indice": 3,
+      "tipo": "traduccion",
+      "texto": "a él"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

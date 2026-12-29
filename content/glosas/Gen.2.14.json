@@ -1,0 +1,137 @@
+{
+  "osis": "Gen.2.14",
+  "glosas": [
+    {
+      "idPalabra": "01c63",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01c63",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "nombre",
+      "sentido": "nombre"
+    },
+    {
+      "idPalabra": "01TuL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01TuL",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "río",
+      "sentido": "rio"
+    },
+    {
+      "idPalabra": "01emQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01emQ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tercero",
+      "sentido": "tercero"
+    },
+    {
+      "idPalabra": "01uf4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Hiddekel",
+      "sentido": "hiddekel"
+    },
+    {
+      "idPalabra": "01jQv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "él",
+      "sentido": "el"
+    },
+    {
+      "idPalabra": "01ME1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01ME1",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "que va",
+      "sentido": "ir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01ht4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "al oriente",
+      "sentido": "oriente",
+      "flexion": true
+    },
+    {
+      "idPalabra": "013Yo",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Asiria",
+      "sentido": "asiria"
+    },
+    {
+      "idPalabra": "01pYb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01pYb",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01pYb",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "río",
+      "sentido": "rio"
+    },
+    {
+      "idPalabra": "01g5u",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01g5u",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cuarto",
+      "sentido": "cuarto"
+    },
+    {
+      "idPalabra": "01w6U",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "él",
+      "sentido": "el"
+    },
+    {
+      "idPalabra": "01ifL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Éufrates",
+      "sentido": "eufrates"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
