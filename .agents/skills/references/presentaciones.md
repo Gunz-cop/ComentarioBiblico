@@ -1,6 +1,6 @@
 # Presentaciones de autores y obras
 
-**Estado:** aprobada por el propietario el 2026-12-28, salvo «Pendientes de aprobación». Cada fila nueva necesita su aprobación. Se aprueba una vez y se repite igual en todos los artículos.
+**Estado:** aprobada por el propietario el 2026-12-28, salvo «Pendientes de aprobación» y la columna «Tradición» de NABRE, JPS, Bereshit Rabá y Targum Neofiti, que es una propuesta. Cada fila nueva necesita su aprobación. Se aprueba una vez y se repite igual en todos los artículos.
 
 La primera vez que un nombre sale en la página, lleva su presentación. Después, solo el nombre. Siglos y oficios son de conocimiento general: quien añada una fila nueva la comprueba en una enciclopedia.
 
@@ -50,6 +50,13 @@ Los estudiosos recientes se presentan con su nombre completo y el año del traba
 | Hermann Gunkel | biblista alemán (1862-1932) |
 | Gerhard von Rad | biblista alemán del siglo XX |
 | E. A. Speiser | asiriólogo estadounidense del siglo XX |
+| John Skinner | comentarista británico de 1910 |
+| Ellen van Wolde | con el año del estudio citado |
+| Robert Holmstedt | con el año del estudio citado |
+| Paul H. Seely | con el año del estudio citado |
+| Vern S. Poythress | con el año del estudio citado |
+
+Académica describe el tipo de obra que se cita, no la fe de su autor (DEC-025).
 
 ## Obras y versiones
 
@@ -76,11 +83,5 @@ Ninguna pieza se puede aprobar mientras cite en el cuadro a alguien de esta secc
 
 | Nombre | Presentación | Tradición |
 |---|---|---|
-| Ellen van Wolde | con el año del estudio citado | académica |
-| Robert Holmstedt | con el año del estudio citado | académica |
-| John Skinner | comentarista británico de 1910 | por decidir |
-| Paul H. Seely | con el año del estudio citado | por decidir |
-| Vern S. Poythress | con el año del estudio citado | por decidir |
 
-- **John Skinner:** su presentación ya está aprobada. Falta su tradición: figuraba en «Cristianos», pero su comentario es de crítica académica.
-- **Paul H. Seely y Vern S. Poythress:** publicaron en la revista académica de un seminario cristiano.
+Hoy no hay ninguno.
