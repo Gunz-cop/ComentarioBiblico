@@ -447,7 +447,7 @@ borrador ──(revisión humana)──▶ aprobado ──(despliegue)──▶ 
 | PEND-05 | **Cerrada**. RV1909 de eBible.org, ortografía actualizada. [DEC-017](decisiones/registro.md#dec-017) | — | 2026-12-27 |
 | PEND-06 | Licencia del contenido propio (CC BY-SA, CC BY-NC, todos los derechos reservados…) | No | Antes de publicar |
 | PEND-07 | Contenido de la página del Nuevo Testamento en el MVP: introducción completa o mínima | No | Durante la redacción |
-| PEND-08 | **Delimitación de perícopas** de Gn 1–5, especialmente la frontera de Gn 2:4 | No | Antes de redactar los comentarios |
+| PEND-08 | **Cerrada**. 77 artículos para los 138 versículos, con Gn 2:4 entero al inicio del segundo relato. [DEC-022](decisiones/registro.md#dec-022) | — | 2026-12-28 |
 | PEND-09 | Límite exacto de archivos por despliegue de Cloudflare (Pages o Workers) | No en el MVP | Antes de pasar de unos pocos libros |
 | PEND-10 | **Cerrada**. Versículo Interlineal en https://versiculointerlineal.com. [DEC-020](decisiones/registro.md#dec-020) | — | 2026-12-28 |
 
