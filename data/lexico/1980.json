@@ -6,6 +6,11 @@
       "id": "ir",
       "glosa": "ir",
       "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "pasearse",
+      "glosa": "pasearse",
+      "fuentes": ["oshb-hebrewlexicon"]
     }
   ],
   "estado": "borrador",

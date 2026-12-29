@@ -1,0 +1,20 @@
+{
+  "lema": "6093",
+  "forma": "עִצָּבוֹן",
+  "sentidos": [
+    {
+      "id": "dolor",
+      "glosa": "dolor",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "fatiga",
+      "glosa": "fatiga",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

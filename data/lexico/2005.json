@@ -1,0 +1,15 @@
+{
+  "lema": "2005",
+  "forma": "הֵן",
+  "sentidos": [
+    {
+      "id": "he-aqui",
+      "glosa": "he aquí",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
