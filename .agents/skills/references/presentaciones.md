@@ -85,5 +85,6 @@ Ninguna pieza se puede aprobar mientras cite en el cuadro a alguien de esta secc
 
 | Nombre | Presentación | Tradición |
 |---|---|---|
+| Julius Wellhausen | biblista alemán (1844-1918) | académica |
 
-Hoy no hay ninguno.
+Sale en el borrador de Génesis 1:9.
