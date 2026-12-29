@@ -68,7 +68,7 @@ secciones:
           localizador: "nota a 2:24"
     - tipo: interpretativa
       subtitulo: "¿«Una sola carne» habla de la unión sexual?"
-      texto: "Para Pablo, sí: en [[ref:1Cor.6.16]] usa la frase para la unión de los cuerpos. Keil y Delitzsch hablan del cuerpo y también del espíritu. Otras lecturas van por otro lado: Rashi piensa en el hijo e Ibn Ezra, en vivir como si fueran uno."
+      texto: "Así la usa Pablo en [[ref:1Cor.6.16]], para la unión de los cuerpos. Keil y Delitzsch hablan del cuerpo y también del espíritu. Rashi piensa en el hijo que nace de los dos, e Ibn Ezra, en vivir como si fueran uno."
       atribucion: "Keil y Delitzsch, Rashi y Abraham Ibn Ezra"
       refs: ["1Cor.6.16"]
       fuentes:
@@ -211,7 +211,7 @@ secciones:
   profecia:
     - tipo: interpretativa
       subtitulo: "Teófilo la llama profecía; Skinner, no"
-      texto: "Teófilo de Antioquía, obispo del siglo II, dice que Adán habló como profeta y que sus palabras se cumplen en quienes se casan. Skinner dice que no es una profecía: el narrador explica un impulso que todos conocen."
+      texto: "Teófilo de Antioquía, obispo del siglo II, dice que Adán habló como profeta y que sus palabras se cumplen en quienes se casan. Skinner dice que no es una profecía: el narrador explica un impulso común a todos."
       atribucion: "Teófilo de Antioquía y John Skinner"
       fuentes:
         - id: teofilo-1885
@@ -274,8 +274,8 @@ secciones:
           localizador: "sobre 2:23, al final"
     - tipo: interpretativa
       pregunta: "¿Qué quiere decir «una sola carne»?"
-      subtitulo: "Un parentesco más cercano que el de los padres"
-      texto: "Nahmánides recuerda que la Biblia llama «carne» a los parientes. El hombre deja a sus padres y ve que su mujer le es más cercana que ellos. La nota de la NABRE también habla de parentesco."
+      subtitulo: "Un parentesco de los más cercanos"
+      texto: "Nahmánides recuerda que la Biblia llama «carne» a los parientes. El hombre deja a sus padres y ve que su mujer le es más cercana que ellos. La nota de la NABRE también habla de un parentesco de primer grado, sin compararlo con el de los padres."
       atribucion: "Nahmánides y NABRE"
       autores: ["Nahmánides", "NABRE"]
       refs: ["Gen.37.27", "Lev.18.6"]
@@ -366,7 +366,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Quién dice estas palabras?"
       subtitulo: "El Espíritu de Dios"
-      texto: "Rashi dice que habla el Espíritu divino. Por eso puede leer la frase como una ley. Keil y Delitzsch unen las dos ideas: escribe Moisés, pero por revelación, y por eso Jesús pudo citarlo como palabra de Dios."
+      texto: "Rashi dice que habla el Espíritu divino. Por eso puede leer la frase como una ley. Keil y Delitzsch lo unen con la lectura del narrador: escribe Moisés, pero por revelación, y por eso Jesús pudo citarlo como palabra de Dios."
       atribucion: "Rashi, y Keil y Delitzsch"
       autores: ["Rashi"]
       refs: ["Matt.19.5"]

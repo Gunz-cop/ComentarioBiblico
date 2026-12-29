@@ -73,3 +73,4 @@ Aplicado todo lo obligatorio y casi todo lo opcional, el mismo día.
 - **S. R. Driver no se nombra:** «con palabras de otro autor». Nombrarlo pide una fila nueva en presentaciones.
 - **No se aplica:** mover 1 Corintios y 1 Timoteo a «Contexto». El apartado «Profecía» reúne también los textos posteriores que recuerdan el versículo, como en los demás artículos.
 - **Queda dicho en el brief:** no hay estudios recientes ni autoras entre las fuentes registradas que comentan 2:18.
+- **Segunda ronda (última):** otra sesión contrastó 41 cambios. Corrigió un subtítulo y propuso cuatro mejoras, todas aplicadas con su redacción.

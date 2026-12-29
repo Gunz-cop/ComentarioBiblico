@@ -76,3 +76,4 @@ Aplicado todo lo obligatorio y casi todo lo opcional, el mismo día.
 - **Lector limpio (primera ronda):** entendió el versículo y las cuatro discusiones, y no vio consejos. Por él se añaden la pregunta «¿"Una sola carne" habla de la unión sexual?», la manera de pronunciar las dos palabras hebreas y de dónde saca su lista Bereshit Rabá. También se quita una de las dos réplicas a Rashi.
 - **A propósito fuera:** los debates actuales sobre el matrimonio, que el lector echó en falta. El encargo pide no entrar en ellos.
 - **No se aplica:** hablar de los patriarcas con varias esposas. No lo trata ninguna fuente abierta sobre este versículo.
+- **Segunda ronda (última):** otra sesión contrastó 41 cambios. Corrigió un subtítulo y propuso cuatro mejoras, todas aplicadas con su redacción.
