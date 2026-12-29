@@ -127,6 +127,7 @@ export function prepararArticulo(pieza: Comentario) {
   indice.push({ id: "ficha", titulo: "Ficha editorial" });
   return {
     versos,
+    palabras,
     capitulos: capitulos.filter((id) => rutas.has(id)),
     anterior: vecino(rango.inicio, -1),
     siguiente: vecino(rango.fin, 1),

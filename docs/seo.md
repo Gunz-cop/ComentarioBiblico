@@ -55,10 +55,24 @@ Una ficha puede preceder al artículo. Para registrar la revisión humana se usa
 | Metadatos | Título, descripción, canónica y Open Graph básico, desde la ficha | En cada página, salvo la 404 |
 | JSON-LD | Migas en todas. `Article` en libro, capítulo y versículo, con fecha de revisión, edición y fuentes citadas ([CT-12](sdd/SDD-001-arquitectura-mvp.md#312-ct-12--json-ld)) | En cada página, salvo la 404 |
 | `sitemap-index.xml` y `sitemap-0.xml` | Las páginas publicadas | Con alguna página publicada y fuera de `preview` |
-| `robots.txt` | Permite rastrear y anuncia el mapa del sitio si existe | Siempre |
+| `robots.txt` | Permite rastrear, declara `Content-Signal: search=yes, ai-input=yes, ai-train=no` y anuncia el mapa del sitio si existe | Siempre |
+| `/agentes/v1/indice.json` | Lista de artículos por cita y cobertura OSIS | Con artículos visibles y fuera de `preview` |
+| `index.md` | Lectura del artículo con fuentes | En cada ruta de artículo visible y fuera de `preview` |
 | `llms.txt` | Propósito, metodología, libros, capítulos y licencias ([CT-13](sdd/SDD-001-arquitectura-mvp.md#313-ct-13--llmstxt)) | Con Inicio publicado y fuera de `preview` |
 
 Todas salen de las mismas piezas visibles que el HTML. Cambiar el título o la descripción de una ficha los actualiza en la página, en Open Graph, en el JSON-LD y en `llms.txt`.
+
+## Buscar, leer y citar
+
+1. Sigue el enlace de `llms.txt` a `/agentes/v1/indice.json`. El JSON es una lista. Cada objeto contiene `osis` (versículo o rango), `cita` en español, `versiculos` (lista de identificadores OSIS individuales), `titulo`, `descripcion`, las URL absolutas `html` y `markdown` y `fechaRevision` (AAAA-MM-DD o `null`).
+2. Para «Génesis 1:13» busca primero `osis === "Gen.1.13"` y después `versiculos.includes("Gen.1.13")`. Un artículo de Génesis 1:9–13 tendría `osis` igual a `Gen.1.9-Gen.1.13` y cubriría los cinco identificadores. El ejemplo ilustra la búsqueda, sin presuponer que ya esté publicado.
+3. Abre `markdown`, también anunciado en el HTML mediante `rel="alternate" type="text/markdown"`. La primera línea es la canónica `html`. Cita esa dirección y distingue la RV1909 del comentario y de las glosas editoriales. Cada llamada numerada remite a una obra en «Fuentes». Conserva el localizador y el enlace cuando consten en los datos.
+
+El HTML y el Markdown comparten la preparación del artículo, incluidas las atribuciones y la regla que oculta todo el hebreo de un versículo con glosas pendientes. En producción sin artículos no hay índice, Markdown ni enlaces a ellos. El modo `test` permite comprobar borradores en `example.invalid`. La ruta `/datos/v1/` sigue reservada fuera del MVP.
+
+El sitemap solo incluye páginas HTML indexables. Su `lastmod` usa la revisión más reciente de las piezas visibles de la página (ficha, redacción y glosas), igual que `Article.dateModified` y el índice. Si falta revisión se omite. La compilación nunca aporta una fecha.
+
+**Pendiente para F5.** Generar en `_headers` las reglas para cada `.md` con `Content-Type: text/markdown; charset=utf-8`, `X-Robots-Tag: noindex` y `Link: <URL absoluta del artículo HTML>; rel="canonical"`. Verificar las cabeceras servidas.
 
 ## Borradores iniciales
 

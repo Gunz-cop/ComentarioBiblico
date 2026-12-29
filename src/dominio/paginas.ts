@@ -1,3 +1,5 @@
+import { rutasBiblicas } from "./rutas.ts";
+import { resolverModo } from "../../scripts/verificar/modo.ts";
 import { cargarRepositorio, mostrarHallazgo } from "../validacion/archivos.ts";
 import { indexarRutas } from "./silo.ts";
 import { esPublicable, tieneRutaPropia } from "./publicacion.ts";
@@ -5,7 +7,10 @@ import type { Comentario } from "../contratos/comentario.ts";
 import { aUrl, libroCanon, parsearOsis, formatearOsis } from "./osis.ts";
 import type { Libro } from "../contratos/canon.ts";
 
-export const modo = import.meta.env.SITIO_MODO;
+export const { modo } = resolverModo(
+  process.env.SITIO_MODO,
+  process.env.SITIO_URL,
+);
 export const datos = cargarRepositorio(process.cwd());
 if (datos.hallazgos.length)
   throw new Error(datos.hallazgos.map(mostrarHallazgo).join("\n"));
@@ -39,6 +44,11 @@ for (const { pagina } of paginas) {
   for (const id of pieza.fuentes) citadas.add(id);
   if ("secciones" in pieza && tieneRutaPropia(pieza, modo))
     articulos.set(pagina, pieza);
+}
+export const rutasMarkdown = new Map<string, string>();
+if (modo !== "preview") {
+  for (const pagina of articulos.keys())
+    rutasMarkdown.set(pagina, rutasBiblicas.markdown(rutas.get(pagina)!));
 }
 for (const { pieza } of datos.lemas.values()) {
   if (esPublicable(pieza, modo))

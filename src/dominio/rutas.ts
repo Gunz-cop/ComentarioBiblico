@@ -45,6 +45,7 @@ export const rutasBiblicas = {
   capitulo,
   articulo: (obra: Libro, cap: string, final: string) =>
     capitulo(obra, cap) + final + "/",
+  markdown: (rutaArticulo: string) => rutaArticulo + "index.md",
   ancla: (rutaCapitulo: string, versiculo: number) =>
     rutaCapitulo + "#v" + versiculo,
 };

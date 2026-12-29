@@ -165,7 +165,7 @@ Los contratos son los puntos de encuentro entre carriles (§9). Cada uno tiene u
 | CT-10 | Rutas y slugs | §3.10 | D | F1a (tabla) / F3a (rutas) / F3b (páginas) | — |
 | CT-11 | Ruta reservada `/datos/v1/` | — | — | Fuera del MVP | Q-08 |
 | CT-12 | JSON-LD | `src/contratos/jsonld.ts` | E | F4 | — |
-| CT-13 | `llms.txt` | §3.13 | E | F4 | — |
+| CT-13 | `llms.txt`, índice y Markdown | §3.13 | E | F4 | — |
 | CT-14 | Modos de compilación | §2.4 | A | F0 | — |
 | CT-15 | Artefacto y manifiesto de build | §3.14 | A | F0 | — |
 | CT-16 | Nombres de checks de CI | §6.2 | A | F0 | — |
@@ -413,6 +413,14 @@ Formato Markdown: propósito, metodología resumida (enlace a `/metodologia/`), 
 - La licencia del contenido propio usa la misma frase que Acerca de, «pendiente de decisión», hasta que se resuelva PEND-06.
 - `src/pages/robots.txt.ts` permite rastrear todo el sitio y anuncia `sitemap-index.xml` solo si hay páginas publicadas. En `preview` tampoco bloquea: un buscador necesita leer la página para obedecer `noindex`, y el acceso ya está restringido (§7.2).
 
+#### Lectura estática por cita
+
+- En la misma compilación, cada comentario visible con ruta propia genera `index.md` bajo su canónica. El HTML lo anuncia en `head` con `rel="alternate" type="text/markdown"`. Se usan las mismas rutas, `esPublicable`, versos, secciones y notas que en el HTML, sin analizar el HTML ni mantener otra lista de secciones. Primero va la URL canónica, luego cita, RV1909, hebreo visible con transliteración y glosas, comentario con atribuciones, referencias y fuentes numeradas con localizadores y enlaces disponibles.
+- `/agentes/v1/indice.json` contiene un array con un objeto por artículo. Campos de texto: `osis`, `cita` en español, `titulo`, `descripcion`, `html` y `markdown` (URL absolutas). Además incluye `versiculos` (array OSIS expandido) y `fechaRevision` (AAAA-MM-DD o `null`). Para Génesis 1:13 se busca `Gen.1.13` en `osis` y, si no hay artículo individual, en `versiculos`. CT-11 permanece reservado.
+- Sin artículos visibles o en `preview` se omiten ambas salidas y sus enlaces. Cuando existen, `llms.txt` explica la consulta y enlaza el índice y un Markdown de ejemplo. `robots.txt` declara `Content-Signal: search=yes, ai-input=yes, ai-train=no`.
+- El sitemap excluye Markdown e índice. Cada página usa para `lastmod` la última revisión visible de su ficha, redacción y glosas, compartida con CT-12. Se omite sin revisión y nunca se toma del reloj de compilación.
+- F5 debe configurar `_headers` para cada Markdown con `Content-Type: text/markdown; charset=utf-8`, `X-Robots-Tag: noindex` y `Link: <URL canónica HTML>; rel="canonical"`. Véase el [recorrido de consulta](../seo.md#buscar-leer-y-citar).
+
 ### 3.14 CT-15 — Artefacto y manifiesto
 
 - `npm run build` produce `dist/` y `dist/build.json`: `{ commit, modo, versionEsquema, huellaDist }`, donde `huellaDist` es el SHA-256 del árbol de `dist/` sin contar `build.json`.
@@ -450,7 +458,7 @@ DEC-018 adopta las portadas de Inicio, Antiguo Testamento y Génesis y los dos H
 
 ### 5.2 Fixtures de seguridad editorial
 
-`tests/fixtures/` incluye un comentario `borrador`, otro `aprobado` y una glosa `borrador` con marcadores únicos (`CENTINELA-BORRADOR-…`). La prueba sobre `dist/` de producción falla si aparece cualquiera de ellos en algún archivo, incluidos el HTML con JSON-LD, `llms.txt` y el sitemap (CA-05, RE-050). La fixture de interlineal comprueba que una sola glosa en borrador oculta todo el interlineal de ese versículo y conserva su texto bíblico, y que el interlineal aparece cuando todas las glosas están aprobadas. El build de prueba carga las fixtures **junto con** el contenido real.
+`tests/fixtures/` incluye un comentario `borrador`, otro `aprobado` y una glosa `borrador` con marcadores únicos (`CENTINELA-BORRADOR-…`). La prueba sobre `dist/` de producción falla si aparece cualquiera de ellos en algún archivo, incluidos el HTML con JSON-LD, el Markdown, el índice de artículos, `llms.txt` y el sitemap (CA-05, RE-050). La fixture de interlineal comprueba que una sola glosa en borrador oculta todo el interlineal de ese versículo y conserva su texto bíblico, y que el interlineal aparece cuando todas las glosas están aprobadas. El build de prueba carga las fixtures **junto con** el contenido real.
 
 ### 5.3 Matriz CA → prueba → fase
 

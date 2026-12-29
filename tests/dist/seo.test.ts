@@ -1,3 +1,4 @@
+import type { entrada } from "../../src/seo/lectura.ts";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -103,7 +104,7 @@ test("las preguntas frecuentes van sin marcado FAQPage", () => {
 test("robots.txt permite rastrear y anuncia un mapa del sitio que existe", async () => {
   assert.equal(
     await readFile("dist/robots.txt", "utf8"),
-    `User-agent: *\nAllow: /\n\nSitemap: ${url("/sitemap-index.xml")}\n`,
+    `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nSitemap: ${url("/sitemap-index.xml")}\n`,
   );
   assert.ok(
     (await readFile("dist/sitemap-index.xml", "utf8")).includes(
@@ -121,6 +122,13 @@ test("CT-13: llms.txt enlaza todos los libros y capítulos, y nada que no exista
   const enlaces = [...llms.matchAll(/\]\((.*?)\)/g)].map(([, e]) => e);
   assert.equal(new Set(enlaces).size, enlaces.length);
   const rutas = new Set(paginas.map(({ ruta }) => url(ruta)));
+  const indice = url("/agentes/v1/indice.json");
+  assert.ok(enlaces.includes(indice));
+  const comentarios = paginas.filter((p) => p.html.includes('class="pieza"'));
+  const markdown = comentarios.map((p) => url(p.ruta + "index.md"));
+  assert.ok(markdown.some((m) => enlaces.includes(m)));
+  rutas.add(indice);
+  for (const m of markdown) rutas.add(m);
   for (const enlace of enlaces)
     assert.ok(
       rutas.has(enlace) || enlace === url("/sitemap-index.xml"),
@@ -130,5 +138,59 @@ test("CT-13: llms.txt enlaza todos los libros y capítulos, y nada que no exista
     const niveles = ruta.split("/").length - 2;
     if (niveles === 2 || niveles === 3)
       assert.ok(enlaces.includes(url(ruta)), ruta);
+  }
+});
+
+test("CT-13: índice, HTML y Markdown coinciden artículo por artículo", async () => {
+  const indice = JSON.parse(
+    await readFile("dist/agentes/v1/indice.json", "utf8"),
+  ) as ReturnType<typeof entrada>[];
+  const mapa = await readFile("dist/sitemap-0.xml", "utf8");
+  assert.deepEqual(
+    indice.map((e) => e.html).sort(),
+    paginas
+      .filter((p) => p.html.includes('class="pieza"'))
+      .map((p) => url(p.ruta))
+      .sort(),
+  );
+  for (const { ruta, html } of paginas) {
+    const e = indice.find((e) => e.html === url(ruta));
+    const alterno =
+      /<link rel="alternate" type="text\/markdown" href="([^"]+)"/.exec(
+        html,
+      )?.[1];
+    assert.equal(alterno, e?.markdown);
+    const articulo = esquemaJsonLd.parse(leerJsonLd(html)[0])["@graph"][1];
+    if (articulo && !articulo.dateModified)
+      assert.ok(mapa.includes(`<loc>${url(ruta)}</loc></url>`));
+    if (!e) continue;
+    assert.equal(e.fechaRevision, articulo?.dateModified ?? null);
+    assert.equal(e.titulo, meta(html, "og:title"));
+    assert.equal(e.descripcion, meta(html, "description"));
+    assert.equal(e.markdown, e.html + "index.md");
+    const md = await readFile("dist" + ruta + "index.md", "utf8");
+    assert.ok(md.startsWith(e.html + "\n\n# " + e.cita + "\n"));
+    assert.doesNotMatch(md, /\[\[(he|tr|ref):|<nav|<script|<article/);
+    for (const [, titulo] of html.matchAll(
+      /<section id="[^"]+">\s*<h2>(.*?)<\/h2>/gs,
+    ))
+      assert.ok(md.includes("## " + textoPlano(titulo)), titulo);
+    for (const fuente of articulo?.citation ?? []) {
+      assert.ok(md.includes(fuente.name), fuente.name);
+      if (fuente.url) assert.ok(md.includes(fuente.url), fuente.url);
+    }
+    if (e.osis === "Gen.1.6") {
+      assert.match(
+        md,
+        /Y dijo Dios: Haya expansión en medio de las aguas, y separe las aguas de las aguas\./,
+      );
+      assert.match(md, /רָקִיעַ · rāqîaʿ · expansión/);
+      assert.match(md, /John Skinner, y Keil y Delitzsch/);
+      assert.match(md, /\[1, s\. v\. רָקִיעַ, p\. 956\]/);
+      assert.match(
+        md,
+        /\[1\] Francis Brown.*https:\/\/www.sefaria.org\/BDB.*p\. 956/,
+      );
+    }
   }
 });
