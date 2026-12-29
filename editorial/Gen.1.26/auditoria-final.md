@@ -109,7 +109,7 @@
 
 Se aplicó lo obligatorio y casi todo lo opcional de las dos rondas y de los dos lectores limpios. No se cambió la `atribucion` de contexto.3 para no sumar otro nombre sin presentación.
 
-Después de la segunda ronda se reescribió «A su Palabra y su Sabiduría», porque el lector no supo qué son. El dato nuevo (Teófilo II, 10) lo leyó quien redactó, en cita literal; falta que otra sesión lo compruebe.
+Después de la segunda ronda se reescribió «A su Palabra y su Sabiduría», porque el lector no supo qué son. El dato nuevo (Teófilo II, 10) lo leyó quien redactó, en cita literal. Otra sesión lo comprobó después.
 
 ## Contraste de las frases retocadas (2026-12-29)
 
