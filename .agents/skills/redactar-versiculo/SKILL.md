@@ -16,7 +16,8 @@ Lee antes el [flujo editorial](../references/flujo-editorial.md) y la [guía edi
 
 - Sigue las secciones, la extensión y el tono de la guía. Empieza por «En pocas palabras»: si no puedes decirlo en dos o tres frases, todavía no está claro.
 - El subtítulo adelanta la respuesta. Al leer solo los subtítulos se tiene que entender el artículo.
-- En «Otras lecturas», agrupa por pregunta y numera. El orden no sugiere cuál es mejor.
+- En «Otras lecturas», agrupa con `pregunta` y nombra en `autores` a quienes siguen cada lectura. La página numera y arma sola el cuadro «Quién lo lee cómo». El orden no sugiere cuál es mejor.
+- «Por qué tu Biblia dice eso» lleva solo las Biblias que comprobó la auditoría. Explica el hebreo; no juzgues traducciones ni supongas motivos.
 - No copies frases del brief: sus notas le hablan a quien redacta, no al lector.
 - Al resumir un extracto no pierdas el matiz ni añadas nada: ni un número («da dos razones»), ni un motivo, ni un «siempre».
 - Si una frase interpreta un pasaje, lleva autor. Con solo `refs` se cuenta lo que el pasaje dice, no lo que significa.

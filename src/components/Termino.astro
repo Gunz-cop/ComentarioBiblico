@@ -1,0 +1,13 @@
+---
+interface Props {
+  palabra: { he: string; tr: string; glosa: string };
+}
+const { he, tr, glosa } = Astro.props.palabra;
+---
+
+<h3 class="termino">
+  <bdi lang="he" dir="rtl">
+    {he}
+  </bdi>{" "}
+  <bdi lang="he-Latn">{tr}</bdi> · {glosa}
+</h3>

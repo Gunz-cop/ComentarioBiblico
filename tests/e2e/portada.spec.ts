@@ -91,7 +91,7 @@ test.describe("sin JavaScript", () => {
       .getAttribute("href");
     await page.locator("#v1").getByText("Comentario").click();
     await expect(page.locator("h1")).toHaveText("Génesis 1:1");
-    await expect(page.locator(".termino")).toHaveCount(7);
+    await expect(page.locator("#palabras .termino")).toHaveCount(7);
     const fuentes = page.locator(".obras li");
     const destinos = await page
       .locator(".llamada")

@@ -990,3 +990,80 @@ header:has(.larga) nav {
 .institucional .prosa h2:not(:first-child) {
   margin-top: 1.7rem;
 }
+.cuadro {
+  margin: 1rem 0 0;
+}
+.cuadro h2 {
+  margin-bottom: 0.25rem;
+}
+.cuadro details {
+  border-bottom: 1px solid var(--linea);
+}
+.cuadro summary {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+}
+.cuadro .cantidad {
+  color: var(--suave);
+  white-space: nowrap;
+}
+.cuadro table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  font: 0.9rem/1.35 var(--ui);
+  overflow-wrap: break-word;
+}
+.cuadro :is(th, td) {
+  padding: 0.4rem 0.35rem;
+  text-align: left;
+  vertical-align: top;
+}
+.cuadro :is(th, td):first-child[scope] {
+  padding-left: 0;
+}
+.cuadro thead th {
+  color: var(--suave);
+  font-weight: 650;
+  font-size: 0.82rem;
+}
+.cuadro thead th:first-child {
+  width: 42%;
+}
+.cuadro thead th:last-child {
+  width: 5.4rem;
+}
+.cuadro tbody {
+  border-top: 1px solid var(--linea);
+}
+.cuadro tbody th a {
+  justify-content: start;
+  align-items: start;
+  width: 100%;
+}
+.cuadro td:last-child {
+  color: var(--suave);
+}
+.versiones {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  font: 1rem/1.45 var(--ui);
+}
+.versiones li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+.versiones strong {
+  font: 550 1.3rem/1.35 var(--serif);
+}
+.versiones div {
+  color: var(--suave);
+}
+.prosa .pregunta {
+  font: 550 1.45rem/1.3 var(--serif);
+  margin-top: 2.2rem;
+}

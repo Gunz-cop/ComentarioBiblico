@@ -11,7 +11,9 @@ import { referenciasInversas } from "./referencias.ts";
 import { anclaSegmento } from "../contratos/glosas.ts";
 import { transliterarPalabra } from "./derivacion/transliteracion.ts";
 import type { Comentario } from "../contratos/comentario.ts";
+import { construirCuadro } from "./cuadro.ts";
 import { anotar } from "./notas.ts";
+import { ordenarVersiones } from "./traducciones.ts";
 
 function vecino(ref: ReferenciaOsis, paso: number) {
   const libro = ref.libro;
@@ -74,9 +76,24 @@ export function prepararArticulo(pieza: Comentario) {
     const palabra = palabras.get(a.idOrigen);
     return palabra ? [{ ...a, palabra }] : [];
   });
+  const traducciones = (s.traducciones ?? []).map((t) => ({
+    // Sin hebreo visible, la sección se lee igual sin su encabezado.
+    palabra: palabras.get(t.idOrigen),
+    versiones: ordenarVersiones(t, datos.fuentes),
+    afirmaciones: t.afirmaciones,
+  }));
+  const { cuadro, numeradas } = construirCuadro(
+    s.otrasLecturas ?? [],
+    datos.presentaciones,
+  );
   const bloques = [
     ["explicacion", "Explicación", s.explicacion],
     ["preguntas", "Preguntas frecuentes", s.preguntas],
+    [
+      "traducciones",
+      "Por qué tu Biblia dice eso",
+      traducciones.flatMap((t) => t.afirmaciones),
+    ],
     [
       "palabras",
       "Palabra por palabra",
@@ -91,10 +108,18 @@ export function prepararArticulo(pieza: Comentario) {
   const secciones = bloques.flatMap(([id, titulo, grupo]) =>
     grupo?.length ? [{ id, titulo, grupo }] : [],
   );
-  const notas = anotar(secciones.flatMap((b) => b.grupo));
+  // Las Biblias se leen antes que la explicación de su diferencia.
+  const biblias = traducciones.flatMap((t) => t.versiones.map((v) => v.citas));
+  const notas = anotar(
+    secciones.flatMap((b) =>
+      b.id === "traducciones" ? [...biblias, ...b.grupo] : b.grupo,
+    ),
+  );
   const indice: { id: string; titulo: string }[] = secciones.map(
     ({ id, titulo }) => ({ id, titulo }),
   );
+  if (cuadro.length)
+    indice.unshift({ id: "cuadro", titulo: "Quién lo lee cómo" });
   if (directas.length || citado.length)
     indice.push({ id: "referencias", titulo: "Referencias cruzadas" });
   if (notas.bibliografia.length)
@@ -109,6 +134,10 @@ export function prepararArticulo(pieza: Comentario) {
     directas,
     citado,
     analisis,
+    traducciones,
+    cuadro,
+    numeradas,
+    lecturas: s.otrasLecturas ?? [],
     secciones,
     notas,
     indice,

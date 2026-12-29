@@ -35,6 +35,8 @@ Un dato inventado pesa más que diez omisiones. Si el error viene del brief, dil
 
 - **Neutralidad:** ¿el artículo empuja hacia una lectura por el orden, el verbo o el espacio?
 - **Guía:** ¿usa algún verbo o fórmula que la guía evita? ¿Presenta a cada autor la primera vez?
+- **Cuadro:** ¿se entiende sin leer el artículo? ¿Cada autor está en la lectura que sigue y en ninguna que rechaza? ¿Falta alguien de «Otras lecturas»?
+- **Por qué tu Biblia dice eso:** abre cada Biblia en su página. ¿Dice eso ahí? ¿La explicación repite lo que ya dice otra sección o deja ver una traducción preferida?
 - **Escaneo:** lee solo los subtítulos. ¿Se entiende de qué va?
 - **Promesas:** ¿el título y la descripción se cumplen? Si dice «cuatro lecturas», ¿son cuatro?
 - **Restos del brief:** instrucciones, números de extracto o frases que le hablan al redactor.

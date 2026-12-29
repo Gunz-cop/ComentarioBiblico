@@ -49,7 +49,15 @@ Orden de preferencia: verificada por el propietario, registrada en `data/fuentes
 - Formula las preguntas que el versículo deja abiertas. Para cada una, quién responde qué. **Cada autor lleva su propia razón:** dos autores pueden llegar a lo mismo por caminos distintos, y juntarlos bajo una razón común es el error más fácil. Incluye lecturas judías, cristianas antiguas, de la Reforma y académicas cuando existan, y también las que se contradicen.
 - Propón de seis a doce referencias cruzadas, cada una con tipo (`cita`, `alusion`, `paralelo`, `tematica`) y una nota de una frase que diga por qué está.
 
-## 6. Cerrar
+- Cada pregunta del cuadro «Quién lo lee cómo» necesita dos lecturas con autores. Mira la tradición de cada autor en [presentaciones](../references/presentaciones.md). Si falta su fila o no encaja en una sola tradición, propónlo en «Bloqueos».
+
+## 6. Por qué tu Biblia dice eso
+
+- Abre el versículo en varias Biblias en español, una por una, en la página de cada una ([cómo llegar](../references/fuentes-habituales.md)). Anota la palabra o expresión que cambia, hasta 6 palabras, nunca el versículo.
+- Elige la palabra que más cambia y busca en los extractos qué dice el hebreo que lo explica.
+- Si no cambia nada que ayude al lector, escribe «Se omite» y el motivo.
+
+## 7. Cerrar
 
 - Propón título, descripción y final de la dirección según [docs/seo.md](../../../docs/seo.md).
 - Comprueba que cada afirmación prevista y cada pregunta apunta a un extracto que de verdad la responde, y que ningún extracto sobra.

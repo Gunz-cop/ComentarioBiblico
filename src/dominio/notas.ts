@@ -1,6 +1,7 @@
-import type { Portada } from "../contratos/portada.ts";
-
-type Afirmacion = Portada["afirmaciones"][number];
+/** Una afirmación, o las Biblias que comparten una traducción. */
+export interface Citable {
+  fuentes?: { id: string; localizador?: string }[];
+}
 interface Obra {
   id: string;
   n: number;
@@ -8,7 +9,7 @@ interface Obra {
   total: number;
 }
 
-export function anotar(grupo: Afirmacion[]) {
+export function anotar(grupo: Citable[]) {
   const obras = new Map<string, Obra>();
   const llamadas = new Map(
     grupo.map((a, i) => [

@@ -29,6 +29,8 @@ Comprobado el 2026-12-28. Todas están en `data/fuentes/` o en el lote de Génes
 | Poythress, sobre las aguas de arriba (1:6-8) | La dirección está en su registro `poythress-2015` | PDF: responde a Seely |
 | NABRE, notas | `bible.usccb.org/bible/genesis/1` | |
 | DLE | `dle.rae.es/firmamento` | |
+| Biblias en español: RVR1960, Dios habla hoy, Traducción en lenguaje actual, Nueva Traducción Viviente, Nueva Versión Internacional | `biblegateway.com/passage/?search=Génesis+1:1-8&version=NVI` (o `RVR1960`, `DHH`, `TLA`, `NTV`) | Una versión por página. Tienen derechos: solo la palabra en discusión. Mira también las notas al pie |
+| El libro del Pueblo de Dios, Biblia católica argentina | `vatican.va/archive/ESL0506/_P2.HTM` (Génesis 1) | Cada capítulo tiene su página |
 
 ## Cómo leer sin equivocarse
 

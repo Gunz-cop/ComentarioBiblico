@@ -2,7 +2,8 @@ import type { Portada } from "../contratos/portada.ts";
 import { anclaSegmento, type GlosasVersiculo } from "../contratos/glosas.ts";
 import { idLemaLexico, type Palabra } from "../contratos/interlineal.ts";
 import type { Canon } from "../contratos/canon.ts";
-import type { Comentario } from "../contratos/comentario.ts";
+import type { Comentario, Lectura } from "../contratos/comentario.ts";
+import type { Presentaciones } from "../contratos/presentaciones.ts";
 import type { Fuente } from "../contratos/fuentes.ts";
 import type { EntradaLexico } from "../contratos/lexico.ts";
 import type { ReferenciaCruzada } from "../contratos/referencias.ts";
@@ -34,8 +35,11 @@ export interface ContextoValidacion {
   textos?: ReadonlyMap<string, string>;
   palabrasOrigen?: ReadonlyMap<string, string>;
   formulasProhibidas?: readonly string[];
+  presentaciones?: Presentaciones;
 }
 const formulas = ["algunos dicen", "se dice", "hay quienes"];
+// Una expresión en discusión, nunca el versículo de una Biblia con derechos.
+const MAXIMO_EXPRESION = 6;
 const palabras = (texto: string) =>
   texto
     .normalize("NFC")
@@ -149,33 +153,178 @@ export function validarComentario(
     }
   }
 
-  const { palabras: entradas = [], ...secciones } = pieza.secciones;
-  const grupos = Object.entries(secciones);
-  for (const [i, entrada] of entradas.entries()) {
-    const osis = contexto.palabrasOrigen?.get(entrada.idOrigen);
-    const origen =
-      osis &&
-      validarOsis(
-        osis,
-        "secciones.palabras." + i + ".idOrigen",
-        contexto.canon,
-        informar,
-      );
-    if (!origen || !ancla?.inicio.versiculo || !contiene(ancla, origen.inicio))
-      informar(
-        `secciones.palabras.${i}.idOrigen`,
-        "CT-06",
-        "Elige una palabra del versículo o rango del artículo.",
-      );
-    grupos.push([`palabras.${i}.afirmaciones`, entrada.afirmaciones]);
-  }
+  const {
+    palabras: entradas = [],
+    traducciones = [],
+    ...secciones
+  } = pieza.secciones;
+  const grupos: [string, Portada["afirmaciones"] | undefined][] =
+    Object.entries(secciones);
+  for (const [seccion, lista] of [
+    ["palabras", entradas],
+    ["traducciones", traducciones],
+  ] as const)
+    for (const [i, entrada] of lista.entries()) {
+      const campo = `secciones.${seccion}.${i}.idOrigen`;
+      const osis = contexto.palabrasOrigen?.get(entrada.idOrigen);
+      const origen = osis && validarOsis(osis, campo, contexto.canon, informar);
+      if (
+        !origen ||
+        !ancla?.inicio.versiculo ||
+        !contiene(ancla, origen.inicio)
+      )
+        informar(
+          campo,
+          "CT-06",
+          "Elige una palabra del versículo o rango del artículo.",
+        );
+      grupos.push([`${seccion}.${i}.afirmaciones`, entrada.afirmaciones]);
+    }
+  const biblias = traducciones.flatMap(({ versiones }, i) =>
+    versiones.flatMap((version, j) =>
+      version.biblias.map(
+        ({ id }, k) =>
+          [
+            `secciones.traducciones.${i}.versiones.${j}.biblias.${k}.id`,
+            id,
+          ] as const,
+      ),
+    ),
+  );
+  validarVersiones(traducciones, biblias, contexto, informar);
+  validarLecturas(pieza, contexto, informar);
   validarAfirmaciones(
     pieza,
     grupos.map(([nombre, items]) => ["secciones." + nombre, items]),
     contexto,
     informar,
+    biblias,
   );
   return ancla && formatearOsis(ancla);
+}
+
+/** «Por qué tu Biblia dice eso»: solo la expresión, con Biblia y año. */
+function validarVersiones(
+  traducciones: NonNullable<Comentario["secciones"]["traducciones"]>,
+  biblias: readonly (readonly [campo: string, id: string])[],
+  contexto: ContextoValidacion,
+  informar: Informar,
+) {
+  traducciones.forEach(({ versiones }, i) => {
+    const vistas = new Set<string>();
+    versiones.forEach(({ expresion }, j) => {
+      const campo = `secciones.traducciones.${i}.versiones.${j}.expresion`;
+      const lista = palabras(expresion);
+      if (!lista.length || lista.length > MAXIMO_EXPRESION)
+        informar(
+          campo,
+          "CT-06",
+          `Cita solo la palabra o expresión en discusión, hasta ${MAXIMO_EXPRESION} palabras.`,
+        );
+      const clave = lista.join(" ");
+      if (vistas.has(clave))
+        informar(
+          campo,
+          "CT-06",
+          "Reúne en una sola entrada las Biblias que dicen lo mismo.",
+        );
+      vistas.add(clave);
+    });
+  });
+  const citadas = new Set<string>();
+  for (const [campo, id] of biblias) {
+    const biblia = contexto.fuentes.get(id);
+    if (biblia && (biblia.tipo !== "edicion-del-texto" || !biblia.nombreCorto))
+      informar(
+        campo,
+        "CT-07",
+        "Cita una edición del texto con «nombreCorto» en su registro.",
+      );
+    if (citadas.has(id))
+      informar(campo, "CT-06", "Cita cada Biblia en una sola expresión.");
+    citadas.add(id);
+  }
+}
+
+/** «Quién lo lee cómo» sale de estos datos. */
+function validarLecturas(
+  pieza: Comentario,
+  contexto: ContextoValidacion,
+  informar: Informar,
+) {
+  const lecturas: readonly Lectura[] = pieza.secciones.otrasLecturas ?? [];
+  const conAutores = new Map<string, number>();
+  const cerradas = new Set<string>();
+  let anterior: string | undefined;
+  for (const [i, lectura] of lecturas.entries()) {
+    const { pregunta, subtitulo, autores, atribucion = "" } = lectura;
+    const campo = `secciones.otrasLecturas.${i}`;
+    if (pregunta !== anterior && anterior) cerradas.add(anterior);
+    anterior = pregunta;
+    if (pregunta) {
+      if (pieza.tipo === "libro" || pieza.tipo === "capitulo")
+        informar(
+          `${campo}.pregunta`,
+          "CT-06",
+          "Usa el cuadro de lecturas solo en un versículo o pasaje.",
+        );
+      if (!subtitulo)
+        informar(
+          `${campo}.subtitulo`,
+          "CT-06",
+          "Resume en el subtítulo la respuesta a la pregunta.",
+        );
+      if (cerradas.has(pregunta))
+        informar(
+          `${campo}.pregunta`,
+          "CT-06",
+          "Escribe seguidas las lecturas que responden a la misma pregunta.",
+        );
+      conAutores.set(
+        pregunta,
+        (conAutores.get(pregunta) ?? 0) + (autores ? 1 : 0),
+      );
+    } else if (autores)
+      informar(
+        `${campo}.pregunta`,
+        "CT-06",
+        "Escribe la pregunta que responden estos autores.",
+      );
+    autores?.forEach((nombre, j) => {
+      const ruta = `${campo}.autores.${j}`;
+      if (autores.indexOf(nombre) !== j)
+        informar(ruta, "CT-06", "Nombra a cada autor una sola vez.");
+      if (!atribucion.includes(nombre))
+        informar(
+          ruta,
+          "RE-013",
+          `Nombra a «${nombre}» también en la atribución.`,
+        );
+      const fila = contexto.presentaciones?.get(nombre);
+      if (!fila)
+        informar(
+          ruta,
+          "RE-040",
+          `Propón la fila de «${nombre}» en la tabla de presentaciones o usa su nombre tal como figura allí.`,
+        );
+      else if (
+        pieza.estado !== "borrador" &&
+        (fila.pendiente || !fila.tradicion)
+      )
+        informar(
+          ruta,
+          "RE-040",
+          `El propietario aún no aprobó la presentación y la tradición de «${nombre}».`,
+        );
+    });
+  }
+  for (const [pregunta, total] of conAutores)
+    if (total < 2)
+      informar(
+        "secciones.otrasLecturas",
+        "CT-06",
+        `«${pregunta}» necesita al menos dos lecturas con autores. Si solo hay una, escríbela sin pregunta.`,
+      );
 }
 
 export function validarPortada(
@@ -195,8 +344,13 @@ function validarAfirmaciones(
   grupos: [string, Portada["afirmaciones"] | undefined][],
   contexto: ContextoValidacion,
   informar: Informar,
+  biblias: readonly (readonly [campo: string, id: string])[] = [],
 ) {
   const ids = new Set<string>();
+  for (const [campo, id] of biblias) {
+    ids.add(id);
+    fuente(id, campo, contexto, informar, pieza.estado !== "borrador");
+  }
   // RD-010: calcula las ventanas de cada versículo una vez por pieza.
   const pasajes = Array.from(
     contexto.textos ?? [],
@@ -246,8 +400,18 @@ function validarAfirmaciones(
         validarOsis(ref, `${campo}.refs.${i}`, contexto.canon, informar),
       );
 
-      for (const nombre of ["texto", "subtitulo"] as const) {
-        let texto = afirmacion[nombre];
+      // Solo las lecturas traen pregunta. En las demás queda sin definir.
+      const {
+        texto: cuerpo,
+        subtitulo,
+        pregunta,
+      } = afirmacion as Pick<Lectura, "texto" | "subtitulo" | "pregunta">;
+      for (const [nombre, valor] of [
+        ["texto", cuerpo],
+        ["subtitulo", subtitulo],
+        ["pregunta", pregunta],
+      ] as const) {
+        let texto = valor;
         if (!texto) continue;
         try {
           const fragmentos = analizarEnLinea(texto);
@@ -265,7 +429,8 @@ function validarAfirmaciones(
           informar(`${campo}.${nombre}`, "CT-06", (error as Error).message);
         }
         const esPregunta =
-          seccion === "secciones.preguntas" && nombre === "subtitulo";
+          nombre === "pregunta" ||
+          (seccion === "secciones.preguntas" && nombre === "subtitulo");
         if (!esPregunta && prohibida(texto))
           informar(
             `${campo}.${nombre}`,
@@ -293,7 +458,7 @@ function validarAfirmaciones(
     informar(
       "fuentes",
       "RD-012",
-      "Lista la unión de las fuentes de las afirmaciones sin duplicados.",
+      "Lista la unión de las fuentes citadas en las secciones sin duplicados.",
     );
   }
   validarRevision(pieza, informar);

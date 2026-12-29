@@ -16,6 +16,8 @@ export const esquemaFuente = z.strictObject({
   edicion: textoObligatorio,
   anio: z.int(),
   editorial: textoObligatorio.optional(),
+  /** Nombre con que se cita una Biblia en «Por qué tu Biblia dice eso». */
+  nombreCorto: textoObligatorio.optional(),
   url: z.url({ protocol: /^https?$/ }).optional(),
   licencia: textoObligatorio.optional(),
   verificadaPor: textoObligatorio.nullable(),

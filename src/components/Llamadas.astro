@@ -1,0 +1,14 @@
+---
+interface Props {
+  notas?: { n: number; id: string; localizador?: string }[];
+}
+---
+
+{Astro.props.notas?.map(({ n, id, localizador }) => (
+  <sup>
+    {" "}
+    <a class="llamada" id={id} href={"#fuente" + n} title={localizador}>
+      [{n}]
+    </a>
+  </sup>
+))}

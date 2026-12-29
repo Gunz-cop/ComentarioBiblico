@@ -146,9 +146,11 @@ Institucionales · Metodología · Fuentes · Acerca de
 
 **RF-029** Solo existe para versículos en estado `publicado` que cumplan los criterios de contenido sustancial (RE-030).
 
-**RF-030** El artículo de versículo o rango DEBE presentar primero la cita, el texto base, los enlaces de navegación y el hebreo. A continuación ofrece explicación, preguntas frecuentes, análisis por palabras del pasaje, notas lingüísticas, contexto, sucesos, profecía, otras lecturas atribuidas, referencias cruzadas con «citado en» calculado, fuentes y ficha editorial con estado, fecha de revisión y procedencia. Omite secciones vacías. Puede usar subtítulos para organizar artículos de hasta 6.000 palabras.
+**RF-030** El artículo de versículo o rango DEBE presentar primero la cita, el texto base, los enlaces de navegación y el hebreo. A continuación ofrece el cuadro «Quién lo lee cómo», explicación, preguntas frecuentes, «Por qué tu Biblia dice eso», análisis por palabras del pasaje, notas lingüísticas, contexto, sucesos, profecía, otras lecturas atribuidas, referencias cruzadas con «citado en» calculado, fuentes y ficha editorial con estado, fecha de revisión y procedencia. Omite secciones vacías. Puede usar subtítulos para organizar artículos de hasta 6.000 palabras.
 
 Cuando hay preguntas, el índice DEBE enlazar a «Preguntas frecuentes» justo después de «Explicación». Cada pregunta y su respuesta se leen completas sin desplegables. Las fuentes se numeran por orden de primera aparición. Cada localizador se muestra una sola vez por obra en la bibliografía, seguido de los enlaces de regreso a sus llamadas.
+
+El cuadro «Quién lo lee cómo» DEBE salir de los datos de «Otras lecturas» y mostrar la tradición de cada autor (judía, cristiana o académica) según la tabla de presentaciones. «Por qué tu Biblia dice eso» compara una palabra del versículo en varias Biblias en español. De una Biblia con derechos solo se cita la palabra o expresión en discusión, con su nombre y su año. NO DEBE decir cuál traduce mejor. Las dos secciones son opcionales.
 
 **RF-031** El artículo DEBE enlazar al capítulo y a los versículos anterior y siguiente al pasaje, cuando estén disponibles, según RF-014.
 

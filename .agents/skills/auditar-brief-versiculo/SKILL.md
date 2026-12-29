@@ -39,6 +39,8 @@ Cada extracto queda en uno de tres estados: **comprobado**, **corregible** (exis
 - **Autores nuevos:** ¿están en [presentaciones](../references/presentaciones.md)? Si no, el brief propone la línea.
 - **Repetición:** ¿el versículo vecino ya lo explica?
 - **Referencias cruzadas:** abre cada pasaje en español. ¿La nota es cierta y el número de versículo es el de la Biblia en español?
+- **Por qué tu Biblia dice eso:** abre cada Biblia en su página. ¿Dice esa palabra en ese versículo? ¿Nombre y año son los de esa edición? ¿La expresión pasa de 6 palabras? ¿El hebreo explica la diferencia sin decir cuál acierta?
+- **Cuadro:** ¿cada autor sigue de verdad esa lectura y su tradición es la de la tabla? Si no encaja en una sola, pasa al propietario.
 - **Fuentes nuevas:** ¿alguna registrada serviría igual? Si sirve, la nueva sobra.
 
 ## 4. Hoja para el propietario

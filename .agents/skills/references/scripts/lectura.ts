@@ -5,6 +5,11 @@ import { existsSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { analizarEnLinea } from "../../../../src/dominio/en-linea.ts";
 import { transliterarPalabra } from "../../../../src/dominio/derivacion/transliteracion.ts";
+import {
+  agruparLecturas,
+  construirCuadro,
+} from "../../../../src/dominio/cuadro.ts";
+import { ordenarVersiones } from "../../../../src/dominio/traducciones.ts";
 import { formatearOsis, parsearOsis } from "../../../../src/dominio/osis.ts";
 import type { Comentario } from "../../../../src/contratos/comentario.ts";
 import { cargarRepositorio } from "../../../../src/validacion/archivos.ts";
@@ -41,10 +46,19 @@ const plano = (texto: string) =>
     .map((f) => (f.tipo === "ref" ? nombre(f.texto) : f.texto))
     .join("");
 
-const { palabras: analisis = [], ...resto } = pieza.secciones;
+const {
+  palabras: analisis = [],
+  traducciones = [],
+  ...resto
+} = pieza.secciones;
+const { cuadro, numeradas } = construirCuadro(
+  resto.otrasLecturas ?? [],
+  repo.presentaciones,
+);
 const orden: [string, string][] = [
   ["explicacion", "Explicación"],
   ["preguntas", "Preguntas frecuentes"],
+  ["traducciones", "Por qué tu Biblia dice eso"],
   ["palabras", "Palabra por palabra"],
   ["notasLinguisticas", "Notas lingüísticas"],
   ["contexto", "Contexto"],
@@ -56,10 +70,17 @@ const grupos = resto as Record<string, Afirmacion[] | undefined>;
 const hebreas = new Map(
   (repo.interlineales.get(osis)?.palabras ?? []).map((p) => [p.idOrigen, p]),
 );
+const conPalabra: Record<string, { afirmaciones: Afirmacion[] }[]> = {
+  palabras: analisis,
+  traducciones,
+};
 const de = (seccion: string) =>
-  seccion === "palabras"
-    ? analisis.flatMap((p) => p.afirmaciones)
-    : (grupos[seccion] ?? []);
+  conPalabra[seccion]?.flatMap((p) => p.afirmaciones) ?? grupos[seccion] ?? [];
+const cabecera = (idOrigen: string) => {
+  const h = hebreas.get(idOrigen);
+  const he = h?.superficie.replace(/[\u0591-\u05af]/gu, "");
+  return h && `[${he} · ${transliterarPalabra(h)}]`;
+};
 const contar = (texto: string) => texto.split(/\s+/u).filter(Boolean).length;
 
 if (values.medidas) {
@@ -96,22 +117,46 @@ if (values.medidas) {
   linea(`TÍTULO EN EL BUSCADOR: ${ficha.titulo}`);
   linea(`DESCRIPCIÓN EN EL BUSCADOR: ${ficha.descripcion}\n`);
   linea(`${nombre(osis)}: ${repo.lectura.get(osis) ?? ""}`);
+  if (cuadro.length) linea("\n## Quién lo lee cómo");
+  for (const { pregunta, lecturas } of cuadro) {
+    linea(`\n### ${plano(pregunta)}`);
+    for (const { numero, titulo, autores } of lecturas) {
+      const quienes = autores.map(
+        ({ nombre, tradicion }) => `${nombre} (${tradicion ?? "por decidir"})`,
+      );
+      linea(`${numero}. ${plano(titulo)}: ${quienes.join(", ")}`);
+    }
+  }
   for (const [seccion, titulo] of orden) {
     if (!de(seccion).length) continue;
     linea(`\n## ${titulo}`);
-    const bloques: [string | undefined, Afirmacion[]][] =
+    const bloques: [string[], Afirmacion[]][] =
       seccion === "palabras"
-        ? analisis.map((p) => {
-            const h = hebreas.get(p.idOrigen);
-            const he = h?.superficie.replace(/[\u0591-\u05af]/gu, "");
-            return [h && `${he} · ${transliterarPalabra(h)}`, p.afirmaciones];
-          })
-        : [[undefined, de(seccion)]];
-    for (const [cabecera, afirmaciones] of bloques) {
-      if (cabecera) linea(`\n[${cabecera}]`);
+        ? analisis.map((p) => [[cabecera(p.idOrigen) ?? ""], p.afirmaciones])
+        : seccion === "traducciones"
+          ? traducciones.map((t) => [
+              [
+                cabecera(t.idOrigen) ?? "",
+                ...ordenarVersiones(t, repo.fuentes).map(
+                  (v) => `- «${v.expresion}»: ${v.biblias.join(", ")}`,
+                ),
+              ],
+              t.afirmaciones,
+            ])
+          : seccion === "otrasLecturas"
+            ? agruparLecturas(resto.otrasLecturas ?? []).map((g) => [
+                [g.pregunta ? `### ${plano(g.pregunta)}` : ""],
+                g.lecturas,
+              ])
+            : [[[], de(seccion)]];
+    for (const [cabeceras, afirmaciones] of bloques) {
+      const visibles = cabeceras.filter(Boolean);
+      if (visibles.length) linea("\n" + visibles.join("\n"));
       for (const a of afirmaciones) {
+        const numero = numeradas.get(a)?.numero;
         linea();
-        if (a.subtitulo) linea(`### ${plano(a.subtitulo)}`);
+        if (a.subtitulo)
+          linea(`### ${numero ? numero + ". " : ""}${plano(a.subtitulo)}`);
         linea(plano(a.texto));
       }
     }
