@@ -84,7 +84,10 @@ test.describe("sin JavaScript", () => {
   test("comentario, hebreo y fuentes sin scripts", async ({ page }) => {
     await page.goto("/");
     await page.locator(".directo").click();
-    await expect(page.getByText("Comentario", { exact: true })).toHaveCount(6);
+    // Un enlace por cada comentario del capítulo.
+    await expect(page.getByText("Comentario", { exact: true })).toHaveCount(
+      globSync("content/comentarios/genesis/1/versiculos/*.yaml").length,
+    );
     const segundo = await page
       .locator("#v2")
       .getByText("Comentario")
