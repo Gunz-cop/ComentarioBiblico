@@ -12,8 +12,8 @@ fuentes:
   - dle-rae
   - rashi-1929
   - ibn-ezra-1988
-  - nabre-2011
   - keil-delitzsch-1866
+  - nabre-2011
   - calvino-1847
   - henry-1706
   - oshb
@@ -41,7 +41,7 @@ secciones:
       refs: ["Gen.2.18", "Gen.2.22", "Gen.2.23"]
     - tipo: linguistica
       subtitulo: "Una palabra antigua: «allegarse»"
-      texto: "La Reina-Valera 1909, la Biblia que se cita en esta página, dice que el hombre ha de «allegarse» a su mujer. «Allegarse» es acercarse. El diccionario de la Real Academia Española recoge también un uso antiguo: tener relaciones sexuales. El verbo hebreo se explica más abajo."
+      texto: "La Reina-Valera 1909, la Biblia que se cita en esta página, dice que el hombre ha de «allegarse» a su mujer, es decir, acercarse. El diccionario de la Real Academia Española recoge también un uso antiguo: tener relaciones sexuales."
       fuentes:
         - id: rv1909
           localizador: "Génesis 2:24"
@@ -49,26 +49,38 @@ secciones:
           localizador: "s. v. allegar"
     - tipo: interpretativa
       subtitulo: "Lo más discutido"
-      texto: "Qué quiere decir «una sola carne». Rashi, rabino francés del siglo XI, piensa en el hijo que nace de los dos. Abraham Ibn Ezra, rabino español del siglo XII, piensa en la vida en común. Estas y otras respuestas están en «Otras lecturas»."
-      atribucion: "Rashi y Abraham Ibn Ezra"
+      texto: "Se discute qué quiere decir «una sola carne». Rashi, rabino francés del siglo XI, piensa en el hijo. Abraham Ibn Ezra, rabino español del siglo XII, en la vida en común. Keil y Delitzsch, comentaristas alemanes del siglo XIX, en una unión de cuerpo y espíritu. Hay más en «Otras lecturas»."
+      atribucion: "Rashi, Abraham Ibn Ezra, y Keil y Delitzsch"
       fuentes:
         - id: rashi-1929
           localizador: "sobre 2:24"
         - id: ibn-ezra-1988
           localizador: "sobre 2:23, al final"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 2:23-24"
   preguntas:
     - tipo: interpretativa
       subtitulo: "¿Qué significa Génesis 2:24?"
-      texto: "Que un hombre deja a sus padres y forma un lazo nuevo con su mujer. Para la NABRE, una Biblia católica en inglés, es un parentesco de primer grado. Keil y Delitzsch, comentaristas alemanes del siglo XIX, hablan de una unión del cuerpo y también del espíritu."
-      atribucion: "NABRE, y Keil y Delitzsch"
+      texto: "Que un hombre deja a sus padres y forma un lazo nuevo con su mujer. Para la NABRE, una Biblia católica en inglés, es un parentesco de primer grado."
+      atribucion: "NABRE"
       fuentes:
         - id: nabre-2011
           localizador: "nota a 2:24"
+    - tipo: interpretativa
+      subtitulo: "¿«Una sola carne» habla de la unión sexual?"
+      texto: "Para Pablo, sí: en [[ref:1Cor.6.16]] usa la frase para la unión de los cuerpos. Keil y Delitzsch hablan del cuerpo y también del espíritu. Otras lecturas van por otro lado: Rashi piensa en el hijo e Ibn Ezra, en vivir como si fueran uno."
+      atribucion: "Keil y Delitzsch, Rashi y Abraham Ibn Ezra"
+      refs: ["1Cor.6.16"]
+      fuentes:
         - id: keil-delitzsch-1866
           localizador: "sobre 2:23-24"
+        - id: rashi-1929
+          localizador: "sobre 2:24"
+        - id: ibn-ezra-1988
+          localizador: "sobre 2:23, al final"
     - tipo: interpretativa
       subtitulo: "¿Quién habla en Génesis 2:24?"
-      texto: "El versículo no lo dice. Juan Calvino, reformador del siglo XVI, cree que es Moisés. Matthew Henry, pastor en Inglaterra hacia 1700, cree que es Adán, en nombre de Dios. En [[ref:Matt.19.4-Matt.19.5]], Jesús atribuye la frase a quien los creó."
+      texto: "El versículo no lo dice. Juan Calvino, reformador del siglo XVI, cree que es Moisés, el autor del libro según la tradición. A Matthew Henry, pastor en Inglaterra hacia 1700, le parece que es Adán, en nombre de Dios. En [[ref:Matt.19.4-Matt.19.5]], Jesús pone la frase en boca de Dios, que los creó."
       atribucion: "Juan Calvino y Matthew Henry"
       refs: ["Matt.19.4", "Matt.19.5"]
       fuentes:
@@ -78,11 +90,11 @@ secciones:
           localizador: "sobre 2:21-25"
     - tipo: literaria
       subtitulo: "¿Qué tiene que ver Génesis 2:24 con Mateo 19:5?"
-      texto: "[[ref:Matt.19.5]] cita este versículo. A Jesús le preguntan si un hombre puede divorciarse por cualquier causa. Él responde con [[ref:Gen.1.27]] y con [[ref:Gen.2.24]], y concluye que nadie debe separar lo que Dios unió."
-      refs: ["Matt.19.3-Matt.19.6", "Mark.10.6-Mark.10.9"]
+      texto: "[[ref:Matt.19.5]] cita este versículo. A Jesús le preguntan si un hombre puede divorciarse por cualquier causa. Él responde con [[ref:Gen.1.27]] y con [[ref:Gen.2.24]], y concluye que nadie debe separar lo que Dios unió. En [[ref:Matt.19.9]] añade una excepción, la fornicación."
+      refs: ["Matt.19.3-Matt.19.6", "Matt.19.9", "Mark.10.6-Mark.10.9"]
     - tipo: linguistica
       subtitulo: "¿Qué dice Génesis 2:24 en hebreo?"
-      texto: "Palabra por palabra: «Por eso dejará un hombre a padre suyo y a madre suya, y se apegará (o se unirá) a mujer suya, y serán una carne»."
+      texto: "Palabra por palabra: «Por eso dejará un hombre a padre suyo y a madre suya, y se apegará (o se unirá) a mujer suya, y se convertirán en carne una»."
       fuentes:
         - id: oshb
           localizador: "Génesis 2:24"
@@ -129,7 +141,7 @@ secciones:
   notasLinguisticas:
     - tipo: linguistica
       subtitulo: "«Dejará» y «deja»"
-      texto: "Gesenius, una gramática hebrea, pone este versículo como ejemplo de una forma verbal que sirve para lo que puede repetirse en cualquier momento. La Reina-Valera 1909 la traduce en futuro, «dejará». La Nueva Traducción Viviente, en presente, «deja»."
+      texto: "Gesenius, una gramática hebrea, pone este versículo como ejemplo de una forma verbal que vale para lo que puede pasar una y otra vez. La Reina-Valera 1909 la traduce en futuro, «dejará». La Nueva Traducción Viviente, en presente, «deja»."
       fuentes:
         - id: gkc-1910
           localizador: "§ 107, 2 b"
@@ -150,7 +162,7 @@ secciones:
           localizador: "Génesis 2:24"
     - tipo: linguistica
       subtitulo: "«Hombre» y «mujer» suenan parecido"
-      texto: "En hebreo son [[tr:ʾîš]] e [[tr:ʾiššâ]]. El versículo anterior juega con ese parecido para dar nombre a la mujer. Las dos palabras vuelven a salir aquí."
+      texto: "En hebreo son [[tr:ʾîš]] e [[tr:ʾiššâ]]. Suenan, más o menos, «ish» e «ishá». El versículo anterior juega con ese parecido para dar nombre a la mujer. Las dos palabras vuelven a salir aquí."
       refs: ["Gen.2.23"]
       fuentes:
         - id: oshb
@@ -168,7 +180,7 @@ secciones:
   contexto:
     - tipo: linguistica
       subtitulo: "El mismo verbo en otros relatos"
-      texto: "El verbo de «allegarse» sale 54 veces en la Biblia hebrea. En [[ref:Ruth.1.14]], Rut no se separa de su suegra: la Reina-Valera 1909 dice que «se quedó con ella». En [[ref:Deut.10.20]], es el pueblo quien se apega a Dios."
+      texto: "El verbo de «allegarse» sale 54 veces en la Biblia hebrea, la Biblia judía, base del Antiguo Testamento. En [[ref:Ruth.1.14]], Rut no se separa de su suegra: la Reina-Valera 1909 dice que «se quedó con ella». En [[ref:Deut.10.20]], es el pueblo quien se apega a Dios."
       refs: ["Ruth.1.14", "Deut.10.20"]
       fuentes:
         - id: oshb
@@ -199,7 +211,7 @@ secciones:
   profecia:
     - tipo: interpretativa
       subtitulo: "Teófilo la llama profecía; Skinner, no"
-      texto: "Teófilo de Antioquía, obispo del siglo II, dice que Adán habló como profeta y que sus palabras se cumplen en quienes se casan. Skinner dice que no es una profecía: el narrador explica algo que sus lectores ya conocían."
+      texto: "Teófilo de Antioquía, obispo del siglo II, dice que Adán habló como profeta y que sus palabras se cumplen en quienes se casan. Skinner dice que no es una profecía: el narrador explica un impulso que todos conocen."
       atribucion: "Teófilo de Antioquía y John Skinner"
       fuentes:
         - id: teofilo-1885
@@ -208,9 +220,9 @@ secciones:
           localizador: "p. 70, sobre 2:24"
     - tipo: interpretativa
       subtitulo: "Adán y Cristo, para Henry"
-      texto: "Matthew Henry ve en Adán una figura de Cristo. Así como la mujer salió del costado de Adán dormido, dice, la iglesia se formó del costado de Cristo en la cruz."
+      texto: "Al comentar cómo Dios hizo a la mujer, Matthew Henry ve en Adán un anuncio de Cristo. Así como ella salió del costado de Adán dormido, dice, la iglesia se formó del costado de Cristo en la cruz."
       atribucion: "Matthew Henry"
-      refs: ["Gen.2.21", "Gen.2.22", "Eph.5.32"]
+      refs: ["Gen.2.21", "Gen.2.22", "Eph.5.25"]
       fuentes:
         - id: henry-1706
           localizador: "sobre 2:21-25"
@@ -229,8 +241,8 @@ secciones:
     - idOrigen: "01FQf" # וְדָבַק wədābaq
       afirmaciones:
         - tipo: linguistica
-          subtitulo: "Se puede decir de dos maneras"
-          texto: "«Se apegará» sale del sentido del verbo: pegarse, quedarse junto a alguien. «Se unirá» es lo que ponen la Reina-Valera 1960 y la Nueva Versión Internacional."
+          subtitulo: "«Se apegará» o «se unirá»"
+          texto: "El verbo quiere decir pegarse o quedarse junto a alguien, según Brown, Driver y Briggs. «Se apegará» guarda esa imagen. «Se unirá» nombra el lazo, y es la palabra de la Reina-Valera 1960 y de la Nueva Versión Internacional."
           fuentes:
             - id: bdb-1906
               localizador: "s. v. דָּבַק, p. 179"
@@ -242,16 +254,14 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Qué quiere decir «una sola carne»?"
       subtitulo: "El hijo de los dos"
-      texto: "Para Rashi, los dos padres quedan unidos en el hijo. Nahmánides, rabino del siglo XIII, de Girona, le responde que eso también pasa con los animales. A Ibn Ezra la explicación le parece rebuscada."
-      atribucion: "Rashi; Nahmánides y Abraham Ibn Ezra no la comparten"
+      texto: "Para Rashi, los dos padres quedan unidos en el hijo. Nahmánides, rabino del siglo XIII, de Girona, le responde que eso también pasa con los animales."
+      atribucion: "Rashi; Nahmánides no la comparte"
       autores: ["Rashi"]
       fuentes:
         - id: rashi-1929
           localizador: "sobre 2:24"
         - id: nahmanides-1971
           localizador: "sobre 2:24"
-        - id: ibn-ezra-1988
-          localizador: "sobre 2:23, al final"
     - tipo: interpretativa
       pregunta: "¿Qué quiere decir «una sola carne»?"
       subtitulo: "Vivir como si fueran uno"
@@ -265,7 +275,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Qué quiere decir «una sola carne»?"
       subtitulo: "Un parentesco más cercano que el de los padres"
-      texto: "Nahmánides recuerda que la Biblia llama «carne» a los parientes. El hombre deja a sus padres y ve que su mujer le es más cercana que ellos. La nota de la NABRE también habla de un parentesco de primer grado."
+      texto: "Nahmánides recuerda que la Biblia llama «carne» a los parientes. El hombre deja a sus padres y ve que su mujer le es más cercana que ellos. La nota de la NABRE también habla de parentesco."
       atribucion: "Nahmánides y NABRE"
       autores: ["Nahmánides", "NABRE"]
       refs: ["Gen.37.27", "Lev.18.6"]
@@ -279,7 +289,7 @@ secciones:
       subtitulo: "Una unión de cuerpo y espíritu"
       texto: "Keil y Delitzsch hablan de la unión más profunda, la del cuerpo y también la del corazón. Al comentar [[ref:Gen.2.18]], Calvino dice algo parecido: marido y mujer forman un cuerpo y un alma."
       atribucion: "Keil y Delitzsch, y Juan Calvino"
-      autores: ["Keil y Delitzsch", "Juan Calvino"]
+      autores: ["Keil y Delitzsch"]
       refs: ["Gen.2.18"]
       fuentes:
         - id: keil-delitzsch-1866
@@ -289,7 +299,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Qué quiere decir «una sola carne»?"
       subtitulo: "La unión del matrimonio, sin más"
-      texto: "Skinner lo ve como lo más probable. Considera otra posibilidad, que «una carne» sea un clan, porque en [[ref:Lev.25.49]] la palabra habla de la familia. Pero no la prefiere."
+      texto: "Para Skinner, lo más probable es que hable solo de la unión conyugal, sin otro sentido. Considera también que «una carne» sea un clan, porque en [[ref:Lev.25.49]] la palabra habla de la familia. Pero no es lo que prefiere."
       atribucion: "John Skinner"
       autores: ["John Skinner"]
       refs: ["Lev.25.49"]
@@ -299,7 +309,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Qué significa dejar al padre y a la madre?"
       subtitulo: "Poner primero a la esposa"
-      texto: "Según Calvino, el marido debe preferir a su mujer antes que a su padre, pero el matrimonio no rompe el lazo con los padres. Para Teófilo, quien se casa deja atrás a su familia, se une a su mujer y la prefiere."
+      texto: "Según Calvino, el marido debe preferir a su mujer antes que a su padre, pero el matrimonio no rompe el lazo con los padres. Teófilo es más tajante: quien se casa tiene en menos a sus padres y a toda su familia, se une a su mujer y la prefiere."
       atribucion: "Juan Calvino y Teófilo de Antioquía"
       autores: ["Juan Calvino", "Teófilo de Antioquía"]
       fuentes:
@@ -310,7 +320,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Qué significa dejar al padre y a la madre?"
       subtitulo: "Irse a vivir con la familia de ella"
-      texto: "Skinner cuenta que Hermann Gunkel, biblista alemán (1862-1932), veía aquí una costumbre muy antigua: el marido dejaba a los suyos y vivía con los de ella. Skinner no lo cree. Tendría que ser una costumbre de una antigüedad casi increíble y no encaja con [[ref:Gen.3.16]]."
+      texto: "Skinner cuenta que Hermann Gunkel, biblista alemán (1862-1932), veía aquí una costumbre antigua: el marido dejaba a los suyos y vivía con los de ella. Skinner no lo cree: el relato tendría que ser casi increíblemente antiguo, y esa costumbre no encaja con [[ref:Gen.3.16]], donde el marido domina."
       atribucion: "Hermann Gunkel, según John Skinner, que no lo comparte"
       autores: ["Hermann Gunkel"]
       refs: ["Gen.3.16"]
@@ -320,7 +330,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Qué significa dejar al padre y a la madre?"
       subtitulo: "Una ley sobre uniones prohibidas"
-      texto: "Rashi lee una prohibición que alcanza también a los no judíos. Bereshit Rabá, un antiguo comentario judío al Génesis, detalla qué uniones prohíbe: con parientes del padre o de la madre, con la mujer de otro, con un hombre o con un animal."
+      texto: "Rashi lee aquí una ley contra ciertas uniones sexuales, también para los no judíos. Bereshit Rabá, un antiguo comentario judío al Génesis, saca la lista de las palabras «padre», «madre» y «su mujer»: ni parientes de los padres, ni la mujer de otro, ni un hombre, ni un animal."
       atribucion: "Rashi y Bereshit Rabá"
       autores: ["Rashi", "Bereshit Rabá"]
       fuentes:
@@ -331,7 +341,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Quién dice estas palabras?"
       subtitulo: "El narrador"
-      texto: "Calvino duda entre Dios, Adán y Moisés, y prefiere a Moisés, que habla como maestro. Keil y Delitzsch también: en Génesis, «por eso» suele abrir una nota del narrador, y Adán no podía hablar de padre y madre. Skinner lo llama una observación del narrador."
+      texto: "Calvino cuenta que se duda entre Dios, Adán y Moisés, y prefiere a Moisés, que habla como maestro. Keil y Delitzsch también: en Génesis, «por eso» suele abrir una nota del narrador, y Adán no podía hablar de padre y madre. Skinner lo llama una observación del narrador."
       atribucion: "Juan Calvino, Keil y Delitzsch, y John Skinner"
       autores: ["Juan Calvino", "Keil y Delitzsch", "John Skinner"]
       refs: ["Gen.20.6", "Gen.42.21"]
@@ -356,16 +366,19 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Quién dice estas palabras?"
       subtitulo: "El Espíritu de Dios"
-      texto: "Rashi dice que habla el Espíritu divino. Por eso puede leer la frase como una ley."
-      atribucion: "Rashi"
+      texto: "Rashi dice que habla el Espíritu divino. Por eso puede leer la frase como una ley. Keil y Delitzsch unen las dos ideas: escribe Moisés, pero por revelación, y por eso Jesús pudo citarlo como palabra de Dios."
+      atribucion: "Rashi, y Keil y Delitzsch"
       autores: ["Rashi"]
+      refs: ["Matt.19.5"]
       fuentes:
         - id: rashi-1929
           localizador: "sobre 2:24"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 2:23-24"
     - tipo: interpretativa
       pregunta: "¿Es una regla o una explicación?"
-      subtitulo: "Una regla: dos personas y para siempre"
-      texto: "Calvino la llama regla permanente. La usa contra tener varias esposas y contra el divorcio por causas leves. Keil y Delitzsch leen que Dios estableció así el matrimonio de un hombre con una sola mujer."
+      subtitulo: "Una regla: un hombre y una sola mujer"
+      texto: "Calvino dice que Cristo, en [[ref:Matt.19.5]], manda guardar esto como regla permanente. Lo usa contra tener varias esposas y contra el divorcio por causas leves. Keil y Delitzsch leen que Dios estableció así el matrimonio de un hombre con una sola mujer."
       atribucion: "Juan Calvino, y Keil y Delitzsch"
       autores: ["Juan Calvino", "Keil y Delitzsch"]
       refs: ["Matt.19.5"]
@@ -376,7 +389,7 @@ secciones:
           localizador: "sobre 2:23-24"
     - tipo: interpretativa
       pregunta: "¿Es una regla o una explicación?"
-      subtitulo: "Una ley que admite dos excepciones"
+      subtitulo: "Una ley, con dos motivos para el divorcio"
       texto: "También para Henry es una ley: el lazo no se reparte entre varias esposas ni se rompe con el divorcio. Pone dos excepciones, la infidelidad y el abandono voluntario."
       atribucion: "Matthew Henry"
       autores: ["Matthew Henry"]

@@ -41,7 +41,7 @@ secciones:
       refs: ["Gen.1.31", "Gen.2.19", "Gen.2.20"]
     - tipo: interpretativa
       subtitulo: "Lo más discutido"
-      texto: "Si este relato pone a la mujer por debajo del hombre. Para Keil y Delitzsch, comentaristas alemanes del siglo XIX, sí hay un orden. La NABRE, una Biblia católica en inglés, dice que «ayuda» no obliga a pensarlo. Todas las respuestas están en «Otras lecturas»."
+      texto: "Se discute si este relato pone a la mujer por debajo del hombre. Keil y Delitzsch, comentaristas alemanes del siglo XIX, creen que sí: hablan de la superioridad del hombre. La NABRE, una Biblia católica en inglés, dice que «ayuda» no obliga a pensarlo. Todas las respuestas están en «Otras lecturas»."
       atribucion: "Keil y Delitzsch, y NABRE"
       fuentes:
         - id: keil-delitzsch-1866
@@ -59,7 +59,7 @@ secciones:
           localizador: "s. v. idóneo"
     - tipo: linguistica
       subtitulo: "¿Cómo se dice «ayuda idónea» en hebreo?"
-      texto: "[[tr:ʿēzer kənegdô]]. La primera palabra es «ayuda». La segunda junta tres piezas: «como», «frente a» y «él»."
+      texto: "[[tr:ʿēzer kənegdô]]. Suena, más o menos, «ézer kenegdó». La primera palabra es «ayuda». La segunda junta tres piezas: «como», «frente a» y «él»."
       fuentes:
         - id: oshb
           localizador: "Génesis 2:18, palabras 01Zmd y 01Wyn"
@@ -72,8 +72,20 @@ secciones:
           localizador: "recuento propio del lema 5048"
     - tipo: literaria
       subtitulo: "¿Quién es la ayuda idónea?"
-      texto: "La mujer que Dios hace en [[ref:Gen.2.22]]. Antes, el hombre pone nombre a los animales, pero ninguno es esa ayuda. El nombre de ella, Eva, no llega hasta [[ref:Gen.3.20]]."
-      refs: ["Gen.2.20", "Gen.2.22", "Gen.3.20"]
+      texto: "La mujer que Dios hace en [[ref:Gen.2.22]]. Su nombre, Eva, no llega hasta [[ref:Gen.3.20]]."
+      refs: ["Gen.2.22", "Gen.3.20"]
+    - tipo: interpretativa
+      subtitulo: "¿«Ayuda» quiere decir inferior?"
+      texto: "La NABRE dice que la palabra no obliga a pensarlo, porque la Biblia también llama «ayuda» a Dios. En hebreo sale 19 veces fuera de este capítulo, y en 16 la ayuda es Dios o viene de él. Keil y Delitzsch sí ven un orden, por otra razón: ella salió del hombre."
+      atribucion: "NABRE, y Keil y Delitzsch"
+      refs: ["Deut.33.7", "Gen.2.22"]
+      fuentes:
+        - id: nabre-2011
+          localizador: "nota a 2:18"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 2:21-22"
+        - id: oshb
+          localizador: "recuento propio del lema 5828"
   traducciones:
     - idOrigen: "01Wyn" # כְּנֶגְדּוֹ kənegdô
       versiones:
@@ -109,14 +121,12 @@ secciones:
             - id: skinner-1910
               localizador: "p. 67, sobre 2:18"
         - tipo: linguistica
-          subtitulo: "«Idónea» y «adecuada» dicen casi lo mismo"
-          texto: "El diccionario de la Real Academia Española define «idóneo» como «adecuado y apropiado para algo». La Reina-Valera 1909, la Biblia que se cita en esta página, y la Nueva Versión Internacional usan palabras distintas para una idea muy parecida."
+          subtitulo: "Dos palabras de la Reina-Valera 1909"
+          texto: "La Reina-Valera 1909 es la Biblia que se cita en esta página. Su «idónea» quiere decir «adecuada», según el diccionario de la Real Academia Española. Su «harele» es una forma antigua de «le haré»."
           fuentes:
             - id: dle-rae
               localizador: "s. v. idóneo"
             - id: rv1909
-              localizador: "Génesis 2:18"
-            - id: nvi-2022
               localizador: "Génesis 2:18"
   notasLinguisticas:
     - tipo: linguistica
@@ -130,14 +140,14 @@ secciones:
           localizador: "Génesis 2:18"
     - tipo: interpretativa
       subtitulo: "«Haré», no «hagamos»"
-      texto: "En [[ref:Gen.1.26]], Dios dice «hagamos». Aquí dice «haré». Para Juan Calvino, reformador del siglo XVI, no hacía falta repetir el plural: «hagamos» ya había honrado a todo el género humano, también a la mujer."
+      texto: "En [[ref:Gen.1.26]], Dios dice «hagamos». Aquí dice «haré». Juan Calvino, reformador del siglo XVI, cree que no hacía falta repetirlo: «hagamos» ya honró a todo el género humano, creado en el hombre. A la mujer la llama un añadido al hombre, aunque también imagen de Dios."
       atribucion: "Juan Calvino"
       refs: ["Gen.1.26"]
       fuentes:
         - id: calvino-1847
           localizador: "sobre 2:18"
     - tipo: linguistica
-      subtitulo: "Cómo lo pusieron en griego y en latín"
+      subtitulo: "En griego y en latín: «semejante a él»"
       texto: "Los Setenta, la antigua Biblia griega de los judíos, dicen aquí «una ayuda según él» y en [[ref:Gen.2.20]] «semejante a él». La Vulgata, la antigua Biblia latina, dice «semejante a él». Las dos escribieron «hagamos» también en este versículo."
       refs: ["Gen.2.20"]
       fuentes:
@@ -167,7 +177,7 @@ secciones:
       refs: ["Eccl.4.9-Eccl.4.12"]
     - tipo: interpretativa
       subtitulo: "¿Y quien no se casa?"
-      texto: "En [[ref:1Cor.7.8]], Pablo dice a los solteros que les es bueno quedarse como él. Calvino aplica [[ref:Gen.2.18]] a todos, menos a quien Dios exime. Keil y Delitzsch concluyen que vivir sin casarse no es un estado superior."
+      texto: "En [[ref:1Cor.7.8]], Pablo dice a los solteros que les es bueno quedarse sin casar, como él. Para Calvino, «no es bueno estar solo» vale para todos, menos para quien Dios exime. Keil y Delitzsch concluyen que vivir sin casarse no es un estado más alto ni más santo."
       atribucion: "Juan Calvino, y Keil y Delitzsch"
       refs: ["1Cor.7.7", "1Cor.7.8"]
       fuentes:
@@ -176,8 +186,8 @@ secciones:
         - id: keil-delitzsch-1866
           localizador: "sobre 2:23-24"
     - tipo: interpretativa
-      subtitulo: "Filón veía la soledad de otra manera"
-      texto: "Filón, filósofo judío de Alejandría, del siglo I, dice que el hombre, mientras estuvo solo, se parecía al mundo y a Dios. Con la mujer llegó el amor, que une a los dos para tener hijos. También el placer, donde para él empiezan las faltas."
+      subtitulo: "Filón: solo, se parecía a Dios"
+      texto: "Filón, filósofo judío de Alejandría, del siglo I, dice que el hombre, mientras estuvo solo, se parecía al mundo y a Dios. Su vida reprochable empezó, según él, con la mujer: llegó el amor, que une a los dos para tener hijos, y el placer, donde empiezan las faltas."
       atribucion: "Filón de Alejandría"
       fuentes:
         - id: filon-1854
@@ -201,7 +211,7 @@ secciones:
       texto: "En [[ref:1Cor.11.9]] dice que la mujer fue creada por causa del varón, a quien antes llama «cabeza de la mujer». Habla de cubrirse la cabeza al orar. Después añade que, «en el Señor», ninguno existe sin el otro."
       refs: ["1Cor.11.3", "1Cor.11.9", "1Cor.11.11", "1Cor.11.12"]
     - tipo: literaria
-      subtitulo: "La primera carta a Timoteo"
+      subtitulo: "1 Timoteo: Adán, formado antes"
       texto: "[[ref:1Tim.2.12]] no permite que la mujer enseñe ni tenga autoridad sobre el hombre. Una de las razones que da sale de este relato: Adán fue formado antes que Eva."
       refs: ["1Tim.2.12", "1Tim.2.13"]
   palabras:
@@ -218,7 +228,7 @@ secciones:
       afirmaciones:
         - tipo: linguistica
           subtitulo: "Qué significa"
-          texto: "«Ayuda». También puede ser quien ayuda. Sale 21 veces en la Biblia hebrea, la Biblia judía, base del Antiguo Testamento. Fuera de este capítulo son 19, y en 16 la ayuda es Dios o viene de él."
+          texto: "«Ayuda». También puede ser quien ayuda. Sale 21 veces en la Biblia hebrea, la Biblia judía, base del Antiguo Testamento."
           refs: ["Deut.33.7", "Ps.121.2"]
           fuentes:
             - id: bdb-1906
@@ -263,7 +273,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Qué quiere decir «idónea para él»?"
       subtitulo: "Frente a él, cara a cara"
-      texto: "Nahmánides, rabino del siglo XIII, de Girona, parte de la idea de que el primer ser humano tenía dos caras. Dios vio bueno que la ayuda estuviera delante de él: así podría verla, y separarse o unirse a ella."
+      texto: "Nahmánides, rabino del siglo XIII, de Girona, parte de una idea antigua: el primer ser humano tenía dos caras, una de varón y otra de mujer. Dios vio bueno que la ayuda estuviera delante de él: así podría verla y, según quisiera, separarse o unirse a ella."
       atribucion: "Nahmánides"
       autores: ["Nahmánides"]
       refs: ["Gen.1.27"]
@@ -283,7 +293,7 @@ secciones:
           localizador: "sobre 2:18"
     - tipo: interpretativa
       pregunta: "¿Queda la mujer por debajo del hombre?"
-      subtitulo: "No por la palabra «ayuda»"
+      subtitulo: "La palabra «ayuda» no obliga a pensarlo"
       texto: "La nota de la NABRE dice que «ayuda» no tiene por qué implicar subordinación, porque la Biblia también llama así a Dios. Ve aquí una relación en la que los dos se apoyan."
       atribucion: "NABRE"
       autores: ["NABRE"]
@@ -313,7 +323,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Queda la mujer por debajo del hombre?"
       subtitulo: "Igual en naturaleza, y sujeta a él"
-      texto: "Matthew Henry, pastor en Inglaterra hacia 1700, dice que ella tiene la misma naturaleza y el mismo rango. Salió del costado del hombre, no de la cabeza ni de los pies, para ser su igual. Pero, con Pablo, da también razones para que se someta."
+      texto: "Matthew Henry, pastor en Inglaterra hacia 1700, dice que ella es de la misma naturaleza y de la misma clase de ser que él. Salió de su costado para ser su igual y estar protegida bajo su brazo. Pero, con Pablo, ve también en el relato razones para que se someta."
       atribucion: "Matthew Henry"
       autores: ["Matthew Henry"]
       refs: ["1Cor.11.8", "1Cor.11.9", "1Tim.2.13"]
@@ -324,8 +334,8 @@ secciones:
           localizador: "sobre 2:21-25"
     - tipo: interpretativa
       pregunta: "¿Queda la mujer por debajo del hombre?"
-      subtitulo: "El dominio del hombre viene después"
-      texto: "Skinner dice que el dominio de [[ref:Gen.3.16]] no es la relación ideal para el autor, y remite a este versículo. A la vez recoge, con palabras de otro autor, que la costilla sugiere dos cosas: que la mujer depende del hombre y que está muy unida a él."
+      subtitulo: "Depende de él, pero el dominio viene después"
+      texto: "Skinner dice que el dominio de [[ref:Gen.3.16]] no es la relación ideal para quien escribió el relato, y remite a este versículo. A la vez recoge, con palabras de otro autor, que la costilla sugiere que la mujer depende del hombre y está muy unida a él."
       atribucion: "John Skinner"
       autores: ["John Skinner"]
       refs: ["Gen.3.16", "Gen.2.22"]
@@ -348,7 +358,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Por qué no era bueno que estuviera solo?"
       subtitulo: "Solo no podía durar"
-      texto: "Para Nahmánides, «bueno» en la creación quiere decir que algo permanece. Del hombre solo no se podía decir, porque así no podría seguir existiendo."
+      texto: "Para Nahmánides, «bueno» en la creación quiere decir que algo permanece. Un hombre solo no podía durar, y por eso Dios no lo llama «bueno»."
       atribucion: "Nahmánides"
       autores: ["Nahmánides"]
       refs: ["Gen.1.31"]
@@ -387,7 +397,7 @@ secciones:
           localizador: "sobre 2:18"
     - tipo: interpretativa
       pregunta: "¿Para qué era la ayuda?"
-      subtitulo: "Para tener hijos y cuidar la tierra"
+      subtitulo: "Para tener hijos"
       texto: "A Nahmánides no le parece probable que el hombre fuera creado para estar solo y no tener hijos. Keil y Delitzsch suman otra tarea: con ella podría también cultivar y gobernar la tierra."
       atribucion: "Nahmánides, y Keil y Delitzsch"
       autores: ["Nahmánides", "Keil y Delitzsch"]
