@@ -87,14 +87,14 @@ No hay aviso al entrar. La [guía de la AEPD](https://www.aepd.es/guias/guia-coo
 
 ## 6. Copia para IA bajo `/agentes/`
 
-Hoy cada Markdown está en la carpeta de su artículo. Una ruta de Worker no admite un comodín en medio, así que el contador no podría atender solo esos archivos.
+Antes, cada Markdown estaba en la carpeta de su artículo. Una ruta de Worker no admite un comodín en medio, así que el contador no podría atender solo esos archivos.
 
 | | Dirección |
 |---|---|
 | Antes | `/antiguo-testamento/genesis/…/index.md` |
 | Después | `/agentes/antiguo-testamento/genesis/…/index.md` |
 
-- Se hace en un **PR propio, antes del lanzamiento**. Hasta que se fusione, vale lo que dice [SDD-001 §3.13](SDD-001-arquitectura-mvp.md#313-ct-13--llmstxt).
+- Se hace en un **PR propio, antes del lanzamiento**. El contrato está en [SDD-001 §3.13](SDD-001-arquitectura-mvp.md#313-ct-13--llmstxt).
 - Cambia la dirección y nada más: el contenido, el índice en `/agentes/v1/indice.json` y las reglas de publicación siguen igual.
 - Actualiza el `rel="alternate"` del HTML, el campo `markdown` del índice, `llms.txt`, las pruebas, SDD-001 §3.13 y `docs/seo.md`.
 - No hacen falta redirecciones, porque el sitio no se ha publicado.

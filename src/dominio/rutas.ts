@@ -45,7 +45,8 @@ export const rutasBiblicas = {
   capitulo,
   articulo: (obra: Libro, cap: string, final: string) =>
     capitulo(obra, cap) + final + "/",
-  markdown: (rutaArticulo: string) => rutaArticulo + "index.md",
+  // Bajo un solo prefijo, el contador del panel puede atenderlos (DEC-027).
+  markdown: (rutaArticulo: string) => "/agentes" + rutaArticulo + "index.md",
   ancla: (rutaCapitulo: string, versiculo: number) =>
     rutaCapitulo + "#v" + versiculo,
 };
