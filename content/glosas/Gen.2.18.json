@@ -47,9 +47,11 @@
       "idPalabra": "016t4",
       "indice": 0,
       "tipo": "traduccion",
-      "texto": "ser",
+      "texto": "estar",
       "sentido": "ser",
-      "flexion": true
+      "desvio": {
+        "motivo": "Con «en soledad», el español pide «estar» y no «ser»."
+      }
     },
     {
       "idPalabra": "01Yu7",
