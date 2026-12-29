@@ -141,6 +141,58 @@ test("CT-13: llms.txt enlaza todos los libros y capítulos, y nada que no exista
   }
 });
 
+const todos = (html: string, patron: RegExp) =>
+  [...html.matchAll(patron)].map((m) => m[1]);
+
+/**
+ * Lo que ordena la lectura en el HTML también está en el Markdown: los mismos
+ * encabezados con su nivel, el cuadro de lecturas y las Biblias comparadas.
+ */
+function compararEstructura(html: string, md: string, ruta: string) {
+  const pieza = /<article class="pieza".*?<\/article>/s.exec(html)![0];
+  const encabezados = [
+    ...pieza.matchAll(/<h([2-4])\b[^>]*>(.*?)<\/h\1>/gs),
+  ].map(([, n, texto]) => "#".repeat(Number(n)) + " " + textoPlano(texto));
+  assert.deepEqual(
+    md
+      .split("\n")
+      .filter((l) => /^#{2,4} /.test(l))
+      // La Biblia y el hebreo van con encabezado propio solo en el Markdown.
+      .filter((l) => !/^## (Hebreo · .*|.* \(RV1909\))$/.test(l))
+      .map((l) =>
+        l.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replaceAll("*", ""),
+      ),
+    encabezados,
+    ruta,
+  );
+
+  const cuadro = /<section id="cuadro".*?<\/section>/s.exec(pieza)?.[0] ?? "";
+  for (const tabla of todos(cuadro, /<table\b[^>]*>(.*?)<\/table>/gs)) {
+    const [pregunta] = todos(tabla, /<caption\b[^>]*>(.*?)<\/caption>/gs);
+    const filas = todos(tabla, /<tbody\b[^>]*>(.*?)<\/tbody>/gs).map((fila) => {
+      const [lectura] = todos(fila, /<th\b[^>]*>(.*?)<\/th>/gs);
+      const celdas = todos(fila, /<td\b[^>]*>(.*?)<\/td>/gs).map(textoPlano);
+      const quienes = celdas.flatMap((nombre, i) =>
+        i % 2 ? [] : [`${nombre} (${celdas[i + 1].toLowerCase()})`],
+      );
+      return `${textoPlano(lectura)}: ${quienes.join("; ")}`;
+    });
+    assert.ok(filas.length > 1, ruta);
+    const esperado = [`**${textoPlano(pregunta)}**`, "", ...filas].join("\n");
+    assert.ok(md.includes(`\n${esperado}\n`), esperado);
+  }
+
+  const sinLocalizador = md.replace(/\[(\d+), [^\]]*\]/g, "[$1]").split("\n");
+  for (const lista of todos(pieza, /<ul class="versiones"[^>]*>(.*?)<\/ul>/gs))
+    for (const version of todos(lista, /<li\b[^>]*>(.*?)<\/li>/gs)) {
+      const [expresion] = todos(version, /<strong\b[^>]*>(.*?)<\/strong>/gs);
+      const biblias = todos(version, /<div\b[^>]*>(.*?)<\/div>/gs);
+      assert.ok(biblias.length, ruta);
+      const esperado = `- ${textoPlano(expresion)}: ${biblias.map(textoPlano).join("; ")}`;
+      assert.ok(sinLocalizador.includes(esperado), esperado);
+    }
+}
+
 test("CT-13: índice, HTML y Markdown coinciden artículo por artículo", async () => {
   const indice = JSON.parse(
     await readFile("dist/agentes/v1/indice.json", "utf8"),
@@ -175,11 +227,15 @@ test("CT-13: índice, HTML y Markdown coinciden artículo por artículo", async 
       /<section id="[^"]+">\s*<h2>(.*?)<\/h2>/gs,
     ))
       assert.ok(md.includes("## " + textoPlano(titulo)), titulo);
+    compararEstructura(html, md, ruta);
     for (const fuente of articulo?.citation ?? []) {
       assert.ok(md.includes(fuente.name), fuente.name);
       if (fuente.url) assert.ok(md.includes(fuente.url), fuente.url);
     }
     if (e.osis === "Gen.1.6") {
+      assert.match(html, /<section id="cuadro"/);
+      assert.match(html, /<ul class="versiones"/);
+      assert.match(md, /\n#### 2\. Las nubes\n/);
       assert.match(
         md,
         /Y dijo Dios: Haya expansión en medio de las aguas, y separe las aguas de las aguas\./,
