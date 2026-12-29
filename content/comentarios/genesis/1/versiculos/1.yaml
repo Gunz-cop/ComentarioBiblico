@@ -33,6 +33,12 @@ fuentes:
   - henry-1706
   - filon-1854
   - agustin-1887
+  - rvr1960
+  - dhh-1996
+  - tla-2000
+  - ntv-2010
+  - nvi-2022
+  - pueblo-de-dios-1990
 secciones:
   explicacion:
     - tipo: linguistica
@@ -94,6 +100,46 @@ secciones:
       subtitulo: "¿Cómo explicar Génesis 1:1 a los niños?"
       texto: "Con palabras sencillas: al comienzo de todo, Dios hizo el cielo y la tierra. El versículo no cuenta cómo lo hizo ni cuánto tardó."
       refs: ["Gen.1.1"]
+  traducciones:
+    - idOrigen: "01xeN" # בְּרֵאשִׁית bərēʾšît
+      versiones:
+        - expresion: "En el principio"
+          biblias:
+            - id: rv1909
+              localizador: "Génesis 1:1"
+            - id: rvr1960
+              localizador: "Génesis 1:1"
+            - id: ntv-2010
+              localizador: "Génesis 1:1"
+            - id: nvi-2022
+              localizador: "Génesis 1:1"
+        - expresion: "Al principio"
+          biblias:
+            - id: pueblo-de-dios-1990
+              localizador: "Génesis 1:1"
+        - expresion: "En el comienzo de todo"
+          biblias:
+            - id: dhh-1996
+              localizador: "Génesis 1:1"
+        - expresion: "Cuando Dios comenzó a crear"
+          biblias:
+            - id: tla-2000
+              localizador: "Génesis 1:1"
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Por qué no coinciden"
+          texto: "La palabra hebrea junta «en» y «comienzo», sin decir «el». Se puede leer sola, y entonces la frase está completa: «En el principio». También se puede unir a lo que sigue: «Cuando Dios comenzó a crear»."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. רֵאשִׁית"
+            - id: skinner-1910
+              localizador: "pp. 12-15, sobre 1:1"
+        - tipo: linguistica
+          subtitulo: "Una Biblia que da las dos"
+          texto: "La Nueva Traducción Viviente pone «En el principio» en el texto y ofrece en una nota «Cuando Dios comenzó a crear»."
+          fuentes:
+            - id: ntv-2010
+              localizador: "Génesis 1:1, nota"
   notasLinguisticas:
     - tipo: linguistica
       subtitulo: "Dos extremos para decir «todo»"
@@ -322,9 +368,11 @@ secciones:
               localizador: "s. v. אֶרֶץ"
   otrasLecturas:
     - tipo: interpretativa
-      subtitulo: "Lectura 1: el primer acto"
+      pregunta: "¿Cómo se lee la primera frase?"
+      subtitulo: "El primer acto de la creación"
       texto: "Es una oración completa. Dios crea primero la materia del universo, y [[ref:Gen.1.2]] describe cómo estaba al comienzo."
       atribucion: "Nahmánides, Juan Calvino, y Keil y Delitzsch"
+      autores: ["Nahmánides", "Juan Calvino", "Keil y Delitzsch"]
       refs: ["Gen.1.2"]
       fuentes:
         - id: keil-delitzsch-1866
@@ -334,39 +382,49 @@ secciones:
         - id: nahmanides-1971
           localizador: "sobre 1:1"
     - tipo: interpretativa
-      subtitulo: "Lectura 2: un título"
+      pregunta: "¿Cómo se lee la primera frase?"
+      subtitulo: "Un título de todo el capítulo"
       texto: "También es una oración completa, pero resume todo el capítulo. Skinner prefiere la lectura 3; aun así, dice que, si la oración es independiente, tiene que ser un encabezado. Ellen van Wolde la ve como el rótulo de lo que se va a narrar."
       atribucion: "Ellen van Wolde, citada por Strawn, y John Skinner con reservas"
+      autores: ["Ellen van Wolde"]
       fuentes:
         - id: skinner-1910
           localizador: "pp. 12-15, sobre 1:1"
         - id: strawn-2022
           localizador: "pp. 361-362, n. 12"
     - tipo: interpretativa
-      subtitulo: "Lectura 3: «cuando Dios comenzó a crear»"
+      pregunta: "¿Cómo se lee la primera frase?"
+      subtitulo: "«Cuando Dios comenzó a crear»"
       texto: "La frase queda abierta. Rashi la completa con la luz de [[ref:Gen.1.3]]. Ibn Ezra también entiende «al principio de». Así traducen hoy la JPS, una Biblia judía en inglés, y, de forma parecida, la NABRE."
-      atribucion: "Rashi, Abraham Ibn Ezra y las traducciones JPS y NABRE"
+      atribucion: "Rashi, Abraham Ibn Ezra, John Skinner y las traducciones JPS y NABRE"
+      autores: ["Rashi", "Abraham Ibn Ezra", "John Skinner", "JPS", "NABRE"]
       refs: ["Gen.1.3"]
       fuentes:
         - id: rashi-1929
           localizador: "sobre 1:1, segundo comentario"
         - id: ibn-ezra-1988
           localizador: "sobre 1:1"
+        - id: skinner-1910
+          localizador: "pp. 12-15, sobre 1:1"
         - id: jps-2023
           localizador: "Génesis 1:1-3"
         - id: nabre-2011
           localizador: "Génesis 1:1-3"
     - tipo: interpretativa
-      subtitulo: "Lectura 4: «en el principio en que Dios…»"
+      pregunta: "¿Cómo se lee la primera frase?"
+      subtitulo: "«En el principio en que Dios…»"
       texto: "Robert Holmstedt, en un estudio de 2022, sostiene que la gramática solo admite dos opciones: «en un principio» o «en el principio en que Dios…». Ninguna coincide con la traducción tradicional."
       atribucion: "Robert Holmstedt"
+      autores: ["Robert Holmstedt"]
       fuentes:
         - id: holmstedt-2022
           localizador: "pp. 12-13"
     - tipo: interpretativa
-      subtitulo: "¿Creó de la nada? Quienes responden que sí"
+      pregunta: "¿Creó de la nada?"
+      subtitulo: "Sí"
       texto: "Nahmánides afirma que [[tr:bārāʾ]] es la palabra hebrea para sacar algo de la nada, y Calvino llega a la misma conclusión. Antes, Teófilo de Antioquía citó este versículo contra la idea de una materia eterna."
       atribucion: "Teófilo de Antioquía, Nahmánides y Juan Calvino"
+      autores: ["Teófilo de Antioquía", "Nahmánides", "Juan Calvino"]
       fuentes:
         - id: nahmanides-1971
           localizador: "sobre 1:1"
@@ -375,9 +433,11 @@ secciones:
         - id: teofilo-1885
           localizador: "II, 4 y II, 10"
     - tipo: interpretativa
-      subtitulo: "¿Creó de la nada? Quienes dicen que el verbo no lo prueba"
+      pregunta: "¿Creó de la nada?"
+      subtitulo: "El verbo no lo prueba"
       texto: "Ibn Ezra objeta que el mismo verbo se usa para los animales del mar y el ser humano. Skinner ve la idea dicha con claridad por primera vez en 2 Macabeos 7:28, un libro posterior."
       atribucion: "Abraham Ibn Ezra y John Skinner"
+      autores: ["Abraham Ibn Ezra", "John Skinner"]
       refs: ["Gen.1.21", "Gen.1.27"]
       fuentes:
         - id: ibn-ezra-1988
@@ -403,18 +463,22 @@ secciones:
         - id: noegel-2017
           localizador: "pp. 123-128"
     - tipo: interpretativa
-      subtitulo: "¿El plural insinúa la Trinidad? Quienes responden que sí"
+      pregunta: "¿El plural de «Dios» insinúa la Trinidad?"
+      subtitulo: "Sí"
       texto: "Matthew Henry, pastor en Inglaterra hacia 1700, ve en el plural las tres personas de Dios: Padre, Hijo y Espíritu Santo. Reconoce que el Antiguo Testamento solo lo deja entrever. El editor inglés de Calvino atribuye la misma idea a Pedro Lombardo, teólogo del siglo XII, obispo de París."
       atribucion: "Matthew Henry, y Pedro Lombardo según el editor inglés de Calvino"
+      autores: ["Matthew Henry", "Pedro Lombardo"]
       fuentes:
         - id: henry-1706
           localizador: "sobre 1:1, I.1(2)"
         - id: calvino-1847
           localizador: "sobre 1:1, nota del editor sobre Hengstenberg"
     - tipo: interpretativa
-      subtitulo: "¿El plural insinúa la Trinidad? Quienes lo explican de otro modo"
+      pregunta: "¿El plural de «Dios» insinúa la Trinidad?"
+      subtitulo: "Se explica de otro modo"
       texto: "Calvino, que creía en la Trinidad, advierte que este plural es una prueba poco sólida. Ibn Ezra lo entiende como plural de respeto. Bereshit Rabá se apoya en el verbo singular para negar que hubiera dos creadores."
       atribucion: "Juan Calvino, Abraham Ibn Ezra y Bereshit Rabá"
+      autores: ["Juan Calvino", "Abraham Ibn Ezra", "Bereshit Rabá"]
       fuentes:
         - id: calvino-1847
           localizador: "sobre 1:1"
@@ -423,9 +487,11 @@ secciones:
         - id: bereshit-raba-2022
           localizador: "1:7"
     - tipo: interpretativa
-      subtitulo: "El «principio» como Torá o Sabiduría"
+      pregunta: "¿Qué es el «principio»?"
+      subtitulo: "La Torá o la Sabiduría"
       texto: "Bereshit Rabá une esta palabra con [[ref:Prov.8.22]] y dice que Dios miró la Torá y creó el mundo. El Targum Neofiti, una antigua traducción aramea de la Torá, añade «con sabiduría»."
       atribucion: "Bereshit Rabá y Targum Neofiti"
+      autores: ["Bereshit Rabá", "Targum Neofiti"]
       refs: ["Prov.8.22"]
       fuentes:
         - id: bereshit-raba-2022
@@ -433,18 +499,22 @@ secciones:
         - id: strawn-2022
           localizador: "p. 365"
     - tipo: interpretativa
-      subtitulo: "El «principio» como Cristo"
+      pregunta: "¿Qué es el «principio»?"
+      subtitulo: "Cristo"
       texto: "Orígenes, teólogo cristiano de Alejandría, del siglo III, identifica el principio con Cristo, por ser la sabiduría. Calvino rechaza esa explicación y entiende el comienzo del mundo."
       atribucion: "Orígenes, citado por Strawn; en contra, Juan Calvino"
+      autores: ["Orígenes"]
       fuentes:
         - id: strawn-2022
           localizador: "p. 368"
         - id: calvino-1847
           localizador: "sobre 1:1"
     - tipo: interpretativa
-      subtitulo: "Un principio fuera del tiempo"
+      pregunta: "¿Qué es el «principio»?"
+      subtitulo: "Un orden, fuera del tiempo"
       texto: "Filón, filósofo judío de Alejandría, del siglo I, no lo toma en sentido cronológico: antes del mundo no había tiempo. Lo entiende como orden, con el cielo en primer lugar."
       atribucion: "Filón de Alejandría"
+      autores: ["Filón"]
       fuentes:
         - id: filon-1854
           localizador: "§§ 26-27"
