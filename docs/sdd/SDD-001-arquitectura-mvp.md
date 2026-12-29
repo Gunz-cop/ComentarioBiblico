@@ -415,13 +415,13 @@ Formato Markdown: propósito, metodología resumida (enlace a `/metodologia/`), 
 
 #### Lectura estática por cita
 
-- En la misma compilación, cada comentario visible con ruta propia genera `index.md` bajo su canónica. El HTML lo anuncia en `head` con `rel="alternate" type="text/markdown"`. Se usan las mismas rutas, `esPublicable`, versos, secciones y notas que en el HTML, sin analizar el HTML ni mantener otra lista de secciones. Primero va la URL canónica, luego cita, RV1909, hebreo visible con transliteración y glosas, comentario con atribuciones, referencias y fuentes numeradas con localizadores y enlaces disponibles.
+- En la misma compilación, cada comentario visible con ruta propia genera su Markdown en `/agentes` + la ruta del artículo + `index.md` (DEC-027). El HTML lo anuncia en `head` con `rel="alternate" type="text/markdown"`. Se usan las mismas rutas, `esPublicable`, versos, secciones y notas que en el HTML, sin analizar el HTML ni mantener otra lista de secciones. Primero va la URL canónica, luego cita, RV1909, hebreo visible con transliteración y glosas, comentario con atribuciones, referencias y fuentes numeradas con localizadores y enlaces disponibles.
 - El Markdown conserva la estructura del artículo: los mismos encabezados con su nivel, el cuadro «Quién lo lee cómo», las Biblias de «Por qué tu Biblia dice eso» y la pregunta y el número de cada lectura. `tests/dist/seo.test.ts` lo compara con el HTML.
 - `/agentes/v1/indice.json` contiene un array con un objeto por artículo. Campos de texto: `osis`, `cita` en español, `titulo`, `descripcion`, `html` y `markdown` (URL absolutas). Además incluye `versiculos` (array OSIS expandido) y `fechaRevision` (AAAA-MM-DD o `null`). Para Génesis 1:13 se busca `Gen.1.13` en `osis` y, si no hay artículo individual, en `versiculos`. CT-11 permanece reservado.
 - Sin artículos visibles o en `preview` se omiten ambas salidas y sus enlaces. Cuando existen, `llms.txt` explica la consulta y enlaza el índice y un Markdown de ejemplo. `robots.txt` declara `Content-Signal: search=yes, ai-input=yes, ai-train=no`.
 - El sitemap excluye Markdown e índice. Cada página usa para `lastmod` la última revisión visible de su ficha, redacción y glosas, compartida con CT-12. Se omite sin revisión y nunca se toma del reloj de compilación.
 - F5 debe configurar `_headers` para cada Markdown con `Content-Type: text/markdown; charset=utf-8`, `X-Robots-Tag: noindex` y `Link: <URL canónica HTML>; rel="canonical"`. Véase el [recorrido de consulta](../seo.md#buscar-leer-y-citar).
-- **Cambio aprobado, sin aplicar (DEC-027):** los Markdown pasan a `/agentes/` en un PR propio, antes del lanzamiento ([SDD-002 §6](SDD-002-panel.md#6-copia-para-ia-bajo-agentes)). Ese PR actualiza esta sección.
+- Opción por probar en F5: como todos están bajo `/agentes/` y conservan la ruta del artículo, una sola regla `/agentes/*index.md` puede formar la canónica con `:splat`. `_headers` admite 100 reglas, y una por artículo casi las agota ([SDD-002 §6](SDD-002-panel.md#6-copia-para-ia-bajo-agentes)).
 
 ### 3.14 CT-15 — Artefacto y manifiesto
 

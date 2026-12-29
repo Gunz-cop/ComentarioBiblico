@@ -1,6 +1,6 @@
 import type { entrada } from "../../src/seo/lectura.ts";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { esquemaJsonLd } from "../../src/contratos/jsonld.ts";
 import { NOMBRE_SITIO, URL_CANONICA } from "../../src/dominio/identidad.ts";
@@ -125,7 +125,9 @@ test("CT-13: llms.txt enlaza todos los libros y capítulos, y nada que no exista
   const indice = url("/agentes/v1/indice.json");
   assert.ok(enlaces.includes(indice));
   const comentarios = paginas.filter((p) => p.html.includes('class="pieza"'));
-  const markdown = comentarios.map((p) => url(p.ruta + "index.md"));
+  const markdown = comentarios.map((p) =>
+    url("/agentes" + p.ruta + "index.md"),
+  );
   assert.ok(markdown.some((m) => enlaces.includes(m)));
   rutas.add(indice);
   for (const m of markdown) rutas.add(m);
@@ -199,6 +201,21 @@ function compararEstructura(html: string, md: string, ruta: string) {
     }
 }
 
+test("CT-13: todo el Markdown está bajo /agentes/ y es el que anuncia el índice", async () => {
+  const indice = JSON.parse(
+    await readFile("dist/agentes/v1/indice.json", "utf8"),
+  ) as ReturnType<typeof entrada>[];
+  const archivos = (await readdir("dist", { recursive: true }))
+    .map((a) => "/" + a.replaceAll("\\", "/"))
+    .filter((a) => a.endsWith(".md"));
+  assert.ok(archivos.length > 0);
+  for (const a of archivos) assert.match(a, /^\/agentes\//);
+  assert.deepEqual(
+    archivos.map(url).sort(),
+    indice.map((e) => e.markdown).sort(),
+  );
+});
+
 test("CT-13: índice, HTML y Markdown coinciden artículo por artículo", async () => {
   const indice = JSON.parse(
     await readFile("dist/agentes/v1/indice.json", "utf8"),
@@ -225,8 +242,9 @@ test("CT-13: índice, HTML y Markdown coinciden artículo por artículo", async 
     assert.equal(e.fechaRevision, articulo?.dateModified ?? null);
     assert.equal(e.titulo, meta(html, "og:title"));
     assert.equal(e.descripcion, meta(html, "description"));
-    assert.equal(e.markdown, e.html + "index.md");
-    const md = await readFile("dist" + ruta + "index.md", "utf8");
+    const archivo = "/agentes" + ruta + "index.md";
+    assert.equal(e.markdown, url(archivo));
+    const md = await readFile("dist" + archivo, "utf8");
     assert.ok(md.startsWith(e.html + "\n\n# " + e.cita + "\n"));
     assert.doesNotMatch(md, /\[\[(he|tr|ref):|<nav|<script|<article/);
     for (const [, titulo] of html.matchAll(

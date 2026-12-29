@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
-import { rutas } from "../../dominio/paginas.ts";
-import { comentarios, markdown } from "../../seo/lectura.ts";
+import { rutas } from "../../../dominio/paginas.ts";
+import { comentarios, markdown } from "../../../seo/lectura.ts";
 
 export function getStaticPaths() {
   return comentarios.map((osis) => ({

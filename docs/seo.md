@@ -57,7 +57,7 @@ Una ficha puede preceder al artículo. Para registrar la revisión humana se usa
 | `sitemap-index.xml` y `sitemap-0.xml` | Las páginas publicadas | Con alguna página publicada y fuera de `preview` |
 | `robots.txt` | Permite rastrear, declara `Content-Signal: search=yes, ai-input=yes, ai-train=no` y anuncia el mapa del sitio si existe | Siempre |
 | `/agentes/v1/indice.json` | Lista de artículos por cita y cobertura OSIS | Con artículos visibles y fuera de `preview` |
-| `index.md` | Lectura del artículo con fuentes | En cada ruta de artículo visible y fuera de `preview` |
+| `/agentes/…/index.md` | Lectura del artículo con fuentes, en `/agentes` + su ruta (DEC-027) | Por cada artículo visible y fuera de `preview` |
 | `llms.txt` | Propósito, metodología, libros, capítulos y licencias ([CT-13](sdd/SDD-001-arquitectura-mvp.md#313-ct-13--llmstxt)) | Con Inicio publicado y fuera de `preview` |
 
 Todas salen de las mismas piezas visibles que el HTML. Cambiar el título o la descripción de una ficha los actualiza en la página, en Open Graph, en el JSON-LD y en `llms.txt`.
@@ -72,7 +72,7 @@ El HTML y el Markdown comparten la preparación del artículo, incluidos los enc
 
 El sitemap solo incluye páginas HTML indexables. Su `lastmod` usa la revisión más reciente de las piezas visibles de la página (ficha, redacción y glosas), igual que `Article.dateModified` y el índice. Si falta revisión se omite. La compilación nunca aporta una fecha.
 
-**Pendiente para F5.** Generar en `_headers` las reglas para cada `.md` con `Content-Type: text/markdown; charset=utf-8`, `X-Robots-Tag: noindex` y `Link: <URL absoluta del artículo HTML>; rel="canonical"`. Verificar las cabeceras servidas.
+**Pendiente para F5.** Generar en `_headers` las reglas para cada `.md` con `Content-Type: text/markdown; charset=utf-8`, `X-Robots-Tag: noindex` y `Link: <URL absoluta del artículo HTML>; rel="canonical"`. Verificar las cabeceras servidas. Opción por probar: una sola regla `/agentes/*index.md`, con la canónica formada por `:splat`.
 
 ## Borradores iniciales
 
