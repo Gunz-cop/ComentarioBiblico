@@ -1,0 +1,426 @@
+# Borrador del comentario de Génesis 1:27. Pendiente de revisión humana.
+versionEsquema: 1
+estado: borrador
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+tipo: versiculo
+ancla: Gen.1.27
+asistidoPorIA: true
+fuentes:
+  - bdb-1906
+  - filon-1854
+  - calvino-1847
+  - van-wolde-2026
+  - nabre-2011
+  - rashi-1929
+  - rashbam-2003
+  - oshb
+  - rv1909
+  - dle-rae
+  - rvr1960
+  - dhh-1996
+  - pueblo-de-dios-1990
+  - nvi-2022
+  - ntv-2010
+  - tla-2000
+  - skinner-1910
+  - keil-delitzsch-1866
+  - ibn-ezra-1988
+  - nahmanides-1971
+  - agustin-ciudad-1887
+  - henry-1706
+  - bereshit-raba-2022
+secciones:
+  explicacion:
+    - tipo: literaria
+      subtitulo: "En pocas palabras"
+      texto: "Dios hace lo que había anunciado: crea al ser humano a su imagen, y lo crea varón y hembra. El texto repite tres veces «creó». No explica en qué consiste esa imagen."
+      refs: ["Gen.1.26"]
+    - tipo: literaria
+      subtitulo: "Qué papel cumple"
+      texto: "Cumple el anuncio de [[ref:Gen.1.26]] y cierra las obras de los seis días. Después, Dios bendice al ser humano, le da alimento y mira todo lo que ha hecho."
+      refs: ["Gen.1.26", "Gen.1.28-Gen.1.31"]
+    - tipo: linguistica
+      subtitulo: "«Hombre» es aquí el ser humano"
+      texto: "La Reina-Valera 1909, la Biblia que se cita en esta página, dice «hombre». La palabra hebrea, [[tr:ʾādām]], puede nombrar a toda la humanidad. El propio versículo incluye enseguida al varón y a la hembra."
+      fuentes:
+        - id: bdb-1906
+          localizador: "s. v. אָדָם, p. 9"
+    - tipo: interpretativa
+      subtitulo: "Lo más discutido"
+      texto: "En qué consiste la imagen de Dios. Para Filón, filósofo judío de Alejandría, del siglo I, en la mente. Para Juan Calvino, reformador del siglo XVI, en una mente y un corazón rectos. Hoy la mayoría de los estudiosos, según un estudio de Ellen van Wolde de 2026, piensa en representar a Dios."
+      atribucion: "Filón de Alejandría, Juan Calvino y Ellen van Wolde"
+      fuentes:
+        - id: filon-1854
+          localizador: "§ 69"
+        - id: calvino-1847
+          localizador: "sobre 1:26"
+        - id: van-wolde-2026
+          localizador: "p. 43"
+  preguntas:
+    - tipo: interpretativa
+      subtitulo: "¿Qué significa que Dios creó al hombre a su imagen?"
+      texto: "El versículo no lo explica. La NABRE, una Biblia católica en inglés, dice que la expresión habla de lo que vale el ser humano y de su tarea: gobernar a los demás seres vivos. Las otras respuestas están en «Otras lecturas»."
+      atribucion: "Las notas de la NABRE"
+      refs: ["Gen.9.6", "Gen.1.28"]
+      fuentes:
+        - id: nabre-2011
+          localizador: "nota a 1:26"
+    - tipo: literaria
+      subtitulo: "¿Cómo creó Dios al hombre?"
+      texto: "Este versículo no lo cuenta. El capítulo 2 sí da detalles. En [[ref:Gen.2.7]], Dios forma al hombre con polvo de la tierra y le sopla vida en la nariz. En [[ref:Gen.2.22]], hace a la mujer a partir de una costilla del hombre."
+      refs: ["Gen.2.7", "Gen.2.21-Gen.2.22"]
+    - tipo: interpretativa
+      subtitulo: "¿Por qué Génesis 1:27 y 2:7 lo cuentan distinto?"
+      texto: "Rashi, rabino francés del siglo XI, y Rashbam, rabino francés del siglo XII, leen primero un resumen y después el detalle. Filón ve a dos seres humanos: uno ideal, sin cuerpo, y otro de barro. Para la NABRE, el capítulo 2 recoge tradiciones más antiguas, de otro origen."
+      atribucion: "Rashi, Rashbam, Filón de Alejandría y las notas de la NABRE"
+      refs: ["Gen.2.7"]
+      fuentes:
+        - id: rashi-1929
+          localizador: "sobre 1:27"
+        - id: rashbam-2003
+          localizador: "sobre 1:27"
+        - id: filon-1854
+          localizador: "§§ 134-135"
+        - id: nabre-2011
+          localizador: "nota a 2:4"
+    - tipo: linguistica
+      subtitulo: "¿Habla Génesis 1:27 de Lilit?"
+      texto: "No la nombra. La palabra hebrea [[tr:lîlît]] solo sale en [[ref:Isa.34.14]]. La NABRE explica allí que es un demonio femenino que, según creían, vagaba por el desierto. La Reina-Valera 1909 la traduce «lamia», un monstruo con cara de mujer. Ese pasaje no la relaciona con Adán ni con la creación."
+      refs: ["Isa.34.14"]
+      fuentes:
+        - id: oshb
+          localizador: "recuento propio del lema 3917"
+        - id: nabre-2011
+          localizador: "nota a Isaías 34:14"
+        - id: rv1909
+          localizador: "Isaías 34:14"
+        - id: dle-rae
+          localizador: "s. v. lamia"
+  traducciones:
+    - idOrigen: "01gc8" # זָכָר zākār
+      versiones:
+        - expresion: "varón y hembra"
+          biblias:
+            - id: rv1909
+              localizador: "Génesis 1:27"
+            - id: rvr1960
+              localizador: "Génesis 1:27"
+        - expresion: "varón y mujer"
+          biblias:
+            - id: dhh-1996
+              localizador: "Génesis 1:27"
+            - id: pueblo-de-dios-1990
+              localizador: "Génesis 1:27"
+        - expresion: "hombre y mujer"
+          biblias:
+            - id: nvi-2022
+              localizador: "Génesis 1:27"
+            - id: ntv-2010
+              localizador: "Génesis 1:27"
+        - expresion: "al hombre y a la mujer"
+          biblias:
+            - id: tla-2000
+              localizador: "Génesis 1:27"
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "El hebreo nombra el sexo"
+          texto: "Dice [[tr:zākār]], «macho», y [[tr:nəqēbâ]], «hembra». La primera vale para personas y para animales, según Brown, Driver y Briggs, un diccionario de hebreo. Las dos vuelven a salir juntas para las parejas de animales del arca, en [[ref:Gen.6.19]]."
+          refs: ["Gen.6.19"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. זָכָר, p. 271, y נְקֵבָה, p. 666"
+            - id: oshb
+              localizador: "Génesis 1:27 y 6:19, lemas 2145 y 5347"
+        - tipo: linguistica
+          subtitulo: "El español reparte las palabras de otro modo"
+          texto: "«Varón» nombra solo a personas. «Hembra» nombra a un animal, y también puede nombrar a una mujer. Por eso «varón y hembra» y «hombre y mujer» pueden traducir las mismas dos palabras hebreas."
+          fuentes:
+            - id: dle-rae
+              localizador: "s. v. varón y hembra"
+  notasLinguisticas:
+    - tipo: linguistica
+      subtitulo: "«Creó», tres veces"
+      texto: "El verbo hebreo [[tr:bārāʾ]] sale cinco veces en el capítulo: en [[ref:Gen.1.1]], en [[ref:Gen.1.21]] y tres veces en este versículo."
+      refs: ["Gen.1.1", "Gen.1.21"]
+      fuentes:
+        - id: oshb
+          localizador: "recuento propio del lema 1254 a"
+    - tipo: interpretativa
+      subtitulo: "De «lo creó» a «los creó»"
+      texto: "El versículo dice primero «lo creó» y al final «los creó». John Skinner, comentarista británico de 1910, lo explica así: «lo» sigue la forma de la palabra «hombre», que es singular; «los» sigue su sentido, porque nombra a un conjunto."
+      atribucion: "John Skinner"
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 33, nota a 1:27"
+    - tipo: interpretativa
+      subtitulo: "Un tono de poema"
+      texto: "Skinner nota que el estilo se vuelve poético. Keil y Delitzsch, comentaristas alemanes del siglo XIX, ven tres frases paralelas que van creciendo, como un canto de alegría."
+      atribucion: "John Skinner, y Keil y Delitzsch"
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 30"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:26-27"
+    - tipo: linguistica
+      subtitulo: "Una frase que falta en griego"
+      texto: "El hebreo dice primero «a imagen suya» y después «a imagen de Dios». Los Setenta, la antigua Biblia griega de los judíos, no traen la primera, según Skinner."
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 33, nota a 1:27"
+        - id: oshb
+          localizador: "Génesis 1:27, palabras 01mR4 y 01MC8"
+  contexto:
+    - tipo: linguistica
+      subtitulo: "«Imagen» también era una estatua"
+      texto: "[[tr:ṣelem]], «imagen», sale diecisiete veces en la Biblia hebrea, la Biblia judía, base del Antiguo Testamento. En [[ref:Num.33.52]] son los ídolos que Israel debe destruir. Skinner añade que una palabra asiria de la misma familia nombraba la estatua de un dios."
+      refs: ["Num.33.52"]
+      fuentes:
+        - id: oshb
+          localizador: "recuento propio del lema 6754"
+        - id: skinner-1910
+          localizador: "p. 30, nota a 1:26"
+    - tipo: literaria
+      subtitulo: "El capítulo 5 lo recuerda"
+      texto: "[[ref:Gen.5.1]] vuelve a decir que Dios hizo al hombre a su semejanza, y [[ref:Gen.5.2]] repite «varón y hembra». En [[ref:Gen.5.3]], Adam tiene un hijo, y el texto vuelve a decir «semejanza» e «imagen», ahora de un padre y su hijo."
+      refs: ["Gen.5.1", "Gen.5.2", "Gen.5.3"]
+    - tipo: literaria
+      subtitulo: "Una razón para no matar"
+      texto: "Después del diluvio, [[ref:Gen.9.6]] prohíbe derramar sangre humana. La razón que da es esta: el hombre está hecho a imagen de Dios."
+      refs: ["Gen.9.6"]
+    - tipo: linguistica
+      subtitulo: "¿Con qué comparar a Dios?"
+      texto: "[[ref:Isa.40.18]] pregunta a quién se puede comparar a Dios. El hebreo usa ahí [[tr:dəmût]], la misma palabra que en [[ref:Gen.1.26]] es «semejanza». La Reina-Valera 1909 la traduce «imagen»."
+      refs: ["Isa.40.18", "Gen.1.26"]
+      fuentes:
+        - id: oshb
+          localizador: "Isaías 40:18, lema 1823"
+        - id: rv1909
+          localizador: "Isaías 40:18"
+    - tipo: interpretativa
+      subtitulo: "Varón y hembra, para seguir existiendo"
+      texto: "La NABRE recuerda que Dios dio semillas a las plantas y mandó a los animales multiplicarse. Del mismo modo, dice, da la sexualidad a los seres humanos como medio para seguir existiendo."
+      atribucion: "Las notas de la NABRE"
+      refs: ["Gen.1.11", "Gen.1.12", "Gen.1.22"]
+      fuentes:
+        - id: nabre-2011
+          localizador: "nota a 1:27"
+  sucesos:
+    - tipo: literaria
+      subtitulo: "Qué ocurre"
+      texto: "Dios crea al ser humano. El relato lo dice de tres maneras seguidas: a su imagen, a imagen de Dios, y varón y hembra."
+      refs: ["Gen.1.27"]
+    - tipo: literaria
+      subtitulo: "Qué viene después"
+      texto: "En [[ref:Gen.1.28]], Dios los bendice y les encarga llenar la tierra y gobernar a los animales. El capítulo 2 vuelve a contar la creación del hombre y de la mujer, con más detalle."
+      refs: ["Gen.1.28", "Gen.2.7", "Gen.2.22"]
+  profecia:
+    - tipo: literaria
+      subtitulo: "No contiene una profecía"
+      texto: "Cuenta algo que Dios hace. No anuncia nada para el futuro."
+      refs: ["Gen.1.27"]
+    - tipo: literaria
+      subtitulo: "Jesús lo cita"
+      texto: "Le preguntan por el divorcio, y Jesús responde con estas palabras: Dios los hizo varón y hembra al principio. Lo cuentan [[ref:Matt.19.4]] y [[ref:Mark.10.6]]."
+      refs: ["Matt.19.3-Matt.19.5", "Mark.10.2-Mark.10.6"]
+    - tipo: interpretativa
+      subtitulo: "Una imagen que se renueva"
+      texto: "[[ref:Col.3.10]] habla de una persona nueva, renovada según la imagen de quien la creó. Calvino parte de ese pasaje. Cree que la imagen quedó dañada, y que al ver cómo se restaura se entiende cómo era."
+      atribucion: "Juan Calvino"
+      refs: ["Col.3.10"]
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 1:26"
+  palabras:
+    - idOrigen: "01jjy" # וַיִּבְרָא wayyibrāʾ
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Y creó». Es el verbo del primer versículo de la Biblia. Su sentido se explica en la página de [[ref:Gen.1.1]]."
+          refs: ["Gen.1.1"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. בָּרָא, p. 135"
+    - idOrigen: "01LXS" # הָאָדָם hāʾādām
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«El ser humano». Aquí la palabra lleva artículo; en [[ref:Gen.1.26]] no lo lleva. La Nueva Traducción Viviente pone «los seres humanos» y avisa en nota de que también puede ser «al hombre»."
+          refs: ["Gen.1.26"]
+          fuentes:
+            - id: oshb
+              localizador: "Génesis 1:26-27, lema 120"
+            - id: ntv-2010
+              localizador: "nota a 1:27"
+    - idOrigen: "01MC8" # בְּצֶלֶם bəṣelem
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«A imagen de». [[tr:ṣelem]] es una imagen o una figura. A veces nombra algo que solo es apariencia, sin nada real detrás."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. צֶלֶם, p. 853"
+  otrasLecturas:
+    - tipo: interpretativa
+      pregunta: "¿En qué consiste la imagen de Dios?"
+      subtitulo: "En la mente"
+      texto: "Filón dice que el parecido no está en el cuerpo. Está en la mente, que guía a la persona como Dios guía el mundo. Rashbam entiende que el ser humano se parece a los ángeles, y que se les parece en el entendimiento."
+      atribucion: "Filón de Alejandría y Rashbam"
+      autores: ["Filón", "Rashbam"]
+      fuentes:
+        - id: filon-1854
+          localizador: "§ 69"
+        - id: rashbam-2003
+          localizador: "sobre 1:26"
+    - tipo: interpretativa
+      pregunta: "¿En qué consiste la imagen de Dios?"
+      subtitulo: "En el alma"
+      texto: "Abraham Ibn Ezra, rabino español del siglo XII, piensa en el alma: no muere y llena el cuerpo como Dios llena el mundo. Añade que es la imagen de los ángeles. Para Nahmánides, rabino del siglo XIII, de Girona, el cuerpo se parece a la tierra, y el espíritu, a los seres del cielo."
+      atribucion: "Abraham Ibn Ezra y Nahmánides"
+      autores: ["Abraham Ibn Ezra", "Nahmánides"]
+      fuentes:
+        - id: ibn-ezra-1988
+          localizador: "sobre 1:26"
+        - id: nahmanides-1971
+          localizador: "sobre 1:26"
+    - tipo: interpretativa
+      pregunta: "¿En qué consiste la imagen de Dios?"
+      subtitulo: "En un molde hecho para él"
+      texto: "Rashi compara al ser humano con una moneda, que recibe su figura de un cuño. Lo demás se creó con una orden. A él lo hizo Dios con sus manos y con un molde propio, que tenía la imagen de su Creador."
+      atribucion: "Rashi"
+      autores: ["Rashi"]
+      fuentes:
+        - id: rashi-1929
+          localizador: "sobre 1:27"
+    - tipo: interpretativa
+      pregunta: "¿En qué consiste la imagen de Dios?"
+      subtitulo: "En una mente y un corazón rectos"
+      texto: "Para Calvino, la imagen era toda la naturaleza humana en orden: un juicio recto y unos deseos bien guiados. Cree que, tras el pecado, solo quedan de ella rasgos muy dañados. Skinner responde a quienes la dan por perdida que [[ref:Gen.9.6]] habla de ella después del diluvio, sin ninguna restricción."
+      atribucion: "Juan Calvino; en contra, John Skinner"
+      autores: ["Juan Calvino"]
+      refs: ["Gen.9.6"]
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 1:26"
+        - id: skinner-1910
+          localizador: "p. 32, sobre 1:26"
+    - tipo: interpretativa
+      pregunta: "¿En qué consiste la imagen de Dios?"
+      subtitulo: "En ser persona y reflejar la santidad de Dios"
+      texto: "Keil y Delitzsch dicen que ser una persona con espíritu es solo la base. Lo esencial es reflejar, como criatura, la santidad y la felicidad de Dios. Esa parte es la que el pecado rompió."
+      atribucion: "Keil y Delitzsch"
+      autores: ["Keil y Delitzsch"]
+      fuentes:
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:26-27"
+    - tipo: interpretativa
+      pregunta: "¿En qué consiste la imagen de Dios?"
+      subtitulo: "En existir, saber y amar"
+      texto: "Agustín de Hipona, obispo de los siglos IV y V, dice que es una imagen de la Trinidad: Padre, Hijo y Espíritu Santo. En el ser humano hay también tres cosas: existe, sabe que existe y ama ese existir y ese saber. Es una imagen lejana, aclara, pero nada creado está más cerca de Dios."
+      atribucion: "Agustín de Hipona"
+      autores: ["Agustín de Hipona"]
+      fuentes:
+        - id: agustin-ciudad-1887
+          localizador: "XI, 26"
+    - tipo: interpretativa
+      pregunta: "¿En qué consiste la imagen de Dios?"
+      subtitulo: "En tres cosas a la vez"
+      texto: "Matthew Henry, pastor en Inglaterra hacia 1700, la encuentra en tres cosas del ser humano: su alma, su autoridad sobre los animales y la pureza con que fue creado."
+      atribucion: "Matthew Henry"
+      autores: ["Matthew Henry"]
+      fuentes:
+        - id: henry-1706
+          localizador: "sobre 1:26-28"
+    - tipo: interpretativa
+      pregunta: "¿En qué consiste la imagen de Dios?"
+      subtitulo: "En gobernar"
+      texto: "Saadia Gaón, rabino de los siglos IX y X, entiende que la imagen es el dominio del ser humano sobre la tierra. Lo cuenta Ibn Ezra. Skinner responde a quienes opinan así que el dominio es una consecuencia de la imagen, no la imagen misma."
+      atribucion: "Saadia Gaón, según Abraham Ibn Ezra; en contra, John Skinner"
+      autores: ["Saadia Gaón"]
+      refs: ["Gen.1.26"]
+      fuentes:
+        - id: ibn-ezra-1988
+          localizador: "sobre 1:26"
+        - id: skinner-1910
+          localizador: "p. 32, sobre 1:26"
+    - tipo: interpretativa
+      pregunta: "¿En qué consiste la imagen de Dios?"
+      subtitulo: "En representar a Dios en la tierra"
+      texto: "Es la idea más aceptada hoy entre los estudiosos, según van Wolde: el ser humano está en la tierra en lugar de Dios. Ella cree que esa idea se queda corta: la imagen hace presente a Dios, sin que se pueda precisar si es algo físico, espiritual o una función."
+      atribucion: "Ellen van Wolde"
+      autores: ["Ellen van Wolde"]
+      fuentes:
+        - id: van-wolde-2026
+          localizador: "pp. 43-48"
+    - tipo: interpretativa
+      pregunta: "¿En qué consiste la imagen de Dios?"
+      subtitulo: "En la figura humana"
+      texto: "Skinner cree más acertado pensar primero en la forma del cuerpo, que expresa también lo espiritual. Se apoya en [[ref:Gen.5.3]]: Seth, el hijo de Adam, sale a la imagen de su padre."
+      atribucion: "John Skinner"
+      autores: ["John Skinner"]
+      refs: ["Gen.5.1", "Gen.5.3"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 32, sobre 1:26"
+    - tipo: interpretativa
+      pregunta: "¿Qué quiere decir «varón y hembra los creó»?"
+      subtitulo: "Un solo ser con dos caras"
+      texto: "Rabí Shmuel bar Najmán, maestro judío de los siglos III y IV, dice que Dios hizo un ser de dos caras y después lo dividió. Ibn Ezra también habla de dos caras: era uno y a la vez dos. Keil y Delitzsch responden que «los creó» habla de dos personas. Skinner tampoco lo comparte."
+      atribucion: "Rabí Shmuel bar Najmán, en Bereshit Rabá, y Abraham Ibn Ezra; en contra, Keil y Delitzsch, y John Skinner"
+      autores: ["Rabí Shmuel bar Najmán", "Abraham Ibn Ezra"]
+      refs: ["Gen.2.21"]
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "8:1"
+        - id: ibn-ezra-1988
+          localizador: "sobre 1:26"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:26-27"
+        - id: skinner-1910
+          localizador: "p. 33, sobre 1:27"
+    - tipo: interpretativa
+      pregunta: "¿Qué quiere decir «varón y hembra los creó»?"
+      subtitulo: "Un resumen de lo que se cuenta después"
+      texto: "Rashi conoce la explicación de las dos caras. Pero, en el sentido más sencillo del texto, entiende otra cosa: los dos fueron creados el sexto día, y [[ref:Gen.2.21]] cuenta cómo. Rashbam aplica una regla de lectura: primero lo general y luego el detalle."
+      atribucion: "Rashi y Rashbam"
+      autores: ["Rashi", "Rashbam"]
+      refs: ["Gen.2.21"]
+      fuentes:
+        - id: rashi-1929
+          localizador: "sobre 1:27"
+        - id: rashbam-2003
+          localizador: "sobre 1:27"
+    - tipo: interpretativa
+      pregunta: "¿Qué quiere decir «varón y hembra los creó»?"
+      subtitulo: "Una primera pareja"
+      texto: "Henry lee a Adán y Eva: una sola pareja, para que todos vengan de un mismo tronco. Keil y Delitzsch también ven a dos personas en «los creó». Calvino destaca el matrimonio: sin la mujer, el varón estaba incompleto, y los dos forman una unidad."
+      atribucion: "Matthew Henry, Keil y Delitzsch, y Juan Calvino"
+      autores: ["Matthew Henry", "Keil y Delitzsch", "Juan Calvino"]
+      refs: ["Gen.2.22"]
+      fuentes:
+        - id: henry-1706
+          localizador: "sobre 1:26-28"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:26-27"
+        - id: calvino-1847
+          localizador: "sobre 1:27"
+    - tipo: interpretativa
+      pregunta: "¿Qué quiere decir «varón y hembra los creó»?"
+      subtitulo: "Toda la humanidad"
+      texto: "Skinner entiende «hombre» como el nombre de la especie. Dice que nada en el relato apoya la idea de una sola pareja. Si se compara con la manera en que se crean los animales, añade, el texto apunta más bien a lo contrario."
+      atribucion: "John Skinner"
+      autores: ["John Skinner"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 32-33, sobre 1:27"
+    - tipo: interpretativa
+      pregunta: "¿Qué quiere decir «varón y hembra los creó»?"
+      subtitulo: "Los dos en un mismo acto"
+      texto: "Van Wolde traduce el verbo como «separar» y no como «crear», una propuesta minoritaria que se explica en la página de [[ref:Gen.1.1]]. Así, Dios separa a los seres humanos en varón y hembra en un mismo acto. De ahí no se deduce, dice, que uno fuera hecho antes que el otro."
+      atribucion: "Ellen van Wolde"
+      autores: ["Ellen van Wolde"]
+      refs: ["Gen.1.1"]
+      fuentes:
+        - id: van-wolde-2026
+          localizador: "pp. 47-48"

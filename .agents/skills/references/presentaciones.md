@@ -25,6 +25,8 @@ La primera vez que un nombre sale en la página, lleva su presentación. Despué
 | Rabí Simón | maestro judío del siglo III |
 | Rabí Abahu | maestro judío de los siglos III y IV |
 | Rabí Shmuel bar Najmán | maestro judío de los siglos III y IV |
+| Rabí Ami | maestro judío del siglo III |
+| Saadia Gaón | rabino de los siglos IX y X |
 
 ## Cristianos
 
