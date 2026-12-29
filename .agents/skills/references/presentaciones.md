@@ -83,5 +83,7 @@ Ninguna pieza se puede aprobar mientras cite en el cuadro a alguien de esta secc
 
 | Nombre | Presentación | Tradición |
 |---|---|---|
+| Saadia Gaón | rabino de los siglos IX y X | judía |
+| Rabí Ami | maestro judío del siglo III | judía |
 
-Hoy no hay ninguno.
+Saadia Gaón sale en los borradores de Génesis 1:26 y 1:27. Rabí Ami, en el de 1:26.
