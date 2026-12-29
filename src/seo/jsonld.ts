@@ -11,8 +11,8 @@ export interface PaginaSeo {
   articulo?: {
     edicion: Pick<Edicion, "nombre" | "procedencia">;
     fuentes: Pick<Fuente, "autor" | "titulo" | "url">[];
-    /** Revisiones de las piezas que se ven en la página. */
-    fechas: (string | null | undefined)[];
+    /** Última revisión de las piezas visibles. */
+    fechaRevision?: string;
   };
 }
 
@@ -30,19 +30,14 @@ export function construirJsonLd(
     { "@type": "BreadcrumbList", itemListElement: pasos },
   ];
   if (articulo) {
-    const { edicion, fuentes, fechas } = articulo;
-    // Las fechas editoriales son AAAA-MM-DD y se ordenan como texto.
-    const revision = fechas
-      .filter((f) => typeof f === "string")
-      .sort()
-      .at(-1);
+    const { edicion, fuentes, fechaRevision } = articulo;
     grafo.push({
       "@type": "Article",
       headline: ficha.titulo,
       description: ficha.descripcion,
       url: pasos.at(-1)?.item,
       inLanguage: "es",
-      ...(revision && { dateModified: revision }),
+      ...(fechaRevision && { dateModified: fechaRevision }),
       isBasedOn: {
         "@type": "CreativeWork",
         name: edicion.nombre,

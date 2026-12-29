@@ -8,19 +8,16 @@ import Lectura from "../components/Lectura.astro";
 import Editorial from "../components/Editorial.astro";
 import {
   paginas,
-  articulos,
   cita,
   rutas,
   nombres,
   libros,
   capitulos,
   datos,
-  versiculos,
 } from "../dominio/paginas.ts";
 import { fijas, institucionales, type Ficha } from "../contratos/ficha.ts";
 import { parsearOsis } from "../dominio/osis.ts";
-import { prepararArticulo } from "../dominio/articulo.ts";
-import { redaccionVisible } from "../dominio/redaccion.ts";
+import { prepararPagina } from "../dominio/preparar-pagina.ts";
 import { construirJsonLd } from "../seo/jsonld.ts";
 
 export function getStaticPaths() {
@@ -34,7 +31,8 @@ interface Props {
 }
 const { ficha } = Astro.props;
 const { pagina } = ficha;
-const articulo = articulos.get(pagina);
+const { articulo, preparado, versos, redaccion, fechaRevision } =
+  prepararPagina(ficha);
 const institucional = institucionales.find((p) => p === pagina);
 const portada = fijas.find((p) => p === pagina);
 const ref = portada ? undefined : parsearOsis(pagina, datos.canon).inicio;
@@ -54,12 +52,6 @@ if (articulo && libro)
   padres.push([libro.osis + "." + numero, libro.nombre + " " + numero]);
 const lista = libro ? capitulos(libro) : [];
 const disponibles = lista.filter((c) => c.url);
-const versos =
-  !articulo && libro && numero ? versiculos(libro.osis, numero) : [];
-const preparado = articulo && prepararArticulo(articulo);
-const redaccion = preparado
-  ? { pieza: articulo, notas: preparado.notas }
-  : redaccionVisible(pagina);
 const obras = redaccion.notas.bibliografia.flatMap(
   ({ id }) => datos.fuentes.get(id) ?? [],
 );
@@ -82,11 +74,7 @@ const jsonld =
       : {
           edicion: datos.biblia!,
           fuentes: obras,
-          fechas: [
-            ficha,
-            redaccion.pieza,
-            ...(preparado?.versos ?? versos).map((v) => v.hebreo?.glosas),
-          ].map((pieza) => pieza?.fechaRevision),
+          fechaRevision,
         },
   });
 ---

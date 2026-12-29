@@ -2,7 +2,7 @@
 import "../styles/silo.css";
 import { NOMBRE_SITIO } from "../dominio/identidad.ts";
 import { fijas, institucionales } from "../contratos/ficha.ts";
-import { modo, rutas, nombres } from "../dominio/paginas.ts";
+import { rutasMarkdown, modo, rutas, nombres } from "../dominio/paginas.ts";
 import type { Ficha } from "../contratos/ficha.ts";
 import type { JsonLd } from "../contratos/jsonld.ts";
 import { serializarJsonLd } from "../seo/jsonld.ts";
@@ -14,6 +14,7 @@ interface Props {
 const { ficha, lectura, jsonld } = Astro.props;
 const ruta = ficha && rutas.get(ficha.pagina);
 const canonica = ruta && Astro.site && new URL(ruta, Astro.site).href;
+const markdown = ficha && rutasMarkdown.get(ficha.pagina);
 const portada = fijas.some((p) => p === ficha?.pagina);
 const preview = modo === "preview";
 ---
@@ -28,6 +29,13 @@ const preview = modo === "preview";
     {ficha && canonica && (
       <>
         <link rel="canonical" href={canonica} />
+        {markdown && Astro.site && (
+          <link
+            rel="alternate"
+            type="text/markdown"
+            href={new URL(markdown, Astro.site).href}
+          />
+        )}
         <meta property="og:site_name" content={NOMBRE_SITIO} />
         <meta property="og:locale" content="es_LA" />
         <meta property="og:type" content={portada ? "website" : "article"} />

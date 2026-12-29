@@ -1,3 +1,4 @@
+import type { entrada } from "../../src/seo/lectura.ts";
 import { copiarSitio } from "../fixtures/copiar-sitio.ts";
 import { esquemaComentario } from "../../src/contratos/comentario.ts";
 import { gzipSync } from "node:zlib";
@@ -99,14 +100,26 @@ test("preview marca la portada como no indexable y omite el sitemap", async () =
     assert.match(html, /Texto pendiente/);
     assert.match(html, /href="https:\/\/example\.invalid\/"/);
 
-    for (const archivo of ["sitemap-0.xml", "sitemap-index.xml", "llms.txt"]) {
+    assert.ok(
+      !(await readdir(directorio, { recursive: true })).some((a) =>
+        a.endsWith(".md"),
+      ),
+    );
+    for (const { html } of await leerPaginas(directorio))
+      assert.doesNotMatch(html, /text\/markdown/);
+    for (const archivo of [
+      "agentes/v1/indice.json",
+      "sitemap-0.xml",
+      "sitemap-index.xml",
+      "llms.txt",
+    ]) {
       await assert.rejects(readFile(join(directorio, archivo)), {
         code: "ENOENT",
       });
     }
     assert.equal(
       await readFile(join(directorio, "robots.txt"), "utf8"),
-      "User-agent: *\nAllow: /\n",
+      "User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n",
     );
   });
 });
@@ -118,6 +131,9 @@ test("producción real solo contiene la 404, sin URLs del silo", async () => {
       archivos.filter((a) => a.endsWith(".html")),
       ["404.html"],
     );
+    assert.ok(
+      !archivos.some((a) => a.endsWith(".md") || a.endsWith("indice.json")),
+    );
     // Sin nada publicado no hay mapa ni índice, y robots.txt no los anuncia.
     assert.deepEqual(
       archivos.filter((a) => /^(sitemap.*|llms\.txt|robots\.txt)$/.test(a)),
@@ -125,7 +141,7 @@ test("producción real solo contiene la 404, sin URLs del silo", async () => {
     );
     assert.equal(
       await readFile(join(dir, "robots.txt"), "utf8"),
-      "User-agent: *\nAllow: /\n",
+      "User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n",
     );
     const error = await readFile(join(dir, "404.html"), "utf8");
     assert.doesNotMatch(error, /ld\+json|og:|rel="canonical"/);
@@ -231,6 +247,7 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
       ["Gen.1.30", "genesis-1-30-un-ejemplo"],
       ["Gen.1.31", "genesis-1-31-un-ejemplo"],
       ["Gen.2.1", "genesis-2-1-un-ejemplo"],
+      ["Gen.1.9-Gen.1.13", "genesis-1-9-13-un-pasaje"],
     ];
     for (const [pagina, final] of ejemplos) {
       await guardar(
@@ -246,27 +263,28 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
           "publicado",
         ),
       );
-      await guardar(
-        "content/comentarios/" + pagina,
-        revisada(
-          esquemaComentario.parse({
-            tipo: pagina.includes("-") ? "pericopa" : "versiculo",
-            ancla: pagina,
-            versionEsquema: 1,
-            asistidoPorIA: false,
-            estado: "borrador",
-            fechaRevision: null,
-            huellaRevisada: null,
-            revisadoPor: null,
-            fuentes: [fuente.id],
-            secciones: {
-              explicacion: portada.afirmaciones,
-              contexto: portada.afirmaciones,
-            },
-          }),
-          "publicado",
-        ),
+      const comentario = revisada(
+        esquemaComentario.parse({
+          tipo: pagina.includes("-") ? "pericopa" : "versiculo",
+          ancla: pagina,
+          versionEsquema: 1,
+          asistidoPorIA: false,
+          estado: "borrador",
+          fechaRevision: null,
+          huellaRevisada: null,
+          revisadoPor: null,
+          fuentes: [fuente.id],
+          secciones: {
+            explicacion: portada.afirmaciones,
+            contexto: portada.afirmaciones,
+          },
+        }),
+        "publicado",
       );
+      // La redacción del rango se revisó después de la ficha.
+      if (pagina === "Gen.1.9-Gen.1.13")
+        comentario.fechaRevision = "2026-12-28";
+      await guardar("content/comentarios/" + pagina, comentario);
     }
     // Piezas que no deben salir: un artículo aprobado, una ficha y unas glosas en borrador.
     const sinPublicar = "genesis-2-2-un-secreto";
@@ -311,9 +329,9 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
       descripcion: "CENTINELA-FICHA",
     });
     const glosas = esquemaGlosas.parse(
-      leerArchivo("content/glosas/Gen.1.1.json"),
+      leerArchivo("content/glosas/Gen.1.13.json"),
     );
-    await guardar("content/glosas/Gen.1.1", {
+    await guardar("content/glosas/Gen.1.13", {
       ...glosas,
       glosas: glosas.glosas.map((g) =>
         g.sentido ? g : { ...g, texto: "CENTINELA-GLOSA" },
@@ -331,7 +349,7 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
       async (dir) => {
         const archivos = await readdir(dir, { recursive: true });
         const paginas = archivos.filter((a) => a.endsWith(".html"));
-        assert.equal(paginas.length, 10);
+        assert.equal(paginas.length, 11);
         const leer = async (nombre: string) =>
           readFile(
             join(
@@ -360,12 +378,52 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
         assert.match(inicio, /CENTINELA-PUBLICADO/);
         assert.ok(inicio.includes(fuente.titulo));
         const mapa = await readFile(join(dir, "sitemap-0.xml"), "utf8");
-        assert.equal(mapa.match(/<loc>/g)?.length, 9);
+        assert.equal(mapa.match(/<loc>/g)?.length, 10);
+        assert.equal(mapa.match(/<lastmod>2026-12-27<\/lastmod>/g)?.length, 9);
+        const indice = JSON.parse(
+          await readFile(join(dir, "agentes/v1/indice.json"), "utf8"),
+        ) as ReturnType<typeof entrada>[];
+        assert.deepEqual(
+          indice.map((e) => e.osis).sort(),
+          ejemplos.map(([osis]) => osis).sort(),
+        );
+        const encontrados = indice.filter((e) =>
+          e.versiculos.includes("Gen.1.13"),
+        );
+        assert.equal(encontrados.length, 1);
+        const [pasaje] = encontrados;
+        assert.equal(pasaje.cita, "Génesis 1:9–13");
+        assert.deepEqual(pasaje.versiculos, [
+          "Gen.1.9",
+          "Gen.1.10",
+          "Gen.1.11",
+          "Gen.1.12",
+          "Gen.1.13",
+        ]);
+        assert.equal(pasaje.fechaRevision, "2026-12-28");
+        assert.ok(
+          mapa.includes(
+            `<loc>${pasaje.html}</loc><lastmod>${pasaje.fechaRevision}</lastmod>`,
+          ),
+        );
+        assert.equal(
+          archivos.filter((a) => a.endsWith(".md")).length,
+          indice.length,
+        );
+        for (const e of indice) {
+          const md = await readFile(
+            join(dir, new URL(e.markdown).pathname),
+            "utf8",
+          );
+          assert.match(md, /CENTINELA-PUBLICADO/);
+          assert.ok(md.includes(fuente.titulo));
+          assert.doesNotMatch(md, /## Hebreo|Revisor ficticio/);
+          if (e === pasaje)
+            assert.match(md, /Génesis 1:9 — .*Génesis 1:13 — /s);
+        }
 
         // CA-05: ningún archivo de texto lleva piezas sin publicar ni su dirección.
-        for (const archivo of archivos.filter((a) =>
-          /\.(html|xml|txt|json|css|js)$/.test(a),
-        )) {
+        for (const archivo of archivos.filter((a) => /\.[^/]+$/.test(a))) {
           const texto = await readFile(join(dir, archivo), "utf8");
           assert.doesNotMatch(
             texto,
@@ -386,7 +444,10 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
         );
         for (const [, articulo] of datos.values()) {
           if (!articulo) continue;
-          assert.equal(articulo.dateModified, "2026-12-27");
+          assert.equal(
+            articulo.dateModified,
+            articulo.url === pasaje.html ? "2026-12-28" : "2026-12-27",
+          );
           for (const { name } of articulo.citation ?? [])
             assert.equal(name, fuente.titulo);
         }
@@ -410,7 +471,9 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
         for (const [, enlace] of llms.matchAll(/\]\((.*?)\)/g))
           assert.ok(
             datos.has(enlace.replace(URL_CANONICA, "")) ||
-              enlace === URL_CANONICA + "/sitemap-index.xml",
+              enlace === URL_CANONICA + "/sitemap-index.xml" ||
+              enlace === URL_CANONICA + "/agentes/v1/indice.json" ||
+              indice.some((e) => e.markdown === enlace),
             enlace,
           );
 

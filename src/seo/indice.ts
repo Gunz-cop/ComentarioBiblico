@@ -1,4 +1,6 @@
+import { comentarios } from "./lectura.ts";
 import {
+  cita,
   capitulos,
   datos,
   fichaDe,
@@ -7,6 +9,7 @@ import {
   nombres,
   paginas,
   rutas,
+  rutasMarkdown,
   versiculos,
 } from "../dominio/paginas.ts";
 import { formatearOsis } from "../dominio/osis.ts";
@@ -40,7 +43,14 @@ export function prepararIndice(): Indice | undefined {
     lista.some((c) => versiculos(libro.osis, c.numero).some((v) => v.hebreo)),
   );
   const { biblia, original } = datos;
+  const ejemplo = comentarios[0];
   return {
+    ejemplo: ejemplo
+      ? {
+          nombre: "Markdown de " + cita(ejemplo).texto,
+          ruta: rutasMarkdown.get(ejemplo),
+        }
+      : undefined,
     proposito: inicio.descripcion,
     metodologia: fija("metodologia")[0],
     libros: visibles.map(({ libro, ruta, lista }) => ({

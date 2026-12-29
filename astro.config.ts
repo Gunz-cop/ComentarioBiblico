@@ -1,7 +1,9 @@
+import { paginas, rutas } from "./src/dominio/paginas.ts";
+import { prepararPagina } from "./src/dominio/preparar-pagina.ts";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import { execFileSync } from "node:child_process";
-import { writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { calcularHuellaDist } from "./scripts/verificar/huella-dist.ts";
 import {
@@ -16,14 +18,24 @@ const {
   sitemap: generarSitemap,
 } = resolverModo(process.env.SITIO_MODO, process.env.SITIO_URL);
 
+const revisiones = new Map<string, string | undefined>();
+
 export default defineConfig({
   output: "static",
   trailingSlash: "always",
   site,
   build: { inlineStylesheets: "never" },
-  vite: { define: { "import.meta.env.SITIO_MODO": JSON.stringify(modo) } },
   integrations: [
-    ...(generarSitemap ? [sitemap()] : []),
+    ...(generarSitemap
+      ? [
+          sitemap({
+            serialize(item) {
+              const fecha = revisiones.get(new URL(item.url).pathname);
+              return fecha ? { ...item, lastmod: fecha } : item;
+            },
+          }),
+        ]
+      : []),
     {
       name: "validar-datos",
       hooks: {
@@ -34,6 +46,13 @@ export default defineConfig({
           );
           if (hallazgos.length)
             throw new Error(hallazgos.map(mostrarHallazgo).join("\n"));
+          if (generarSitemap) {
+            for (const ficha of paginas)
+              revisiones.set(
+                rutas.get(ficha.pagina)!,
+                prepararPagina(ficha).fechaRevision,
+              );
+          }
         },
       },
     },
@@ -48,6 +67,20 @@ export default defineConfig({
           }
         },
         "astro:build:done": async ({ dir }) => {
+          // @astrojs/sitemap añade medianoche UTC a las fechas sin hora.
+          // Conservamos la precisión editorial antes de calcular la huella.
+          if (generarSitemap) {
+            for (const nombre of await readdir(dir)) {
+              if (!/^sitemap-(?:index|\d+)\.xml$/.test(nombre)) continue;
+              const archivo = new URL(nombre, dir);
+              const xml = await readFile(archivo, "utf8");
+              const fechas = xml.replaceAll(
+                "T00:00:00.000Z</lastmod>",
+                "</lastmod>",
+              );
+              if (fechas !== xml) await writeFile(archivo, fechas);
+            }
+          }
           const commit = execFileSync("git", ["rev-parse", "HEAD"], {
             encoding: "utf8",
           }).trim();

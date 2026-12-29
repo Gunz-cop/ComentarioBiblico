@@ -4,7 +4,11 @@ const MAPA = "/sitemap-index.xml";
 
 /** Sin páginas publicadas no hay mapa del sitio que anunciar. */
 export function construirRobots(site: URL, hayMapa: boolean) {
-  const lineas = ["User-agent: *", "Allow: /"];
+  const lineas = [
+    "User-agent: *",
+    "Allow: /",
+    "Content-Signal: search=yes, ai-input=yes, ai-train=no",
+  ];
   if (hayMapa) lineas.push("", "Sitemap: " + new URL(MAPA, site).href);
   return lineas.join("\n") + "\n";
 }
@@ -18,6 +22,7 @@ export interface Entrada {
 
 export interface Indice {
   proposito: string;
+  ejemplo?: Entrada;
   metodologia?: Entrada;
   libros: (Entrada & { capitulos: Entrada[] })[];
   otras: Entrada[];
@@ -26,7 +31,7 @@ export interface Indice {
 
 export function construirLlms(
   site: URL,
-  { proposito, metodologia, libros, otras, licencias }: Indice,
+  { proposito, ejemplo, metodologia, libros, otras, licencias }: Indice,
 ) {
   const punto = ({ nombre, ruta, descripcion }: Entrada, sangria = "") =>
     sangria +
@@ -40,6 +45,21 @@ export function construirLlms(
       "# " + NOMBRE_SITIO,
       "",
       "> " + proposito,
+      ...bloque(
+        "Buscar y citar un versículo",
+        ejemplo
+          ? [
+              punto({
+                nombre: "Índice de artículos",
+                ruta: "/agentes/v1/indice.json",
+                descripcion:
+                  "Busca la cita exacta en `cita` o su identificador OSIS en `versiculos` (Génesis 1:13 → Gen.1.13). Si hay dos coincidencias, prefiere el artículo individual al rango.",
+              }),
+              punto(ejemplo),
+              "- Abre la URL `markdown` para leer el texto y sus notas. Cita la URL canónica `html` de la primera línea, la edición y las fuentes con su localizador.",
+            ]
+          : [],
+      ),
       ...bloque("Metodología", metodologia ? [punto(metodologia)] : []),
       ...bloque(
         "Libros y capítulos",

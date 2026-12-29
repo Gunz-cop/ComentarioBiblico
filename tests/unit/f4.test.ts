@@ -28,7 +28,7 @@ const articulo: PaginaSeo["articulo"] = {
     },
   },
   fuentes: [fuente],
-  fechas: ["2026-12-27", null, "2027-01-03", undefined, "2026-12-31"],
+  fechaRevision: "2027-01-03",
 };
 
 describe("CT-12, construcción del JSON-LD", () => {
@@ -79,7 +79,7 @@ describe("CT-12, construcción del JSON-LD", () => {
     const texto = serializarJsonLd(
       construirJsonLd(site, {
         ...pagina,
-        articulo: { ...articulo, fuentes: [], fechas: [null, undefined] },
+        articulo: { ...articulo, fuentes: [], fechaRevision: undefined },
       }),
     );
     expect(texto).not.toMatch(/dateModified|citation|null/);
@@ -101,9 +101,11 @@ describe("CT-12, construcción del JSON-LD", () => {
 
 describe("robots.txt", () => {
   it("anuncia el mapa del sitio solo cuando existe", () => {
-    expect(construirRobots(site, false)).toBe("User-agent: *\nAllow: /\n");
+    expect(construirRobots(site, false)).toBe(
+      "User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n",
+    );
     expect(construirRobots(site, true)).toBe(
-      "User-agent: *\nAllow: /\n\nSitemap: https://example.invalid/sitemap-index.xml\n",
+      "User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nSitemap: https://example.invalid/sitemap-index.xml\n",
     );
   });
 });
