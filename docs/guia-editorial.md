@@ -12,7 +12,7 @@
 - Cada lectura se cuenta como la contaría quien la defiende, con su mejor razón. Si otro autor la discute, la objeción lleva su nombre.
 - Verbos neutros para atribuir: lee, entiende, propone, responde, relaciona. Se evitan los que ya juzgan: demuestra, descubre, admite, pretende.
 - Nombre concreto siempre. Prohibidas «algunos dicen», «se dice» y «hay quienes», salvo en el subtítulo de una pregunta, que repite lo que la gente busca.
-- **Cada autor u obra se presenta la primera vez que sale**, con el texto de [presentaciones](../.agents/skills/references/presentaciones.md): «Rashi, rabino francés del siglo XI». Después basta el nombre. «Primera vez» es la primera en la página, de arriba abajo, también si es en «Lo más discutido».
+- **Cada autor u obra se presenta la primera vez que sale**, con el texto de [presentaciones](../.agents/skills/references/presentaciones.md): «Rashi, rabino francés del siglo XI». Después basta el nombre. «Primera vez» es la primera en la página, de arriba abajo, también si es en «Lo más discutido». El cuadro «Quién lo lee cómo» no cuenta: allí van solo el nombre y la tradición.
 - Lo que el texto no responde se dice así: «El versículo no lo aclara».
 
 ## 2. Cómo se citan los versículos
@@ -48,20 +48,42 @@ El orden de la página es fijo. Una sección sin nada propio que decir se omite.
 
 | Sección | Qué contiene | Afirmaciones |
 |---|---|---|
-| `explicacion` | «En pocas palabras», «Qué papel cumple» y «Lo más discutido». Una cuarta solo si la traducción usa una palabra que hoy confunde | 3 o 4 |
+| `explicacion` | «En pocas palabras», «Qué papel cumple» y «Lo más discutido». Una cuarta solo si la RV1909 usa una palabra que hoy confunde | 3 o 4 |
 | `preguntas` | Preguntas que la gente escribe de verdad. El subtítulo es la pregunta; la respuesta empieza por la respuesta | 3 a 5 |
+| `traducciones` | «Por qué tu Biblia dice eso»: una palabra, cómo la ponen varias Biblias y qué dice el hebreo ([§6](#6-por-qué-tu-biblia-dice-eso)) | 1 o 2 |
 | `palabras` | Las palabras que aportan algo, empezando por «Qué significa» | 1 o 2 por palabra |
 | `notasLinguisticas` | Construcciones que cambian cómo se entiende la frase | 3 a 6 |
 | `contexto` | El capítulo, otros libros, el mundo antiguo | 4 a 7 |
 | `sucesos` | «Qué ocurre» y «Qué viene después» | 2 o 3 |
 | `profecia` | Si no hay profecía, se dice. Después, qué textos posteriores lo recuerdan | 2 o 3 |
-| `otrasLecturas` | Agrupadas por pregunta: «¿Qué era la expansión? 1: …» | 10 a 15 |
+| `otrasLecturas` | Agrupadas por `pregunta`. De aquí sale el cuadro «Quién lo lee cómo» ([§7](#7-quién-lo-lee-cómo)) | 10 a 15 |
 
 - Una afirmación tiene de una a tres frases y no pasa de 55 palabras.
 - El texto ronda las 850 a 1.500 palabras, contadas con `lectura.ts --medidas`. Es una consecuencia, no una meta: no se rellena.
 - El mismo dato no se explica dos veces. «Preguntas» puede resumir lo que otra sección desarrolla.
 
-## 6. Que se entienda a la primera
+## 6. Por qué tu Biblia dice eso
+
+Sirve al lector que compara su Biblia con la de otro y no sabe por qué dicen cosas distintas.
+
+- **Una sola palabra o expresión:** la que más cambia de una Biblia a otra. Si todas dicen lo mismo, o la diferencia no ayuda a entender el versículo, la sección se omite.
+- **De cuatro a siete Biblias en español,** con la RV1909 y alguna católica, evangélica e interconfesional si se pueden leer. Se agrupan por lo que dicen.
+- **Solo la palabra o expresión en discusión,** hasta 6 palabras, nunca el versículo: las Biblias modernas tienen derechos. Cada una lleva su nombre y su año.
+- **Cada cita se lee en la página de esa Biblia.** Un comparador, un buscador o la memoria no valen. Si no se puede abrir, no se cita.
+- **La explicación cuenta qué dice el hebreo** que permite las dos cosas. No atribuye motivos a los traductores salvo que ellos los escriban, y no dice cuál traduce mejor. Prohibido: «más fiel», «más exacta», «literal».
+- Lo que explica esta sección no se repite en `explicacion` ni en `palabras`.
+
+## 7. Quién lo lee cómo
+
+El cuadro va arriba del artículo y se entiende de un vistazo. No se escribe: sale de `otrasLecturas`.
+
+- **`pregunta`:** corta y clara sin haber leído el artículo. Es igual, letra por letra, en todas sus lecturas.
+- **`subtitulo`:** la respuesta en pocas palabras, sin número: «Una bóveda sólida». La página la numera.
+- **`autores`:** quienes siguen esa lectura, con el nombre de la tabla de presentaciones. Quien la cuenta para rechazarla no va.
+- **De una a cuatro preguntas.** La primera es la más discutida y sale abierta. Una lectura sin otra que le responda va sin `pregunta`.
+- **La tradición dice desde dónde se hace la lectura citada**, no la fe de la persona. Sale de la [tabla de presentaciones](../.agents/skills/references/presentaciones.md). Si un autor no encaja en una, queda «por decidir» y lo resuelve el propietario.
+
+## 8. Que se entienda a la primera
 
 **La prueba:** alguien que no sabe de Biblia ni de hebreo lee la frase una vez y puede decir qué significa. Si tiene que volver atrás, se reescribe. Qué buscar:
 

@@ -37,6 +37,7 @@ import { esquemaReferencia } from "../contratos/referencias.ts";
 import { analizarPalabra } from "../dominio/derivacion/morfologia.ts";
 import { transliterarPalabra } from "../dominio/derivacion/transliteracion.ts";
 import { grafiasAntiguas } from "./ortografia.ts";
+import { leerPresentaciones, TABLA_PRESENTACIONES } from "./presentaciones.ts";
 import {
   validarPortada,
   validarComentario,
@@ -267,8 +268,11 @@ export function cargarRepositorio(
     }
   }
 
+  const tabla = join(raiz, TABLA_PRESENTACIONES);
+  const presentaciones = leerPresentaciones(tabla, informe(tabla));
   const contexto: ContextoValidacion = {
     ...entradas,
+    presentaciones,
     palabrasOrigen,
     canon,
     textos,
@@ -414,6 +418,7 @@ export function cargarRepositorio(
     lemas,
     referencias,
     fuentes,
+    presentaciones,
     fichas: fichas.map(({ ficha }) => ficha),
   };
 }

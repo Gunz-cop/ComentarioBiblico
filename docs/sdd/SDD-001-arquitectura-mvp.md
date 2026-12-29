@@ -284,6 +284,25 @@ secciones:
 
 - F3a amplía v1 con campos opcionales. Cada entrada de `palabras` enlaza por `idOrigen` a OSHB dentro del pasaje y lleva una o más afirmaciones. `sucesos` y `profecia` son listas de afirmaciones como `contexto`. Cada afirmación admite `subtitulo` para organizar hasta 6.000 palabras. Texto y subtítulo pasan por el mismo analizador. Las fuentes anidadas forman parte de la unión de RD-012.
 - En F3c, `secciones.preguntas` es una lista opcional de afirmaciones de CT-06. En cada entrada, `subtitulo` es la pregunta obligatoria y `texto` es la respuesta. La respuesta cumple RE-011 según su tipo y sus fuentes cuentan para RD-012. Solo el subtítulo de esta sección queda exento de RE-013. Se mantienen las comprobaciones de marcas, referencias OSIS e incrustación en ambos campos.
+- **Por qué tu Biblia dice eso** (DEC-023). `secciones.traducciones` es opcional y lleva una sola entrada, con la misma forma que `palabras` para que el resto del código recorra sus afirmaciones igual:
+
+  ```yaml
+  traducciones:
+    - idOrigen: "01fsu"            # palabra hebrea del pasaje
+      versiones:                   # dos o más, cada expresión una vez
+        - expresion: "expansión"   # hasta 6 palabras, nunca el versículo
+          biblias: [{ id: rv1909, localizador: "Génesis 1:6" }]
+        - expresion: "bóveda"
+          biblias: [{ id: dhh-1996, localizador: "Génesis 1:6" }]
+      afirmaciones: [{ … }]        # qué dice el hebreo que explica la diferencia
+  ```
+
+  Cada Biblia es una fuente `edicion-del-texto` con `nombreCorto`. La página muestra ese nombre con el año del registro y ordena las versiones por año, para no sugerir cuál traduce mejor. Las Biblias cuentan para RD-012 y RE-021, y su llamada va antes que las de la explicación.
+- **Quién lo lee cómo** (DEC-023). El cuadro no tiene datos propios. Cada entrada de `otrasLecturas` admite `pregunta` y `autores`. `src/dominio/cuadro.ts` reúne las lecturas por pregunta, las numera y toma la tradición de cada autor de la [tabla de presentaciones](../../.agents/skills/references/presentaciones.md), que es su única fuente. «Otras lecturas» usa la misma pregunta y el mismo número, y cada fila del cuadro enlaza a su texto.
+  - `autores` nombra solo a quienes siguen esa lectura, tal como figuran en la tabla y en `atribucion`. Quien objeta queda en `atribucion`.
+  - Una lectura con `pregunta` y sin `autores` se lee bajo su pregunta, sin número y fuera del cuadro. Una lectura sin `pregunta` conserva el formato anterior.
+  - Una pregunta necesita dos lecturas con autores, escritas seguidas. Solo se admite en versículos y pasajes.
+  - Un autor de «Pendientes de aprobación» o sin tradición decidida impide aprobar la pieza. En borrador figura como «Por decidir».
 - **Sintaxis en línea restringida**, con analizador propio y probado, sin HTML crudo: `*cursiva*`, `[[he:…]]` (→ `<span lang="he" dir="rtl">`, RNF-001), `[[tr:…]]` (→ `lang="he-Latn"`) y `[[ref:Gen.1.1]]` (→ enlace según RF-014 si hay destino en el sitio, o texto sin enlace según Q-05). Cualquier otro marcado es un error. Así se evita la inyección de HTML y se cumple RNF-001 de forma verificable.
 - **Validaciones (todas bloqueantes):**
   - RE-011: `linguistica`, `historica` e `interpretativa` sin `fuentes` → error. `literaria` exige `refs` o `fuentes`.
@@ -294,7 +313,7 @@ secciones:
 
 ### 3.6 CT-07 — Fuentes, léxico y referencias cruzadas
 
-- **Fuente:** `{ id, tipo (RD-021), autor, titulo, edicion, anio, editorial?, url?, licencia?, verificadaPor, fechaVerificacion }`. RE-021: `verificadaPor` es obligatorio para que una fuente pueda citarse en contenido `aprobado` o `publicado`.
+- **Fuente:** `{ id, tipo (RD-021), autor, titulo, edicion, anio, editorial?, nombreCorto?, url?, licencia?, verificadaPor, fechaVerificacion }`. RE-021: `verificadaPor` es obligatorio para que una fuente pueda citarse en contenido `aprobado` o `publicado`.
 - Al recorrer las afirmaciones visibles en orden de lectura, la primera cita de cada obra determina su número. La bibliografía agrupa las llamadas por obra y localizador en orden de aparición, con un grupo para las que carecen de localizador. Cada llamada mantiene su enlace de regreso. En OSHB y su léxico el hash de la revisión se conserva en `edicion` y en el enlace al original, pero se omite del texto visible.
 - **Léxico (RD-020):** `{ lema: IdLema, forma, sentidos: [{ id, glosa, notas?, fuentes }], estado }`. El `IdLema` depende del corpus ⟂ INV-001; el contrato exige que sea estable y que se resuelva. La entrada de léxico es una pieza editorial y pasa por `esPublicable` antes de exponerse; resolver un ID en el corpus no publica su entrada editorial.
 - **Referencia cruzada (RD-014):** `{ origen: Osis, destino: Osis, tipo: cita|alusion|paralelo|tematica, procedencia: editorial|importada, fuentes?, nota? }`. Las referencias inversas se calculan en `src/dominio/referencias.ts` y nunca se escriben (CA-07).
@@ -345,6 +364,8 @@ Las reglas bloquean la fusión en CI. El job `datos` ejecuta `npm run validar` p
 | Transliteración y análisis en español de cada palabra versionada | CT-05, RF-042, CA-03 | F2b |
 | Afirmaciones con fuente y atribución | RE-011, RE-013, CA-06 | F1a |
 | No incrustar texto bíblico (heurística) | RD-010 | F1a |
+| Traducciones: una palabra del pasaje, dos o más expresiones distintas de hasta 6 palabras y Biblias registradas con nombre y año | CT-06, DEC-023 | F6b |
+| Cuadro de lecturas: autores en la tabla de presentaciones y en la atribución, preguntas seguidas y con dos o más lecturas. Sin autores pendientes en piezas aprobadas | CT-06, RE-013, RE-040, DEC-023 | F6b |
 | Coherencia de referencias inversas | RD-014, CA-07 | F1a |
 | Huella de revisión y metadatos completos | RE-051, RE-052, CA-13 | F1a |
 | Desvío de glosa marcado y justificado | RD-020 | F2 |
@@ -408,6 +429,7 @@ DEC-018 adopta las portadas de Inicio, Antiguo Testamento y Génesis y los dos H
 - CSS nativo de UX-002 también para layout y componentes. DEC-011 mantiene Tailwind 4 disponible cuando haga falta. En esta parte no se instala.
 - Interlineal: DOM en orden lógico, `lang="he" dir="rtl"`, transliteración con `lang="he-Latn"` (RNF-001, RNF-004).
 - Tipografía hebrea OFL servida desde el propio sitio (RNF-002), subconjunto y `font-display: swap`. La selección corresponde a F3b.
+- «Quién lo lee cómo» va antes del índice del artículo. Cada pregunta es un `<details>` con una tabla de tres columnas: lectura, quién y tradición. La primera está abierta. Cabe a 320 px sin desplazamiento horizontal. «Por qué tu Biblia dice eso» va entre «Preguntas frecuentes» y «Palabra por palabra» (DEC-023).
 - Procedencia distinguible sin depender del color (RF-040; WCAG 1.4.1).
 - Presupuesto de 200 KB transferidos por capítulo con el interlineal plegado y sin fuentes (RNF-032), medido en CI.
 - JS: ninguno obligatorio. Cualquier script progresivo necesita justificación en su PR.

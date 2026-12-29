@@ -1,0 +1,23 @@
+---
+import type { Lectura } from "../contratos/comentario.ts";
+import { agruparLecturas, type LecturaNumerada } from "../dominio/cuadro.ts";
+import type { anotar } from "../dominio/notas.ts";
+import Afirmaciones from "./Afirmaciones.astro";
+interface Props {
+  lecturas: Lectura[];
+  numeradas: ReadonlyMap<Lectura, LecturaNumerada>;
+  llamadas: ReturnType<typeof anotar>["llamadas"];
+}
+const { lecturas, numeradas, llamadas } = Astro.props;
+---
+
+{agruparLecturas(lecturas).map(({ pregunta, lecturas: grupo }) =>
+  pregunta ? (
+    <>
+      <h3 class="pregunta">{pregunta}</h3>
+      <Afirmaciones nivel="h4" {grupo} {llamadas} {numeradas} />
+    </>
+  ) : (
+    <Afirmaciones {grupo} {llamadas} />
+  ),
+)}

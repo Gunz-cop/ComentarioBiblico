@@ -1,18 +1,20 @@
 ---
 import type { Portada } from "../contratos/portada.ts";
+import type { anotar } from "../dominio/notas.ts";
+import Llamadas from "./Llamadas.astro";
 import Marcas from "./Marcas.astro";
 interface Props {
   mostrarAtribucion?: boolean;
   nivel?: "h2" | "h3" | "h4";
   grupo: Portada["afirmaciones"];
-  llamadas: Map<
-    Portada["afirmaciones"][number],
-    { n: number; id: string; localizador?: string }[]
-  >;
+  /** Número y ancla de las lecturas que salen en «Quién lo lee cómo». */
+  numeradas?: ReadonlyMap<object, { id: string; numero: number }>;
+  llamadas: ReturnType<typeof anotar>["llamadas"];
 }
 const {
   grupo,
   llamadas,
+  numeradas,
   nivel: Titulo = "h3",
   mostrarAtribucion = true,
 } = Astro.props;
@@ -21,7 +23,8 @@ const {
 {grupo.map((a) => (
   <>
     {a.subtitulo && (
-      <Titulo>
+      <Titulo id={numeradas?.get(a)?.id}>
+        {numeradas?.has(a) && numeradas.get(a)!.numero + ". "}
         <Marcas texto={a.subtitulo} />
       </Titulo>
     )}
@@ -30,14 +33,7 @@ const {
     )}
     <p>
       <Marcas texto={a.texto} />
-      {llamadas.get(a)?.map(({ n, id, localizador }) => (
-        <sup>
-          {" "}
-          <a class="llamada" id={id} href={"#fuente" + n} title={localizador}>
-            [{n}]
-          </a>
-        </sup>
-      ))}
+      <Llamadas notas={llamadas.get(a)} />
     </p>
   </>
 ))}

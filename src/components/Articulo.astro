@@ -6,6 +6,10 @@ import Cita from "./Cita.astro";
 import Hebreo from "./Hebreo.astro";
 import Afirmaciones from "./Afirmaciones.astro";
 import Bibliografia from "./Bibliografia.astro";
+import Cuadro from "./Cuadro.astro";
+import Lecturas from "./Lecturas.astro";
+import Termino from "./Termino.astro";
+import Traducciones from "./Traducciones.astro";
 interface Props {
   pieza: Comentario;
   preparado: ReturnType<typeof prepararArticulo>;
@@ -20,6 +24,10 @@ const {
   directas,
   citado,
   analisis,
+  traducciones,
+  cuadro,
+  numeradas,
+  lecturas,
   secciones,
   notas,
   indice,
@@ -74,6 +82,7 @@ const {
         </div>
       ),
   )}
+  {cuadro.length > 0 && <Cuadro {cuadro} />}
   <div class="columnas">
     <nav class="indice" aria-label="Índice del artículo">
       <strong>En este artículo</strong>
@@ -88,12 +97,7 @@ const {
           {id === "palabras" ? (
             analisis.map(({ palabra: p, afirmaciones }) => (
               <>
-                <h3 class="termino">
-                  <bdi lang="he" dir="rtl">
-                    {p.he}
-                  </bdi>{" "}
-                  <bdi lang="he-Latn">{p.tr}</bdi> · {p.glosa}
-                </h3>
+                <Termino palabra={p} />
                 <Afirmaciones
                   nivel="h4"
                   grupo={afirmaciones}
@@ -101,6 +105,10 @@ const {
                 />
               </>
             ))
+          ) : id === "traducciones" ? (
+            <Traducciones {traducciones} llamadas={notas.llamadas} />
+          ) : id === "lecturas" ? (
+            <Lecturas {lecturas} {numeradas} llamadas={notas.llamadas} />
           ) : (
             <Afirmaciones
               {grupo}

@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 export async function copiarSitio(raiz: string) {
   for (const ruta of [
+    ".agents/skills/references/presentaciones.md",
     "src",
     "scripts",
     "data",

@@ -30,6 +30,33 @@ secciones:
       afirmaciones: []
 ```
 
+Las dos secciones que salen de datos propios:
+
+```yaml
+  traducciones: # «Por qué tu Biblia dice eso». Una sola entrada, o ninguna
+    - idOrigen: "01fsu" # la palabra hebrea
+      versiones: # dos o más. La página las ordena por año
+        - expresion: "expansión" # hasta 6 palabras, nunca el versículo
+          biblias:
+            - id: rv1909
+              localizador: "Génesis 1:6"
+        - expresion: "bóveda"
+          biblias:
+            - id: dhh-1996
+              localizador: "Génesis 1:6"
+      afirmaciones: [] # qué dice el hebreo que explica la diferencia
+  otrasLecturas:
+    - tipo: interpretativa
+      pregunta: "¿Qué era la expansión?" # igual en todas sus lecturas, que van seguidas
+      subtitulo: "El espacio del aire" # la respuesta corta, sin número
+      texto: "…"
+      atribucion: "Abraham Ibn Ezra, y Keil y Delitzsch"
+      autores: ["Abraham Ibn Ezra", "Keil y Delitzsch"] # como en la tabla de presentaciones
+```
+
+- Una Biblia que se cita por primera vez necesita su registro en `data/fuentes/`, con `tipo: edicion-del-texto`, `nombreCorto` y el año de la edición leída.
+- `autores` no lleva a quien objeta. Sin `pregunta`, la lectura queda fuera del cuadro.
+
 | `tipo` | Cuándo | Exige |
 |---|---|---|
 | `linguistica` | palabras, gramática, recuentos | fuente |

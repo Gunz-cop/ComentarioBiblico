@@ -1,0 +1,31 @@
+---
+import type { prepararArticulo } from "../dominio/articulo.ts";
+import Afirmaciones from "./Afirmaciones.astro";
+import Llamadas from "./Llamadas.astro";
+import Termino from "./Termino.astro";
+interface Props {
+  traducciones: ReturnType<typeof prepararArticulo>["traducciones"];
+  llamadas: ReturnType<typeof prepararArticulo>["notas"]["llamadas"];
+}
+const { traducciones, llamadas } = Astro.props;
+---
+
+{traducciones.map(({ palabra, versiones, afirmaciones }) => (
+  <>
+    {palabra && <Termino {palabra} />}
+    <ul class="versiones">
+      {versiones.map(({ expresion, biblias, citas }) => (
+        <li>
+          <strong>«{expresion}»</strong>
+          {biblias.map((nombre, i) => (
+            <div>
+              {nombre}
+              <Llamadas notas={llamadas.get(citas)?.slice(i, i + 1)} />
+            </div>
+          ))}
+        </li>
+      ))}
+    </ul>
+    <Afirmaciones grupo={afirmaciones} {llamadas} />
+  </>
+))}

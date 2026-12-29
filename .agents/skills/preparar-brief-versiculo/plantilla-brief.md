@@ -25,17 +25,25 @@ Uso: principal, secundaria, pregunta o descartada con motivo. Al pie: país, idi
 **Fuentes nuevas:** id propuesto, datos bibliográficos, enlace y por qué ninguna registrada sirve.
 
 ## 6. Lecturas
-Una lista por pregunta abierta. Cada autor: qué dice, su razón (no la del grupo) y su extracto.
+Una lista por pregunta abierta. Cada autor: qué dice, su razón (no la del grupo), su extracto y su tradición según la tabla de presentaciones.
 
-## 7. Plan por sección
+**Cuadro «Quién lo lee cómo»:** qué preguntas entran, en qué orden, y la respuesta corta de cada lectura.
+
+## 7. Por qué tu Biblia dice eso
+| Expresión (hasta 6 palabras) | Biblia y año | Fuente (id) | Dónde se leyó |
+|---|---|---|---|
+
+**Palabra hebrea:** idOrigen, y qué extractos explican la diferencia. O «Se omite» y por qué.
+
+## 8. Plan por sección
 Para cada sección de la guía editorial, las afirmaciones previstas en media línea, con su tipo y sus extractos.
 
-## 8. Referencias cruzadas
+## 9. Referencias cruzadas
 | Destino (OSIS) | Tipo | Por qué está |
 |---|---|---|
 
-## 9. Ficha
+## 10. Ficha
 Final de la dirección, título (hasta 60), descripción (120 a 155), principal y secundarias. Los caracteres, contados.
 
-## 10. Lo que falta
+## 11. Lo que falta
 Lecturas sin fuente accesible, dudas y lo que otro versículo explica mejor.

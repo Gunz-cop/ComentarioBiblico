@@ -32,6 +32,7 @@ import {
   leerArchivo,
   validarRepositorio,
 } from "../../src/validacion/archivos.ts";
+import { TABLA_PRESENTACIONES } from "../../src/validacion/presentaciones.ts";
 import { validarComentario } from "../../src/validacion/reglas.ts";
 import { contexto, revisada } from "../fixtures/f1a/datos.ts";
 
@@ -498,6 +499,7 @@ describe("CT-08, CT-09 y CA-15", () => {
     try {
       cpSync("data", resolve(raiz, "data"), { recursive: true });
       cpSync("content", resolve(raiz, "content"), { recursive: true });
+      cpSync(TABLA_PRESENTACIONES, resolve(raiz, TABLA_PRESENTACIONES));
       const huellaCorpus = hashCorpus();
       for (const [origen, duplicado, regla] of [
         [objetivo, "content/glosas/duplicado.json", "CT-08"],

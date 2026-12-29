@@ -28,6 +28,12 @@ fuentes:
   - filon-1854
   - teofilo-1885
   - agustin-ciudad-1887
+  - rvr1960
+  - dhh-1996
+  - tla-2000
+  - ntv-2010
+  - nvi-2022
+  - pueblo-de-dios-1990
 secciones:
   explicacion:
     - tipo: linguistica
@@ -41,19 +47,6 @@ secciones:
       subtitulo: "Qué papel cumple"
       texto: "Este versículo abre el segundo día de la creación. Aquí solo está la orden: Dios la lleva a cabo en [[ref:Gen.1.7]] y pone nombre a lo que ha hecho en [[ref:Gen.1.8]]."
       refs: ["Gen.1.7", "Gen.1.8"]
-    - tipo: linguistica
-      subtitulo: "Por qué unas Biblias dicen «expansión» y otras «firmamento»"
-      texto: "Las dos traducen la misma palabra hebrea. «Expansión» sigue la idea de extender. «Firmamento» viene del latín *firmamentum*, que usó la Vulgata, la antigua Biblia latina. La Reina-Valera 1909, la Biblia que se cita en esta página, usa las dos: «expansión» aquí y «firmamento» en [[ref:Dan.12.3]]."
-      refs: ["Dan.12.3"]
-      fuentes:
-        - id: skinner-1910
-          localizador: "p. 22, nota a 1:6"
-        - id: dle-rae
-          localizador: "s. v. firmamento"
-        - id: bdb-1906
-          localizador: "s. v. רָקַע, p. 955"
-        - id: rv1909
-          localizador: "Génesis 1:6 y Daniel 12:3"
     - tipo: interpretativa
       subtitulo: "Lo más discutido"
       texto: "Hay dos preguntas. ¿La expansión era una bóveda sólida, como la entiende John Skinner, comentarista británico de 1910, o el aire, como dicen Keil y Delitzsch, comentaristas alemanes del siglo XIX? ¿Y qué son las aguas que quedan arriba? Cada respuesta está más abajo, en «Otras lecturas»."
@@ -95,6 +88,51 @@ secciones:
           localizador: "sobre 1:6"
         - id: keil-delitzsch-1866
           localizador: "sobre 1:6-8"
+  traducciones:
+    - idOrigen: "01fsu" # רָקִיעַ rāqîaʿ
+      versiones:
+        - expresion: "expansión"
+          biblias:
+            - id: rv1909
+              localizador: "Génesis 1:6"
+            - id: rvr1960
+              localizador: "Génesis 1:6"
+            - id: nvi-2022
+              localizador: "Génesis 1:6"
+        - expresion: "firmamento"
+          biblias:
+            - id: pueblo-de-dios-1990
+              localizador: "Génesis 1:6"
+        - expresion: "bóveda"
+          biblias:
+            - id: dhh-1996
+              localizador: "Génesis 1:6"
+        - expresion: "algo firme"
+          biblias:
+            - id: tla-2000
+              localizador: "Génesis 1:6"
+        - expresion: "espacio"
+          biblias:
+            - id: ntv-2010
+              localizador: "Génesis 1:6"
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Por qué no coinciden"
+          texto: "Todas traducen la misma palabra hebrea. Su familia sirve para decir «extender» y también «batir metal a golpes». «Expansión» sigue la idea de extender. «Bóveda» y «algo firme» sugieren algo sólido: así veían el cielo los hebreos, según el diccionario de Brown, Driver y Briggs. «Espacio» no aclara de qué está hecho."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. רָקִיעַ, p. 956, y רָקַע, p. 955"
+        - tipo: linguistica
+          subtitulo: "«Firmamento» viene del latín"
+          texto: "Es *firmamentum*, la palabra que usó la Vulgata, la antigua Biblia latina. La Reina-Valera 1909, la Biblia que se cita en esta página, usa las dos: «expansión» aquí y «firmamento» en [[ref:Dan.12.3]]."
+          refs: ["Dan.12.3"]
+          fuentes:
+            - id: skinner-1910
+              localizador: "p. 22, nota a 1:6"
+            - id: dle-rae
+              localizador: "s. v. firmamento"
+            - id: rv1909
+              localizador: "Génesis 1:6 y Daniel 12:3"
   notasLinguisticas:
     - tipo: linguistica
       subtitulo: "¿Extender o dejar firme?"
@@ -223,9 +261,11 @@ secciones:
               localizador: "Génesis 1:6, lema 4325"
   otrasLecturas:
     - tipo: interpretativa
-      subtitulo: "¿Qué era la expansión? 1: una bóveda sólida"
+      pregunta: "¿Qué era la expansión?"
+      subtitulo: "Una bóveda sólida"
       texto: "Paul Seely, en un estudio de 1991, defiende que la palabra nombraba un cielo sólido. Entre sus razones: un verbo de su familia se usa para martillar metal, y los pueblos antiguos creían duro el cielo. Skinner también ve una estructura material. La NABRE, una Biblia católica en inglés, habla de una cúpula de metal."
       atribucion: "Paul H. Seely, John Skinner y las notas de la NABRE"
+      autores: ["Paul H. Seely", "John Skinner", "NABRE"]
       fuentes:
         - id: seely-1991
           localizador: "pp. 227, 228, 235 y 238"
@@ -234,9 +274,11 @@ secciones:
         - id: nabre-2011
           localizador: "nota a 1:7"
     - tipo: interpretativa
-      subtitulo: "2: el espacio del aire"
+      pregunta: "¿Qué era la expansión?"
+      subtitulo: "El espacio del aire"
       texto: "Ibn Ezra entiende algo extendido, como una tienda de campaña, y dice que es el aire. Keil y Delitzsch piensan en la atmósfera. [[ref:Job.37.18]] dice que el cielo es firme como un espejo. Para Keil y Delitzsch es lenguaje poético y no prueba que se pensara en algo sólido."
       atribucion: "Abraham Ibn Ezra, y Keil y Delitzsch"
+      autores: ["Abraham Ibn Ezra", "Keil y Delitzsch"]
       refs: ["Isa.40.22", "Job.37.18"]
       fuentes:
         - id: ibn-ezra-1988
@@ -244,48 +286,60 @@ secciones:
         - id: keil-delitzsch-1866
           localizador: "sobre 1:6-8"
     - tipo: interpretativa
-      subtitulo: "3: todo lo que se abre sobre nosotros"
+      pregunta: "¿Qué era la expansión?"
+      subtitulo: "Todo lo que se abre sobre nosotros"
       texto: "Calvino incluye el aire y también cuanto hay por encima. Matthew Henry, pastor en Inglaterra hacia 1700, lo compara con una sábana extendida o una cortina desplegada, que abarca todo lo visible sobre la tierra."
       atribucion: "Juan Calvino y Matthew Henry"
+      autores: ["Juan Calvino", "Matthew Henry"]
       fuentes:
         - id: calvino-1847
           localizador: "sobre 1:6"
         - id: henry-1706
           localizador: "sobre 1:6-8"
     - tipo: interpretativa
-      subtitulo: "4: un cielo líquido que se endurece"
+      pregunta: "¿Qué era la expansión?"
+      subtitulo: "Un cielo líquido que se endurece"
       texto: "Rav, maestro judío del siglo III, enseña en Bereshit Rabá, un antiguo comentario judío al Génesis, que los cielos estaban húmedos el primer día y cuajaron el segundo. Rashi lo sigue: la orden vuelve firme lo que ya existía."
       atribucion: "Rav, en Bereshit Rabá, y Rashi"
+      autores: ["Rav", "Rashi"]
       fuentes:
         - id: bereshit-raba-2022
           localizador: "4:2"
         - id: rashi-1929
           localizador: "sobre 1:6"
     - tipo: interpretativa
-      subtitulo: "4, con otra imagen: una tienda que se extiende"
+      pregunta: "¿Qué era la expansión?"
+      subtitulo: "Una tienda que se extiende"
       texto: "Nahmánides, rabino del siglo XIII, de Girona, habla de una materia que se extiende como una tienda en medio de las aguas. Cree posible que Rav quisiera decir lo mismo."
       atribucion: "Nahmánides"
+      autores: ["Nahmánides"]
       fuentes:
         - id: nahmanides-1971
           localizador: "sobre 1:6"
     - tipo: interpretativa
-      subtitulo: "5: el cielo tal como se ve"
+      pregunta: "¿Qué era la expansión?"
+      subtitulo: "El cielo tal como se ve"
       texto: "Vern Poythress, en un estudio de 2015, responde a Seely: el pasaje describe lo que ve cualquiera que mira hacia arriba. No ofrece una teoría detallada sobre el cielo."
       atribucion: "Vern S. Poythress"
+      autores: ["Vern S. Poythress"]
       fuentes:
         - id: poythress-2015
           localizador: "pp. 182-183"
     - tipo: interpretativa
-      subtitulo: "6: lo primero que se puede ver"
+      pregunta: "¿Qué era la expansión?"
+      subtitulo: "Lo primero que se puede ver"
       texto: "Filón, filósofo judío de Alejandría, del siglo I, distingue un mundo de ideas, que no se ve, y otro material. El firmamento es la primera pieza del mundo material. Se llama así, explica, porque tiene cuerpo, y lo que tiene cuerpo es firme."
       atribucion: "Filón de Alejandría"
+      autores: ["Filón"]
       fuentes:
         - id: filon-1854
           localizador: "§§ 36-37"
     - tipo: interpretativa
-      subtitulo: "¿Qué son las aguas de arriba? 1: un mar sobre el cielo"
+      pregunta: "¿Qué son las aguas de arriba?"
+      subtitulo: "Un mar sobre el cielo"
       texto: "Skinner y Seely entienden un océano por encima de la bóveda. De él baja la lluvia, dice Skinner, cuando Dios abre las ventanas del cielo, las «cataratas» de [[ref:Gen.7.11]]."
       atribucion: "John Skinner y Paul H. Seely"
+      autores: ["John Skinner", "Paul H. Seely"]
       refs: ["Gen.7.11"]
       fuentes:
         - id: skinner-1910
@@ -293,9 +347,17 @@ secciones:
         - id: seely-1991
           localizador: "p. 238"
     - tipo: interpretativa
-      subtitulo: "2: las nubes"
+      pregunta: "¿Qué son las aguas de arriba?"
+      subtitulo: "Las nubes"
       texto: "A Calvino le parece increíble que haya aguas encima del cielo. Entiende que son las nubes, que cuelgan sobre nosotros sin caer. Lo mismo entienden Matthew Henry, Keil y Delitzsch, y Poythress."
       atribucion: "Juan Calvino, Matthew Henry, Keil y Delitzsch, y Vern S. Poythress"
+      autores:
+        [
+          "Juan Calvino",
+          "Matthew Henry",
+          "Keil y Delitzsch",
+          "Vern S. Poythress",
+        ]
       fuentes:
         - id: calvino-1847
           localizador: "sobre 1:6"
@@ -306,30 +368,36 @@ secciones:
         - id: poythress-2015
           localizador: "p. 182"
     - tipo: interpretativa
-      subtitulo: "3: agua sostenida por la palabra de Dios"
+      pregunta: "¿Qué son las aguas de arriba?"
+      subtitulo: "Agua sostenida por la palabra de Dios"
       texto: "Rashi dice que esas aguas no se apoyan en nada: cuelgan por orden de Dios. Nahmánides lo acepta, pero no quiere explicar más: lo tiene por un misterio de la Torá, los cinco primeros libros de la Biblia."
       atribucion: "Rashi y Nahmánides"
+      autores: ["Rashi", "Nahmánides"]
       fuentes:
         - id: rashi-1929
           localizador: "sobre 1:6"
         - id: nahmanides-1971
           localizador: "sobre 1:6"
     - tipo: interpretativa
-      subtitulo: "3, con un ejemplo: el dedo de Rabí Meír"
+      pregunta: "¿Qué son las aguas de arriba?"
+      subtitulo: "Lo mismo, con un ejemplo: el dedo de Rabí Meír"
       texto: "Un hombre le pregunta a Rabí Meír, maestro judío del siglo II, si la palabra de Dios puede sostener agua en el aire. Rabí Meír tapa con el dedo la boca de arriba de un tubo lleno y el agua no cae. Si mi dedo la sostiene, responde, cuánto más el de Dios."
       atribucion: "Rabí Meír, en Bereshit Rabá"
       fuentes:
         - id: bereshit-raba-2022
           localizador: "4:4"
     - tipo: interpretativa
-      subtitulo: "4: agua guardada para la lluvia"
+      pregunta: "¿Qué son las aguas de arriba?"
+      subtitulo: "Agua guardada para la lluvia"
       texto: "Teófilo de Antioquía, obispo del siglo II, explica el reparto por su utilidad. La mitad del agua subió para dar lluvia y rocío. La otra mitad quedó para ríos, fuentes y mares."
       atribucion: "Teófilo de Antioquía"
+      autores: ["Teófilo de Antioquía"]
       fuentes:
         - id: teofilo-1885
           localizador: "II, 13"
     - tipo: interpretativa
-      subtitulo: "5: los ángeles"
+      pregunta: "¿Qué son las aguas de arriba?"
+      subtitulo: "Los ángeles, una idea que dos autores rechazan"
       texto: "Agustín de Hipona, obispo de los siglos IV y V, cuenta en su libro *La ciudad de Dios* que algunos veían en las aguas de arriba a los ángeles, porque el agua pesa y no podría estar en lo alto. En ese libro rechaza la idea. Calvino también la descarta."
       atribucion: "Agustín de Hipona y Juan Calvino, en contra"
       fuentes:
