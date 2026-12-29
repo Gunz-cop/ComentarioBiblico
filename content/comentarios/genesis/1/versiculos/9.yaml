@@ -1,0 +1,374 @@
+# Borrador del comentario de Génesis 1:9. Pendiente de revisión humana.
+versionEsquema: 1
+estado: borrador
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+tipo: versiculo
+ancla: Gen.1.9
+asistidoPorIA: true
+fuentes:
+  - ibn-ezra-1988
+  - henry-1706
+  - oshb
+  - rv1909
+  - rvr1960
+  - dhh-1996
+  - tla-2000
+  - nvi-2022
+  - ntv-2010
+  - pueblo-de-dios-1990
+  - bdb-1906
+  - skinner-1910
+  - keil-delitzsch-1866
+  - nabre-2011
+  - bereshit-raba-2022
+  - rashbam-2003
+  - teofilo-1885
+  - nahmanides-1971
+  - filon-1854
+  - calvino-1847
+  - rashi-1929
+secciones:
+  explicacion:
+    - tipo: literaria
+      subtitulo: "En pocas palabras"
+      texto: "Dios ordena que el agua de debajo del cielo se junte en un lugar. Así puede verse el suelo seco. En el versículo siguiente lo llama «Tierra», y al agua reunida, «Mares»."
+      refs: ["Gen.1.10"]
+    - tipo: literaria
+      subtitulo: "Qué papel cumple"
+      texto: "El día anterior, Dios puso la expansión, el cielo, entre las aguas: una parte quedó arriba y otra abajo. Ahora le toca al agua de abajo. Por primera vez se ve el suelo, y en [[ref:Gen.1.11]] Dios le manda dar plantas."
+      refs: ["Gen.1.6", "Gen.1.7", "Gen.1.8", "Gen.1.11"]
+    - tipo: interpretativa
+      subtitulo: "Lo más discutido"
+      texto: "Se discute si la tierra ya estaba formada bajo el agua o mezclada con ella. También, de qué día es esta obra. El relato la cuenta en el tercero, pero Abraham Ibn Ezra, rabino español del siglo XII, la une al segundo. Las respuestas están en «Otras lecturas»."
+      atribucion: "Abraham Ibn Ezra"
+      fuentes:
+        - id: ibn-ezra-1988
+          localizador: "sobre 1:9"
+  preguntas:
+    - tipo: literaria
+      subtitulo: "¿Qué creó Dios el tercer día?"
+      texto: "El relato pone tres cosas entre [[ref:Gen.1.9]] y [[ref:Gen.1.13]]: el suelo seco, los mares y las plantas. Primero Dios separa el agua del suelo. Después ordena que la tierra dé hierba y árboles con fruto."
+      refs: ["Gen.1.9-Gen.1.13"]
+    - tipo: interpretativa
+      subtitulo: "¿Qué significa Génesis 1:9?"
+      texto: "Que Dios junta el agua para que se vea el suelo seco. Matthew Henry, pastor en Inglaterra hacia 1700, ve ahí la preparación de un hogar para el ser humano: sepultada bajo el agua, la tierra no servía."
+      atribucion: "Matthew Henry"
+      fuentes:
+        - id: henry-1706
+          localizador: "sobre 1:9-13"
+    - tipo: linguistica
+      subtitulo: "¿Qué dice Génesis 1:9 en hebreo?"
+      texto: "Palabra por palabra: «Y dijo Dios: reúnanse las aguas de debajo de los cielos hacia un lugar, y aparezca lo seco. Y fue así»."
+      fuentes:
+        - id: oshb
+          localizador: "Génesis 1:9"
+  traducciones:
+    - idOrigen: "01a62" # הַיַּבָּשָׁה hayyabbāšâ
+      versiones:
+        - expresion: "la seca"
+          biblias:
+            - id: rv1909
+              localizador: "Génesis 1:9"
+        - expresion: "lo seco"
+          biblias:
+            - id: rvr1960
+              localizador: "Génesis 1:9"
+            - id: dhh-1996
+              localizador: "Génesis 1:9"
+            - id: tla-2000
+              localizador: "Génesis 1:9"
+            - id: nvi-2022
+              localizador: "Génesis 1:9"
+        - expresion: "la tierra seca"
+          biblias:
+            - id: ntv-2010
+              localizador: "Génesis 1:9"
+        - expresion: "el suelo firme"
+          biblias:
+            - id: pueblo-de-dios-1990
+              localizador: "Génesis 1:9"
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Una palabra que ya significa «tierra seca»"
+          texto: "El hebreo dice [[tr:hayyabbāšâ]], un nombre femenino. Brown, Driver y Briggs, un diccionario de hebreo, lo explica como tierra seca o suelo seco. «La seca», en la Reina-Valera 1909, la Biblia que se cita en esta página, conserva ese femenino."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. יַבָּשָׁה, p. 387"
+            - id: oshb
+              localizador: "Génesis 1:9, palabra 01a62"
+        - tipo: linguistica
+          subtitulo: "«Tierra» es otra palabra"
+          texto: "La palabra hebrea corriente para «tierra» ya salió en [[ref:Gen.1.1]] y [[ref:Gen.1.2]], pero este versículo no la usa. En [[ref:Gen.1.10]], Dios la usa para dar nombre a lo seco."
+          refs: ["Gen.1.1", "Gen.1.2", "Gen.1.10"]
+          fuentes:
+            - id: oshb
+              localizador: "Génesis 1:1-2 y 1:9-10, lema 776"
+  notasLinguisticas:
+    - tipo: linguistica
+      subtitulo: "Un verbo raro para «juntarse»"
+      texto: "John Skinner, comentarista británico de 1910, dice que el verbo solo tiene este sentido aquí y en [[ref:Jer.3.17]]. Allí no se juntan aguas, sino pueblos: todos acuden a Jerusalén."
+      refs: ["Jer.3.17"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 23, nota a 1:9"
+    - tipo: interpretativa
+      subtitulo: "Un «lugar» y varios «mares»"
+      texto: "El agua va a un solo lugar, pero [[ref:Gen.1.10]] habla de «Mares». Keil y Delitzsch, comentaristas alemanes del siglo XIX, dicen que ese plural no significa que haya varios: da más fuerza a la palabra. Para Skinner, probablemente tampoco significa varios, sino que el mar es muy extenso."
+      atribucion: "Keil y Delitzsch, y John Skinner"
+      refs: ["Gen.1.10"]
+      fuentes:
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:9-10"
+        - id: skinner-1910
+          localizador: "p. 23, sobre 1:9-10"
+    - tipo: linguistica
+      subtitulo: "«Y aparezca», una orden"
+      texto: "En «Palabra por palabra», este verbo lleva la etiqueta «imperfecto». Es el nombre de una forma hebrea, no el imperfecto del español. Skinner lo lee como una orden, igual que «reúnanse»."
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 23, nota a 1:9"
+        - id: oshb
+          localizador: "Génesis 1:9, palabra 01QwM"
+    - tipo: linguistica
+      subtitulo: "El final que añade el griego"
+      texto: "El hebreo termina con «y fue así». Los Setenta, la antigua Biblia griega de los judíos, añaden que el agua se reunió y apareció lo seco. La NABRE, una Biblia católica en inglés, también trae esa frase."
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 23, nota a 1:9"
+        - id: nabre-2011
+          localizador: "texto de 1:9"
+  contexto:
+    - tipo: literaria
+      subtitulo: "Los salmos lo recuerdan"
+      texto: "[[ref:Ps.33.7]] dice que Dios junta el agua del mar «como en un montón». En [[ref:Ps.104.7]], el agua huye cuando Dios la reprende, y en [[ref:Ps.104.9]] recibe un límite para no volver a cubrir la tierra."
+      refs: ["Ps.33.7", "Ps.104.6-Ps.104.9"]
+    - tipo: literaria
+      subtitulo: "El mar tiene un límite"
+      texto: "En [[ref:Job.38.10]], Dios pone al mar «puertas y cerrojo». En [[ref:Jer.5.22]], el límite es la arena: las olas braman, pero no la pasan."
+      refs: ["Job.38.8-Job.38.11", "Jer.5.22"]
+    - tipo: linguistica
+      subtitulo: "La misma palabra en el paso del mar"
+      texto: "La palabra hebrea para el suelo seco sale catorce veces en la Biblia hebrea. Cuatro están en el relato en que el pueblo de Israel cruza el mar a pie, como [[ref:Exod.14.22]]. Otra, en el cruce del río Jordán, en [[ref:Josh.4.22]]."
+      refs:
+        ["Exod.14.16", "Exod.14.22", "Exod.14.29", "Exod.15.19", "Josh.4.22"]
+      fuentes:
+        - id: oshb
+          localizador: "recuento propio del lema 3004"
+    - tipo: interpretativa
+      subtitulo: "Una condición para el mar"
+      texto: "Rabí Yohanan, maestro judío del siglo III, une la creación y el paso del mar. En Bereshit Rabá, un antiguo comentario judío al Génesis, dice que Dios, al crear el mar, le puso una condición: abrirse un día ante Israel."
+      atribucion: "Rabí Yohanan, en Bereshit Rabá"
+      refs: ["Exod.14.27"]
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "5:5"
+  sucesos:
+    - tipo: literaria
+      subtitulo: "Qué ocurre"
+      texto: "Dios da dos órdenes: que el agua se junte y que aparezca lo seco. El texto añade «y fue así», sin contar cómo ni cuánto tardó."
+      refs: ["Gen.1.9"]
+    - tipo: literaria
+      subtitulo: "Qué viene después"
+      texto: "En [[ref:Gen.1.10]], Dios pone nombre a la tierra y a los mares, y ve que es bueno. En [[ref:Gen.1.11]] manda que la tierra dé plantas."
+      refs: ["Gen.1.10", "Gen.1.11"]
+  profecia:
+    - tipo: literaria
+      subtitulo: "No contiene una profecía"
+      texto: "Es una orden que se cumple en el mismo versículo. No anuncia nada para el futuro."
+      refs: ["Gen.1.9"]
+    - tipo: literaria
+      subtitulo: "El diluvio cubre la tierra, y vuelve a secarse"
+      texto: "En [[ref:Gen.7.19]], el agua cubre todos los montes altos. En [[ref:Gen.8.14]], la tierra vuelve a estar seca."
+      refs: ["Gen.7.19", "Gen.7.20", "Gen.8.13", "Gen.8.14"]
+  palabras:
+    - idOrigen: "01NPq" # יִקָּווּ yiqqāwû
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Reúnanse». Es una orden dicha en tercera persona, como «sea la luz» en [[ref:Gen.1.3]]."
+          refs: ["Gen.1.3"]
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. קָוָה, p. 876"
+            - id: oshb
+              localizador: "Génesis 1:9, palabra 01NPq"
+    - idOrigen: "01Q7E" # מָקוֹם māqôm
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Lugar». Es una palabra corriente: sale unas cuatrocientas veces en la Biblia hebrea, la Biblia judía, base del Antiguo Testamento. Aquí va con el número «uno»: un solo lugar."
+          fuentes:
+            - id: bdb-1906
+              localizador: "s. v. מָקוֹם, p. 879"
+            - id: oshb
+              localizador: "recuento propio del lema 4725"
+    - idOrigen: "01QwM" # וְתֵרָאֶה wətērāʾeh
+      afirmaciones:
+        - tipo: linguistica
+          subtitulo: "Qué significa"
+          texto: "«Y aparezca». Es el verbo «ver» en una forma que quiere decir dejarse ver. La Reina-Valera 1909 dice «descúbrase»."
+          fuentes:
+            - id: oshb
+              localizador: "Génesis 1:9, palabra 01QwM"
+            - id: rv1909
+              localizador: "Génesis 1:9"
+  otrasLecturas:
+    - tipo: interpretativa
+      pregunta: "¿Estaba ya la tierra debajo del agua?"
+      subtitulo: "Sí, estaba cubierta"
+      texto: "Rashbam, rabino francés del siglo XII, dice que la tierra se creó con los cielos, antes que la luz. Según Teófilo de Antioquía, obispo del siglo II, no se vio hasta esta orden. A Henry le parece que ya existía. Skinner cree que «júntense» y «descúbrase» parecen dar por hecho que estaba ahí."
+      atribucion: "Rashbam, Teófilo de Antioquía, Matthew Henry y John Skinner"
+      autores:
+        ["Rashbam", "Teófilo de Antioquía", "Matthew Henry", "John Skinner"]
+      refs: ["Gen.1.1", "Gen.1.2"]
+      fuentes:
+        - id: rashbam-2003
+          localizador: "sobre 1:9"
+        - id: teofilo-1885
+          localizador: "II, 13"
+        - id: henry-1706
+          localizador: "sobre 1:9-13"
+        - id: skinner-1910
+          localizador: "pp. 22-23, sobre 1:9-10"
+    - tipo: interpretativa
+      pregunta: "¿Estaba ya la tierra debajo del agua?"
+      subtitulo: "Estaba mezclada con el agua"
+      texto: "Para Nahmánides, rabino del siglo XIII, de Girona, el abismo de [[ref:Gen.1.2]] era agua turbia con arena. Filón, filósofo judío de Alejandría, del siglo I, habla de una tierra empapada como una esponja, hecha barro. Henry también dice que al principio tierra y agua formaban una sola masa."
+      atribucion: "Nahmánides, Filón de Alejandría y Matthew Henry"
+      autores: ["Nahmánides", "Filón", "Matthew Henry"]
+      refs: ["Gen.1.2"]
+      fuentes:
+        - id: nahmanides-1971
+          localizador: "sobre 1:9"
+        - id: filon-1854
+          localizador: "§§ 38-39"
+        - id: henry-1706
+          localizador: "sobre 1:9-13"
+    - tipo: interpretativa
+      pregunta: "¿Cómo apareció el suelo seco?"
+      subtitulo: "Un viento apartó el agua"
+      texto: "Rashbam encuentra en [[ref:Gen.1.2]] cómo lo hizo Dios: con el viento que se movía sobre las aguas. La Reina-Valera 1909 dice allí «Espíritu». La palabra hebrea puede significar las dos cosas."
+      atribucion: "Rashbam"
+      autores: ["Rashbam"]
+      refs: ["Gen.1.2"]
+      fuentes:
+        - id: rashbam-2003
+          localizador: "sobre 1:9"
+        - id: rv1909
+          localizador: "Génesis 1:2"
+        - id: bdb-1906
+          localizador: "s. v. רוּחַ"
+    - tipo: interpretativa
+      pregunta: "¿Cómo apareció el suelo seco?"
+      subtitulo: "La arena subió y se secó"
+      texto: "Nahmánides lee dos órdenes. El agua se junta en un lugar cerrado por todos los lados. La arena sube hasta asomar por encima y se seca, para que se pueda vivir en ella."
+      atribucion: "Nahmánides"
+      autores: ["Nahmánides"]
+      fuentes:
+        - id: nahmanides-1971
+          localizador: "sobre 1:9"
+    - tipo: interpretativa
+      pregunta: "¿Cómo apareció el suelo seco?"
+      subtitulo: "Algo que parece ir contra lo natural"
+      texto: "Juan Calvino, reformador del siglo XVI, lo llama milagro. Lo natural sería que el agua cubriera toda la tierra; que deje sitio al ser humano parece ir contra eso. Nahmánides da otra explicación parecida, con un «quizá»: la tierra pesa más y debería quedar debajo, pero Dios mandó que asomara."
+      atribucion: "Juan Calvino y Nahmánides"
+      autores: ["Juan Calvino", "Nahmánides"]
+      refs: ["Ps.33.7"]
+      fuentes:
+        - id: calvino-1847
+          localizador: "sobre 1:9"
+        - id: nahmanides-1971
+          localizador: "sobre 1:9"
+    - tipo: interpretativa
+      pregunta: "¿Cómo apareció el suelo seco?"
+      subtitulo: "Unas partes se hundieron y otras se elevaron"
+      texto: "Keil y Delitzsch creen probable que unas zonas se hundieran y otras se elevaran. Avisan de que el relato no lo dice, porque nunca describe cómo se produce lo que Dios ordena."
+      atribucion: "Keil y Delitzsch"
+      autores: ["Keil y Delitzsch"]
+      fuentes:
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:9-10"
+    - tipo: interpretativa
+      pregunta: "¿Cómo apareció el suelo seco?"
+      subtitulo: "Salió el agua salada y quedó la dulce"
+      texto: "Filón cuenta que Dios llevó a los mares el agua salada, que estropea las semillas. Dentro de la tierra dejó agua dulce, para que el suelo no se secara del todo y pudiera dar fruto."
+      atribucion: "Filón de Alejandría"
+      autores: ["Filón"]
+      fuentes:
+        - id: filon-1854
+          localizador: "§§ 38-39"
+    - tipo: interpretativa
+      pregunta: "¿Qué es ese «lugar»?"
+      subtitulo: "El Océano"
+      texto: "Según Bereshit Rabá, Dios llevó el agua al océano. Rashi, rabino francés del siglo XI, sigue esa explicación: el agua cubría toda la tierra y se juntó en el Océano, el mayor de los mares. Keil y Delitzsch piensan en el gran océano que rodea la tierra firme."
+      atribucion: "Bereshit Rabá, Rashi, y Keil y Delitzsch"
+      autores: ["Bereshit Rabá", "Rashi", "Keil y Delitzsch"]
+      fuentes:
+        - id: rashi-1929
+          localizador: "sobre 1:9"
+        - id: keil-delitzsch-1866
+          localizador: "sobre 1:9-10"
+        - id: bereshit-raba-2022
+          localizador: "5:2"
+    - tipo: interpretativa
+      pregunta: "¿Qué es ese «lugar»?"
+      subtitulo: "Todos los mares, que están unidos"
+      texto: "Henry dice que hay muchos mares. Pero se comunican unos con otros, y por eso son uno solo."
+      atribucion: "Matthew Henry"
+      autores: ["Matthew Henry"]
+      fuentes:
+        - id: henry-1706
+          localizador: "sobre 1:9-13"
+    - tipo: interpretativa
+      pregunta: "¿Qué es ese «lugar»?"
+      subtitulo: "Un sitio pequeño donde cupo todo"
+      texto: "Bereshit Rabá se pregunta cómo pudo caber en un lugar el agua que llenaba el mundo. Responde que un espacio pequeño contuvo más de lo que cabía en él."
+      atribucion: "Bereshit Rabá"
+      autores: ["Bereshit Rabá"]
+      fuentes:
+        - id: bereshit-raba-2022
+          localizador: "5:7"
+    - tipo: interpretativa
+      pregunta: "¿Qué es ese «lugar»?"
+      subtitulo: "Un lugar de reunión del agua"
+      texto: "Los Setenta no dicen «lugar», sino «lugar de reunión». Skinner propone seguirlos y poner aquí la palabra hebrea que en [[ref:Gen.1.10]] se traduce «reunión»."
+      atribucion: "John Skinner"
+      autores: ["John Skinner"]
+      refs: ["Gen.1.10"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "p. 23, nota a 1:9"
+    - tipo: interpretativa
+      pregunta: "¿De qué día es esta obra?"
+      subtitulo: "Del tercero"
+      texto: "El relato suele cerrar una obra con «era bueno». El segundo día no lo dice y el tercero lo dice dos veces. Nahmánides recoge la explicación de los rabinos: la obra del agua empezó el segundo y acabó el tercero. Calvino da una razón parecida, con un «quizá»."
+      atribucion: "Nahmánides y Juan Calvino"
+      autores: ["Nahmánides", "Juan Calvino"]
+      refs: ["Gen.1.10", "Gen.1.12"]
+      fuentes:
+        - id: nahmanides-1971
+          localizador: "sobre 1:10"
+        - id: calvino-1847
+          localizador: "sobre 1:6"
+    - tipo: interpretativa
+      pregunta: "¿De qué día es esta obra?"
+      subtitulo: "Del segundo"
+      texto: "Donde otros leen «y dijo Dios», Ibn Ezra traduce «ya había dicho». Se apoya en [[ref:Gen.2.4]], que pone la tierra y los cielos en un mismo día: por eso une el suelo seco con el cielo del segundo. Añade que aquí no se crea nada: se junta lo disperso y se descubre lo oculto."
+      atribucion: "Abraham Ibn Ezra"
+      autores: ["Abraham Ibn Ezra"]
+      refs: ["Gen.2.4", "Gen.1.11"]
+      fuentes:
+        - id: ibn-ezra-1988
+          localizador: "sobre 1:9"
+    - tipo: interpretativa
+      pregunta: "¿De qué día es esta obra?"
+      subtitulo: "Una sola obra, repartida después en dos días"
+      texto: "Según Skinner, Julius Wellhausen, biblista alemán (1844-1918), veía aquí una sola obra, separar las aguas, hasta [[ref:Gen.1.10]]. Por eso falta «era bueno» el segundo día. Creía añadido después el reparto actual en días. Skinner no lo acepta así: hacer el cielo y separar tierra y mar son, para él, obras distintas."
+      atribucion: "Julius Wellhausen, según John Skinner, que no la acepta tal como se formuló"
+      autores: ["Julius Wellhausen"]
+      refs: ["Gen.1.6-Gen.1.10"]
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 9-10 y 23"

@@ -109,4 +109,11 @@
 
 Se aplicó lo obligatorio y casi todo lo opcional de las dos rondas y de los dos lectores limpios. No se cambió la `atribucion` de contexto.3 para no sumar otro nombre sin presentación.
 
-Después de la segunda ronda se reescribió «A su Palabra y su Sabiduría», porque el lector no supo qué son. El dato nuevo (Teófilo II, 10) lo leyó quien redactó, en cita literal; falta que otra sesión lo compruebe.
+Después de la segunda ronda se reescribió «A su Palabra y su Sabiduría», porque el lector no supo qué son. El dato nuevo (Teófilo II, 10) lo leyó quien redactó, en cita literal. Otra sesión lo comprobó después.
+
+## Contraste de las frases retocadas (2026-12-29)
+
+Otra sesión, que no redactó, comparó con sus fuentes las frases cambiadas después de la segunda ronda. Cinco estaban bien. Se corrigieron dos, sin fuentes nuevas:
+
+- **«A los ángeles»:** Ibn Ezra nombra la tierra y el agua, no solo la tierra.
+- **«Una versión distinta para un rey»:** la edición da dos motivos. Faltaba el segundo: que nadie pensara en un Dios con forma humana.

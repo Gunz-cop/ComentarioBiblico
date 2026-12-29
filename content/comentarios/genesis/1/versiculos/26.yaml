@@ -225,7 +225,7 @@ secciones:
           localizador: "8:8"
     - tipo: historica
       subtitulo: "Una versión distinta para un rey"
-      texto: "El Talmud, la gran recopilación de enseñanzas de los rabinos antiguos, cuenta que unos sabios tradujeron la Torá, los cinco primeros libros de la Biblia, para el rey Ptolomeo de Egipto. Escribieron «haré al hombre». La edición moderna que se cita explica que así nadie pensaría en varios poderes divinos."
+      texto: "El Talmud, la gran recopilación de enseñanzas de los rabinos antiguos, cuenta que unos sabios tradujeron la Torá, los cinco primeros libros de la Biblia, para el rey Ptolomeo de Egipto. Escribieron «haré al hombre». Según la edición citada, así nadie pensaría en varios poderes divinos ni en un Dios con forma humana."
       fuentes:
         - id: talmud-meguila-2014
           localizador: "9a:12, con la explicación de la edición"
@@ -302,7 +302,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿A quién le dice Dios «hagamos»?"
       subtitulo: "A los ángeles"
-      texto: "Rashi dice que Dios consultó a los ángeles por humildad: el ser humano se les parece y podían tener celos. Ellos no ayudaron a crearlo. Rashbam, rabino francés del siglo XII, recuerda otros pasajes en que Dios les habla. Según Abraham Ibn Ezra, rabino español del siglo XII, les dice: ocupémonos nosotros, no la tierra."
+      texto: "Rashi dice que Dios consultó a los ángeles por humildad: el ser humano se les parece y podían envidiarlo. No ayudaron a crearlo. Rashbam, rabino francés del siglo XII, recuerda otros pasajes donde Dios les habla. Según Abraham Ibn Ezra, rabino español del siglo XII, les dice: ocupémonos nosotros, no la tierra y el agua."
       atribucion: "Rashi, Rashbam y Abraham Ibn Ezra"
       autores: ["Rashi", "Rashbam", "Abraham Ibn Ezra"]
       refs: ["Isa.6.8", "Job.1.6"]
