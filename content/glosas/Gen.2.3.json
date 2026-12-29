@@ -1,0 +1,173 @@
+{
+  "osis": "Gen.2.3",
+  "glosas": [
+    {
+      "idPalabra": "01gXh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01gXh",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "bendijo",
+      "sentido": "bendecir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "013iR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01RoG",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01jP7",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01vCn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01vCn",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "séptimo",
+      "sentido": "septimo"
+    },
+    {
+      "idPalabra": "01jv3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01jv3",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "santificó",
+      "sentido": "santificar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01ggL",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01ggL",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a él"
+    },
+    {
+      "idPalabra": "01MVq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "01g1y",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "01g1y",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01CBH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cesó",
+      "sentido": "cesar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "013t6",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "013t6",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "toda",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01g33",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "obra",
+      "sentido": "obra"
+    },
+    {
+      "idPalabra": "01g33",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01LDn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "013jG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "creó",
+      "sentido": "crear",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01WDP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01eeF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "al"
+    },
+    {
+      "idPalabra": "01eeF",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hacer",
+      "sentido": "hacer"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

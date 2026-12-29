@@ -1,0 +1,99 @@
+{
+  "osis": "Gen.2.6",
+  "glosas": [
+    {
+      "idPalabra": "01YuY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01YuY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vapor",
+      "sentido": "vapor"
+    },
+    {
+      "idPalabra": "018Js",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "subía",
+      "sentido": "subir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01FyK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "01XjR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01XjR",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01jaD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01jaD",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "regaba",
+      "sentido": "regar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01W7V",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01U2Y",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "toda",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "018na",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "superficie",
+      "sentido": "superficie"
+    },
+    {
+      "idPalabra": "01sgw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01sgw",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,15 @@
+{
+  "lema": "3068",
+  "forma": "יהוה",
+  "sentidos": [
+    {
+      "id": "yhwh",
+      "glosa": "YHWH",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

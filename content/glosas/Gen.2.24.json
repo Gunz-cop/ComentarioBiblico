@@ -1,0 +1,158 @@
+{
+  "osis": "Gen.2.24",
+  "glosas": [
+    {
+      "idPalabra": "01pww",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "por",
+      "sentido": "sobre",
+      "desvio": {
+        "motivo": "Las dos palabras forman una locución que significa «por eso»."
+      }
+    },
+    {
+      "idPalabra": "01d1k",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "eso",
+      "sentido": "asi",
+      "desvio": {
+        "motivo": "Las dos palabras forman una locución que significa «por eso»."
+      }
+    },
+    {
+      "idPalabra": "01Gpp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dejará",
+      "sentido": "dejar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01T85",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hombre",
+      "sentido": "hombre"
+    },
+    {
+      "idPalabra": "01E2x",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01vUM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "padre",
+      "sentido": "padre"
+    },
+    {
+      "idPalabra": "01vUM",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "01pMW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01pMW",
+      "indice": 1,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01fiZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "madre",
+      "sentido": "madre"
+    },
+    {
+      "idPalabra": "01fiZ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01FQf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01FQf",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "se apegará",
+      "sentido": "apegarse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Gbx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01Gbx",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mujer",
+      "sentido": "mujer"
+    },
+    {
+      "idPalabra": "01Gbx",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01H82",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01H82",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "se convertirán",
+      "sentido": "convertirse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01XaZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "01XaZ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "carne",
+      "sentido": "carne"
+    },
+    {
+      "idPalabra": "01RGz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "una",
+      "sentido": "uno",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

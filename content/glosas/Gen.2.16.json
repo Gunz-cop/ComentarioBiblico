@@ -1,0 +1,121 @@
+{
+  "osis": "Gen.2.16",
+  "glosas": [
+    {
+      "idPalabra": "01RFe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01RFe",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mandó",
+      "sentido": "mandar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01PfQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01AwN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01khc",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a",
+      "sentido": "sobre",
+      "desvio": {
+        "motivo": "Con el verbo «mandar», la preposición introduce a quien recibe la orden."
+      }
+    },
+    {
+      "idPalabra": "01kYA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01kYA",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01u6F",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "al"
+    },
+    {
+      "idPalabra": "01u6F",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "decir",
+      "sentido": "decir"
+    },
+    {
+      "idPalabra": "01PYJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01PYJ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "011Za",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "árbol",
+      "sentido": "arbol"
+    },
+    {
+      "idPalabra": "01gam",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01gam",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "huerto",
+      "sentido": "huerto"
+    },
+    {
+      "idPalabra": "01un5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "comer",
+      "sentido": "comer"
+    },
+    {
+      "idPalabra": "01WSe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "comerás",
+      "sentido": "comer",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

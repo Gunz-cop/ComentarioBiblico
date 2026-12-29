@@ -1,0 +1,82 @@
+{
+  "osis": "Gen.2.1",
+  "glosas": [
+    {
+      "idPalabra": "01NLD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01NLD",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fueron acabados",
+      "sentido": "acabar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01GUh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "los"
+    },
+    {
+      "idPalabra": "01GUh",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cielos",
+      "sentido": "cielos",
+      "flexion": true
+    },
+    {
+      "idPalabra": "015aF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "015aF",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "015aF",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01taY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01taY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "01EZz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ejército",
+      "sentido": "ejercito"
+    },
+    {
+      "idPalabra": "01EZz",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

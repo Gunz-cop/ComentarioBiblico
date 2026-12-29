@@ -1,0 +1,15 @@
+{
+  "lema": "1980",
+  "forma": "הָלַךְ",
+  "sentidos": [
+    {
+      "id": "ir",
+      "glosa": "ir",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

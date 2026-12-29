@@ -6,6 +6,11 @@
       "id": "que",
       "glosa": "que",
       "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "porque",
+      "glosa": "porque",
+      "fuentes": ["oshb-hebrewlexicon"]
     }
   ],
   "estado": "borrador",

@@ -1,0 +1,20 @@
+{
+  "lema": "1931",
+  "forma": "הוּא",
+  "sentidos": [
+    {
+      "id": "el",
+      "glosa": "él",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "aquel",
+      "glosa": "aquel",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

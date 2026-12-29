@@ -1,0 +1,15 @@
+{
+  "lema": "68",
+  "forma": "אֶבֶן",
+  "sentidos": [
+    {
+      "id": "piedra",
+      "glosa": "piedra",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

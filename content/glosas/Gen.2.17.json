@@ -1,0 +1,150 @@
+{
+  "osis": "Gen.2.17",
+  "glosas": [
+    {
+      "idPalabra": "01AFs",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01AFs",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "de (el)"
+    },
+    {
+      "idPalabra": "01AFs",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "árbol",
+      "sentido": "arbol"
+    },
+    {
+      "idPalabra": "01aJe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01aJe",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "conocimiento",
+      "sentido": "conocimiento"
+    },
+    {
+      "idPalabra": "01g2t",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "bien",
+      "sentido": "bien"
+    },
+    {
+      "idPalabra": "018HV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "018HV",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mal",
+      "sentido": "mal"
+    },
+    {
+      "idPalabra": "01j8W",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "no",
+      "sentido": "no"
+    },
+    {
+      "idPalabra": "01h73",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "comerás",
+      "sentido": "comer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "019Yh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "019Yh",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01SkM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "01yXK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en (el)"
+    },
+    {
+      "idPalabra": "01yXK",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01hDf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "comer",
+      "sentido": "comer"
+    },
+    {
+      "idPalabra": "01hDf",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tú"
+    },
+    {
+      "idPalabra": "01PuA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "01PuA",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01myi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "morir",
+      "sentido": "morir"
+    },
+    {
+      "idPalabra": "01YLn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "morirás",
+      "sentido": "morir",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

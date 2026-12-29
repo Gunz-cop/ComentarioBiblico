@@ -1,0 +1,119 @@
+{
+  "osis": "Gen.2.11",
+  "glosas": [
+    {
+      "idPalabra": "01EL8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "nombre",
+      "sentido": "nombre"
+    },
+    {
+      "idPalabra": "01ufm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01ufm",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "uno",
+      "sentido": "uno"
+    },
+    {
+      "idPalabra": "01XSi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Pisón",
+      "sentido": "pison"
+    },
+    {
+      "idPalabra": "01ELV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "él",
+      "sentido": "el"
+    },
+    {
+      "idPalabra": "01Y6w",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01Y6w",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "que rodea",
+      "sentido": "rodear",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01qLR",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01vfq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "toda",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Qsx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "018KZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "018KZ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "Havilah",
+      "sentido": "havilah"
+    },
+    {
+      "idPalabra": "01GXq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01iCi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "allí",
+      "sentido": "alli"
+    },
+    {
+      "idPalabra": "01vwH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01vwH",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "oro",
+      "sentido": "oro"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,105 @@
+{
+  "osis": "Gen.2.13",
+  "glosas": [
+    {
+      "idPalabra": "01r6F",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01r6F",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "nombre",
+      "sentido": "nombre"
+    },
+    {
+      "idPalabra": "01Ugz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01Ugz",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "río",
+      "sentido": "rio"
+    },
+    {
+      "idPalabra": "01Mjg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01Mjg",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "segundo",
+      "sentido": "segundo"
+    },
+    {
+      "idPalabra": "01mdR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Gihón",
+      "sentido": "gihon"
+    },
+    {
+      "idPalabra": "01eWA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "él",
+      "sentido": "el"
+    },
+    {
+      "idPalabra": "01CqN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01CqN",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "que rodea",
+      "sentido": "rodear",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Cpt",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01aSi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "toda",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "017VU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01eK3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Cush",
+      "sentido": "cush"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

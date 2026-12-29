@@ -1,0 +1,15 @@
+{
+  "lema": "4100",
+  "forma": "מָה",
+  "sentidos": [
+    {
+      "id": "que",
+      "glosa": "qué",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

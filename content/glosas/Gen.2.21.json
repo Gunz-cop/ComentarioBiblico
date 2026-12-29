@@ -1,0 +1,154 @@
+{
+  "osis": "Gen.2.21",
+  "glosas": [
+    {
+      "idPalabra": "01krV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01krV",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hizo caer",
+      "sentido": "caer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01sQy",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01asy",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01rxG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sueño profundo",
+      "sentido": "sueno-profundo"
+    },
+    {
+      "idPalabra": "016fj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre",
+      "sentido": "sobre"
+    },
+    {
+      "idPalabra": "01oGi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01oGi",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01PrG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01PrG",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "se durmió",
+      "sentido": "dormir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Ao4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Ao4",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tomó",
+      "sentido": "tomar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01fjK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "una",
+      "sentido": "uno",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Dwm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01Dwm",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "costillas",
+      "sentido": "costilla",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Dwm",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suyas"
+    },
+    {
+      "idPalabra": "0131Z",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "0131Z",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cerró",
+      "sentido": "cerrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01nRw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "carne",
+      "sentido": "carne"
+    },
+    {
+      "idPalabra": "01qjY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en lugar de",
+      "sentido": "en-lugar-de"
+    },
+    {
+      "idPalabra": "01qjY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ella"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

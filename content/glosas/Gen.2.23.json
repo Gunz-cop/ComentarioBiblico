@@ -1,0 +1,178 @@
+{
+  "osis": "Gen.2.23",
+  "glosas": [
+    {
+      "idPalabra": "01Xjv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Xjv",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01WVH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01WVH",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01WMK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "esta",
+      "sentido": "esta"
+    },
+    {
+      "idPalabra": "01ctU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "esta"
+    },
+    {
+      "idPalabra": "01ctU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vez",
+      "sentido": "vez"
+    },
+    {
+      "idPalabra": "01CmP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hueso",
+      "sentido": "hueso"
+    },
+    {
+      "idPalabra": "01LY2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01LY2",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "huesos",
+      "sentido": "hueso",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01LY2",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "míos"
+    },
+    {
+      "idPalabra": "01k7w",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01k7w",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "carne",
+      "sentido": "carne"
+    },
+    {
+      "idPalabra": "01JFy",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01JFy",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "carne",
+      "sentido": "carne"
+    },
+    {
+      "idPalabra": "01JFy",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "mía"
+    },
+    {
+      "idPalabra": "01Amf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01Amf",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "esta",
+      "sentido": "esta"
+    },
+    {
+      "idPalabra": "01i9m",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "se llamará",
+      "sentido": "llamar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01FCo",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "mujer",
+      "sentido": "mujer"
+    },
+    {
+      "idPalabra": "01wNS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "01XPV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01XPV",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hombre",
+      "sentido": "hombre"
+    },
+    {
+      "idPalabra": "01K9E",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "fue tomada",
+      "sentido": "tomar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01sNR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "esta",
+      "sentido": "esta"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

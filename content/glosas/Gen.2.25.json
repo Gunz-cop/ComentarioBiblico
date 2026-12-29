@@ -1,0 +1,99 @@
+{
+  "osis": "Gen.2.25",
+  "glosas": [
+    {
+      "idPalabra": "01tQ1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01tQ1",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "estaban",
+      "sentido": "ser",
+      "desvio": {
+        "motivo": "Con «desnudos», el español pide «estar» y no «ser»."
+      }
+    },
+    {
+      "idPalabra": "01oSR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dos",
+      "sentido": "dos"
+    },
+    {
+      "idPalabra": "01oSR",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ellos"
+    },
+    {
+      "idPalabra": "01rUR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "desnudos",
+      "sentido": "desnudo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01NME",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01NME",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01eQs",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01eQs",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mujer",
+      "sentido": "mujer"
+    },
+    {
+      "idPalabra": "01eQs",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01fE2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01fE2",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "no",
+      "sentido": "no"
+    },
+    {
+      "idPalabra": "01rio",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "se avergonzaban",
+      "sentido": "avergonzarse",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
