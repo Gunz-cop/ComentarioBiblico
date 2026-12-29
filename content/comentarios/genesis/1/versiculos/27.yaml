@@ -226,7 +226,7 @@ secciones:
       refs: ["Matt.19.3-Matt.19.5", "Mark.10.2-Mark.10.6"]
     - tipo: interpretativa
       subtitulo: "Una imagen que se renueva"
-      texto: "[[ref:Col.3.10]] habla de una persona nueva, renovada según la imagen de quien la creó. Calvino parte de ese pasaje. Cree que la imagen quedó dañada, y que al ver cómo se restaura se entiende cómo era."
+      texto: "[[ref:Col.3.10]] habla de una persona nueva, renovada según la imagen de quien la creó. Calvino parte de ese pasaje. Dice que la caída destruyó la imagen, y que al ver cómo se restaura se entiende cómo era."
       atribucion: "Juan Calvino"
       refs: ["Col.3.10"]
       fuentes:
@@ -296,7 +296,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿En qué consiste la imagen de Dios?"
       subtitulo: "En una mente y un corazón rectos"
-      texto: "Para Calvino, la imagen era toda la naturaleza humana en orden: un juicio recto y unos deseos bien guiados. Cree que, tras el pecado, solo quedan de ella rasgos muy dañados. Skinner responde a quienes la dan por perdida que [[ref:Gen.9.6]] habla de ella después del diluvio, sin ninguna restricción."
+      texto: "Para Calvino, la imagen era toda la naturaleza humana en orden: un juicio recto y unos deseos bien guiados. Tras el pecado, dice, sus rasgos quedaron tan dañados que puede llamarse destruida. Skinner responde a quienes la dan por perdida que [[ref:Gen.9.6]] habla de ella después del diluvio, sin ninguna restricción."
       atribucion: "Juan Calvino; en contra, John Skinner"
       autores: ["Juan Calvino"]
       refs: ["Gen.9.6"]
@@ -356,7 +356,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿En qué consiste la imagen de Dios?"
       subtitulo: "En la figura humana"
-      texto: "Skinner cree más acertado pensar primero en la forma del cuerpo, que expresa también lo espiritual. Se apoya en [[ref:Gen.5.3]]: Seth, el hijo de Adam, sale a la imagen de su padre."
+      texto: "Skinner propone, con cautela, que la imagen es ante todo la forma del cuerpo, pero incluye lo espiritual que esa forma expresa. Se apoya en comparar [[ref:Gen.5.1]] con [[ref:Gen.5.3]]: Seth, el hijo de Adam, sale a la imagen de su padre."
       atribucion: "John Skinner"
       autores: ["John Skinner"]
       refs: ["Gen.5.1", "Gen.5.3"]

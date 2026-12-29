@@ -126,4 +126,12 @@ Saadia Gaón, «rabino de los siglos IX y X»: correcto (882-942). El detalle y 
 
 Se aplicó lo obligatorio y casi todo lo opcional de las dos rondas y de los dos lectores limpios.
 
-Después de la segunda ronda se aclararon frases de «Toda la humanidad», «Una imagen que se renueva», «En el alma» y Lilit, sin datos nuevos. Falta que otra sesión mire esas frases.
+Después de la segunda ronda se aclararon frases de «Toda la humanidad», «Una imagen que se renueva», «En el alma» y Lilit, sin datos nuevos.
+
+## Contraste de las frases retocadas (2026-12-29)
+
+Otra sesión, que no redactó, comparó con sus fuentes las frases cambiadas después de la segunda ronda. Ocho estaban bien. Se corrigieron tres, sin fuentes nuevas:
+
+- **«Una imagen que se renueva»:** Calvino dice que la caída destruyó la imagen, no que quedó dañada.
+- **«En una mente y un corazón rectos»:** faltaba esa misma conclusión de Calvino, que es a la que responde Skinner.
+- **«En la figura humana»:** Skinner habla con cautela y dice que la forma del cuerpo incluye lo espiritual. Compara 5:3 con 5:1.

@@ -127,4 +127,8 @@ Solo se revisó lo cambiado desde la primera: el YAML, las notas de referencias 
 
 Se aplicó lo obligatorio y casi todo lo opcional de las dos rondas y de los dos lectores limpios.
 
-Después de la segunda ronda se aclararon, sin datos nuevos, «Un «lugar» y varios «mares»», «Un lugar de reunión del agua», «Del segundo», «Estaba mezclada con el agua», «Algo que parece ir contra lo natural» y «Salió el agua salada y quedó la dulce». Falta que otra sesión mire esas frases.
+Después de la segunda ronda se aclararon, sin datos nuevos, «Un «lugar» y varios «mares»», «Un lugar de reunión del agua», «Del segundo», «Estaba mezclada con el agua», «Algo que parece ir contra lo natural» y «Salió el agua salada y quedó la dulce».
+
+## Contraste de las frases retocadas (2026-12-29)
+
+Otra sesión, que no redactó, comparó con sus fuentes esas seis frases y «Una sola obra, repartida después en dos días». Las siete están bien.
