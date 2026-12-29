@@ -367,7 +367,11 @@ export function cargarRepositorio(
   }
 
   const corteF2b = entradas.exigirCorteF2b
-    ? new Set(Array.from({ length: 31 }, (_, i) => `Gen.1.${i + 1}`))
+    ? new Set(
+        [31, 25].flatMap((versiculos, c) =>
+          Array.from({ length: versiculos }, (_, i) => `Gen.${c + 1}.${i + 1}`),
+        ),
+      )
     : new Set<string>();
 
   for (const archivo of listar(join(raiz, "content/glosas"))) {

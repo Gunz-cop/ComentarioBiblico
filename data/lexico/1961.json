@@ -6,6 +6,11 @@
       "id": "ser",
       "glosa": "ser / haber",
       "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "convertirse",
+      "glosa": "convertirse",
+      "fuentes": ["oshb-hebrewlexicon"]
     }
   ],
   "estado": "borrador",

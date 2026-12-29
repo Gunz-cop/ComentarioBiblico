@@ -6,6 +6,11 @@
       "id": "debajo",
       "glosa": "debajo",
       "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "en-lugar-de",
+      "glosa": "en lugar de",
+      "fuentes": ["oshb-hebrewlexicon"]
     }
   ],
   "estado": "borrador",

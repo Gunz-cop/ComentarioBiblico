@@ -1,0 +1,20 @@
+{
+  "lema": "2530 a",
+  "forma": "חָמַד",
+  "sentidos": [
+    {
+      "id": "desear",
+      "glosa": "desear",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "deseable",
+      "glosa": "deseable",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,20 @@
+{
+  "lema": "935",
+  "forma": "בּוֹא",
+  "sentidos": [
+    {
+      "id": "venir",
+      "glosa": "venir",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "traer",
+      "glosa": "traer",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

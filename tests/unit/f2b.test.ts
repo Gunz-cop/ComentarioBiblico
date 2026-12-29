@@ -171,9 +171,9 @@ describe("F2b · glosas y validar", () => {
     );
   });
 
-  it("exige las glosas de los 31 versículos de Génesis 1", () => {
+  it.each(["Gen.1.31", "Gen.2.25"])("exige las glosas de %s", (osis) => {
     const archivo = new URL(
-      "../../content/glosas/Gen.1.31.json",
+      `../../content/glosas/${osis}.json`,
       import.meta.url,
     ).pathname;
     const sin = { archivo, dato: { ...glosas, osis: "Gen.1.30" } };
@@ -182,7 +182,7 @@ describe("F2b · glosas y validar", () => {
     ).toContainEqual(
       expect.objectContaining({
         regla: "CT-08",
-        archivo: expect.stringMatching(/Gen\.1\.31\.json$/u) as string,
+        archivo: expect.stringMatching(`${osis}.json$`) as string,
         correccion: expect.stringContaining("todos los segmentos") as string,
       }),
     );

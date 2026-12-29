@@ -1,0 +1,15 @@
+{
+  "lema": "1",
+  "forma": "אָב",
+  "sentidos": [
+    {
+      "id": "padre",
+      "glosa": "padre",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,15 @@
+{
+  "lema": "3978",
+  "forma": "מַאֲכָל",
+  "sentidos": [
+    {
+      "id": "comida",
+      "glosa": "comida",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

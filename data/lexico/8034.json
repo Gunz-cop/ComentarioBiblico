@@ -1,0 +1,15 @@
+{
+  "lema": "8034",
+  "forma": "שֵׁם",
+  "sentidos": [
+    {
+      "id": "nombre",
+      "glosa": "nombre",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
