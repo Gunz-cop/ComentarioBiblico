@@ -150,17 +150,23 @@ const todos = (html: string, patron: RegExp) =>
  */
 function compararEstructura(html: string, md: string, ruta: string) {
   const pieza = /<article class="pieza".*?<\/article>/s.exec(html)![0];
+  // El Markdown separa con un punto lo que el HTML separa con estilos.
+  const sinPuntos = (texto: string) => texto.replaceAll(" · ", " ");
   const encabezados = [
     ...pieza.matchAll(/<h([2-4])\b[^>]*>(.*?)<\/h\1>/gs),
-  ].map(([, n, texto]) => "#".repeat(Number(n)) + " " + textoPlano(texto));
+  ].map(([, n, texto]) =>
+    sinPuntos("#".repeat(Number(n)) + " " + textoPlano(texto)),
+  );
   assert.deepEqual(
     md
       .split("\n")
       .filter((l) => /^#{2,4} /.test(l))
-      // La Biblia y el hebreo van con encabezado propio solo en el Markdown.
-      .filter((l) => !/^## (Hebreo · .*|.* \(RV1909\))$/.test(l))
+      // En el HTML, el texto bíblico es una cita sin encabezado.
+      .filter((l) => !l.endsWith(" (RV1909)"))
       .map((l) =>
-        l.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replaceAll("*", ""),
+        sinPuntos(
+          l.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replaceAll("*", ""),
+        ),
       ),
     encabezados,
     ruta,
