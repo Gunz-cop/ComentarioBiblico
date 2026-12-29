@@ -1,0 +1,240 @@
+{
+  "osis": "Gen.3.14",
+  "glosas": [
+    {
+      "idPalabra": "01CBn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01CBn",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01QFm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "012st",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01rCW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "017gm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "017gm",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "serpiente",
+      "sentido": "serpiente"
+    },
+    {
+      "idPalabra": "01zkf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "01941",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hiciste",
+      "sentido": "hacer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "016C3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "esto",
+      "sentido": "esta",
+      "desvio": {
+        "motivo": "El demostrativo femenino señala una acción, que en español se expresa con el neutro «esto»."
+      }
+    },
+    {
+      "idPalabra": "01WMb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "maldito",
+      "sentido": "maldecir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01ZgJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tú",
+      "sentido": "tu"
+    },
+    {
+      "idPalabra": "01Ft4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "más que"
+    },
+    {
+      "idPalabra": "01Ft4",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "01iMP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01iMP",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ganado",
+      "sentido": "ganado"
+    },
+    {
+      "idPalabra": "01aom",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01aom",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "más que"
+    },
+    {
+      "idPalabra": "01aom",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "01xKf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "animal",
+      "sentido": "animal"
+    },
+    {
+      "idPalabra": "01EnU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01EnU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "campo",
+      "sentido": "campo"
+    },
+    {
+      "idPalabra": "01Zax",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre",
+      "sentido": "sobre"
+    },
+    {
+      "idPalabra": "01Q2e",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "vientre",
+      "sentido": "vientre"
+    },
+    {
+      "idPalabra": "01Q2e",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tuyo"
+    },
+    {
+      "idPalabra": "01ZRJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "irás",
+      "sentido": "ir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01YEi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01YEi",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "polvo",
+      "sentido": "polvo"
+    },
+    {
+      "idPalabra": "01gvb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "comerás",
+      "sentido": "comer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01bJa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todos",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "0189f",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "días",
+      "sentido": "dia",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01re5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "vida",
+      "sentido": "vida"
+    },
+    {
+      "idPalabra": "01re5",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tuya"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
