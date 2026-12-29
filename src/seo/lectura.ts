@@ -1,3 +1,4 @@
+import { agruparLecturas } from "../dominio/cuadro.ts";
 import { analizarEnLinea } from "../dominio/en-linea.ts";
 import {
   articulos,
@@ -32,8 +33,19 @@ export function entrada(osis: string, site: URL) {
 export function markdown(osis: string, site: URL) {
   const pieza = articulos.get(osis)!;
   const { preparado, fechaRevision } = prepararPagina(fichaDe(osis)!);
-  const { versos, palabras, secciones, analisis, notas, directas, citado } =
-    preparado!;
+  const {
+    versos,
+    palabras,
+    cuadro,
+    secciones,
+    analisis,
+    traducciones,
+    lecturas,
+    numeradas,
+    notas,
+    directas,
+    citado,
+  } = preparado!;
   const enlazar = (ref: string) => {
     const { texto, url } = cita(ref);
     return url ? `[${texto}](${new URL(url, site).href})` : texto;
@@ -69,30 +81,74 @@ export function markdown(osis: string, site: URL) {
     );
   }
 
-  // Las llamadas y los encabezados de palabra pertenecen a las mismas
-  // afirmaciones que recorre el HTML, sea cual sea el nombre de la sección.
-  const terminos = new Map(analisis.map((a) => [a.afirmaciones[0], a.palabra]));
+  if (cuadro.length) bloques.push("## Quién lo lee cómo");
+  for (const { pregunta, lecturas: filas } of cuadro)
+    bloques.push(
+      `**${pregunta}**`,
+      filas
+        .map(({ numero, titulo, autores }) => {
+          const quienes = autores.map(
+            ({ nombre, tradicion }) =>
+              `${nombre} (${tradicion ?? "por decidir"})`,
+          );
+          return `${numero}. ${titulo}: ${quienes.join("; ")}`;
+        })
+        .join("\n"),
+    );
+
+  const marcar = (llamadas: { n: number; localizador?: string }[] = []) =>
+    llamadas
+      .map(
+        ({ n, localizador }) =>
+          ` [${n}${localizador ? ", " + localizador : ""}]`,
+      )
+      .join("");
+  const termino = (p: { he: string; tr: string; glosa: string }) =>
+    `### ${p.he} · ${p.tr} · ${p.glosa}`;
+
+  // Las secciones se recorren igual, sea cual sea su nombre. Algunas llevan
+  // además algo antes de una afirmación: una palabra, sus Biblias o la
+  // pregunta que comparten varias lecturas.
+  const antes = new Map<object, { bloques: string[]; nivel: string }>();
+  for (const { palabra, afirmaciones } of analisis)
+    antes.set(afirmaciones[0], { bloques: [termino(palabra)], nivel: "#### " });
+  for (const { palabra, versiones, afirmaciones } of traducciones)
+    antes.set(afirmaciones[0], {
+      bloques: [
+        ...(palabra ? [termino(palabra)] : []),
+        versiones
+          .map(({ expresion, biblias, citas }) => {
+            const llamadas = notas.llamadas.get(citas);
+            const nombres = biblias.map(
+              (nombre, i) => nombre + marcar(llamadas?.slice(i, i + 1)),
+            );
+            return `- «${expresion}»: ${nombres.join("; ")}`;
+          })
+          .join("\n"),
+      ],
+      nivel: "### ",
+    });
+  for (const { pregunta, lecturas: grupo } of agruparLecturas(lecturas))
+    antes.set(grupo[0], {
+      bloques: pregunta ? ["### " + pregunta] : [],
+      nivel: pregunta ? "#### " : "### ",
+    });
   for (const { titulo, grupo } of secciones) {
     bloques.push("## " + titulo);
     let nivel = "### ";
     for (const a of grupo) {
-      const p = terminos.get(a);
-      if (p) {
-        bloques.push(`### ${p.he} · ${p.tr} · ${p.glosa}`);
-        nivel = "#### ";
+      const previo = antes.get(a);
+      if (previo) {
+        bloques.push(...previo.bloques);
+        nivel = previo.nivel;
       }
-      if (a.subtitulo) bloques.push(nivel + prosa(a.subtitulo));
+      const numero = numeradas.get(a)?.numero;
+      if (a.subtitulo)
+        bloques.push(
+          nivel + (numero ? numero + ". " : "") + prosa(a.subtitulo),
+        );
       if (a.atribucion) bloques.push("**Atribución** · " + a.atribucion);
-      const llamadas = notas.llamadas.get(a) ?? [];
-      bloques.push(
-        prosa(a.texto) +
-          llamadas
-            .map(
-              ({ n, localizador }) =>
-                ` [${n}${localizador ? ", " + localizador : ""}]`,
-            )
-            .join(""),
-      );
+      bloques.push(prosa(a.texto) + marcar(notas.llamadas.get(a)));
     }
   }
   if (directas.length || citado.length) bloques.push("## Referencias cruzadas");

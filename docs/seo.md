@@ -68,7 +68,7 @@ Todas salen de las mismas piezas visibles que el HTML. Cambiar el título o la d
 2. Para «Génesis 1:13» busca primero `osis === "Gen.1.13"` y después `versiculos.includes("Gen.1.13")`. Un artículo de Génesis 1:9–13 tendría `osis` igual a `Gen.1.9-Gen.1.13` y cubriría los cinco identificadores. El ejemplo ilustra la búsqueda, sin presuponer que ya esté publicado.
 3. Abre `markdown`, también anunciado en el HTML mediante `rel="alternate" type="text/markdown"`. La primera línea es la canónica `html`. Cita esa dirección y distingue la RV1909 del comentario y de las glosas editoriales. Cada llamada numerada remite a una obra en «Fuentes». Conserva el localizador y el enlace cuando consten en los datos.
 
-El HTML y el Markdown comparten la preparación del artículo, incluidas las atribuciones y la regla que oculta todo el hebreo de un versículo con glosas pendientes. En producción sin artículos no hay índice, Markdown ni enlaces a ellos. El modo `test` permite comprobar borradores en `example.invalid`. La ruta `/datos/v1/` sigue reservada fuera del MVP.
+El HTML y el Markdown comparten la preparación del artículo, incluidos los encabezados, el cuadro «Quién lo lee cómo», las Biblias comparadas, las atribuciones y la regla que oculta todo el hebreo de un versículo con glosas pendientes. En producción sin artículos no hay índice, Markdown ni enlaces a ellos. El modo `test` permite comprobar borradores en `example.invalid`. La ruta `/datos/v1/` sigue reservada fuera del MVP.
 
 El sitemap solo incluye páginas HTML indexables. Su `lastmod` usa la revisión más reciente de las piezas visibles de la página (ficha, redacción y glosas), igual que `Article.dateModified` y el índice. Si falta revisión se omite. La compilación nunca aporta una fecha.
 
