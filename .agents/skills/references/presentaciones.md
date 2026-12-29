@@ -49,6 +49,7 @@ Los estudiosos recientes se presentan con su nombre completo y el año del traba
 
 | Nombre | Presentación |
 |---|---|
+| Julius Wellhausen | biblista alemán (1844-1918) |
 | Hermann Gunkel | biblista alemán (1862-1932) |
 | Gerhard von Rad | biblista alemán del siglo XX |
 | E. A. Speiser | asiriólogo estadounidense del siglo XX |
@@ -85,6 +86,5 @@ Ninguna pieza se puede aprobar mientras cite en el cuadro a alguien de esta secc
 
 | Nombre | Presentación | Tradición |
 |---|---|---|
-| Julius Wellhausen | biblista alemán (1844-1918) | académica |
 
-Sale en el borrador de Génesis 1:9.
+Hoy no hay ninguno.
