@@ -497,6 +497,17 @@ Invariantes, tomadas del repositorio oficial de SDI y de ADR-001:
 5. Orden: primero un `baseline --confirm` único (sin notificar), autorizado por el propietario. Después, `run` en cada despliegue. El estado solo se guarda si la ejecución termina bien.
 6. ⟂ INFRA-001: el nombre de la rama, el manejo de conflictos, los fallos parciales, los reintentos, la política tras volver atrás y la retención de los reportes.
 
+### 7.4 Google Search Console (DEC-024)
+
+Es un paso propio del lanzamiento (F6b), independiente de SDI. SDI avisa a Bing y a los demás buscadores de IndexNow, y ese aviso no llega a Google.
+
+1. **Alta:** el propietario da de alta `versiculointerlineal.com` en Search Console, una sola vez, con el despliegue de producción confirmado (CT-15).
+2. **Envío:** se envía `https://versiculointerlineal.com/sitemap-index.xml` en el informe de sitemaps. El archivo también se anuncia en `robots.txt`. Un despliegue posterior no exige enviarlo de nuevo.
+3. **Fechas:** `lastmod` lleva la `fechaRevision` real de cada página, nunca la fecha de compilación. Una página sin revisión registrada va sin `lastmod`. Google [solo usa ese dato](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) si es exacto de forma constante.
+4. **Medición:** para cada artículo se anotan la fecha de publicación, la del primer rastreo y la primera en que figura indexado, según Search Console. Se revisa a los 7 y a los 30 días del lanzamiento.
+5. **Sin plazos prometidos:** enviar un sitemap es una sugerencia para Google y no garantiza ni el rastreo ni la indexación.
+6. **Indexing API descartada:** Google la [limita](https://developers.google.com/search/apis/indexing-api/v3/using-api) a páginas con `JobPosting` o con `BroadcastEvent` dentro de un `VideoObject`.
+
 ---
 
 ## 8. Plan de fases F0–F6
@@ -590,9 +601,9 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 
 #### F6 — Contenido editorial y lanzamiento
 
-- **F6a (puede empezar tras F1a):** [guía editorial](../guia-editorial.md) aprobada (RE-040 cumplido), PEND-08 (perícopas), registro de fuentes verificadas y páginas institucionales en borrador.
+- **F6a (puede empezar tras F1a):** [guía editorial](../guia-editorial.md) aprobada (RE-040 cumplido), [agrupación en artículos](../agrupacion-genesis-1-5.md) aprobada (PEND-08 cerrado), registro de fuentes verificadas y páginas institucionales en borrador.
 - **F6b:** contenido y verificación por corte, en el orden de §8.2. Incluye borradores asistidos por IA (RE-031: nunca datos importados o derivados), verificación automática, revisión del propietario por capítulo (RE-053), cotejo RV1909 (CA-12), licencias y atribuciones (CA-14, RL-004). El primer corte verifica en la vista previa un comentario real en YAML (Q-04). PEND-06 se resuelve antes del lanzamiento.
-- **Lanzamiento** (requiere autorización explícita): PR de publicación → fusión por el propietario → clic del propietario en `production` → despliegue → confirmación → `baseline --confirm` (primera vez) → `run` en los siguientes despliegues.
+- **Lanzamiento** (requiere autorización explícita): PR de publicación → fusión por el propietario → clic del propietario en `production` → despliegue → confirmación → `baseline --confirm` (primera vez) → `run` en los siguientes despliegues. Con el sitio ya en línea, se envía el sitemap a Google (§7.4).
 - **Aceptación F6:** CA-01…CA-15 completos, con evidencia enlazada en el PR de lanzamiento.
 
 ### 8.3 Camino crítico
@@ -652,7 +663,7 @@ Ejemplo seguro con tres agentes después de F1a: carril C (F2, si INV-001 está 
 | BL-02 | PEND-01, PEND-02 y PEND-05 (INV-001 #7) | F1b, F2 y todo lo que dependa | Propietario, con la investigación |
 | BL-03 | Autorizadas las partes 1 y 2 con DEC-018 (propietario, 2026-12-28 para la parte 2) | F3b | Propietario |
 | BL-04 | INFRA-001 (#9) + autorización para crear recursos en Cloudflare | F5b | Propietario |
-| BL-05 | La [guía editorial](../guia-editorial.md) aprobada el 2026-12-28 cumple RE-040 ([DEC-021](../decisiones/registro.md#dec-021)). Sigue pendiente PEND-08 (delimitación de perícopas). | Redacción masiva (F6b) | Propietario + carril G |
+| BL-05 | Resuelto. La [guía editorial](../guia-editorial.md) aprobada el 2026-12-28 cumple RE-040 ([DEC-021](../decisiones/registro.md#dec-021)). La [agrupación en artículos](../agrupacion-genesis-1-5.md) cierra PEND-08 ([DEC-022](../decisiones/registro.md#dec-022)). | — | Propietario |
 | BL-06 | PEND-06 (licencia) | Lanzamiento | Propietario |
 
 ---
