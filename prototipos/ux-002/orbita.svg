@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260">
+<defs>
+ <linearGradient id="luz" x1="0" x2="0.8" y2="1">
+  <stop stop-color="#e4ff95"/><stop offset=".5" stop-color="#6de6a9"/><stop offset="1" stop-color="#0a777d"/>
+ </linearGradient>
+ <path id="estrella" d="M0-10Q1-1 9 0 1 1 0 10-1 1-9 0-1-1 0-10"/>
+</defs>
+<g transform="rotate(-31 259 119)" stroke="#8fdfc7" fill="none" stroke-width=".85">
+ <ellipse cx="259" cy="119" rx="290" ry="148" opacity=".24"/>
+ <ellipse cx="259" cy="119" rx="250" ry="127" opacity=".39"/>
+ <ellipse cx="259" cy="119" rx="213" ry="110" opacity=".52"/>
+ <ellipse cx="259" cy="119" rx="180" ry="94" opacity=".68"/>
+ <circle cx="259" cy="119" r="75" fill="url(#luz)" stroke="none"/>
+ <ellipse cx="259" cy="119" rx="147" ry="48" stroke="#e3ffac" stroke-width="1.5"/>
+ <circle cx="79" cy="119" r="11" stroke="none" fill="#ff9867"/>
+ <circle cx="387" cy="95" r="6" fill="#d6fc85" stroke="none"/>
+</g>
+<g fill="#d6fc85"><use href="#estrella" x="127" y="55"/><use href="#estrella" x="378" y="160"/><use href="#estrella" x="240" y="230"/><circle cx="64" cy="112" r="2"/><circle cx="202" cy="20" r="2"/><circle cx="407" cy="63" r="3"/></g>
+</svg>

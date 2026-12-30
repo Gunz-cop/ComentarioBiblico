@@ -1,0 +1,242 @@
+@font-face {
+  font-family: Manrope;
+  src: url(fonts/manrope.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --ui: Manrope, sans-serif;
+  --papel: light-dark(#fafcfb, #0c191a);
+  --tinta: light-dark(#102f32, #f5fffa);
+  --suave: light-dark(#496362, #b4cdc9);
+  --acento: light-dark(#056457, #8ff2ce);
+  --plano: light-dark(#e3f2ed, #203c39);
+}
+header {
+  padding: 20px 0;
+}
+.marca {
+  font-weight: 800;
+}
+.portada {
+  width: var(--ancho);
+  margin: auto;
+  padding: 36px 5%;
+  background:
+    linear-gradient(to right, #073e40 37%, transparent 62%) center/100% 100%
+      no-repeat,
+    #073e40 url(orbita.svg) right center/auto 100% no-repeat;
+  color: white;
+  border-radius: 26px;
+}
+h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+.edicion {
+  color: #d2f2e6;
+  margin: 3px 0 18px;
+  font-weight: 600;
+}
+.portada nav {
+  justify-content: start;
+  gap: 8px;
+}
+.portada nav a {
+  background: #195454;
+  border-radius: 14px;
+  color: #fff;
+}
+.portada nav a[aria-current] {
+  background: #d6fc85;
+  color: #143e31;
+}
+.portada summary:focus-visible,
+.portada nav a:focus-visible {
+  outline-color: #d6fc85;
+  box-shadow: 0 0 0 2px #073e40;
+}
+.selector {
+  display: flex;
+  border-radius: 16px;
+  background: var(--plano);
+  padding: 5px;
+  margin: 26px 0 6px;
+}
+.selector label {
+  width: 50%;
+  border-radius: 12px;
+  font-size: 0.96rem;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-weight: 800;
+}
+.selector label span {
+  font-size: 0.8rem;
+}
+.selector input:checked + label {
+  background: var(--acento);
+  color: var(--papel);
+}
+article {
+  padding: 24px 0 24px 54px;
+}
+article + article {
+  border-top: 1px solid var(--linea);
+}
+.numero {
+  top: 20px;
+  left: -6px;
+  font-weight: 800;
+}
+.numero:before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 5px;
+  background: var(--plano);
+  border-radius: 11px;
+}
+.verso {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: -0.018em;
+}
+.acciones {
+  margin: 0;
+}
+.nota-texto {
+  margin-top: 6px;
+}
+.nota-texto > summary {
+  font-weight: 800;
+}
+.lectura:has(#lectura:checked) .interlineal {
+  display: none;
+}
+.interlineal {
+  width: 100%;
+  margin-top: 14px;
+}
+.original {
+  border-top: 1px dashed var(--linea);
+  font-size: 1.46rem;
+  color: var(--acento);
+}
+.interlineal ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(132px, 48%), 1fr));
+  gap: 8px;
+}
+.interlineal li {
+  background: var(--plano);
+  border-radius: 14px;
+}
+.palabra summary {
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+  justify-content: flex-start;
+  padding: 16px 6px 12px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  border-radius: 14px;
+}
+.palabra [lang="he"] {
+  font-size: 1.5rem;
+  color: var(--acento);
+}
+.palabra [lang="he-Latn"] {
+  font-size: 0.85rem;
+}
+.mas {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+}
+.analisis {
+  border-top: 1px solid var(--linea);
+}
+@media (max-width: 780px) {
+  :root {
+    --ancho: 92%;
+  }
+  .portada {
+    padding: 24px 18px;
+    background-image:
+      linear-gradient(to right, #073e40 48%, transparent 68%), url(orbita.svg);
+    background-size:
+      100% 100%,
+      auto 137px;
+    background-position:
+      center,
+      right -19px top 0;
+    border-radius: 20px;
+  }
+  h1 {
+    font-size: 2.25rem;
+  }
+  .edicion {
+    display: block;
+    font-size: 0.8rem;
+    margin: 6px 0 14px;
+    width: 165px;
+  }
+
+  header {
+    padding: 10px 0;
+  }
+  .selector {
+    margin: 16px 0 0;
+  }
+  .selector label {
+    font-size: 0.88rem;
+  }
+  article {
+    padding: 18px 0 18px 41px;
+  }
+  .numero {
+    left: -5px;
+    top: 12px;
+  }
+  .verso {
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+  .interlineal {
+    margin-left: -41px;
+    width: calc(100% + 41px);
+  }
+  .original {
+    font-size: 1.32rem;
+  }
+  .portada nav {
+    gap: 6px;
+  }
+}
+@media (max-width: 345px) {
+  .selector svg {
+    display: none;
+  }
+  .portada {
+    background-size:
+      100% 100%,
+      auto 124px;
+    background-position:
+      center,
+      right -22px top 2px;
+  }
+  .marca {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 781px) and (max-width: 930px) {
+  .portada {
+    background-size:
+      100% 100%,
+      auto 82%;
+  }
+}
