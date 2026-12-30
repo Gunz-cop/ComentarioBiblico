@@ -1,0 +1,171 @@
+{
+  "osis": "Gen.3.3",
+  "glosas": [
+    {
+      "idPalabra": "018xz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "018xz",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "018xz",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "fruto",
+      "sentido": "fruto"
+    },
+    {
+      "idPalabra": "01y1Z",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01y1Z",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "árbol",
+      "sentido": "arbol"
+    },
+    {
+      "idPalabra": "01Uq9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01TiM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "01TiM",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "medio",
+      "sentido": "medio"
+    },
+    {
+      "idPalabra": "01NqW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01NqW",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "huerto",
+      "sentido": "huerto"
+    },
+    {
+      "idPalabra": "01emv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "013r3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01sEP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "no",
+      "sentido": "no"
+    },
+    {
+      "idPalabra": "01BYi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "comeréis",
+      "sentido": "comer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01K78",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "01K78",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01LG5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01LG5",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "no",
+      "sentido": "no"
+    },
+    {
+      "idPalabra": "01pvY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tocaréis",
+      "sentido": "tocar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01B6g",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "01B6g",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01UDg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "no sea que",
+      "sentido": "no-sea-que"
+    },
+    {
+      "idPalabra": "01Baw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "muráis",
+      "sentido": "morir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Baw",
+      "indice": 1,
+      "tipo": "funcion",
+      "texto": "nun paragógica"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,20 @@
+{
+  "lema": "7971",
+  "forma": "שָׁלַח",
+  "sentidos": [
+    {
+      "id": "extender",
+      "glosa": "extender",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "enviar",
+      "glosa": "enviar",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,142 @@
+{
+  "osis": "Gen.3.7",
+  "glosas": [
+    {
+      "idPalabra": "01K6T",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01K6T",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "se abrieron",
+      "sentido": "abrirse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01XFF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ojos",
+      "sentido": "ojo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01gKP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dos",
+      "sentido": "dos"
+    },
+    {
+      "idPalabra": "01gKP",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ellos"
+    },
+    {
+      "idPalabra": "01YUv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01YUv",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "supieron",
+      "sentido": "saber",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01HQ9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01D5P",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "desnudos",
+      "sentido": "desnudo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01pVx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ellos",
+      "sentido": "ellos"
+    },
+    {
+      "idPalabra": "01WAq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01WAq",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cosieron",
+      "sentido": "coser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01PxM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hoja",
+      "sentido": "hoja"
+    },
+    {
+      "idPalabra": "01oCH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "higuera",
+      "sentido": "higuera"
+    },
+    {
+      "idPalabra": "01tQE",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01tQE",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hicieron",
+      "sentido": "hacer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01wtX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01wtX",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ellos"
+    },
+    {
+      "idPalabra": "01Hso",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cinturones",
+      "sentido": "cinturon",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

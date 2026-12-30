@@ -171,22 +171,25 @@ describe("F2b · glosas y validar", () => {
     );
   });
 
-  it.each(["Gen.1.31", "Gen.2.25"])("exige las glosas de %s", (osis) => {
-    const archivo = new URL(
-      `../../content/glosas/${osis}.json`,
-      import.meta.url,
-    ).pathname;
-    const sin = { archivo, dato: { ...glosas, osis: "Gen.1.30" } };
-    expect(
-      validarRepositorio(".", { exigirCorteF2b: true }, sin),
-    ).toContainEqual(
-      expect.objectContaining({
-        regla: "CT-08",
-        archivo: expect.stringMatching(`${osis}.json$`) as string,
-        correccion: expect.stringContaining("todos los segmentos") as string,
-      }),
-    );
-  });
+  it.each(["Gen.1.31", "Gen.2.25", "Gen.3.24"])(
+    "exige las glosas de %s",
+    (osis) => {
+      const archivo = new URL(
+        `../../content/glosas/${osis}.json`,
+        import.meta.url,
+      ).pathname;
+      const sin = { archivo, dato: { ...glosas, osis: "Gen.1.30" } };
+      expect(
+        validarRepositorio(".", { exigirCorteF2b: true }, sin),
+      ).toContainEqual(
+        expect.objectContaining({
+          regla: "CT-08",
+          archivo: expect.stringMatching(`${osis}.json$`) as string,
+          correccion: expect.stringContaining("todos los segmentos") as string,
+        }),
+      );
+    },
+  );
 
   it("falla ante un código morfológico sin entrada", () => {
     const archivo = new URL(

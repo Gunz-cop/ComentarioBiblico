@@ -1,0 +1,205 @@
+{
+  "osis": "Gen.3.24",
+  "glosas": [
+    {
+      "idPalabra": "01rnW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01rnW",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "expulsó",
+      "sentido": "expulsar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01to2",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01XrY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01XrY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "014De",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "014De",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "estableció",
+      "sentido": "establecer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01dPn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "al"
+    },
+    {
+      "idPalabra": "01dPn",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "oriente",
+      "sentido": "oriente"
+    },
+    {
+      "idPalabra": "01Qve",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01Qve",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "huerto",
+      "sentido": "huerto"
+    },
+    {
+      "idPalabra": "013dz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Edén",
+      "sentido": "eden"
+    },
+    {
+      "idPalabra": "01vcq",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "014Ed",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "los"
+    },
+    {
+      "idPalabra": "014Ed",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "querubines",
+      "sentido": "querubin",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01kfR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01kfR",
+      "indice": 1,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01FUa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "llama",
+      "sentido": "llama"
+    },
+    {
+      "idPalabra": "01RZP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01RZP",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "espada",
+      "sentido": "espada"
+    },
+    {
+      "idPalabra": "01qLo",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01qLo",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "que giraba",
+      "sentido": "girar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01UwQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01UwQ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "guardar",
+      "sentido": "guardar"
+    },
+    {
+      "idPalabra": "01EG9",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01fSj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "camino",
+      "sentido": "camino"
+    },
+    {
+      "idPalabra": "01LGP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "árbol",
+      "sentido": "arbol"
+    },
+    {
+      "idPalabra": "01oYa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01oYa",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vida",
+      "sentido": "vida"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

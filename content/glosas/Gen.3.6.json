@@ -1,0 +1,270 @@
+{
+  "osis": "Gen.3.6",
+  "glosas": [
+    {
+      "idPalabra": "01yMS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01yMS",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vio",
+      "sentido": "ver",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01RZD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01RZD",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mujer",
+      "sentido": "mujer"
+    },
+    {
+      "idPalabra": "01T97",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "015L1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "bueno",
+      "sentido": "bueno"
+    },
+    {
+      "idPalabra": "01nY7",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01nY7",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "árbol",
+      "sentido": "arbol"
+    },
+    {
+      "idPalabra": "01S83",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01S83",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "comida",
+      "sentido": "comida"
+    },
+    {
+      "idPalabra": "01SDb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01SDb",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01DKS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "objeto de deseo",
+      "sentido": "objeto-de-deseo"
+    },
+    {
+      "idPalabra": "01YKr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "él",
+      "sentido": "el"
+    },
+    {
+      "idPalabra": "01r66",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para los"
+    },
+    {
+      "idPalabra": "01r66",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ojos",
+      "sentido": "ojo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01TW5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01TW5",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "deseable",
+      "sentido": "deseable"
+    },
+    {
+      "idPalabra": "01KaN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01KaN",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "árbol",
+      "sentido": "arbol"
+    },
+    {
+      "idPalabra": "01FsE",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01FsE",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "adquirir sabiduría",
+      "sentido": "adquirir-sabiduria"
+    },
+    {
+      "idPalabra": "017Np",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "017Np",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tomó",
+      "sentido": "tomar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01965",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01965",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fruto",
+      "sentido": "fruto"
+    },
+    {
+      "idPalabra": "01965",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "01MeK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01MeK",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "comió",
+      "sentido": "comer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Pw8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Pw8",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dio",
+      "sentido": "dar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Bxn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "también",
+      "sentido": "tambien"
+    },
+    {
+      "idPalabra": "01Gne",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01Gne",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hombre",
+      "sentido": "hombre"
+    },
+    {
+      "idPalabra": "01Gne",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "01uXm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "con",
+      "sentido": "con"
+    },
+    {
+      "idPalabra": "01uXm",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ella"
+    },
+    {
+      "idPalabra": "01Cmf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Cmf",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "comió",
+      "sentido": "comer",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

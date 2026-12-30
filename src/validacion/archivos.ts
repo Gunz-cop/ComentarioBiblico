@@ -368,7 +368,7 @@ export function cargarRepositorio(
 
   const corteF2b = entradas.exigirCorteF2b
     ? new Set(
-        [31, 25].flatMap((versiculos, c) =>
+        [31, 25, 24].flatMap((versiculos, c) =>
           Array.from({ length: versiculos }, (_, i) => `Gen.${c + 1}.${i + 1}`),
         ),
       )

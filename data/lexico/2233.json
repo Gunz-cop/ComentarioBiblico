@@ -6,6 +6,11 @@
       "id": "semilla",
       "glosa": "semilla",
       "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "descendencia",
+      "glosa": "descendencia",
+      "fuentes": ["oshb-hebrewlexicon"]
     }
   ],
   "estado": "borrador",

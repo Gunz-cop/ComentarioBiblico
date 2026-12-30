@@ -1,0 +1,97 @@
+{
+  "osis": "Gen.3.2",
+  "glosas": [
+    {
+      "idPalabra": "01hvK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01hvK",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01XQw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01XQw",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mujer",
+      "sentido": "mujer"
+    },
+    {
+      "idPalabra": "01Ssi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01UtQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01UtQ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "serpiente",
+      "sentido": "serpiente"
+    },
+    {
+      "idPalabra": "01MVx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01MVx",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fruto",
+      "sentido": "fruto"
+    },
+    {
+      "idPalabra": "014dp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "árbol",
+      "sentido": "arbol"
+    },
+    {
+      "idPalabra": "01nsw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01nsw",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "huerto",
+      "sentido": "huerto"
+    },
+    {
+      "idPalabra": "01KGj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "comeremos",
+      "sentido": "comer",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
