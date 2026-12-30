@@ -1,0 +1,122 @@
+{
+  "osis": "Gen.5.19",
+  "glosas": [
+    {
+      "idPalabra": "01Vwr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Vwr",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vivió",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Qra",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Jared",
+      "sentido": "jared"
+    },
+    {
+      "idPalabra": "01aLf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "después de",
+      "sentido": "despues-de"
+    },
+    {
+      "idPalabra": "01B4a",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "engendrar",
+      "sentido": "engendrar"
+    },
+    {
+      "idPalabra": "01B4a",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01KJD",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01wfG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Henoch",
+      "sentido": "henoch"
+    },
+    {
+      "idPalabra": "01QVj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ocho",
+      "sentido": "ocho"
+    },
+    {
+      "idPalabra": "01tLr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01xhW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01UrB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01UrB",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01NGV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hijos",
+      "sentido": "hijo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01GWv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01GWv",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hijas",
+      "sentido": "hija",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

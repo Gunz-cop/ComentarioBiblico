@@ -1,0 +1,186 @@
+{
+  "osis": "Gen.5.29",
+  "glosas": [
+    {
+      "idPalabra": "01ZK9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01ZK9",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "llamó",
+      "sentido": "llamar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01yjm",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01yxA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "nombre",
+      "sentido": "nombre"
+    },
+    {
+      "idPalabra": "01yxA",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "017ug",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Noé",
+      "sentido": "noe"
+    },
+    {
+      "idPalabra": "01PGz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "al"
+    },
+    {
+      "idPalabra": "01PGz",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "decir",
+      "sentido": "decir"
+    },
+    {
+      "idPalabra": "01wpp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "este",
+      "sentido": "este"
+    },
+    {
+      "idPalabra": "01PeV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "aliviará",
+      "sentido": "consolar",
+      "desvio": {
+        "motivo": "El diccionario BDB da «consolar». Aquí va la palabra de la Reina-Valera 1909 en este versículo."
+      }
+    },
+    {
+      "idPalabra": "01PeV",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a nosotros"
+    },
+    {
+      "idPalabra": "01zGh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01zGh",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "obra",
+      "sentido": "obra"
+    },
+    {
+      "idPalabra": "01zGh",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "nuestra"
+    },
+    {
+      "idPalabra": "018sY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "018sY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "018sY",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "dolor",
+      "sentido": "dolor"
+    },
+    {
+      "idPalabra": "01Jdo",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "manos",
+      "sentido": "mano",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Jdo",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "nuestras"
+    },
+    {
+      "idPalabra": "016E3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "016P5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "016P5",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    },
+    {
+      "idPalabra": "01apQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01BqY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "maldijo",
+      "sentido": "maldecir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01BqY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a ella"
+    },
+    {
+      "idPalabra": "0149o",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

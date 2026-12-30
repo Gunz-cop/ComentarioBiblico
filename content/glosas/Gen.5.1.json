@@ -1,0 +1,112 @@
+{
+  "osis": "Gen.5.1",
+  "glosas": [
+    {
+      "idPalabra": "015Xt",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "este",
+      "sentido": "este"
+    },
+    {
+      "idPalabra": "018jj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "libro",
+      "sentido": "libro"
+    },
+    {
+      "idPalabra": "013v4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "generaciones",
+      "sentido": "generaciones"
+    },
+    {
+      "idPalabra": "01hFh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Adam",
+      "sentido": "adam"
+    },
+    {
+      "idPalabra": "013it",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "013it",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01pf7",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "crear",
+      "sentido": "crear"
+    },
+    {
+      "idPalabra": "01Dne",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01fqZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "017ev",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "017ev",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "semejanza",
+      "sentido": "semejanza"
+    },
+    {
+      "idPalabra": "01eWV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01DUZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hizo",
+      "sentido": "hacer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01abv",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01abv",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a él"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

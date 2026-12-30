@@ -1,0 +1,128 @@
+{
+  "osis": "Gen.5.32",
+  "glosas": [
+    {
+      "idPalabra": "01GBT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01GBT",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01h66",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Noé",
+      "sentido": "noe"
+    },
+    {
+      "idPalabra": "016Dk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hijo",
+      "sentido": "hijo"
+    },
+    {
+      "idPalabra": "01r7r",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cinco",
+      "sentido": "cinco"
+    },
+    {
+      "idPalabra": "01oJg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01me1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01oxa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01oxa",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01YiJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Noé",
+      "sentido": "noe"
+    },
+    {
+      "idPalabra": "01Ypk",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01C33",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Sem",
+      "sentido": "sem"
+    },
+    {
+      "idPalabra": "01W8V",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "012Z4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Châm",
+      "sentido": "cham"
+    },
+    {
+      "idPalabra": "01uX2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01uX2",
+      "indice": 1,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01TPk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Japhet",
+      "sentido": "japhet"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

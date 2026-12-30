@@ -1,0 +1,117 @@
+{
+  "osis": "Gen.5.5",
+  "glosas": [
+    {
+      "idPalabra": "01Eq3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Eq3",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fueron",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "014c8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todos",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Npb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "días",
+      "sentido": "dia",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01ETF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Adam",
+      "sentido": "adam"
+    },
+    {
+      "idPalabra": "01TmV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01tBT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "vivió",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01BBm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "nueve",
+      "sentido": "nueve"
+    },
+    {
+      "idPalabra": "01qKL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01qip",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01p4D",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01p4D",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "treinta",
+      "sentido": "treinta"
+    },
+    {
+      "idPalabra": "01G5R",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01GXr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01GXr",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "murió",
+      "sentido": "morir",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,109 @@
+{
+  "osis": "Gen.5.8",
+  "glosas": [
+    {
+      "idPalabra": "01jJB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01jJB",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fueron",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "012Ur",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todos",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01bTz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "días",
+      "sentido": "dia",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01CfS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Seth",
+      "sentido": "seth"
+    },
+    {
+      "idPalabra": "01RZe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dos",
+      "sentido": "dos"
+    },
+    {
+      "idPalabra": "01jDT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "diez",
+      "sentido": "diez"
+    },
+    {
+      "idPalabra": "01euw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01WXb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01WXb",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "nueve",
+      "sentido": "nueve"
+    },
+    {
+      "idPalabra": "01KPQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01wNE",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01rtc",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01rtc",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "murió",
+      "sentido": "morir",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

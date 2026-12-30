@@ -1,0 +1,130 @@
+{
+  "osis": "Gen.5.4",
+  "glosas": [
+    {
+      "idPalabra": "01MBs",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01MBs",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fueron",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01uCk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "días",
+      "sentido": "dia",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01KHf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Adam",
+      "sentido": "adam"
+    },
+    {
+      "idPalabra": "01bcM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "después de",
+      "sentido": "despues-de"
+    },
+    {
+      "idPalabra": "01mry",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "engendrar",
+      "sentido": "engendrar"
+    },
+    {
+      "idPalabra": "01mry",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01e4r",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01rFe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Seth",
+      "sentido": "seth"
+    },
+    {
+      "idPalabra": "01bu5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ocho",
+      "sentido": "ocho"
+    },
+    {
+      "idPalabra": "01nfi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01kkD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01EPr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01EPr",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01KoZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hijos",
+      "sentido": "hijo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01A4n",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01A4n",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hijas",
+      "sentido": "hija",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

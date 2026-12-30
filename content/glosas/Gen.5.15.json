@@ -1,0 +1,93 @@
+{
+  "osis": "Gen.5.15",
+  "glosas": [
+    {
+      "idPalabra": "01mxT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01mxT",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vivió",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01JFY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Mahalaleel",
+      "sentido": "mahalaleel"
+    },
+    {
+      "idPalabra": "01tNW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cinco",
+      "sentido": "cinco"
+    },
+    {
+      "idPalabra": "01vVg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "años",
+      "sentido": "anio",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01GsN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01GsN",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sesenta",
+      "sentido": "sesenta"
+    },
+    {
+      "idPalabra": "01ESe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "012xq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "012xq",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Gta",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01NA7",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Jared",
+      "sentido": "jared"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

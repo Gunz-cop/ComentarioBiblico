@@ -1,0 +1,105 @@
+{
+  "osis": "Gen.5.25",
+  "glosas": [
+    {
+      "idPalabra": "01UxF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01UxF",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vivió",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01u5M",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Mathusalam",
+      "sentido": "mathusalam"
+    },
+    {
+      "idPalabra": "01jQ2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "siete",
+      "sentido": "siete"
+    },
+    {
+      "idPalabra": "0126m",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "0126m",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ochenta",
+      "sentido": "ochenta"
+    },
+    {
+      "idPalabra": "01pu5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01eof",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01eof",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cien",
+      "sentido": "cien"
+    },
+    {
+      "idPalabra": "014Th",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01x6W",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01x6W",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Dux",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01txJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Lamech",
+      "sentido": "lamech"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

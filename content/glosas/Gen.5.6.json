@@ -1,0 +1,93 @@
+{
+  "osis": "Gen.5.6",
+  "glosas": [
+    {
+      "idPalabra": "01XSa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01XSa",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vivió",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01bsA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Seth",
+      "sentido": "seth"
+    },
+    {
+      "idPalabra": "01nnJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cinco",
+      "sentido": "cinco"
+    },
+    {
+      "idPalabra": "01b2r",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "años",
+      "sentido": "anio",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Tzx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Tzx",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cien",
+      "sentido": "cien"
+    },
+    {
+      "idPalabra": "01fTQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01nCu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01nCu",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Gds",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "019cC",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Enós",
+      "sentido": "enos"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
