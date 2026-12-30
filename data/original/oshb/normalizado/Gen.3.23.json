@@ -1,0 +1,427 @@
+[
+  {
+    "id": "Gen.3.23.1",
+    "idOrigen": "015EE",
+    "osis": "Gen.3.23",
+    "posicion": 1,
+    "superficie": "וַֽיְשַׁלְּחֵ֛הוּ",
+    "enlaceSiguiente": "espacio",
+    "signos": [],
+    "segmentos": [
+      {
+        "procedencia": {
+          "idPalabra": "015EE",
+          "indice": 0
+        },
+        "superficie": "וַֽ",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "HC"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "codigoPrefijo": "importado"
+        },
+        "clase": "prefijo",
+        "codigoPrefijo": "c"
+      },
+      {
+        "procedencia": {
+          "idPalabra": "015EE",
+          "indice": 1
+        },
+        "superficie": "יְשַׁלְּחֵ֛",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "Vpw3ms"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "lema": "importado"
+        },
+        "clase": "base",
+        "lema": "7971"
+      },
+      {
+        "procedencia": {
+          "idPalabra": "015EE",
+          "indice": 2
+        },
+        "superficie": "הוּ",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "Sp3ms"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado"
+        },
+        "clase": "sufijo"
+      }
+    ]
+  },
+  {
+    "id": "Gen.3.23.2",
+    "idOrigen": "017yo",
+    "osis": "Gen.3.23",
+    "posicion": 2,
+    "superficie": "יְהוָ֥ה",
+    "enlaceSiguiente": "espacio",
+    "signos": [],
+    "segmentos": [
+      {
+        "procedencia": {
+          "idPalabra": "017yo",
+          "indice": 0
+        },
+        "superficie": "יְהוָ֥ה",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "HNp"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "lema": "importado"
+        },
+        "clase": "base",
+        "lema": "3068"
+      }
+    ]
+  },
+  {
+    "id": "Gen.3.23.3",
+    "idOrigen": "016ot",
+    "osis": "Gen.3.23",
+    "posicion": 3,
+    "superficie": "אֱלֹהִ֖ים",
+    "enlaceSiguiente": "espacio",
+    "signos": [],
+    "segmentos": [
+      {
+        "procedencia": {
+          "idPalabra": "016ot",
+          "indice": 0
+        },
+        "superficie": "אֱלֹהִ֖ים",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "HNcmpa"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "lema": "importado"
+        },
+        "clase": "base",
+        "lema": "430"
+      }
+    ]
+  },
+  {
+    "id": "Gen.3.23.4",
+    "idOrigen": "012Sx",
+    "osis": "Gen.3.23",
+    "posicion": 4,
+    "superficie": "מִגַּן",
+    "enlaceSiguiente": "maqaf",
+    "signos": [],
+    "segmentos": [
+      {
+        "procedencia": {
+          "idPalabra": "012Sx",
+          "indice": 0
+        },
+        "superficie": "מִ",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "HR"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "codigoPrefijo": "importado"
+        },
+        "clase": "prefijo",
+        "codigoPrefijo": "m"
+      },
+      {
+        "procedencia": {
+          "idPalabra": "012Sx",
+          "indice": 1
+        },
+        "superficie": "גַּן",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "Ncbsc"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "lema": "importado"
+        },
+        "clase": "base",
+        "lema": "1588"
+      }
+    ]
+  },
+  {
+    "id": "Gen.3.23.5",
+    "idOrigen": "014mo",
+    "osis": "Gen.3.23",
+    "posicion": 5,
+    "superficie": "עֵ֑דֶן",
+    "enlaceSiguiente": "espacio",
+    "signos": [],
+    "segmentos": [
+      {
+        "procedencia": {
+          "idPalabra": "014mo",
+          "indice": 0
+        },
+        "superficie": "עֵ֑דֶן",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "HNp"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "lema": "importado"
+        },
+        "clase": "base",
+        "lema": "5731 b"
+      }
+    ]
+  },
+  {
+    "id": "Gen.3.23.6",
+    "idOrigen": "01RqC",
+    "osis": "Gen.3.23",
+    "posicion": 6,
+    "superficie": "לַֽעֲבֹד֙",
+    "enlaceSiguiente": "espacio",
+    "signos": [],
+    "segmentos": [
+      {
+        "procedencia": {
+          "idPalabra": "01RqC",
+          "indice": 0
+        },
+        "superficie": "לַֽ",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "HR"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "codigoPrefijo": "importado"
+        },
+        "clase": "prefijo",
+        "codigoPrefijo": "l"
+      },
+      {
+        "procedencia": {
+          "idPalabra": "01RqC",
+          "indice": 1
+        },
+        "superficie": "עֲבֹד֙",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "Vqc"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "lema": "importado"
+        },
+        "clase": "base",
+        "lema": "5647"
+      }
+    ]
+  },
+  {
+    "id": "Gen.3.23.7",
+    "idOrigen": "01ESM",
+    "osis": "Gen.3.23",
+    "posicion": 7,
+    "superficie": "אֶת",
+    "enlaceSiguiente": "maqaf",
+    "signos": [],
+    "segmentos": [
+      {
+        "procedencia": {
+          "idPalabra": "01ESM",
+          "indice": 0
+        },
+        "superficie": "אֶת",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "HTo"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "lema": "importado"
+        },
+        "clase": "base",
+        "lema": "853"
+      }
+    ]
+  },
+  {
+    "id": "Gen.3.23.8",
+    "idOrigen": "01mCp",
+    "osis": "Gen.3.23",
+    "posicion": 8,
+    "superficie": "הָ֣אֲדָמָ֔ה",
+    "enlaceSiguiente": "espacio",
+    "signos": [],
+    "segmentos": [
+      {
+        "procedencia": {
+          "idPalabra": "01mCp",
+          "indice": 0
+        },
+        "superficie": "הָ֣",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "HTd"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "codigoPrefijo": "importado"
+        },
+        "clase": "prefijo",
+        "codigoPrefijo": "d"
+      },
+      {
+        "procedencia": {
+          "idPalabra": "01mCp",
+          "indice": 1
+        },
+        "superficie": "אֲדָמָ֔ה",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "Ncfsa"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "lema": "importado"
+        },
+        "clase": "base",
+        "lema": "127"
+      }
+    ]
+  },
+  {
+    "id": "Gen.3.23.9",
+    "idOrigen": "01DCR",
+    "osis": "Gen.3.23",
+    "posicion": 9,
+    "superficie": "אֲשֶׁ֥ר",
+    "enlaceSiguiente": "espacio",
+    "signos": [],
+    "segmentos": [
+      {
+        "procedencia": {
+          "idPalabra": "01DCR",
+          "indice": 0
+        },
+        "superficie": "אֲשֶׁ֥ר",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "HTr"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "lema": "importado"
+        },
+        "clase": "base",
+        "lema": "834 a"
+      }
+    ]
+  },
+  {
+    "id": "Gen.3.23.10",
+    "idOrigen": "019jq",
+    "osis": "Gen.3.23",
+    "posicion": 10,
+    "superficie": "לֻקַּ֖ח",
+    "enlaceSiguiente": "espacio",
+    "signos": [],
+    "segmentos": [
+      {
+        "procedencia": {
+          "idPalabra": "019jq",
+          "indice": 0
+        },
+        "superficie": "לֻקַּ֖ח",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "HVPp3ms"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "lema": "importado"
+        },
+        "clase": "base",
+        "lema": "3947"
+      }
+    ]
+  },
+  {
+    "id": "Gen.3.23.11",
+    "idOrigen": "01uFy",
+    "osis": "Gen.3.23",
+    "posicion": 11,
+    "superficie": "מִשָּֽׁם",
+    "enlaceSiguiente": "ninguno",
+    "signos": ["׃"],
+    "segmentos": [
+      {
+        "procedencia": {
+          "idPalabra": "01uFy",
+          "indice": 0
+        },
+        "superficie": "מִ",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "HR"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "codigoPrefijo": "importado"
+        },
+        "clase": "prefijo",
+        "codigoPrefijo": "m"
+      },
+      {
+        "procedencia": {
+          "idPalabra": "01uFy",
+          "indice": 1
+        },
+        "superficie": "שָּֽׁם",
+        "etiqueta": {
+          "sistema": "oshb",
+          "valor": "D"
+        },
+        "origen": {
+          "superficie": "importado",
+          "etiqueta": "importado",
+          "lema": "importado"
+        },
+        "clase": "base",
+        "lema": "8033"
+      }
+    ]
+  }
+]

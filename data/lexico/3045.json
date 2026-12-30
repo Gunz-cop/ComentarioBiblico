@@ -1,0 +1,20 @@
+{
+  "lema": "3045",
+  "forma": "יָדַע",
+  "sentidos": [
+    {
+      "id": "saber",
+      "glosa": "saber",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "conocer",
+      "glosa": "conocer",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

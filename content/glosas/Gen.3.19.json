@@ -1,0 +1,167 @@
+{
+  "osis": "Gen.3.19",
+  "glosas": [
+    {
+      "idPalabra": "01TD8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "con"
+    },
+    {
+      "idPalabra": "01TD8",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sudor",
+      "sentido": "sudor"
+    },
+    {
+      "idPalabra": "016R1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "rostro",
+      "sentido": "rostro"
+    },
+    {
+      "idPalabra": "016R1",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tuyo"
+    },
+    {
+      "idPalabra": "01c7o",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "comerás",
+      "sentido": "comer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "012Ss",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "pan",
+      "sentido": "pan"
+    },
+    {
+      "idPalabra": "01JyU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hasta",
+      "sentido": "hasta"
+    },
+    {
+      "idPalabra": "01uF7",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "volver",
+      "sentido": "volver"
+    },
+    {
+      "idPalabra": "01uF7",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tú"
+    },
+    {
+      "idPalabra": "01fbk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01RxS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01RxS",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    },
+    {
+      "idPalabra": "01PTT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "011bY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "011bY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01GMz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "fuiste tomado",
+      "sentido": "tomar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01uCN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "01Wmn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "polvo",
+      "sentido": "polvo"
+    },
+    {
+      "idPalabra": "01Lri",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tú",
+      "sentido": "tu"
+    },
+    {
+      "idPalabra": "01ymB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01ymB",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01fac",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "polvo",
+      "sentido": "polvo"
+    },
+    {
+      "idPalabra": "01X2q",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "volverás",
+      "sentido": "volver",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

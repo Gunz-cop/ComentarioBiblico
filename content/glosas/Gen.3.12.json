@@ -1,0 +1,139 @@
+{
+  "osis": "Gen.3.12",
+  "glosas": [
+    {
+      "idPalabra": "01Ybs",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Ybs",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01iFe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01iFe",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "019w8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "019w8",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mujer",
+      "sentido": "mujer"
+    },
+    {
+      "idPalabra": "019fJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01rMg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "diste",
+      "sentido": "dar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01T3v",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "con",
+      "sentido": "con"
+    },
+    {
+      "idPalabra": "01T3v",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mí"
+    },
+    {
+      "idPalabra": "01e37",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ella",
+      "sentido": "el",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01F5j",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dio",
+      "sentido": "dar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01drK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01drK",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mí"
+    },
+    {
+      "idPalabra": "011TS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "01e65",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01e65",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "árbol",
+      "sentido": "arbol"
+    },
+    {
+      "idPalabra": "01Fkx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Fkx",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "comí",
+      "sentido": "comer",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

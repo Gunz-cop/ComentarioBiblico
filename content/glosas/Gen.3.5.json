@@ -1,0 +1,160 @@
+{
+  "osis": "Gen.3.5",
+  "glosas": [
+    {
+      "idPalabra": "018E1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "014vF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sabe",
+      "sentido": "saber",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01y7z",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01bvs",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01Gxe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en (el)"
+    },
+    {
+      "idPalabra": "01Gxe",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01Qjd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "comer",
+      "sentido": "comer"
+    },
+    {
+      "idPalabra": "01Qjd",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vosotros"
+    },
+    {
+      "idPalabra": "01t98",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "01t98",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01YfW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01YfW",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "se abrirán",
+      "sentido": "abrirse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01P1s",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ojos",
+      "sentido": "ojo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01P1s",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vuestros"
+    },
+    {
+      "idPalabra": "01a9X",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01a9X",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "seréis",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01RUp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "como"
+    },
+    {
+      "idPalabra": "01RUp",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "017Kw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que conocen",
+      "sentido": "conocer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01E6n",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "bien",
+      "sentido": "bien"
+    },
+    {
+      "idPalabra": "014YU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "014YU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mal",
+      "sentido": "mal"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

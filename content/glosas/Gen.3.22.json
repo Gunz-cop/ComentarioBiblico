@@ -1,0 +1,253 @@
+{
+  "osis": "Gen.3.22",
+  "glosas": [
+    {
+      "idPalabra": "01sFr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01sFr",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Q98",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01e6Q",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01Zzk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "he aquí",
+      "sentido": "he-aqui"
+    },
+    {
+      "idPalabra": "01Ynf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01Ynf",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "015pP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "se convirtió",
+      "sentido": "convertirse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Xxj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "como"
+    },
+    {
+      "idPalabra": "01Xxj",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "uno",
+      "sentido": "uno"
+    },
+    {
+      "idPalabra": "01eNB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "01eNB",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "nosotros"
+    },
+    {
+      "idPalabra": "01r8g",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "al"
+    },
+    {
+      "idPalabra": "01r8g",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "conocer",
+      "sentido": "conocer"
+    },
+    {
+      "idPalabra": "01sJk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "bien",
+      "sentido": "bien"
+    },
+    {
+      "idPalabra": "01wBJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01wBJ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mal",
+      "sentido": "mal"
+    },
+    {
+      "idPalabra": "01tvR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01tvR",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ahora",
+      "sentido": "ahora"
+    },
+    {
+      "idPalabra": "01Uoi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "no sea que",
+      "sentido": "no-sea-que"
+    },
+    {
+      "idPalabra": "01H29",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "extienda",
+      "sentido": "extender",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01m2e",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "mano",
+      "sentido": "mano"
+    },
+    {
+      "idPalabra": "01m2e",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01WQ1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01WQ1",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tome",
+      "sentido": "tomar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "017uv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "también",
+      "sentido": "tambien"
+    },
+    {
+      "idPalabra": "01Z1J",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01Z1J",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "árbol",
+      "sentido": "arbol"
+    },
+    {
+      "idPalabra": "01KZa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "la"
+    },
+    {
+      "idPalabra": "01KZa",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vida",
+      "sentido": "vida"
+    },
+    {
+      "idPalabra": "012u6",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "012u6",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "coma",
+      "sentido": "comer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01CGY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01CGY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "viva",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01cy3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01cy3",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "siempre",
+      "sentido": "siempre"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

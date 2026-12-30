@@ -11,6 +11,11 @@
       "id": "superficie",
       "glosa": "superficie",
       "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "presencia",
+      "glosa": "presencia",
+      "fuentes": ["oshb-hebrewlexicon"]
     }
   ],
   "estado": "borrador",

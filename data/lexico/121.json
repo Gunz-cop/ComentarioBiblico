@@ -1,0 +1,15 @@
+{
+  "lema": "121",
+  "forma": "אָדָם",
+  "sentidos": [
+    {
+      "id": "adam",
+      "glosa": "Adam",
+      "fuentes": ["oshb-hebrewlexicon"]
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

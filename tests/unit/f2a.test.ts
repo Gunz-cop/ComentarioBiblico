@@ -151,13 +151,23 @@ describe("OSHB de Gn 1–5 en memoria", () => {
     ]).toThrow(/<intruso>/u);
   });
 
-  it("resuelve los 186 lemas de Génesis 1 y 2", () => {
+  it("cuenta las palabras y segmentos de Génesis 3", () => {
+    const versiculos = [...corpus.hebreo].filter(([osis]) =>
+      osis.startsWith("Gen.3."),
+    );
+    const palabras = versiculos.flatMap(([, lista]) => lista);
+    expect(versiculos).toHaveLength(24);
+    expect(palabras).toHaveLength(347);
+    expect(palabras.flatMap(({ segmentos }) => segmentos)).toHaveLength(545);
+  });
+
+  it("resuelve los 254 lemas de Génesis 1–3", () => {
     const registrados = readdirSync("data/lexico").map((archivo) =>
       esquemaLexico.parse(leerArchivo(`data/lexico/${archivo}`)),
     );
     const lemas = new Set<string>();
     for (const [osis, palabras] of corpus.hebreo) {
-      if (!/^Gen\.[12]\.\d+$/u.test(osis)) continue;
+      if (!/^Gen\.[123]\.\d+$/u.test(osis)) continue;
       for (const { segmentos } of palabras) {
         for (const segmento of segmentos) {
           if ("lema" in segmento && segmento.lema)
@@ -165,7 +175,7 @@ describe("OSHB de Gn 1–5 en memoria", () => {
         }
       }
     }
-    expect(lemas.size).toBe(186);
+    expect(lemas.size).toBe(254);
     expect(new Set(registrados.map(({ lema }) => lema))).toEqual(lemas);
   });
 });

@@ -6,6 +6,11 @@
       "id": "nariz",
       "glosa": "nariz",
       "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "rostro",
+      "glosa": "rostro",
+      "fuentes": ["oshb-hebrewlexicon"]
     }
   ],
   "estado": "borrador",

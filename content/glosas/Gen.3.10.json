@@ -1,0 +1,113 @@
+{
+  "osis": "Gen.3.10",
+  "glosas": [
+    {
+      "idPalabra": "01EAT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01EAT",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01MzG",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01RBM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "voz",
+      "sentido": "voz"
+    },
+    {
+      "idPalabra": "01RBM",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tuya"
+    },
+    {
+      "idPalabra": "01wzx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "oí",
+      "sentido": "oir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "017Vm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en el"
+    },
+    {
+      "idPalabra": "017Vm",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "huerto",
+      "sentido": "huerto"
+    },
+    {
+      "idPalabra": "01vSy",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01vSy",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "temí",
+      "sentido": "temer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01qgp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "01bcQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "desnudo",
+      "sentido": "desnudo"
+    },
+    {
+      "idPalabra": "01GFP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "yo",
+      "sentido": "yo"
+    },
+    {
+      "idPalabra": "01QZx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01QZx",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "me escondí",
+      "sentido": "esconderse",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
