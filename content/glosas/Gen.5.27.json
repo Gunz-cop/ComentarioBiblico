@@ -1,0 +1,115 @@
+{
+  "osis": "Gen.5.27",
+  "glosas": [
+    {
+      "idPalabra": "01J1i",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01J1i",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fueron",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01xua",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todos",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "017BX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "días",
+      "sentido": "dia",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01mim",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Mathusalam",
+      "sentido": "mathusalam"
+    },
+    {
+      "idPalabra": "01Hbd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "nueve",
+      "sentido": "nueve"
+    },
+    {
+      "idPalabra": "01SSi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01SSi",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sesenta",
+      "sentido": "sesenta"
+    },
+    {
+      "idPalabra": "01iS2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01Ua3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Ua3",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "nueve",
+      "sentido": "nueve"
+    },
+    {
+      "idPalabra": "01X8d",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01ASF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01qNw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01qNw",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "murió",
+      "sentido": "morir",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

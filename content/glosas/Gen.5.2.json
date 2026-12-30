@@ -1,0 +1,138 @@
+{
+  "osis": "Gen.5.2",
+  "glosas": [
+    {
+      "idPalabra": "019XH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "macho",
+      "sentido": "macho"
+    },
+    {
+      "idPalabra": "01tui",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01tui",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hembra",
+      "sentido": "hembra"
+    },
+    {
+      "idPalabra": "015mW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "creó",
+      "sentido": "crear",
+      "flexion": true
+    },
+    {
+      "idPalabra": "015mW",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a ellos"
+    },
+    {
+      "idPalabra": "019p4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "019p4",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "bendijo",
+      "sentido": "bendecir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "011AP",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "011AP",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a ellos"
+    },
+    {
+      "idPalabra": "01Dh6",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Dh6",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "llamó",
+      "sentido": "llamar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01q22",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01Z1p",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "nombre",
+      "sentido": "nombre"
+    },
+    {
+      "idPalabra": "01Z1p",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "014mF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01PJU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "01PJU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "01eKG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ser creados",
+      "sentido": "crear",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01eKG",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ellos"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

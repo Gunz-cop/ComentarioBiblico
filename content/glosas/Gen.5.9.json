@@ -1,0 +1,72 @@
+{
+  "osis": "Gen.5.9",
+  "glosas": [
+    {
+      "idPalabra": "01xpP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01xpP",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vivió",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01yvH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Enós",
+      "sentido": "enos"
+    },
+    {
+      "idPalabra": "01456",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "noventa",
+      "sentido": "noventa"
+    },
+    {
+      "idPalabra": "01neV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01bEv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01bEv",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01yWa",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01PL3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Cainán",
+      "sentido": "cainan"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

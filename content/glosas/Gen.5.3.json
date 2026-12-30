@@ -1,0 +1,150 @@
+{
+  "osis": "Gen.5.3",
+  "glosas": [
+    {
+      "idPalabra": "01Anx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Anx",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vivió",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01kWB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Adam",
+      "sentido": "adam"
+    },
+    {
+      "idPalabra": "0126j",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "treinta",
+      "sentido": "treinta"
+    },
+    {
+      "idPalabra": "01ZiN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01ZiN",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cien",
+      "sentido": "cien"
+    },
+    {
+      "idPalabra": "01NAb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01NJS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01NJS",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01S4e",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01S4e",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "semejanza",
+      "sentido": "semejanza"
+    },
+    {
+      "idPalabra": "01S4e",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01cZG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "como"
+    },
+    {
+      "idPalabra": "01cZG",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "imagen",
+      "sentido": "imagen"
+    },
+    {
+      "idPalabra": "01cZG",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01Nqf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Nqf",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "llamó",
+      "sentido": "llamar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01tKV",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01hpd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "nombre",
+      "sentido": "nombre"
+    },
+    {
+      "idPalabra": "01hpd",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "01CAC",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Seth",
+      "sentido": "seth"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

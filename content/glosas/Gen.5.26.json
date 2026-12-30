@@ -1,0 +1,155 @@
+{
+  "osis": "Gen.5.26",
+  "glosas": [
+    {
+      "idPalabra": "01pBm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01pBm",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vivió",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01HLf",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Mathusalam",
+      "sentido": "mathusalam"
+    },
+    {
+      "idPalabra": "01gJx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "después de",
+      "sentido": "despues-de"
+    },
+    {
+      "idPalabra": "01rPn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "engendrar",
+      "sentido": "engendrar"
+    },
+    {
+      "idPalabra": "01rPn",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01BPG",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01jZJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Lamech",
+      "sentido": "lamech"
+    },
+    {
+      "idPalabra": "01xoW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dos",
+      "sentido": "dos"
+    },
+    {
+      "idPalabra": "01ZXZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01ZXZ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ochenta",
+      "sentido": "ochenta"
+    },
+    {
+      "idPalabra": "01ybM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01JT8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01JT8",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "siete",
+      "sentido": "siete"
+    },
+    {
+      "idPalabra": "01T2X",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "012GL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01e2V",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01e2V",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01dGs",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hijos",
+      "sentido": "hijo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "012Mh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "012Mh",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hijas",
+      "sentido": "hija",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

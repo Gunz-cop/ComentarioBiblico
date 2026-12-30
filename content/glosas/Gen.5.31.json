@@ -1,0 +1,115 @@
+{
+  "osis": "Gen.5.31",
+  "glosas": [
+    {
+      "idPalabra": "01WEX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01WEX",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01e9D",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todos",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01peZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "días",
+      "sentido": "dia",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01CNe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Lamech",
+      "sentido": "lamech"
+    },
+    {
+      "idPalabra": "01nm5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "siete",
+      "sentido": "siete"
+    },
+    {
+      "idPalabra": "01orh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01orh",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "setenta",
+      "sentido": "setenta"
+    },
+    {
+      "idPalabra": "01Acg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01D85",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01D85",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "siete",
+      "sentido": "siete"
+    },
+    {
+      "idPalabra": "01BUn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01UF1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01zco",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01zco",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "murió",
+      "sentido": "morir",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

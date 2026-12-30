@@ -9,7 +9,10 @@ import {
   transliterarPalabra,
   transliterarVersiculo,
 } from "../../src/dominio/derivacion/transliteracion.ts";
-import { validarRepositorio } from "../../src/validacion/archivos.ts";
+import {
+  leerArchivo,
+  validarRepositorio,
+} from "../../src/validacion/archivos.ts";
 import glosas from "../../content/glosas/Gen.1.3.json";
 import morfologia from "../fixtures/f2b/morfologia.json";
 import transliteracion from "../fixtures/f2b/transliteracion.json";
@@ -171,7 +174,7 @@ describe("F2b · glosas y validar", () => {
     );
   });
 
-  it.each(["Gen.1.31", "Gen.2.25", "Gen.3.24", "Gen.4.26"])(
+  it.each(["Gen.1.31", "Gen.2.25", "Gen.3.24", "Gen.4.26", "Gen.5.32"])(
     "exige las glosas de %s",
     (osis) => {
       const archivo = new URL(
@@ -190,6 +193,64 @@ describe("F2b · glosas y validar", () => {
       );
     },
   );
+
+  it("mantiene glosas idénticas para las fórmulas repetidas de Gn 5", () => {
+    // Solo para la comparación: se ignoran teamim y meteg, no las vocales.
+    // El identificador léxico también distingue homónimos como 120 y 121.
+    const forma = (s: string) =>
+      s.replace(/[\u0591-\u05af\u05bd]/gu, "").normalize("NFC");
+    const porPalabra = new Map<string, string[]>();
+    const porBase = new Map<string, string>();
+    let repeticionesPalabra = 0;
+    let repeticionesBase = 0;
+    for (const [osis, lista] of hebreo) {
+      if (!osis.startsWith("Gen.5.")) continue;
+      const pieza = esquemaGlosas.parse(
+        leerArchivo(`content/glosas/${osis}.json`),
+      );
+      const glosasPorAncla = new Map(
+        pieza.glosas.map((g) => [`${g.idPalabra}:${g.indice}`, g]),
+      );
+      expect(
+        pieza.glosas.map(({ idPalabra, indice }) => [idPalabra, indice]),
+      ).toEqual(
+        lista.flatMap(({ segmentos }) =>
+          segmentos.map(({ procedencia: { idPalabra, indice } }) => [
+            idPalabra,
+            indice,
+          ]),
+        ),
+      );
+      for (const palabra of lista) {
+        const rasgos = palabra.segmentos.map((s) => [
+          forma(s.superficie),
+          s.etiqueta.valor.replace(/^H/u, ""),
+          s.clase,
+          "lema" in s ? s.lema : "codigoPrefijo" in s ? s.codigoPrefijo : null,
+        ]);
+        const textos = palabra.segmentos.map((s, i) => {
+          const texto = glosasPorAncla.get(`${palabra.idOrigen}:${i}`)!.texto;
+          if (s.clase === "base") {
+            const clave = JSON.stringify(rasgos[i]);
+            const anterior = porBase.get(clave);
+            if (anterior !== undefined) {
+              expect(texto, `${osis}, ${s.lema}`).toBe(anterior);
+              repeticionesBase++;
+            } else porBase.set(clave, texto);
+          }
+          return texto;
+        });
+        const clave = JSON.stringify(rasgos);
+        const anterior = porPalabra.get(clave);
+        if (anterior !== undefined) {
+          expect(textos, `${osis}, ${palabra.superficie}`).toEqual(anterior);
+          repeticionesPalabra++;
+        } else porPalabra.set(clave, textos);
+      }
+    }
+    expect(repeticionesPalabra).toBe(265);
+    expect(repeticionesBase).toBe(273);
+  });
 
   it("falla ante un código morfológico sin entrada", () => {
     const archivo = new URL(

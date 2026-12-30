@@ -1,0 +1,101 @@
+{
+  "osis": "Gen.5.23",
+  "glosas": [
+    {
+      "idPalabra": "01U2p",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01U2p",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01SG8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todos",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01kbN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "días",
+      "sentido": "dia",
+      "flexion": true
+    },
+    {
+      "idPalabra": "016mC",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Henoch",
+      "sentido": "henoch"
+    },
+    {
+      "idPalabra": "01jug",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cinco",
+      "sentido": "cinco"
+    },
+    {
+      "idPalabra": "01Vkq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Vkq",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sesenta",
+      "sentido": "sesenta"
+    },
+    {
+      "idPalabra": "01kRy",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "014Jr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "014Jr",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tres",
+      "sentido": "tres"
+    },
+    {
+      "idPalabra": "01AJD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01w7S",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

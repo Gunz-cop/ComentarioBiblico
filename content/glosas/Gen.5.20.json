@@ -1,0 +1,115 @@
+{
+  "osis": "Gen.5.20",
+  "glosas": [
+    {
+      "idPalabra": "01Eei",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Eei",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fueron",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01L97",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todos",
+      "sentido": "todo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01uSP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "días",
+      "sentido": "dia",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01vkL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Jared",
+      "sentido": "jared"
+    },
+    {
+      "idPalabra": "0164X",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dos",
+      "sentido": "dos"
+    },
+    {
+      "idPalabra": "01UXX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01UXX",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sesenta",
+      "sentido": "sesenta"
+    },
+    {
+      "idPalabra": "01mec",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01oQV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01oQV",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "nueve",
+      "sentido": "nueve"
+    },
+    {
+      "idPalabra": "01NrV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01am3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01pwA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01pwA",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "murió",
+      "sentido": "morir",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

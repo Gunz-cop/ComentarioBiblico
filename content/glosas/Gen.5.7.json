@@ -1,0 +1,143 @@
+{
+  "osis": "Gen.5.7",
+  "glosas": [
+    {
+      "idPalabra": "01Y4b",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Y4b",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vivió",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01RWu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Seth",
+      "sentido": "seth"
+    },
+    {
+      "idPalabra": "01MLc",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "después de",
+      "sentido": "despues-de"
+    },
+    {
+      "idPalabra": "01DKB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "engendrar",
+      "sentido": "engendrar"
+    },
+    {
+      "idPalabra": "01DKB",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01h2V",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01Z2k",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Enós",
+      "sentido": "enos"
+    },
+    {
+      "idPalabra": "015VT",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "siete",
+      "sentido": "siete"
+    },
+    {
+      "idPalabra": "018JC",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "años",
+      "sentido": "anio",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Lqq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Lqq",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ocho",
+      "sentido": "ocho"
+    },
+    {
+      "idPalabra": "01qDM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01qqx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01Q3F",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Q3F",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "012Kw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hijos",
+      "sentido": "hijo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01jCk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01jCk",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hijas",
+      "sentido": "hija",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
