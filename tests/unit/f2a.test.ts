@@ -154,6 +154,7 @@ describe("OSHB de Gn 1–5 en memoria", () => {
   it.each([
     [3, 24, 347, 545],
     [4, 26, 341, 501],
+    [5, 32, 365, 505],
   ])(
     "cuenta las palabras y segmentos de Génesis %i",
     (capitulo, total, numPalabras, numSegmentos) => {
@@ -180,15 +181,19 @@ describe("OSHB de Gn 1–5 en memoria", () => {
     ).toEqual(["מְחֽוּיָאֵ֑ל", "וּמְחִיּיָאֵ֗ל"]);
   });
 
-  it("resuelve los 327 lemas de Génesis 1–4", () => {
+  it("resuelve los 354 lemas de Génesis 1–5", () => {
     const registrados = readdirSync("data/lexico").map((archivo) =>
       esquemaLexico.parse(leerArchivo(`data/lexico/${archivo}`)),
     );
     const anteriores = new Set<string>();
     const cuarto = new Set<string>();
+    const quinto = new Set<string>();
     for (const [osis, palabras] of corpus.hebreo) {
-      if (!/^Gen\.[1-4]\.\d+$/u.test(osis)) continue;
-      const lemas = osis.startsWith("Gen.4.") ? cuarto : anteriores;
+      const lemas = osis.startsWith("Gen.5.")
+        ? quinto
+        : osis.startsWith("Gen.4.")
+          ? cuarto
+          : anteriores;
       for (const { segmentos } of palabras) {
         for (const segmento of segmentos) {
           if ("lema" in segmento && segmento.lema)
@@ -199,8 +204,12 @@ describe("OSHB de Gn 1–5 en memoria", () => {
     expect(anteriores.size).toBe(254);
     expect(cuarto.size).toBe(141);
     expect(cuarto.difference(anteriores).size).toBe(73);
-    const lemas = anteriores.union(cuarto);
-    expect(lemas.size).toBe(327);
+    const hastaCuarto = anteriores.union(cuarto);
+    expect(hastaCuarto.size).toBe(327);
+    expect(quinto.size).toBe(69);
+    expect(quinto.difference(hastaCuarto).size).toBe(27);
+    const lemas = hastaCuarto.union(quinto);
+    expect(lemas.size).toBe(354);
     expect(registrados).toHaveLength(lemas.size);
     expect(new Set(registrados.map(({ lema }) => lema))).toEqual(lemas);
   });

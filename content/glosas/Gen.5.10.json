@@ -1,0 +1,149 @@
+{
+  "osis": "Gen.5.10",
+  "glosas": [
+    {
+      "idPalabra": "011SP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "011SP",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vivió",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01TZB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Enós",
+      "sentido": "enos"
+    },
+    {
+      "idPalabra": "01fd5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "después de",
+      "sentido": "despues-de"
+    },
+    {
+      "idPalabra": "01GYA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "engendrar",
+      "sentido": "engendrar"
+    },
+    {
+      "idPalabra": "01GYA",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01K5D",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "017rm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Cainán",
+      "sentido": "cainan"
+    },
+    {
+      "idPalabra": "01aFY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cinco",
+      "sentido": "cinco"
+    },
+    {
+      "idPalabra": "01F4N",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "diez",
+      "sentido": "diez"
+    },
+    {
+      "idPalabra": "01Q12",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01EF4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01EF4",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ocho",
+      "sentido": "ocho"
+    },
+    {
+      "idPalabra": "01pmF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01124",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01rtz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01rtz",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01H8n",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hijos",
+      "sentido": "hijo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01dV3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01dV3",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hijas",
+      "sentido": "hija",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

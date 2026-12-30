@@ -1,0 +1,142 @@
+{
+  "osis": "Gen.5.22",
+  "glosas": [
+    {
+      "idPalabra": "01i8S",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01i8S",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "se paseó",
+      "sentido": "pasearse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "016z9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Henoch",
+      "sentido": "henoch"
+    },
+    {
+      "idPalabra": "015Py",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "con",
+      "sentido": "con"
+    },
+    {
+      "idPalabra": "01AHL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01AHL",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01xF2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "después de",
+      "sentido": "despues-de"
+    },
+    {
+      "idPalabra": "01rbR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "engendrar",
+      "sentido": "engendrar"
+    },
+    {
+      "idPalabra": "01rbR",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01deN",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01m4c",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Mathusalam",
+      "sentido": "mathusalam"
+    },
+    {
+      "idPalabra": "01Lrp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tres",
+      "sentido": "tres"
+    },
+    {
+      "idPalabra": "01c4q",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cientos",
+      "sentido": "cien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01xqq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01XdH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01XdH",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01NvG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hijos",
+      "sentido": "hijo",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01vnB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01vnB",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hijas",
+      "sentido": "hija",
+      "flexion": true
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

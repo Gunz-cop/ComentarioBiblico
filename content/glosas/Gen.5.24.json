@@ -1,0 +1,107 @@
+{
+  "osis": "Gen.5.24",
+  "glosas": [
+    {
+      "idPalabra": "01bwc",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01bwc",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "se paseó",
+      "sentido": "pasearse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01tSL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Henoch",
+      "sentido": "henoch"
+    },
+    {
+      "idPalabra": "01HZZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "con",
+      "sentido": "con"
+    },
+    {
+      "idPalabra": "01Bo3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01Bo3",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01Mos",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Mos",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "no estaba",
+      "sentido": "no-haber",
+      "desvio": {
+        "motivo": "La partícula con sufijo personal expresa la ausencia de Henoch («no estaba»), no precisa qué le ocurrió. Conserva el sentido negativo existencial."
+      }
+    },
+    {
+      "idPalabra": "01Mos",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "él"
+    },
+    {
+      "idPalabra": "01JJB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "01yAj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tomó",
+      "sentido": "tomar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Gon",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01Gon",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a él"
+    },
+    {
+      "idPalabra": "01Fu4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

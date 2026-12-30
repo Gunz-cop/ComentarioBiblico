@@ -1,0 +1,72 @@
+{
+  "osis": "Gen.5.12",
+  "glosas": [
+    {
+      "idPalabra": "01o4f",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01o4f",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vivió",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01iaj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Cainán",
+      "sentido": "cainan"
+    },
+    {
+      "idPalabra": "01BKq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "setenta",
+      "sentido": "setenta"
+    },
+    {
+      "idPalabra": "01zK3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01rJJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01rJJ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01uEK",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "0131Q",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Mahalaleel",
+      "sentido": "mahalaleel"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,98 @@
+{
+  "osis": "Gen.5.28",
+  "glosas": [
+    {
+      "idPalabra": "013PW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "013PW",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "vivió",
+      "sentido": "vivir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01ZDB",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Lamech",
+      "sentido": "lamech"
+    },
+    {
+      "idPalabra": "01Fr5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dos",
+      "sentido": "dos"
+    },
+    {
+      "idPalabra": "0131V",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "0131V",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ochenta",
+      "sentido": "ochenta"
+    },
+    {
+      "idPalabra": "01iWv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01vzh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01vzh",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cien",
+      "sentido": "cien"
+    },
+    {
+      "idPalabra": "01G27",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "año",
+      "sentido": "anio"
+    },
+    {
+      "idPalabra": "01Jbv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Jbv",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "engendró",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01oWA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hijo",
+      "sentido": "hijo"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
