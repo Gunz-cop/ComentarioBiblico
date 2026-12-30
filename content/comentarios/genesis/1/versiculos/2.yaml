@@ -196,7 +196,7 @@ secciones:
       texto: "Tiamat es un personaje: da a luz a los dioses y el dios Marduk la vence en combate. En Génesis el abismo no habla ni pelea."
       fuentes:
         - id: enuma-elish-2024
-          localizador: "p. 27 (tablilla I, 4)"
+          localizador: "pp. 6-7 (tablilla IV, 93-104) y 27 (tablilla I, 4)"
         - id: ouro-1998
           localizador: "p. 260"
     - tipo: historica
@@ -336,7 +336,7 @@ secciones:
           localizador: "sobre 1:2"
     - tipo: interpretativa
       subtitulo: "Lectura 2: una tierra sin habitantes"
-      texto: "No estaría revuelta, sino desierta. Rashbam, rabino francés del siglo XII, la describe sin nadie que viva en ella. Roberto Ouro, en un estudio de 1998, llega a lo mismo al comparar el resto de los pasajes con [[tr:tōhû]]: un lugar árido e improductivo, no un caos. Se apoya en estudios de David Tsumura."
+      texto: "Rashbam, rabino francés del siglo XII, describe una tierra desierta, sin nadie que viva en ella. Roberto Ouro, en un estudio de 1998, compara el resto de los pasajes con [[tr:tōhû]] y habla de un lugar árido e improductivo; descarta además que fuera un caos. Se apoya en estudios de David Tsumura."
       atribucion: "Rashbam, Roberto Ouro y David Tsumura, citado por Ouro"
       refs: ["Jer.4.23", "Isa.45.18"]
       fuentes:
@@ -441,7 +441,7 @@ secciones:
       atribucion: "E. A. Speiser y Gerhard von Rad, citados por Ouro"
       fuentes:
         - id: ouro-2000
-          localizador: "nn. 16 y 18"
+          localizador: "nn. 11 y 16"
     - tipo: interpretativa
       subtitulo: "El trono sobre el agua"
       texto: "Rashi imagina el Trono de la Gloria suspendido sobre las aguas. Lo sostiene el aliento de Dios, como una paloma sobre su nido."

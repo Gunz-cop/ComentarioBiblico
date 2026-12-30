@@ -63,7 +63,7 @@ secciones:
           localizador: "p. 4"
     - tipo: linguistica
       subtitulo: "Por qué aquí dice «creó»"
-      texto: "La edición impresa de la Reina-Valera 1909, la Biblia que se cita en esta página, dice «crió». Este sitio escribe «creó», la forma habitual hoy. El diccionario de la RAE todavía recoge «criar», del latín *creāre*, dicho de Dios que da existencia a algo."
+      texto: "La Reina-Valera 1909, la Biblia que se cita en esta página, dice «crió». Este sitio escribe «creó», la forma habitual hoy. El diccionario de la RAE todavía recoge «criar», del latín *creāre*, dicho de Dios que da existencia a algo."
       fuentes:
         - id: rv1909
           localizador: "Génesis 1:1"
@@ -219,7 +219,7 @@ secciones:
       texto: "El *Enuma elish*, el relato babilónico de la creación, es un poema compuesto probablemente hacia el final del segundo milenio a. C. Empieza cuando el cielo aún no tenía nombre. Comparte con Génesis 1 unas aguas primordiales y su separación."
       fuentes:
         - id: enuma-elish-2024
-          localizador: "pp. 4, 7 y 27"
+          localizador: "pp. 4, 7, 11 y 27"
         - id: skinner-1910
           localizador: "pp. 41-47, nota sobre las cosmogonías"
     - tipo: historica
@@ -413,7 +413,7 @@ secciones:
     - tipo: interpretativa
       pregunta: "¿Cómo se lee la primera frase?"
       subtitulo: "«En el principio en que Dios…»"
-      texto: "Robert Holmstedt, en un estudio de 2022, sostiene que la gramática solo admite dos opciones: «en un principio» o «en el principio en que Dios…». Ninguna coincide con la traducción tradicional."
+      texto: "Robert Holmstedt, en un estudio de 2023, sostiene que la gramática solo admite dos opciones: «en un principio» o «en el principio en que Dios…». Ninguna coincide con la traducción tradicional."
       atribucion: "Robert Holmstedt"
       autores: ["Robert Holmstedt"]
       fuentes:
@@ -448,13 +448,11 @@ secciones:
           localizador: "2 Macabeos 7:28 y su nota"
     - tipo: interpretativa
       subtitulo: "¿«Creó» o «separó»?"
-      texto: "Van Wolde, en un estudio de 2026, propone que el verbo significa «separar»: Dios separa el cielo y la tierra de las aguas iniciales. Ella misma reconoce que es una opinión minoritaria."
+      texto: "Van Wolde, en un estudio de 2026, propone que el verbo significa «separar»: Dios divide la masa de agua inicial en dos, el cielo y la tierra. Ella misma reconoce que es una opinión minoritaria."
       atribucion: "Ellen van Wolde"
       fuentes:
         - id: van-wolde-2026
           localizador: "pp. 6 y 14-17"
-        - id: chambers-2017
-          localizador: "p. 2"
     - tipo: interpretativa
       subtitulo: "¿«Tierra» o «inframundo»?"
       texto: "Scott Noegel, en un estudio de 2017, sostiene que aquí [[tr:ʾereṣ]] nombra el mundo de los muertos, porque ese sería el verdadero extremo opuesto de los cielos."

@@ -113,10 +113,10 @@ secciones:
           localizador: "Génesis 1:5-31"
     - tipo: linguistica
       subtitulo: "Cómo se pone un nombre"
-      texto: "El hebreo dice «llamó *a* la luz día». Esa construcción, el verbo «llamar» con la preposición [[tr:lə]], es la habitual para dar nombre."
+      texto: "El hebreo dice «llamó *a* la luz día». Esa construcción, el verbo «llamar» con la preposición [[tr:lə]], es una de las que usa el hebreo para dar nombre."
       fuentes:
         - id: bdb-1906
-          localizador: "s. v. קָרָא, 6"
+          localizador: "s. v. קָרָא, 6 e"
     - tipo: linguistica
       subtitulo: "Fue tarde, fue mañana"
       texto: "El verbo se repite: [[tr:wayəhî ʿereb wayəhî bōqer]]. El diccionario de Brown, Driver y Briggs lo explica así: con la tarde acaba el día, y con la mañana, la noche."
@@ -249,7 +249,7 @@ secciones:
   otrasLecturas:
     - tipo: interpretativa
       subtitulo: "¿Cuánto duró? Lectura 1: un día corriente"
-      texto: "Keil y Delitzsch, comentaristas alemanes del siglo XIX, hablan de días terrestres sencillos. Skinner descarta una era por el texto hebreo y por la comparación con el sábado. Nahmánides, rabino del siglo XIII, de Girona, habla de horas y minutos; Basilio, de veinticuatro horas; Andrew Steinmann, en un estudio de 2002, de días solares normales."
+      texto: "Keil y Delitzsch, comentaristas alemanes del siglo XIX, hablan de días terrestres sencillos. Skinner descarta una era por el texto hebreo y por la comparación con el sábado. Nahmánides, rabino del siglo XIII, de Girona, habla de horas e instantes; Basilio, de veinticuatro horas; Andrew Steinmann, en un estudio de 2002, de días solares normales."
       atribucion: "Keil y Delitzsch, John Skinner, Nahmánides, Basilio de Cesarea y Andrew Steinmann"
       refs: ["Exod.20.11"]
       fuentes:
