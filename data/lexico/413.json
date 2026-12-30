@@ -6,6 +6,11 @@
       "id": "hacia",
       "glosa": "hacia",
       "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "contra",
+      "glosa": "contra",
+      "fuentes": ["oshb-hebrewlexicon"]
     }
   ],
   "estado": "borrador",

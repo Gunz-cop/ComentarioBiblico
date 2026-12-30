@@ -1,0 +1,146 @@
+{
+  "osis": "Gen.4.26",
+  "glosas": [
+    {
+      "idPalabra": "01TYN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01TYN",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01TYN",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "Seth",
+      "sentido": "seth"
+    },
+    {
+      "idPalabra": "01cMr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "también",
+      "sentido": "tambien"
+    },
+    {
+      "idPalabra": "014Up",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "él",
+      "sentido": "el"
+    },
+    {
+      "idPalabra": "01pa1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "fue engendrado",
+      "sentido": "engendrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01GDg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hijo",
+      "sentido": "hijo"
+    },
+    {
+      "idPalabra": "01ZxK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01ZxK",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "llamó",
+      "sentido": "llamar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01KpZ",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01nwq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "nombre",
+      "sentido": "nombre"
+    },
+    {
+      "idPalabra": "01nwq",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "01Lgy",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Enós",
+      "sentido": "enos"
+    },
+    {
+      "idPalabra": "015AY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "entonces",
+      "sentido": "entonces"
+    },
+    {
+      "idPalabra": "01HUX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "se comenzó",
+      "sentido": "comenzar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01RYU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01RYU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "invocar",
+      "sentido": "invocar"
+    },
+    {
+      "idPalabra": "013Q1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "013Q1",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "nombre",
+      "sentido": "nombre"
+    },
+    {
+      "idPalabra": "01ikx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

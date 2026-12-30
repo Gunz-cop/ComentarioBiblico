@@ -6,6 +6,11 @@
       "id": "llamar",
       "glosa": "llamar",
       "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "invocar",
+      "glosa": "invocar",
+      "fuentes": ["oshb-hebrewlexicon"]
     }
   ],
   "estado": "borrador",

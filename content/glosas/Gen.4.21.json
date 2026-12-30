@@ -1,0 +1,99 @@
+{
+  "osis": "Gen.4.21",
+  "glosas": [
+    {
+      "idPalabra": "01RDs",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01RDs",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "nombre",
+      "sentido": "nombre"
+    },
+    {
+      "idPalabra": "01Tvm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hermano",
+      "sentido": "hermano"
+    },
+    {
+      "idPalabra": "01Tvm",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "011vy",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Jubal",
+      "sentido": "jubal"
+    },
+    {
+      "idPalabra": "01JzC",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "él",
+      "sentido": "el"
+    },
+    {
+      "idPalabra": "01Pv9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "era",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01u6Y",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "padre",
+      "sentido": "padre"
+    },
+    {
+      "idPalabra": "01iTM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "01jDe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que maneja",
+      "sentido": "manejar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01uHz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "lira",
+      "sentido": "lira"
+    },
+    {
+      "idPalabra": "012iJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "012iJ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "instrumento musical",
+      "sentido": "instrumento-musical"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

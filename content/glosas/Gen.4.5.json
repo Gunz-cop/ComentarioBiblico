@@ -1,0 +1,134 @@
+{
+  "osis": "Gen.4.5",
+  "glosas": [
+    {
+      "idPalabra": "01ean",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01ean",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01aJG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Caín",
+      "sentido": "cain"
+    },
+    {
+      "idPalabra": "01nF8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01nF8",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01wEW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ofrenda",
+      "sentido": "ofrenda"
+    },
+    {
+      "idPalabra": "01wEW",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01fJd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "no",
+      "sentido": "no"
+    },
+    {
+      "idPalabra": "01eEh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "miró",
+      "sentido": "mirar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01K1s",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01K1s",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ardió",
+      "sentido": "arder",
+      "flexion": true
+    },
+    {
+      "idPalabra": "0176o",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "0176o",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "Caín",
+      "sentido": "cain"
+    },
+    {
+      "idPalabra": "01omx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "mucho",
+      "sentido": "muy",
+      "desvio": {
+        "motivo": "Al modificar el verbo «ardió», el intensificador se expresa con «mucho»."
+      }
+    },
+    {
+      "idPalabra": "01XBe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01XBe",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "cayeron",
+      "sentido": "caer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "018A2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "rostro",
+      "sentido": "rostro"
+    },
+    {
+      "idPalabra": "018A2",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

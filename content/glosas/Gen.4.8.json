@@ -1,0 +1,174 @@
+{
+  "osis": "Gen.4.8",
+  "glosas": [
+    {
+      "idPalabra": "01zfG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01zfG",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01y3Z",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Caín",
+      "sentido": "cain"
+    },
+    {
+      "idPalabra": "01vtM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01BNu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Abel",
+      "sentido": "abel"
+    },
+    {
+      "idPalabra": "01QTj",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hermano",
+      "sentido": "hermano"
+    },
+    {
+      "idPalabra": "01QTj",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "01Tgd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Tgd",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sucedió",
+      "sentido": "suceder",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01hAp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "al"
+    },
+    {
+      "idPalabra": "01hAp",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "estar",
+      "sentido": "ser",
+      "desvio": {
+        "motivo": "Con la indicación de lugar «en el campo», el español pide «estar»."
+      }
+    },
+    {
+      "idPalabra": "01hAp",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "ellos"
+    },
+    {
+      "idPalabra": "01KNK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en el"
+    },
+    {
+      "idPalabra": "01KNK",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "campo",
+      "sentido": "campo"
+    },
+    {
+      "idPalabra": "01nk3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01nk3",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "se levantó",
+      "sentido": "levantarse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01wj3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Caín",
+      "sentido": "cain"
+    },
+    {
+      "idPalabra": "01vFK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "contra",
+      "sentido": "contra"
+    },
+    {
+      "idPalabra": "01QNk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Abel",
+      "sentido": "abel"
+    },
+    {
+      "idPalabra": "01h1i",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hermano",
+      "sentido": "hermano"
+    },
+    {
+      "idPalabra": "01h1i",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "01c5a",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01c5a",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mató",
+      "sentido": "matar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01c5a",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "a él"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

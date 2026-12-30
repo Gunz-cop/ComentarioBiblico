@@ -1,0 +1,134 @@
+{
+  "osis": "Gen.4.12",
+  "glosas": [
+    {
+      "idPalabra": "01tA5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cuando",
+      "sentido": "cuando"
+    },
+    {
+      "idPalabra": "01FQu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "cultives",
+      "sentido": "cultivar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01rxc",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01185",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01185",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    },
+    {
+      "idPalabra": "01ssA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "no",
+      "sentido": "no"
+    },
+    {
+      "idPalabra": "01un2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "vuelva",
+      "sentido": "volver",
+      "flexion": true
+    },
+    {
+      "idPalabra": "014Ei",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dar",
+      "sentido": "dar"
+    },
+    {
+      "idPalabra": "01wp8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "fuerza",
+      "sentido": "fuerza"
+    },
+    {
+      "idPalabra": "01wp8",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01fZr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01fZr",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ti"
+    },
+    {
+      "idPalabra": "01qsm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que se tambalea",
+      "sentido": "tambalearse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Yvd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Yvd",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "que vaga",
+      "sentido": "vagar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01qo8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "serás",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Rvz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en la"
+    },
+    {
+      "idPalabra": "01Rvz",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

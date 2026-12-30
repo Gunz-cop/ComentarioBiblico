@@ -1,0 +1,148 @@
+{
+  "osis": "Gen.4.1",
+  "glosas": [
+    {
+      "idPalabra": "01L3V",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01L3V",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01L3V",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "ser humano",
+      "sentido": "ser-humano"
+    },
+    {
+      "idPalabra": "01Nkc",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "conoció",
+      "sentido": "conocer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "018qm",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01XRb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Eva",
+      "sentido": "eva"
+    },
+    {
+      "idPalabra": "01AkY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "mujer",
+      "sentido": "mujer"
+    },
+    {
+      "idPalabra": "01AkY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01e5T",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01e5T",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "concibió",
+      "sentido": "concebir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01MGG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01MGG",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dio a luz",
+      "sentido": "dar-a-luz",
+      "flexion": true
+    },
+    {
+      "idPalabra": "016q3",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01MDa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Caín",
+      "sentido": "cain"
+    },
+    {
+      "idPalabra": "01WBd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01WBd",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01jGt",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "he adquirido",
+      "sentido": "adquirir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01tyS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hombre",
+      "sentido": "hombre"
+    },
+    {
+      "idPalabra": "01k6N",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "con",
+      "sentido": "con"
+    },
+    {
+      "idPalabra": "01mY8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

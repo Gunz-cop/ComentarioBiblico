@@ -1,0 +1,111 @@
+{
+  "osis": "Gen.4.3",
+  "glosas": [
+    {
+      "idPalabra": "015H9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "015H9",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sucedió",
+      "sentido": "suceder",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01eWk",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "al"
+    },
+    {
+      "idPalabra": "01eWk",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fin",
+      "sentido": "fin"
+    },
+    {
+      "idPalabra": "01UNQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "días",
+      "sentido": "dia",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01GX8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01GX8",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "trajo",
+      "sentido": "traer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01pky",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Caín",
+      "sentido": "cain"
+    },
+    {
+      "idPalabra": "013N5",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "013N5",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fruto",
+      "sentido": "fruto"
+    },
+    {
+      "idPalabra": "01gv9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01gv9",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    },
+    {
+      "idPalabra": "0128H",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ofrenda",
+      "sentido": "ofrenda"
+    },
+    {
+      "idPalabra": "01cog",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01cog",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
