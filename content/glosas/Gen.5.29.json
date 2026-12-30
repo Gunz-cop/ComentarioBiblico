@@ -66,9 +66,11 @@
       "idPalabra": "01PeV",
       "indice": 0,
       "tipo": "traduccion",
-      "texto": "consolará",
+      "texto": "aliviará",
       "sentido": "consolar",
-      "flexion": true
+      "desvio": {
+        "motivo": "El diccionario BDB da «consolar». Aquí va la palabra de la Reina-Valera 1909 en este versículo."
+      }
     },
     {
       "idPalabra": "01PeV",
