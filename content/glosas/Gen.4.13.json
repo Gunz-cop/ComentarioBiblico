@@ -1,0 +1,77 @@
+{
+  "osis": "Gen.4.13",
+  "glosas": [
+    {
+      "idPalabra": "01UiP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01UiP",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01zc2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Caín",
+      "sentido": "cain"
+    },
+    {
+      "idPalabra": "01jWU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01WRL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01MEe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "grande",
+      "sentido": "grande"
+    },
+    {
+      "idPalabra": "01Lz7",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "iniquidad",
+      "sentido": "iniquidad"
+    },
+    {
+      "idPalabra": "01Lz7",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mía"
+    },
+    {
+      "idPalabra": "01C5b",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "más que"
+    },
+    {
+      "idPalabra": "01C5b",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "llevar",
+      "sentido": "llevar"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

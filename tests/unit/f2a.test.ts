@@ -151,23 +151,44 @@ describe("OSHB de Gn 1–5 en memoria", () => {
     ]).toThrow(/<intruso>/u);
   });
 
-  it("cuenta las palabras y segmentos de Génesis 3", () => {
-    const versiculos = [...corpus.hebreo].filter(([osis]) =>
-      osis.startsWith("Gen.3."),
-    );
-    const palabras = versiculos.flatMap(([, lista]) => lista);
-    expect(versiculos).toHaveLength(24);
-    expect(palabras).toHaveLength(347);
-    expect(palabras.flatMap(({ segmentos }) => segmentos)).toHaveLength(545);
+  it.each([
+    [3, 24, 347, 545],
+    [4, 26, 341, 501],
+  ])(
+    "cuenta las palabras y segmentos de Génesis %i",
+    (capitulo, total, numPalabras, numSegmentos) => {
+      const versiculos = [...corpus.hebreo].filter(([osis]) =>
+        osis.startsWith(`Gen.${capitulo}.`),
+      );
+      const palabras = versiculos.flatMap(([, lista]) => lista);
+      expect(versiculos).toHaveLength(total);
+      expect(palabras).toHaveLength(numPalabras);
+      expect(palabras.flatMap(({ segmentos }) => segmentos)).toHaveLength(
+        numSegmentos,
+      );
+    },
+  );
+
+  it("conserva las dos grafías de Mehujael en Génesis 4:18", () => {
+    const palabras = corpus.hebreo.get("Gen.4.18")!;
+    expect(
+      palabras
+        .filter(({ segmentos }) =>
+          segmentos.some((s) => "lema" in s && s.lema === "4232"),
+        )
+        .map(({ superficie }) => superficie),
+    ).toEqual(["מְחֽוּיָאֵ֑ל", "וּמְחִיּיָאֵ֗ל"]);
   });
 
-  it("resuelve los 254 lemas de Génesis 1–3", () => {
+  it("resuelve los 327 lemas de Génesis 1–4", () => {
     const registrados = readdirSync("data/lexico").map((archivo) =>
       esquemaLexico.parse(leerArchivo(`data/lexico/${archivo}`)),
     );
-    const lemas = new Set<string>();
+    const anteriores = new Set<string>();
+    const cuarto = new Set<string>();
     for (const [osis, palabras] of corpus.hebreo) {
-      if (!/^Gen\.[123]\.\d+$/u.test(osis)) continue;
+      if (!/^Gen\.[1-4]\.\d+$/u.test(osis)) continue;
+      const lemas = osis.startsWith("Gen.4.") ? cuarto : anteriores;
       for (const { segmentos } of palabras) {
         for (const segmento of segmentos) {
           if ("lema" in segmento && segmento.lema)
@@ -175,7 +196,12 @@ describe("OSHB de Gn 1–5 en memoria", () => {
         }
       }
     }
-    expect(lemas.size).toBe(254);
+    expect(anteriores.size).toBe(254);
+    expect(cuarto.size).toBe(141);
+    expect(cuarto.difference(anteriores).size).toBe(73);
+    const lemas = anteriores.union(cuarto);
+    expect(lemas.size).toBe(327);
+    expect(registrados).toHaveLength(lemas.size);
     expect(new Set(registrados.map(({ lema }) => lema))).toEqual(lemas);
   });
 });

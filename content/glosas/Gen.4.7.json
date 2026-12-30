@@ -1,0 +1,167 @@
+{
+  "osis": "Gen.4.7",
+  "glosas": [
+    {
+      "idPalabra": "01bmL",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "partícula interrogativa"
+    },
+    {
+      "idPalabra": "01bmL",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "no",
+      "sentido": "no"
+    },
+    {
+      "idPalabra": "01DK9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "si",
+      "sentido": "si"
+    },
+    {
+      "idPalabra": "017vQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "haces bien",
+      "sentido": "hacer-bien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01JoL",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "elevación",
+      "sentido": "elevacion"
+    },
+    {
+      "idPalabra": "01Zzg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Zzg",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "si",
+      "sentido": "si"
+    },
+    {
+      "idPalabra": "01k3m",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "no",
+      "sentido": "no"
+    },
+    {
+      "idPalabra": "01Q2N",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "haces bien",
+      "sentido": "hacer-bien",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Ggr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a la"
+    },
+    {
+      "idPalabra": "01Ggr",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "entrada",
+      "sentido": "entrada"
+    },
+    {
+      "idPalabra": "01hnA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "pecado",
+      "sentido": "pecado"
+    },
+    {
+      "idPalabra": "017tY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "agazapado",
+      "sentido": "estar-agazapado",
+      "flexion": true
+    },
+    {
+      "idPalabra": "012Dp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "012Dp",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "012Dp",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "ti"
+    },
+    {
+      "idPalabra": "01BQa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "deseo",
+      "sentido": "deseo"
+    },
+    {
+      "idPalabra": "01BQa",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "01qNm",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01qNm",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tú",
+      "sentido": "tu"
+    },
+    {
+      "idPalabra": "014xx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "enseñorearás",
+      "sentido": "senorear",
+      "desvio": {
+        "motivo": "Como en Gn 3:16, «enseñorear» es de la misma familia que «señorear». Aquí el verbo está en segunda persona."
+      }
+    },
+    {
+      "idPalabra": "01E57",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sobre"
+    },
+    {
+      "idPalabra": "01E57",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "él"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

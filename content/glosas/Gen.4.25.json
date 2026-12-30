@@ -1,0 +1,210 @@
+{
+  "osis": "Gen.4.25",
+  "glosas": [
+    {
+      "idPalabra": "014VF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "014VF",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "conoció",
+      "sentido": "conocer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "0172H",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Adam",
+      "sentido": "adam"
+    },
+    {
+      "idPalabra": "0125j",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de nuevo",
+      "sentido": "de-nuevo"
+    },
+    {
+      "idPalabra": "01Vo3",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01dhD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "mujer",
+      "sentido": "mujer"
+    },
+    {
+      "idPalabra": "01dhD",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "016uw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "016uw",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dio a luz",
+      "sentido": "dar-a-luz",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01zjv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hijo",
+      "sentido": "hijo"
+    },
+    {
+      "idPalabra": "011Mn",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "011Mn",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "llamó",
+      "sentido": "llamar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "016qW",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01Zjx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "nombre",
+      "sentido": "nombre"
+    },
+    {
+      "idPalabra": "01Zjx",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "01aoZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Seth",
+      "sentido": "seth"
+    },
+    {
+      "idPalabra": "01EJP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "014HM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "puso",
+      "sentido": "poner",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01EjA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01EjA",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mí"
+    },
+    {
+      "idPalabra": "01E1f",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Dios",
+      "sentido": "dios"
+    },
+    {
+      "idPalabra": "01Hwq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "descendencia",
+      "sentido": "descendencia"
+    },
+    {
+      "idPalabra": "01MWU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "otra",
+      "sentido": "otro",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01vD2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en lugar de",
+      "sentido": "en-lugar-de"
+    },
+    {
+      "idPalabra": "01ygZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Abel",
+      "sentido": "abel"
+    },
+    {
+      "idPalabra": "016YP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "01UhH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "mató",
+      "sentido": "matar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01UhH",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a él"
+    },
+    {
+      "idPalabra": "01MSM",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Caín",
+      "sentido": "cain"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

@@ -1,0 +1,71 @@
+{
+  "osis": "Gen.4.24",
+  "glosas": [
+    {
+      "idPalabra": "019gs",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "si",
+      "sentido": "si"
+    },
+    {
+      "idPalabra": "01GTQ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "siete veces",
+      "sentido": "siete-veces"
+    },
+    {
+      "idPalabra": "01gKo",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "será vengado",
+      "sentido": "vengar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01oZb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Caín",
+      "sentido": "cain"
+    },
+    {
+      "idPalabra": "01KCy",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01KCy",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "Lamech",
+      "sentido": "lamech"
+    },
+    {
+      "idPalabra": "01juz",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "setenta",
+      "sentido": "setenta"
+    },
+    {
+      "idPalabra": "01DH2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01DH2",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "siete",
+      "sentido": "siete"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

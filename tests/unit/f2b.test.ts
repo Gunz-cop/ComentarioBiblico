@@ -171,7 +171,7 @@ describe("F2b · glosas y validar", () => {
     );
   });
 
-  it.each(["Gen.1.31", "Gen.2.25", "Gen.3.24"])(
+  it.each(["Gen.1.31", "Gen.2.25", "Gen.3.24", "Gen.4.26"])(
     "exige las glosas de %s",
     (osis) => {
       const archivo = new URL(

@@ -1,0 +1,200 @@
+{
+  "osis": "Gen.4.23",
+  "glosas": [
+    {
+      "idPalabra": "01q3X",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01q3X",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01YjW",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Lamech",
+      "sentido": "lamech"
+    },
+    {
+      "idPalabra": "014i9",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "014i9",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mujeres",
+      "sentido": "mujer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "014i9",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "suyas"
+    },
+    {
+      "idPalabra": "01Afw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Ada",
+      "sentido": "ada"
+    },
+    {
+      "idPalabra": "01Vcq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Vcq",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "Zilla",
+      "sentido": "zilla"
+    },
+    {
+      "idPalabra": "01eF7",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "oíd",
+      "sentido": "oir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01wPX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "voz",
+      "sentido": "voz"
+    },
+    {
+      "idPalabra": "01wPX",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mía"
+    },
+    {
+      "idPalabra": "01tUi",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "mujeres",
+      "sentido": "mujer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01S6i",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Lamech",
+      "sentido": "lamech"
+    },
+    {
+      "idPalabra": "01KNH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "prestad oído",
+      "sentido": "prestar-oido",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01XUc",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "palabra",
+      "sentido": "palabra"
+    },
+    {
+      "idPalabra": "01XUc",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mía"
+    },
+    {
+      "idPalabra": "01KGa",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "porque",
+      "sentido": "porque"
+    },
+    {
+      "idPalabra": "01jzU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hombre",
+      "sentido": "hombre"
+    },
+    {
+      "idPalabra": "013ws",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "maté",
+      "sentido": "matar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01nkE",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "por"
+    },
+    {
+      "idPalabra": "01nkE",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "herida",
+      "sentido": "herida"
+    },
+    {
+      "idPalabra": "01nkE",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "mía"
+    },
+    {
+      "idPalabra": "01UeK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01UeK",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "muchacho",
+      "sentido": "muchacho"
+    },
+    {
+      "idPalabra": "01CYD",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "por"
+    },
+    {
+      "idPalabra": "01CYD",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "golpe",
+      "sentido": "golpe"
+    },
+    {
+      "idPalabra": "01CYD",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "mío"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

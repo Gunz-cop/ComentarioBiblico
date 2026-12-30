@@ -1,0 +1,158 @@
+{
+  "osis": "Gen.4.4",
+  "glosas": [
+    {
+      "idPalabra": "01dVq",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01dVq",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "Abel",
+      "sentido": "abel"
+    },
+    {
+      "idPalabra": "01SmU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "trajo",
+      "sentido": "traer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01xRR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "también",
+      "sentido": "tambien"
+    },
+    {
+      "idPalabra": "01NYp",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "él",
+      "sentido": "el"
+    },
+    {
+      "idPalabra": "01Gjw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01Gjw",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "primogénitos",
+      "sentido": "primogenito",
+      "flexion": true
+    },
+    {
+      "idPalabra": "019Na",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "rebaño",
+      "sentido": "rebano"
+    },
+    {
+      "idPalabra": "019Na",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "01xjb",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01xjb",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01xjb",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "grasas",
+      "sentido": "grasa",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01xjb",
+      "indice": 3,
+      "tipo": "traduccion",
+      "texto": "suyas"
+    },
+    {
+      "idPalabra": "0178y",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "0178y",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "miró",
+      "sentido": "mirar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Vgg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01F1H",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01j2J",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Abel",
+      "sentido": "abel"
+    },
+    {
+      "idPalabra": "01ch4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01ch4",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01etU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "ofrenda",
+      "sentido": "ofrenda"
+    },
+    {
+      "idPalabra": "01etU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suya"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

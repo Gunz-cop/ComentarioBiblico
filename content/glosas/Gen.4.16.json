@@ -1,0 +1,104 @@
+{
+  "osis": "Gen.4.16",
+  "glosas": [
+    {
+      "idPalabra": "01wcd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01wcd",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "salió",
+      "sentido": "salir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01DR2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Caín",
+      "sentido": "cain"
+    },
+    {
+      "idPalabra": "018MF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "018MF",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ante"
+    },
+    {
+      "idPalabra": "018MF",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "presencia",
+      "sentido": "presencia"
+    },
+    {
+      "idPalabra": "015wJ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01AuA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01AuA",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "habitó",
+      "sentido": "habitar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01pa7",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en"
+    },
+    {
+      "idPalabra": "01pa7",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "011Q7",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Nod",
+      "sentido": "nod"
+    },
+    {
+      "idPalabra": "01147",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "al oriente",
+      "sentido": "al-oriente"
+    },
+    {
+      "idPalabra": "01qpX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Edén",
+      "sentido": "eden"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

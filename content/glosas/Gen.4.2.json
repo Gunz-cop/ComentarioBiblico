@@ -1,0 +1,142 @@
+{
+  "osis": "Gen.4.2",
+  "glosas": [
+    {
+      "idPalabra": "01Hod",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Hod",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "volvió",
+      "sentido": "volver",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01LbG",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "a"
+    },
+    {
+      "idPalabra": "01LbG",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dar a luz",
+      "sentido": "dar-a-luz"
+    },
+    {
+      "idPalabra": "01jJf",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01zJw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hermano",
+      "sentido": "hermano"
+    },
+    {
+      "idPalabra": "01zJw",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suyo"
+    },
+    {
+      "idPalabra": "01Sho",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "018zu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Abel",
+      "sentido": "abel"
+    },
+    {
+      "idPalabra": "016TZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "016TZ",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "fue",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01mQU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Abel",
+      "sentido": "abel"
+    },
+    {
+      "idPalabra": "015oN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que pastorea",
+      "sentido": "pastorear",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01HQC",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "rebaño",
+      "sentido": "rebano"
+    },
+    {
+      "idPalabra": "01tFU",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01tFU",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "Caín",
+      "sentido": "cain"
+    },
+    {
+      "idPalabra": "01QHV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "era",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01ot3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que cultiva",
+      "sentido": "cultivar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01HBY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

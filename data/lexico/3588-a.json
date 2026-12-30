@@ -11,6 +11,16 @@
       "id": "porque",
       "glosa": "porque",
       "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "cuando",
+      "glosa": "cuando",
+      "fuentes": ["oshb-hebrewlexicon"]
+    },
+    {
+      "id": "si",
+      "glosa": "si",
+      "fuentes": ["oshb-hebrewlexicon"]
     }
   ],
   "estado": "borrador",

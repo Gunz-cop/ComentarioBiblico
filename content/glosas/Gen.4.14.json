@@ -1,0 +1,214 @@
+{
+  "osis": "Gen.4.14",
+  "glosas": [
+    {
+      "idPalabra": "01KGK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "he aquí",
+      "sentido": "he-aqui"
+    },
+    {
+      "idPalabra": "01V8j",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "expulsaste",
+      "sentido": "expulsar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01PaR",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01PaR",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a mí"
+    },
+    {
+      "idPalabra": "01Env",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01Env",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "día",
+      "sentido": "dia"
+    },
+    {
+      "idPalabra": "018Dt",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "018Dt",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sobre",
+      "sentido": "sobre"
+    },
+    {
+      "idPalabra": "01iSw",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "superficie",
+      "sentido": "superficie"
+    },
+    {
+      "idPalabra": "01cX6",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01cX6",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    },
+    {
+      "idPalabra": "01nM3",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01nM3",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01nM3",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "presencia",
+      "sentido": "presencia"
+    },
+    {
+      "idPalabra": "01nM3",
+      "indice": 3,
+      "tipo": "traduccion",
+      "texto": "tuya"
+    },
+    {
+      "idPalabra": "017Xe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "me ocultaré",
+      "sentido": "ocultarse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01noN",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01noN",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "seré",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01hHR",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que se tambalea",
+      "sentido": "tambalearse",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01CoS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01CoS",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "que vaga",
+      "sentido": "vagar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01KXg",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "en la"
+    },
+    {
+      "idPalabra": "01KXg",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tierra",
+      "sentido": "tierra"
+    },
+    {
+      "idPalabra": "01Gq2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01Gq2",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "sucederá",
+      "sentido": "suceder",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01sk8",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "todo",
+      "sentido": "todo"
+    },
+    {
+      "idPalabra": "01Vfr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que encuentra",
+      "sentido": "encontrar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Vfr",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a mí"
+    },
+    {
+      "idPalabra": "01tkY",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "matará",
+      "sentido": "matar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01tkY",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "a mí"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

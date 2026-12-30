@@ -1,0 +1,94 @@
+{
+  "osis": "Gen.4.20",
+  "glosas": [
+    {
+      "idPalabra": "01DMx",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01DMx",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dio a luz",
+      "sentido": "dar-a-luz",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01D1c",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Ada",
+      "sentido": "ada"
+    },
+    {
+      "idPalabra": "01sgn",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01cLA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Jabal",
+      "sentido": "jabal"
+    },
+    {
+      "idPalabra": "01Jrt",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "él",
+      "sentido": "el"
+    },
+    {
+      "idPalabra": "01jwP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "era",
+      "sentido": "ser",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01XZe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "padre",
+      "sentido": "padre"
+    },
+    {
+      "idPalabra": "01dip",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que habita",
+      "sentido": "habitar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01f7v",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tienda",
+      "sentido": "tienda"
+    },
+    {
+      "idPalabra": "015hr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "015hr",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ganado",
+      "sentido": "ganado"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

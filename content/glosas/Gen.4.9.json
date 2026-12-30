@@ -1,0 +1,136 @@
+{
+  "osis": "Gen.4.9",
+  "glosas": [
+    {
+      "idPalabra": "01MZK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01MZK",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Hx4",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "YHWH",
+      "sentido": "yhwh"
+    },
+    {
+      "idPalabra": "01f6t",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01BzF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Caín",
+      "sentido": "cain"
+    },
+    {
+      "idPalabra": "01mrv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "dónde",
+      "sentido": "donde"
+    },
+    {
+      "idPalabra": "01TVv",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "Abel",
+      "sentido": "abel"
+    },
+    {
+      "idPalabra": "01ZUH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hermano",
+      "sentido": "hermano"
+    },
+    {
+      "idPalabra": "01ZUH",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tuyo"
+    },
+    {
+      "idPalabra": "01HWF",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "01HWF",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01rhu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "no",
+      "sentido": "no"
+    },
+    {
+      "idPalabra": "017YX",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sé",
+      "sentido": "saber",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01caE",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "partícula interrogativa"
+    },
+    {
+      "idPalabra": "01caE",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "guardián",
+      "sentido": "guardar",
+      "desvio": {
+        "motivo": "El participio de «guardar» designa a quien tiene a su hermano a cargo."
+      }
+    },
+    {
+      "idPalabra": "01w2r",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hermano",
+      "sentido": "hermano"
+    },
+    {
+      "idPalabra": "01w2r",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mío"
+    },
+    {
+      "idPalabra": "01j2a",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "yo",
+      "sentido": "yo"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

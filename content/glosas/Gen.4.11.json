@@ -1,0 +1,152 @@
+{
+  "osis": "Gen.4.11",
+  "glosas": [
+    {
+      "idPalabra": "014ze",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "014ze",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "ahora",
+      "sentido": "ahora"
+    },
+    {
+      "idPalabra": "01Eur",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "maldito",
+      "sentido": "maldecir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01e9g",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "tú",
+      "sentido": "tu"
+    },
+    {
+      "idPalabra": "01hHu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "01C47",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01C47",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    },
+    {
+      "idPalabra": "01TWu",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01EWV",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "abrió",
+      "sentido": "abrir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01nDr",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "01NH6",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "boca",
+      "sentido": "boca"
+    },
+    {
+      "idPalabra": "01NH6",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suya"
+    },
+    {
+      "idPalabra": "01PP2",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "para"
+    },
+    {
+      "idPalabra": "01PP2",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tomar",
+      "sentido": "tomar"
+    },
+    {
+      "idPalabra": "01sgH",
+      "indice": 0,
+      "tipo": "funcion",
+      "texto": "marca de objeto directo",
+      "sentido": "objeto-directo"
+    },
+    {
+      "idPalabra": "017YZ",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sangres",
+      "sentido": "sangre",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01DLP",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hermano",
+      "sentido": "hermano"
+    },
+    {
+      "idPalabra": "01DLP",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tuyo"
+    },
+    {
+      "idPalabra": "01Wgd",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de"
+    },
+    {
+      "idPalabra": "01Wgd",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mano",
+      "sentido": "mano"
+    },
+    {
+      "idPalabra": "01Wgd",
+      "indice": 2,
+      "tipo": "traduccion",
+      "texto": "tuya"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}

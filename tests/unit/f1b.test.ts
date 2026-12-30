@@ -8,7 +8,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "astro/zod";
 import { esquemaComentario } from "../../src/contratos/comentario.ts";
@@ -417,7 +417,15 @@ describe("CT-08, CT-09 y CA-15", () => {
   it("exige procedencia OSHB y resuelve 8423+ en el registro, el léxico y las glosas", () => {
     const raiz = mkdtempSync(resolve(ruta, ".temporal-"));
     try {
-      cpSync("data", resolve(raiz, "data"), { recursive: true });
+      // El recorte de Gn 4:22 aporta su propio interlineal y su único lema.
+      const carpetas = new Set([
+        resolve("data/original/oshb/normalizado"),
+        resolve("data/lexico"),
+      ]);
+      cpSync("data", resolve(raiz, "data"), {
+        recursive: true,
+        filter: (origen) => !carpetas.has(dirname(resolve(origen))),
+      });
       cpSync("content/fichas", resolve(raiz, "content/fichas"), {
         recursive: true,
       });

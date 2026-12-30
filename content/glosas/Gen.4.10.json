@@ -1,0 +1,107 @@
+{
+  "osis": "Gen.4.10",
+  "glosas": [
+    {
+      "idPalabra": "014ei",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "y"
+    },
+    {
+      "idPalabra": "014ei",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "dijo",
+      "sentido": "decir",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01iQS",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "qué",
+      "sentido": "que"
+    },
+    {
+      "idPalabra": "01pu1",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hiciste",
+      "sentido": "hacer",
+      "flexion": true
+    },
+    {
+      "idPalabra": "019Gr",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "voz",
+      "sentido": "voz"
+    },
+    {
+      "idPalabra": "01jGA",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "sangres",
+      "sentido": "sangre",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01Q9B",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hermano",
+      "sentido": "hermano"
+    },
+    {
+      "idPalabra": "01Q9B",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "tuyo"
+    },
+    {
+      "idPalabra": "018LK",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "que claman",
+      "sentido": "clamar",
+      "flexion": true
+    },
+    {
+      "idPalabra": "01aWe",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "hacia",
+      "sentido": "hacia"
+    },
+    {
+      "idPalabra": "01aWe",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "mí"
+    },
+    {
+      "idPalabra": "01JRh",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "de",
+      "sentido": "de"
+    },
+    {
+      "idPalabra": "01iqH",
+      "indice": 0,
+      "tipo": "traduccion",
+      "texto": "el"
+    },
+    {
+      "idPalabra": "01iqH",
+      "indice": 1,
+      "tipo": "traduccion",
+      "texto": "suelo",
+      "sentido": "suelo"
+    }
+  ],
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null
+}
