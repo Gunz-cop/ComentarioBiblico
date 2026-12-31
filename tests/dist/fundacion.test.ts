@@ -1,14 +1,27 @@
+import { prepararLanzamiento } from "../fixtures/lanzamiento.ts";
+import { rutaFicha } from "../../src/dominio/silo.ts";
+import { rutasBiblicas } from "../../src/dominio/rutas.ts";
+import { esSustancial } from "../../src/dominio/publicacion.ts";
 import type { entrada } from "../../src/seo/lectura.ts";
 import { copiarSitio } from "../fixtures/copiar-sitio.ts";
 import { esquemaComentario } from "../../src/contratos/comentario.ts";
 import { gzipSync } from "node:zlib";
 import { fuente, revisada } from "../fixtures/f1a/datos.ts";
-import { esquemaFicha } from "../../src/contratos/ficha.ts";
+import { institucionales, esquemaFicha } from "../../src/contratos/ficha.ts";
 import { esquemaGlosas } from "../../src/contratos/glosas.ts";
 import { esquemaJsonLd } from "../../src/contratos/jsonld.ts";
 import { esquemaPortada } from "../../src/contratos/portada.ts";
-import { leerJsonLd, leerMapa, leerPaginas } from "../fixtures/leer-dist.ts";
-import { leerArchivo } from "../../src/validacion/archivos.ts";
+import {
+  decodificar,
+  textoPlano,
+  leerJsonLd,
+  leerMapa,
+  leerPaginas,
+} from "../fixtures/leer-dist.ts";
+import {
+  cargarRepositorio,
+  leerArchivo,
+} from "../../src/validacion/archivos.ts";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
@@ -124,17 +137,53 @@ test("preview marca la portada como no indexable y omite el sitemap", async () =
   });
 });
 
-test("producción real solo contiene la 404, sin URLs del silo", async () => {
-  await construir("produccion", async (dir) => {
-    const archivos = await readdir(dir, { recursive: true });
+async function comprobarProduccion(
+  dir: string,
+  rutas: string[],
+  articulos: Map<string, string>,
+) {
+  const archivos = await readdir(dir, { recursive: true });
+  assert.deepEqual(
+    archivos.filter((a) => a.endsWith(".html")).sort(),
+    ["404.html", ...rutas.map((r) => r.slice(1) + "index.html")].sort(),
+  );
+  const error = await readFile(join(dir, "404.html"), "utf8");
+  assert.doesNotMatch(error, /ld\+json|og:|rel="canonical"/);
+  assert.deepEqual(
+    archivos.filter((a) => a.endsWith(".md")).sort(),
+    [...articulos.values()]
+      .map((r) => rutasBiblicas.markdown(r).slice(1))
+      .sort(),
+  );
+  assert.deepEqual(
+    archivos.filter((a) => a.endsWith("indice.json")),
+    articulos.size ? ["agentes/v1/indice.json"] : [],
+  );
+  if (articulos.size) {
+    const indice = JSON.parse(
+      await readFile(join(dir, "agentes/v1/indice.json"), "utf8"),
+    ) as ReturnType<typeof entrada>[];
     assert.deepEqual(
-      archivos.filter((a) => a.endsWith(".html")),
-      ["404.html"],
+      indice.map((e) => e.osis).sort(),
+      [...articulos.keys()].sort(),
     );
-    assert.ok(
-      !archivos.some((a) => a.endsWith(".md") || a.endsWith("indice.json")),
+    for (const e of indice) {
+      const ruta = articulos.get(e.osis)!;
+      assert.equal(e.html, URL_CANONICA + ruta);
+      assert.equal(e.markdown, URL_CANONICA + rutasBiblicas.markdown(ruta));
+    }
+  }
+  assert.equal(archivos.includes("llms.txt"), rutas.includes("/"));
+  if (rutas.length) {
+    assert.deepEqual(
+      await leerMapa(dir),
+      rutas.map((r) => URL_CANONICA + r).sort(),
     );
-    // Sin nada publicado no hay mapa ni índice, y robots.txt no los anuncia.
+    assert.deepEqual(archivos.filter((a) => a.startsWith("sitemap")).sort(), [
+      "sitemap-0.xml",
+      "sitemap-index.xml",
+    ]);
+  } else {
     assert.deepEqual(
       archivos.filter((a) => /^(sitemap.*|llms\.txt|robots\.txt)$/.test(a)),
       ["robots.txt"],
@@ -143,16 +192,141 @@ test("producción real solo contiene la 404, sin URLs del silo", async () => {
       await readFile(join(dir, "robots.txt"), "utf8"),
       "User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n",
     );
-    const error = await readFile(join(dir, "404.html"), "utf8");
-    assert.doesNotMatch(error, /ld\+json|og:|rel="canonical"/);
-    for (const archivo of archivos.filter((a) => /\.(html|xml)$/.test(a))) {
-      const texto = await readFile(join(dir, archivo), "utf8");
+  }
+  for (const archivo of archivos.filter((a) => /\.(html|xml)$/.test(a))) {
+    const texto = await readFile(join(dir, archivo), "utf8");
+    assert.doesNotMatch(texto, /noindex|Texto pendiente|No publicado/i);
+    if (!rutas.length)
       assert.doesNotMatch(
         texto,
-        /noindex|<url>|Génesis|Texto pendiente|Borrador|No publicado|metodologia|\/fuentes\/|acerca-de|en-el-principio|Skinner/i,
+        /<url>|Borrador|Génesis|metodologia|\/fuentes\/|acerca-de|en-el-principio|Skinner/i,
       );
+  }
+}
+
+test("producción real publica exactamente las páginas y artículos publicados del repositorio", async () => {
+  const { canon, fichas, redaccion } = cargarRepositorio(".");
+  // La expectativa parte de los estados, sin usar las rutas de respaldo del sitio.
+  const publicadas = new Map(
+    fichas.filter((f) => f.estado === "publicado").map((f) => [f.pagina, f]),
+  );
+  const rutas: string[] = [];
+  const articulos = new Map<string, string>();
+  for (const ficha of publicadas.values()) {
+    const { pagina } = ficha;
+    const pieza = redaccion.get(pagina);
+    if (
+      institucionales.some((p) => p === pagina) &&
+      pieza?.estado !== "publicado"
+    )
+      continue;
+    const ruta = rutaFicha(ficha, canon, publicadas);
+    if (!ruta) continue;
+    if ("final" in ficha && !ficha.rotulo) {
+      if (
+        pieza?.estado !== "publicado" ||
+        !("secciones" in pieza) ||
+        !esSustancial(pieza)
+      )
+        continue;
+      articulos.set(pagina, ruta);
     }
-  });
+    rutas.push(ruta);
+  }
+  await construir("produccion", (dir) =>
+    comprobarProduccion(dir, rutas, articulos),
+  );
+});
+
+test("lanzamiento de Génesis 1 sin JavaScript", async (t) => {
+  const raiz = await mkdtemp(".dist-verificacion-");
+  t.after(() => rm(raiz, { recursive: true, force: true }));
+  await copiarSitio(raiz);
+  await prepararLanzamiento(raiz, "publicado");
+  const libro = "/antiguo-testamento/genesis/";
+  const capitulo = libro + "genesis-1-la-creacion/";
+  const articulos = new Map([
+    ["Gen.1.1", capitulo + "genesis-1-1-en-el-principio/"],
+    ["Gen.1.2", capitulo + "genesis-1-2-desordenada-y-vacia/"],
+    ["Gen.1.3", capitulo + "genesis-1-3-sea-la-luz/"],
+    ["Gen.1.4", capitulo + "genesis-1-4-aparto-las-tinieblas/"],
+    ["Gen.1.5", capitulo + "genesis-1-5-dia-y-noche/"],
+  ]);
+  const rutas = [
+    "/",
+    "/antiguo-testamento/",
+    libro,
+    capitulo,
+    "/metodologia/",
+    "/fuentes/",
+    "/acerca-de/",
+    ...articulos.values(),
+  ];
+  const { referencias, lectura } = cargarRepositorio(raiz);
+  const ocultas = referencias.filter((r) => !articulos.has(r.origen) && r.nota);
+  await construir(
+    "produccion",
+    async (dir) => {
+      await comprobarProduccion(dir, rutas, articulos);
+      const paginas = new Map(
+        (await leerPaginas(dir)).map((p) => [p.ruta, p.html]),
+      );
+      paginas.set("/404.html", await readFile(join(dir, "404.html"), "utf8"));
+      const archivos = await readdir(dir, { recursive: true });
+      for (const [ruta, html] of paginas) {
+        for (const [, href] of html.matchAll(/\bhref="([^"]*)"/g)) {
+          const url = new URL(decodificar(href), URL_CANONICA + ruta);
+          if (url.origin !== URL_CANONICA) continue;
+          const destino = paginas.get(url.pathname);
+          assert.ok(
+            destino || archivos.includes(url.pathname.slice(1)),
+            ruta + " → " + href,
+          );
+          if (url.hash)
+            assert.ok(
+              destino?.includes(
+                'id="' + decodeURIComponent(url.hash.slice(1)) + '"',
+              ),
+              ruta + " → " + href,
+            );
+        }
+        assert.doesNotMatch(html, /aria-label="Capítulo [2-5]"/);
+      }
+      assert.match(
+        paginas.get("/")!,
+        new RegExp('<a [^>]*href="' + capitulo + '"'),
+      );
+      const versos = [
+        ...paginas
+          .get(capitulo)!
+          .matchAll(/<article [^>]*id="v(\d+)".*?<\/article>/gs),
+      ];
+      assert.equal(versos.length, 31);
+      for (const [i, [bloque, numero]] of versos.entries()) {
+        assert.equal(numero, String(i + 1));
+        const id = "Gen.1." + numero;
+        assert.ok(textoPlano(bloque).includes(lectura.get(id)!), id);
+        assert.match(bloque, /class="abrir"/);
+        assert.deepEqual(
+          [...bloque.matchAll(/<a [^>]*href="([^"]+)">Comentario<\/a>/g)].map(
+            (m) => m[1],
+          ),
+          articulos.has(id) ? [articulos.get(id)] : [],
+          id,
+        );
+      }
+      for (const archivo of archivos.filter((a) =>
+        /\.(html|md|txt|json|xml)$/.test(a),
+      )) {
+        const texto = await readFile(join(dir, archivo), "utf8");
+        assert.doesNotMatch(texto, /\/genesis-(?:[2-5]|1-(?:6|9|26|27))-/);
+        const contenido = decodificar(texto);
+        for (const r of ocultas)
+          assert.ok(!contenido.includes(r.nota!), archivo + " · " + r.origen);
+      }
+    },
+    raiz,
+  );
 });
 
 test("producción aislada publica solo fichas y textos revisados y publicados", async () => {
@@ -172,7 +346,10 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
       const ruta = "content/fichas/" + pagina;
       await guardar(
         ruta,
-        revisada(esquemaFicha.parse(leerArchivo(ruta + ".json")), "publicado"),
+        revisada(
+          esquemaFicha.parse(leerArchivo(join(raiz, ruta + ".json"))),
+          "publicado",
+        ),
       );
     }
     await guardar("data/fuentes/fixture", fuente);
@@ -254,7 +431,9 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
         "content/fichas/" + pagina,
         revisada(
           esquemaFicha.parse({
-            ...esquemaFicha.parse(leerArchivo("content/fichas/Gen.1.1.json")),
+            ...esquemaFicha.parse(
+              leerArchivo(join(raiz, "content/fichas/Gen.1.1.json")),
+            ),
             pagina,
             final,
             titulo: final,
@@ -292,7 +471,9 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
       "content/fichas/Gen.2.2",
       revisada(
         esquemaFicha.parse({
-          ...esquemaFicha.parse(leerArchivo("content/fichas/Gen.1.1.json")),
+          ...esquemaFicha.parse(
+            leerArchivo(join(raiz, "content/fichas/Gen.1.1.json")),
+          ),
           pagina: "Gen.2.2",
           final: sinPublicar,
           titulo: sinPublicar,
@@ -324,12 +505,14 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
       ),
     );
     await guardar("content/fichas/nuevo", {
-      ...esquemaFicha.parse(leerArchivo("content/fichas/nuevo.json")),
+      ...esquemaFicha.parse(
+        leerArchivo(join(raiz, "content/fichas/nuevo.json")),
+      ),
       titulo: "CENTINELA-FICHA",
       descripcion: "CENTINELA-FICHA",
     });
     const glosas = esquemaGlosas.parse(
-      leerArchivo("content/glosas/Gen.1.13.json"),
+      leerArchivo(join(raiz, "content/glosas/Gen.1.13.json")),
     );
     await guardar("content/glosas/Gen.1.13", {
       ...glosas,
