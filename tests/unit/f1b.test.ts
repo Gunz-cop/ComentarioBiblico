@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, onTestFinished } from "vitest";
 import { z } from "astro/zod";
 import { esquemaComentario } from "../../src/contratos/comentario.ts";
 import { esquemaGlosas } from "../../src/contratos/glosas.ts";
@@ -489,10 +489,16 @@ describe("CT-08, CT-09 y CA-15", () => {
     }
   });
 
-  it("valida anclas y sentidos, aprueba solo el archivo editorial y detecta una glosa editada", () => {
+  const objetivo = "content/glosas/Gen.1.3.json";
+  const corpus = "data/original/oshb/normalizado/Gen.1.3.json";
+
+  function copiarParaValidar() {
     const raiz = mkdtempSync(resolve(ruta, ".temporal-"));
-    const objetivo = "content/glosas/Gen.1.3.json";
-    const corpus = "data/original/oshb/normalizado/Gen.1.3.json";
+    onTestFinished(() => rmSync(raiz, { recursive: true, force: true }));
+    cpSync("data", resolve(raiz, "data"), { recursive: true });
+    cpSync("content", resolve(raiz, "content"), { recursive: true });
+    cpSync(TABLA_PRESENTACIONES, resolve(raiz, TABLA_PRESENTACIONES));
+    restablecerBorradores(raiz);
     const script = resolve("scripts/editorial/aprobar.ts");
     const validarScript = resolve("scripts/verificar/datos.ts");
     const archivo = resolve(raiz, objetivo);
@@ -501,92 +507,97 @@ describe("CT-08, CT-09 y CA-15", () => {
         cwd: raiz,
         encoding: "utf8",
       });
+    const aprobar = () =>
+      ejecutar(script, objetivo, "--revisor", "Revisión ficticia");
+    const validar = () => ejecutar(validarScript);
+    const escribir = (dato: unknown) =>
+      writeFileSync(archivo, JSON.stringify(dato));
+    return { raiz, archivo, escribir, validar, aprobar };
+  }
+
+  it("detecta duplicados de glosas, corpus y texto y un lema ausente", () => {
+    const { raiz } = copiarParaValidar();
+    for (const [origen, duplicado, regla] of [
+      [objetivo, "content/glosas/duplicado.json", "CT-08"],
+      [corpus, "data/original/oshb/normalizado/duplicado.json", "CT-05"],
+      [
+        "data/ediciones/rv1909/texto/Gen.1.1.json",
+        "data/ediciones/rv1909/texto/duplicado.json",
+        "CT-04",
+      ],
+    ]) {
+      const copia = resolve(raiz, duplicado);
+      cpSync(resolve(raiz, origen), copia);
+      expect(validarRepositorio(raiz)).toEqual(
+        expect.arrayContaining([expect.objectContaining({ regla })]),
+      );
+      rmSync(copia);
+    }
+    const rutaLema = resolve(raiz, "data/lexico/1961.json");
+    rmSync(rutaLema);
+    expect(validarRepositorio(raiz)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          regla: "RD-013",
+          campo: expect.stringMatching(/\.lema$/u),
+        }),
+      ]),
+    );
+  }, 20_000);
+
+  it("valida anclas, sentidos y desvíos de las glosas", () => {
+    const { escribir, validar } = copiarParaValidar();
+    const pieza = glosas("Gen.1.3");
+    expect(validar().status).toBe(0);
+    const [, lema] = pieza.glosas;
+    for (const [cambio, diagnostico] of [
+      [{ ...lema, idPalabra: "01xeN" }, "RD-013"],
+      [{ ...lema, sentido: "inexistente" }, "RD-020"],
+      [
+        { ...lema, texto: "Un desvío sin motivar", flexion: undefined },
+        "RD-020",
+      ],
+    ] as const) {
+      escribir({
+        ...pieza,
+        glosas: [pieza.glosas[0], cambio, ...pieza.glosas.slice(2)],
+      });
+      expect(validar().stderr).toContain(diagnostico);
+    }
+  }, 20_000);
+
+  it("aprueba solo el archivo editorial y detecta una glosa editada", () => {
+    const { raiz, archivo, escribir, aprobar, validar } = copiarParaValidar();
     const hashCorpus = () =>
       createHash("sha256")
         .update(readFileSync(resolve(raiz, corpus)))
         .digest("hex");
-    const aprobar = () =>
-      ejecutar(script, objetivo, "--revisor", "Revisión ficticia");
-    const validar = () => ejecutar(validarScript);
-    try {
-      cpSync("data", resolve(raiz, "data"), { recursive: true });
-      cpSync("content", resolve(raiz, "content"), { recursive: true });
-      cpSync(TABLA_PRESENTACIONES, resolve(raiz, TABLA_PRESENTACIONES));
-      restablecerBorradores(raiz);
-      const huellaCorpus = hashCorpus();
-      for (const [origen, duplicado, regla] of [
-        [objetivo, "content/glosas/duplicado.json", "CT-08"],
-        [corpus, "data/original/oshb/normalizado/duplicado.json", "CT-05"],
-        [
-          "data/ediciones/rv1909/texto/Gen.1.1.json",
-          "data/ediciones/rv1909/texto/duplicado.json",
-          "CT-04",
-        ],
-      ]) {
-        const copia = resolve(raiz, duplicado);
-        cpSync(resolve(raiz, origen), copia);
-        expect(validarRepositorio(raiz)).toEqual(
-          expect.arrayContaining([expect.objectContaining({ regla })]),
-        );
-        rmSync(copia);
-      }
-      const rutaLema = resolve(raiz, "data/lexico/1961.json");
-      const lemaOriginal = readFileSync(rutaLema);
-      rmSync(rutaLema);
-      expect(validarRepositorio(raiz)).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({
-            regla: "RD-013",
-            campo: expect.stringMatching(/\.lema$/u),
-          }),
-        ]),
-      );
-      writeFileSync(rutaLema, lemaOriginal);
-      const original = readFileSync(archivo, "utf8");
-      const pieza = glosas("Gen.1.3");
-      const escribir = (dato: unknown) =>
-        writeFileSync(archivo, JSON.stringify(dato));
-      expect(validar().status).toBe(0);
-      const [, lema] = pieza.glosas;
-      for (const [cambio, diagnostico] of [
-        [{ ...lema, idPalabra: "01xeN" }, "RD-013"],
-        [{ ...lema, sentido: "inexistente" }, "RD-020"],
-        [
-          { ...lema, texto: "Un desvío sin motivar", flexion: undefined },
-          "RD-020",
-        ],
-      ] as const) {
-        escribir({
-          ...pieza,
-          glosas: [pieza.glosas[0], cambio, ...pieza.glosas.slice(2)],
-        });
-        expect(validar().stderr).toContain(diagnostico);
-      }
-      escribir({ ...pieza, glosas: pieza.glosas.slice(1) });
-      expect(aprobar().stderr).toContain("glosas | CT-08");
-      writeFileSync(archivo, original);
-      const resultado = aprobar();
-      expect(resultado.stderr).toBe("");
-      expect(resultado.status).toBe(0);
-      const aprobada = esquemaGlosas.parse(leerArchivo(archivo));
-      expect(aprobada).toMatchObject({
-        estado: "aprobado",
-        revisadoPor: "Revisión ficticia",
-      });
-      expect(hashCorpus()).toBe(huellaCorpus);
-      expect(validar().status).toBe(0);
-      escribir({
-        ...aprobada,
-        glosas: [
-          { ...aprobada.glosas[0], texto: "e" },
-          ...aprobada.glosas.slice(1),
-        ],
-      });
-      const caducada = validar();
-      expect(caducada.status).toBe(1);
-      expect(caducada.stderr).toContain("huellaRevisada | RE-051");
-    } finally {
-      rmSync(raiz, { recursive: true, force: true });
-    }
+    const huellaCorpus = hashCorpus();
+    const original = readFileSync(archivo, "utf8");
+    const pieza = glosas("Gen.1.3");
+    expect(validarRepositorio(raiz)).toEqual([]);
+    escribir({ ...pieza, glosas: pieza.glosas.slice(1) });
+    expect(aprobar().stderr).toContain("glosas | CT-08");
+    writeFileSync(archivo, original);
+    const resultado = aprobar();
+    expect(resultado.stderr).toBe("");
+    expect(resultado.status).toBe(0);
+    const aprobada = esquemaGlosas.parse(leerArchivo(archivo));
+    expect(aprobada).toMatchObject({
+      estado: "aprobado",
+      revisadoPor: "Revisión ficticia",
+    });
+    expect(hashCorpus()).toBe(huellaCorpus);
+    expect(validar().status).toBe(0);
+    escribir({
+      ...aprobada,
+      glosas: [
+        { ...aprobada.glosas[0], texto: "e" },
+        ...aprobada.glosas.slice(1),
+      ],
+    });
+    const caducada = validar();
+    expect(caducada.status).toBe(1);
+    expect(caducada.stderr).toContain("huellaRevisada | RE-051");
   }, 20_000);
 });
