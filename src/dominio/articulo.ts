@@ -30,7 +30,9 @@ function vecino(ref: ReferenciaOsis, paso: number) {
   if (!limites[capitulo - 1]) return;
   return cita(formatearOsis({ libro, capitulo, versiculo }));
 }
-const inversas = referenciasInversas(datos.referencias);
+const inversas = referenciasInversas(
+  datos.referencias.filter(({ origen }) => articulos.has(origen)),
+);
 export function prepararArticulo(pieza: Comentario) {
   const rango = parsearOsis(pieza.ancla, datos.canon);
   const refs = expandirRango(rango, datos.canon);

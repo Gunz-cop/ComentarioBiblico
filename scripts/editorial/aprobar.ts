@@ -67,7 +67,9 @@ function aprobar() {
   const metadatos = {
     estado: "aprobado" as const,
     revisadoPor: revisor,
-    fechaRevision: new Date().toISOString().slice(0, 10),
+    fechaRevision: new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Costa_Rica",
+    }).format(new Date()),
     huellaRevisada: huella(resultado.data),
   };
   const hallazgos = validarRepositorio(".", leerInsumos(values.insumos), {

@@ -1,3 +1,4 @@
+import { borrador, restablecerBorradores } from "../fixtures/copiar-sitio.ts";
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -27,8 +28,10 @@ import {
   fuente,
 } from "../fixtures/f1a/datos.ts";
 
-const leer = (pagina: string) =>
-  esquemaFicha.parse(leerArchivo("content/fichas/" + pagina + ".json"));
+const leer = (pagina: string) => ({
+  ...esquemaFicha.parse(leerArchivo("content/fichas/" + pagina + ".json")),
+  ...borrador,
+});
 const cap = leer("Gen.1");
 const art = leer("Gen.1.1");
 const base = ["inicio", "antiguo", "nuevo", "apocrifos", "Gen", "Gen.1"].map(
@@ -355,13 +358,23 @@ it("aprueba la ficha solo tras validar y rechaza rangos publicados solapados", (
   try {
     for (const dir of ["data/canon", "data/ediciones", "content/fichas"])
       cpSync(dir, resolve(raiz, dir), { recursive: true });
+    restablecerBorradores(raiz);
     const escribir = (p: string, d: unknown) =>
       writeFileSync(resolve(raiz, p), JSON.stringify(d));
     const archivo = "content/fichas/Gen.1.json";
+    // Las 19:00 del 31 de diciembre en Costa Rica.
+    const reloj = resolve(raiz, "reloj.mjs");
+    writeFileSync(
+      reloj,
+      `import { mock } from "node:test";
+      mock.timers.enable({ apis: ["Date"], now: Date.parse("2027-01-01T01:00:00Z") });`,
+    );
     const aprobar = () =>
       execFileSync(
         process.execPath,
         [
+          "--import",
+          reloj,
           resolve("scripts/editorial/aprobar.ts"),
           archivo,
           "--revisor",
@@ -375,6 +388,7 @@ it("aprueba la ficha solo tras validar y rechaza rangos publicados solapados", (
     aprobar();
     const ficha = esquemaFicha.parse(leerArchivo(resolve(raiz, archivo)));
     expect(ficha.estado).toBe("aprobado");
+    expect(ficha.fechaRevision).toBe("2026-12-31");
     const errores: string[] = [];
     const modificada = { ...ficha, principal: "Cambio" };
     validarRevision(modificada, (c) => errores.push(c));

@@ -1,3 +1,4 @@
+import { borrador, restablecerBorradores } from "../fixtures/copiar-sitio.ts";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import {
@@ -44,8 +45,10 @@ const interlineal = (osis: string) =>
   esquemaInterlineal.parse(
     leerArchivo(`data/original/oshb/normalizado/${osis}.json`),
   );
-const glosas = (osis: string) =>
-  esquemaGlosas.parse(leerArchivo(`content/glosas/${osis}.json`));
+const glosas = (osis: string) => ({
+  ...esquemaGlosas.parse(leerArchivo(`content/glosas/${osis}.json`)),
+  ...borrador,
+});
 const palabrasOshb = z
   .array(esquemaPalabra)
   .parse(leerArchivo(`${ruta}/palabras-oshb.json`));
@@ -429,6 +432,7 @@ describe("CT-08, CT-09 y CA-15", () => {
       cpSync("content/fichas", resolve(raiz, "content/fichas"), {
         recursive: true,
       });
+      restablecerBorradores(raiz);
       const oshb = resolve(raiz, "data/original/oshb");
       const base = palabrasOshb.find(({ idOrigen }) => idOrigen === "01Nvj")!;
       // El recorte tiene una sola palabra para que 8423+ sea la única fuente de la clave 8423.
@@ -508,6 +512,7 @@ describe("CT-08, CT-09 y CA-15", () => {
       cpSync("data", resolve(raiz, "data"), { recursive: true });
       cpSync("content", resolve(raiz, "content"), { recursive: true });
       cpSync(TABLA_PRESENTACIONES, resolve(raiz, TABLA_PRESENTACIONES));
+      restablecerBorradores(raiz);
       const huellaCorpus = hashCorpus();
       for (const [origen, duplicado, regla] of [
         [objetivo, "content/glosas/duplicado.json", "CT-08"],
