@@ -106,12 +106,19 @@ export function validarRepositorio(
   return cargarRepositorio(...args).hallazgos;
 }
 
+type Reemplazo = { archivo: string; dato: unknown };
+
 export function cargarRepositorio(
   raiz: string,
   entradas: Omit<ContextoValidacion, "canon" | "fuentes"> &
     Pick<Canon, "versificacion"> & { exigirCorteF2b?: boolean } = {},
-  reemplazo?: { archivo: string; dato: unknown },
+  reemplazo: Reemplazo | Reemplazo[] = [],
 ) {
+  const cambios = new Map(
+    (Array.isArray(reemplazo) ? reemplazo : [reemplazo]).map(
+      ({ archivo, dato }) => [archivo, dato],
+    ),
+  );
   const hallazgos: Hallazgo[] = [];
   const informe =
     (archivo: string): Informar =>
@@ -121,10 +128,9 @@ export function cargarRepositorio(
     const informar = informe(archivo);
     let dato;
     try {
-      dato =
-        resolve(archivo) === reemplazo?.archivo
-          ? reemplazo.dato
-          : leerArchivo(archivo);
+      const ruta = resolve(archivo);
+      dato = cambios.has(ruta) ? cambios.get(ruta) : leerArchivo(archivo);
+      cambios.delete(ruta);
     } catch (error) {
       informar(
         "$",
@@ -410,6 +416,12 @@ export function cargarRepositorio(
       validarReferencia(pieza, contexto, informe(archivo));
     }
   }
+  for (const ruta of cambios.keys())
+    informe(ruta)(
+      "$",
+      "Archivo",
+      "Selecciona un archivo del repositorio que se pueda validar.",
+    );
   return {
     hallazgos,
     canon,

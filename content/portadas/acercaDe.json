@@ -8,8 +8,13 @@
   "afirmaciones": [
     {
       "tipo": "institucional",
-      "subtitulo": "Versículo Interlineal",
-      "texto": "Versículo Interlineal reúne el texto bíblico en español, el hebreo y los comentarios por pasaje. El recorrido comienza con el relato de la creación en el primer capítulo de Génesis."
+      "subtitulo": "Qué es",
+      "texto": "Versículo Interlineal reúne el texto bíblico en español, el hebreo y los comentarios por versículo. El recorrido comienza en el primer capítulo de Génesis y crece poco a poco."
+    },
+    {
+      "tipo": "institucional",
+      "subtitulo": "Quién lo hace",
+      "texto": "Gonzalo, de Costa Rica, con ayuda de inteligencia artificial. Él revisa y aprueba los textos antes de publicarlos."
     }
   ]
 }

@@ -110,7 +110,10 @@ test("preview marca la portada como no indexable y omite el sitemap", async () =
     const html = await readFile(join(directorio, "index.html"), "utf8");
     assert.match(html, /<meta name="robots" content="noindex"\s*\/?>/);
     assert.match(html, /No publicado/);
-    assert.match(html, /Texto pendiente/);
+    const inicio = esquemaPortada.parse(
+      leerArchivo("content/portadas/inicio.json"),
+    );
+    assert.ok(textoPlano(html).includes(inicio.afirmaciones[0].texto));
     assert.match(html, /href="https:\/\/example\.invalid\/"/);
 
     assert.ok(
@@ -380,27 +383,29 @@ test("producción aislada publica solo fichas y textos revisados y publicados", 
         ],
       }),
     );
-    await mkdir(join(raiz, "content/comentarios"), { recursive: true });
-    await guardar("content/comentarios/Gen.1", {
-      tipo: "capitulo",
-      ancla: "Gen.1",
-      asistidoPorIA: false,
-      versionEsquema: 1,
-      estado: "borrador",
-      revisadoPor: null,
-      fechaRevision: null,
-      huellaRevisada: null,
-      fuentes: [fuente.id],
-      secciones: {
-        explicacion: [
-          {
-            texto: "CENTINELA-BORRADOR",
-            tipo: "historica",
-            fuentes: [{ id: fuente.id }],
-          },
-        ],
-      },
-    });
+    await writeFile(
+      join(raiz, "content/comentarios/genesis/1/capitulo.yaml"),
+      JSON.stringify({
+        tipo: "capitulo",
+        ancla: "Gen.1",
+        asistidoPorIA: false,
+        versionEsquema: 1,
+        estado: "borrador",
+        revisadoPor: null,
+        fechaRevision: null,
+        huellaRevisada: null,
+        fuentes: [fuente.id],
+        secciones: {
+          explicacion: [
+            {
+              texto: "CENTINELA-BORRADOR",
+              tipo: "historica",
+              fuentes: [{ id: fuente.id }],
+            },
+          ],
+        },
+      }),
+    );
     await guardar(
       "content/portadas/fuentes",
       revisada(

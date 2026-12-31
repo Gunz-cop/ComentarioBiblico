@@ -455,8 +455,8 @@ DEC-018 adopta las portadas de Inicio, Antiguo Testamento y Génesis y los dos H
 | Unitario | Vitest | OSIS, canon, `esPublicable`, huella, analizador en línea, derivaciones (morfología, transliteración, guía) con casos dorados, referencias inversas |
 | Integración de datos | Vitest + loaders | Colecciones completas: esquemas, integridad, reglas editoriales (§3.9) |
 | Sobre `dist/` | Vitest/Node | Enlaces internos (CA-08), sitemap = rutas publicadas (CA-05), ausencia de borradores (búsqueda de marcadores de prueba), `noindex` ausente en producción, JSON-LD (CA-11), presupuesto de peso, determinismo (dos builds → misma `huellaDist`) |
-| E2E | Playwright (Chromium, WebKit y Firefox) | JS desactivado: Home → los 138 versículos (CA-10); axe en todas las páginas (CA-09); RTL y caracteres combinados (RNF-005); 320 px sin scroll horizontal |
-| Manual documentada | Plantilla en `docs/` | CA-12 (cotejo RV1909), CA-14 (licencias), CA-15 (Anexos A/B), lectores de pantalla (⟂ UX-001) |
+| E2E | Playwright (Chromium, WebKit y Firefox) | JS desactivado: Inicio → versículos publicados en producción y los 138 en modo de prueba (CA-10); axe en todas las páginas (CA-09); RTL y caracteres combinados (RNF-005); 320 px sin scroll horizontal |
+| Manual documentada | Plantilla en `docs/` | CA-12 (cotejo RV1909 por capítulo), CA-14 (licencias), CA-15 (Anexos A/B), lectores de pantalla (⟂ UX-001) |
 
 ### 5.2 Fixtures de seguridad editorial
 
@@ -467,7 +467,7 @@ DEC-018 adopta las portadas de Inicio, Antiguo Testamento y Génesis y los dos H
 | CA | Prueba | Fase en que pasa a verde |
 |---|---|---|
 | CA-01 | integración: recuento de texto = canon | F2 |
-| CA-02 | integración: interlineal completo; glosas `aprobado` | F2 (estructura) · F6 (aprobación) |
+| CA-02 | integración: interlineal completo; glosas aprobadas por capítulo antes de publicarlo | F2 (estructura) · F6 (aprobación) |
 | CA-03 | integración: cobertura de la tabla de morfología | F2 |
 | CA-04 | integración: resolución de referencias | F1a |
 | CA-05 | dist: centinelas + sitemap | F4 |
@@ -475,9 +475,9 @@ DEC-018 adopta las portadas de Inicio, Antiguo Testamento y Génesis y los dos H
 | CA-07 | unitario + integración: referencias inversas | F1a |
 | CA-08 | dist: enlaces | F3 |
 | CA-09 | e2e: axe | F3 |
-| CA-10 | e2e: sin JS | F3 |
+| CA-10 | e2e: sin JS, 31 versículos en el primer lanzamiento de producción y 138 en modo de prueba | F3 |
 | CA-11 | dist: metadatos + JSON-LD | F4 |
-| CA-12 | manual: cotejo | F6 |
+| CA-12 | manual: cotejo por capítulo antes de publicarlo | F6 |
 | CA-13 | integración: huella + metadatos; manual: revisión | F1a (regla) · F6 (datos) |
 | CA-14 | manual: licencias | F6 |
 | CA-15 | manual + fixtures A/B validan | F1b |
@@ -553,12 +553,12 @@ F0 → F1a → F1b (PEND-01, PEND-02, PEND-05) → F2 → F3a → F3b → F4
 F0 → F5a → F5b (INFRA-001 + autorización) ──────────────────────────┤
                                                                   ▼
                        F4 + F6a + F5b → F6b para Gn 1:1–5 → verificar en vista previa
-                       → completar Gn 1 → completar Gn 2–5 → lanzamiento
+                       → completar Gn 1 → primer lanzamiento → completar y publicar Gn 2–5 por etapas
 ```
 
 ### 8.2 Fases
 
-Las fases F0–F6 se aplican primero al corte vertical de **Génesis 1:1–5**, con importación, presentación, salidas del sitio, revisión editorial y verificación de punta a punta en la vista previa privada. Para completar ese corte se deben resolver antes **PEND-01, PEND-02 y PEND-05** (INV-001, entrada a F1b). Tras verificarlo, se amplía a **Génesis 1 completo** y luego a **Génesis 2–5**, reutilizando las mismas fases y contratos. Los criterios de cobertura de los 138 versículos y el lanzamiento corresponden al MVP completo.
+Las fases F0–F6 se aplican primero al corte vertical de **Génesis 1:1–5**, con importación, presentación, salidas del sitio, revisión editorial y verificación de punta a punta en la vista previa privada. Para completar ese corte se deben resolver antes **PEND-01, PEND-02 y PEND-05** (INV-001, entrada a F1b). Tras verificarlo, se amplía a **Génesis 1 completo** y se lanza el capítulo con texto, hebreo y glosas revisadas de los 31 versículos y los artículos de 1:1 a 1:5 ([DEC-033](../decisiones/registro.md#dec-033)). Génesis 2–5 y los artículos restantes se publican después, con sus respectivas aprobaciones. El MVP conserva los 138 versículos.
 
 #### F0 — Fundación técnica
 
@@ -640,13 +640,13 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 #### F6 — Contenido editorial y lanzamiento
 
 - **F6a (puede empezar tras F1a):** [guía editorial](../guia-editorial.md) aprobada (RE-040 cumplido), [agrupación en artículos](../agrupacion-genesis-1-5.md) aprobada (PEND-08 cerrado), registro de fuentes verificadas y páginas institucionales en borrador.
-- **F6b:** contenido y verificación por corte, en el orden de §8.2. Incluye borradores asistidos por IA (RE-031: nunca datos importados o derivados), verificación automática, revisión del propietario por capítulo (RE-053), cotejo RV1909 (CA-12), licencias y atribuciones (CA-14, RL-004). El primer corte verifica en la vista previa un comentario real en YAML (Q-04). PEND-06 se resuelve antes del lanzamiento.
+- **F6b:** contenido y verificación por corte, en el orden de §8.2. Incluye borradores asistidos por IA (RE-031: nunca datos importados o derivados), verificación automática, revisión del propietario por capítulo (RE-053), cotejo RV1909 antes de publicar cada capítulo (CA-12), licencias y atribuciones (CA-14, RL-004). El primer corte verifica en la vista previa un comentario real en YAML (Q-04). PEND-06 se resuelve antes del lanzamiento.
 - **Lanzamiento** (requiere autorización explícita): PR de publicación → fusión por el propietario → clic del propietario en `production` → despliegue → confirmación → `baseline --confirm` (primera vez) → `run` en los siguientes despliegues. Con el sitio ya en línea, se envía el sitemap a Google (§7.4).
-- **Aceptación F6:** CA-01…CA-15 completos, con evidencia enlazada en el PR de lanzamiento.
+- **Aceptación F6:** CA-01 a CA-15 con el alcance de DEC-033, con evidencia enlazada en el PR de lanzamiento.
 
 ### 8.3 Camino crítico
 
-`SDD aprobada → F0 → F1a → [INV-001] → F1b → F2 → F3a → F3b → F4 → F6b (con F5b para la vista previa) → verificar Gn 1:1–5 → completar Gn 1 → completar Gn 2–5 → lanzamiento`. INV-001 es la espera más larga y más incierta: conviene que avance ya, en paralelo con esta SDD, como prevé #7.
+`SDD aprobada → F0 → F1a → [INV-001] → F1b → F2 → F3a → F3b → F4 → F6b (con F5b para la vista previa) → verificar Gn 1:1–5 → completar Gn 1 → primer lanzamiento → completar y publicar Gn 2–5 por etapas`. INV-001 es la espera más larga y más incierta: conviene que avance ya, en paralelo con esta SDD, como prevé #7.
 
 ---
 
@@ -747,7 +747,7 @@ Ampliar el MVP más allá de Gn 1–5; búsqueda; cuentas; MCP remoto y WebMCP (
 | Q-08 | `/datos/v1/` queda fuera del MVP y la ruta se reserva. |
 | Q-09 | El propietario revisa y fusiona el PR, y da un clic en el environment `production` antes de desplegar. Los agentes no fusionan. |
 | Q-10 | El repositorio sigue público. El propietario acepta que los borradores se lean en GitHub. |
-| Orden (§8) | Primero Génesis 1:1–5 de punta a punta, después Génesis 1 completo y luego Génesis 2–5. El primer corte requiere resolver PEND-01, PEND-02 y PEND-05. El MVP sigue siendo Génesis 1–5. |
+| Orden (§8) | Primero Génesis 1:1–5 de punta a punta, después Génesis 1 completo y primer lanzamiento (DEC-033). Luego se publica Génesis 2–5 por etapas. El primer corte requiere resolver PEND-01, PEND-02 y PEND-05. El MVP sigue siendo Génesis 1–5. |
 
 ---
 

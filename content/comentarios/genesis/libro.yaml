@@ -1,0 +1,59 @@
+# Borrador de la presentación de Génesis. Pendiente de revisión humana.
+versionEsquema: 1
+estado: borrador
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+tipo: libro
+ancla: Gen
+asistidoPorIA: true
+fuentes:
+  - oshb
+  - teofilo-1885
+  - calvino-1847
+  - skinner-1910
+  - nabre-2011
+secciones:
+  explicacion:
+    - tipo: literaria
+      subtitulo: "De qué trata"
+      texto: "Cuenta la creación, los primeros seres humanos, el diluvio y la historia de una familia: Abraham, Isaac, Jacob y José. Termina con la muerte de José en Egipto."
+      refs: ["Gen.1.1", "Gen.6.17", "Gen.12.1", "Gen.50.26"]
+    - tipo: literaria
+      subtitulo: "Cómo se organiza"
+      texto: "Una fórmula se repite once veces, con pequeños cambios: «Estas son las generaciones de…». La primera habla de los cielos y la tierra. Las demás, de personas: Adam, Noé, sus hijos, Sem, Thare, Ismael, Isaac, Esaú, dos veces, y Jacob."
+      refs:
+        [
+          "Gen.2.4",
+          "Gen.5.1",
+          "Gen.6.9",
+          "Gen.10.1",
+          "Gen.11.10",
+          "Gen.11.27",
+          "Gen.25.12",
+          "Gen.25.19",
+          "Gen.36.1",
+          "Gen.36.9",
+          "Gen.37.2",
+        ]
+      fuentes:
+        - id: oshb
+          localizador: "recuento propio del lema 8435, solo cuando abre la fórmula"
+    - tipo: interpretativa
+      subtitulo: "Quién lo escribió: la tradición"
+      texto: "Teófilo de Antioquía, obispo del siglo II, y Juan Calvino, reformador del siglo XVI, hablan del relato de la creación como palabra de Moisés."
+      atribucion: "Teófilo de Antioquía y Juan Calvino"
+      fuentes:
+        - id: teofilo-1885
+          localizador: "II, 10"
+        - id: calvino-1847
+          localizador: "sobre 1:1"
+    - tipo: interpretativa
+      subtitulo: "Quién lo escribió: la crítica de fuentes"
+      texto: "John Skinner, comentarista británico de 1910, y las notas de la NABRE, una Biblia católica en inglés, distinguen varias fuentes en el Pentateuco, los cinco primeros libros. Asignan el relato de los seis días a la *fuente sacerdotal*."
+      atribucion: "John Skinner y las notas de la NABRE"
+      fuentes:
+        - id: skinner-1910
+          localizador: "pp. 10-11"
+        - id: nabre-2011
+          localizador: "nota a 1:1-2:3"

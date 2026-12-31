@@ -15,12 +15,12 @@ const afirmacionInstitucional = esquemaAfirmacion.extend({
 export const esquemaPortada = z.discriminatedUnion("pagina", [
   z.strictObject({
     ...comunes,
-    pagina: z.enum(portadas),
+    pagina: z.enum(portadas).exclude(["inicio"]),
     afirmaciones: z.array(esquemaAfirmacion).min(1),
   }),
   z.strictObject({
     ...comunes,
-    pagina: z.enum(institucionales),
+    pagina: z.enum(["inicio", ...institucionales]),
     afirmaciones: z.array(afirmacionInstitucional).min(1),
   }),
 ]);

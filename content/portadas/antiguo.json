@@ -1,0 +1,31 @@
+{
+  "pagina": "antiguo",
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null,
+  "fuentes": ["rv1909", "nabre-2011"],
+  "afirmaciones": [
+    {
+      "tipo": "historica",
+      "subtitulo": "Cuántos libros tiene",
+      "texto": "En la Reina-Valera 1909 son 39, de Génesis a Malaquías. La NABRE, una Biblia católica en inglés, tiene 46. Los siete que añade son Tobías, Judit, 1 y 2 Macabeos, Sabiduría, Eclesiástico y Baruc.",
+      "fuentes": [
+        {
+          "id": "rv1909",
+          "localizador": "índice de libros"
+        },
+        {
+          "id": "nabre-2011",
+          "localizador": "índice de libros"
+        }
+      ]
+    },
+    {
+      "tipo": "literaria",
+      "subtitulo": "De qué habla",
+      "texto": "Empieza con la creación del mundo y sigue con la historia de Israel. También reúne poemas y oraciones, como los Salmos, colecciones de dichos, como Proverbios, y los mensajes de los profetas, como Isaías.",
+      "refs": ["Gen.1.1", "Ps.1.1", "Prov.1.1", "Isa.1.1"]
+    }
+  ]
+}

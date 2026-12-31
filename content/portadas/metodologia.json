@@ -8,8 +8,8 @@
   "afirmaciones": [
     {
       "tipo": "institucional",
-      "subtitulo": "Cómo leemos el texto",
-      "texto": "Comentamos el texto con un enfoque neutral y didáctico. Preguntamos, por ejemplo, quién realiza la acción y cómo empieza el relato. Si hay varias interpretaciones, resumimos cada una, indicamos quién la sostiene y dejamos la conclusión al lector."
+      "subtitulo": "Cómo se lee el texto",
+      "texto": "Los comentarios son neutrales y didácticos. Preguntan, por ejemplo, quién realiza la acción y cómo empieza el relato. Si hay varias interpretaciones, resumen cada una, dicen quién la sostiene y dejan la conclusión al lector."
     },
     {
       "tipo": "institucional",
@@ -19,12 +19,12 @@
     {
       "tipo": "institucional",
       "subtitulo": "De dónde vienen los datos",
-      "texto": "Importamos el texto bíblico y los datos del corpus hebreo. El código genera la transliteración y el análisis gramatical. Las glosas y los comentarios son trabajo editorial."
+      "texto": "El texto bíblico y el hebreo se importan de ediciones ya publicadas. El código genera la transliteración y el análisis gramatical. Las glosas y los comentarios son trabajo editorial."
     },
     {
       "tipo": "institucional",
       "subtitulo": "IA y revisión humana",
-      "texto": "La inteligencia artificial puede ayudar a preparar borradores de comentarios, notas y glosas. No interviene en la importación ni en la derivación de los datos. Cada comentario indica si se usó IA. Antes de publicar, se requieren una revisión humana y la aprobación del propietario."
+      "texto": "La inteligencia artificial ayuda a preparar borradores de comentarios, notas y glosas. Cada comentario indica si se usó. Antes de publicar, una persona revisa y aprueba cada texto."
     }
   ]
 }
