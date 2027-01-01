@@ -98,7 +98,7 @@ const pieza = {
   afirmaciones: [sitio],
   fuentes: [],
 };
-it.each(institucionales)(
+it.each(["inicio", ...institucionales])(
   "admite afirmaciones sobre el sitio en %s",
   (pagina) => {
     const errores: string[] = [];
@@ -110,9 +110,25 @@ it.each(institucionales)(
     expect(errores).toEqual([]);
   },
 );
-it.each(portadas)("rechaza el tipo institucional en %s", (pagina) => {
-  expect(esquemaPortada.safeParse({ ...pieza, pagina }).success).toBe(false);
+it("mantiene RE-011 para afirmaciones históricas en Inicio", () => {
+  const errores: string[] = [];
+  validarPortada(
+    esquemaPortada.parse({
+      ...pieza,
+      pagina: "inicio",
+      afirmaciones: [sitio, { tipo: "historica", texto: "Dato histórico." }],
+    }),
+    contexto,
+    (campo, regla) => errores.push(regla + " " + campo),
+  );
+  expect(errores).toEqual(["RE-011 afirmaciones.1.fuentes"]);
 });
+it.each(portadas.filter((p) => p !== "inicio"))(
+  "rechaza el tipo institucional en %s",
+  (pagina) => {
+    expect(esquemaPortada.safeParse({ ...pieza, pagina }).success).toBe(false);
+  },
+);
 it("rechaza el tipo institucional en comentarios", () => {
   expect(
     esquemaComentario.safeParse({

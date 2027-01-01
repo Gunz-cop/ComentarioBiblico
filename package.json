@@ -19,6 +19,8 @@
     "test:dist": "node --test \"tests/dist/*.test.ts\"",
     "test:e2e": "playwright test",
     "editorial:aprobar": "node scripts/editorial/aprobar.ts",
+    "editorial:publicar": "node scripts/editorial/publicar.ts",
+    "editorial:verificar-fuentes": "node scripts/editorial/verificar-fuentes.ts",
     "importar": "node scripts/importar/index.ts"
   },
   "dependencies": {

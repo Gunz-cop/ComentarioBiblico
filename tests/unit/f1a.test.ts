@@ -16,6 +16,8 @@ import {
   esquemaComentario,
   type Comentario,
 } from "../../src/contratos/comentario.ts";
+import { borrador as metadatosBorrador } from "../fixtures/copiar-sitio.ts";
+import { esquemaFicha } from "../../src/contratos/ficha.ts";
 import { esquemaFuente } from "../../src/contratos/fuentes.ts";
 import { esquemaLexico } from "../../src/contratos/lexico.ts";
 import { esquemaReferencia } from "../../src/contratos/referencias.ts";
@@ -365,6 +367,127 @@ describe("archivos y editorial:aprobar", () => {
       cpSync(dir, resolve(raiz, dir), { recursive: true });
     return raiz;
   }
+
+  function orden(raiz: string, nombre: string, ...args: string[]) {
+    return spawnSync(
+      process.execPath,
+      [
+        resolve("scripts/editorial", nombre + ".ts"),
+        "--insumos",
+        insumos,
+        ...args,
+      ],
+      { cwd: raiz, encoding: "utf8" },
+    );
+  }
+
+  it("verifica solo los ID expresos con persona y fecha de Costa Rica", () => {
+    const raiz = repoFixture();
+    const reloj = resolve(raiz, "reloj.mjs");
+    writeFileSync(
+      reloj,
+      `import { mock } from "node:test";
+      mock.timers.enable({ apis: ["Date"], now: Date.parse("2027-01-01T01:00:00Z") });`,
+    );
+    const ruta = (id: string) => resolve(raiz, "data/fuentes", id + ".json");
+    for (const id of ["uno", "dos", "tres"])
+      writeFileSync(
+        ruta(id),
+        JSON.stringify({
+          ...fuente,
+          id,
+          verificadaPor: null,
+          fechaVerificacion: null,
+        }),
+      );
+    const verificar = (...args: string[]) =>
+      spawnSync(
+        process.execPath,
+        [
+          "--import",
+          reloj,
+          resolve("scripts/editorial/verificar-fuentes.ts"),
+          "--insumos",
+          insumos,
+          ...args,
+        ],
+        { cwd: raiz, encoding: "utf8" },
+      );
+    expect(verificar("uno").stderr).toContain("--persona");
+    for (const id of ["todas", "*", "inexistente"]) {
+      expect(verificar("uno", id, "--persona", "Prueba").status).toBe(1);
+      expect(leerArchivo(ruta("uno"))).toMatchObject({ verificadaPor: null });
+    }
+    const resultado = verificar("uno", "dos", "--persona", "Prueba");
+    expect(resultado.status, resultado.stderr).toBe(0);
+    for (const id of ["uno", "dos"])
+      expect(leerArchivo(ruta(id))).toMatchObject({
+        verificadaPor: "Prueba",
+        fechaVerificacion: "2026-12-31",
+      });
+    expect(leerArchivo(ruta("tres"))).toMatchObject({
+      verificadaPor: null,
+      fechaVerificacion: null,
+    });
+  }, 20000);
+
+  it("valida el lote entero y solo publica aprobaciones vigentes con fuentes verificadas", () => {
+    const raiz = repoFixture();
+    const ficha = resolve(raiz, "content/fichas/Gen.1.json");
+    const yaml = resolve(raiz, "content/comentarios/prueba.yaml");
+    const registro = resolve(raiz, "data/fuentes/prueba.json");
+    const inicial = JSON.stringify({
+      ...esquemaFicha.parse(leerArchivo(ficha)),
+      ...metadatosBorrador,
+    });
+    writeFileSync(ficha, inicial);
+    const cabecera =
+      "# Borrador de prueba. Pendiente de revisión humana.\n# Conservar esta nota.\n";
+    const borrador = cabecera + stringify(anexoA);
+    writeFileSync(yaml, borrador);
+    const aprobar = () =>
+      orden(raiz, "aprobar", ficha, yaml, "--revisor", "Prueba");
+    const publicar = () => orden(raiz, "publicar", ficha, yaml);
+    expect(publicar().stderr).toContain("aprobado");
+    writeFileSync(
+      registro,
+      JSON.stringify({ ...fuente, fechaVerificacion: null }),
+    );
+    expect(aprobar().stderr).toContain("RE-021");
+    expect(readFileSync(ficha, "utf8")).toBe(inicial);
+    expect(readFileSync(yaml, "utf8")).toBe(borrador);
+    writeFileSync(registro, JSON.stringify(fuente));
+    expect(aprobar().status).toBe(0);
+    const aprobada = esquemaComentario.parse(leerArchivo(yaml));
+    expect(aprobada.estado).toBe("aprobado");
+    const texto = readFileSync(yaml, "utf8");
+    expect(texto).not.toContain("Pendiente de revisión humana");
+    expect(texto).toContain("# Conservar esta nota.");
+    for (const cambio of [
+      { revisadoPor: null },
+      { fechaRevision: null },
+      { huellaRevisada: null },
+      { fuentes: [] },
+    ]) {
+      writeFileSync(yaml, stringify({ ...aprobada, ...cambio }));
+      expect(publicar().status).toBe(1);
+      expect(leerArchivo(ficha)).toMatchObject({ estado: "aprobado" });
+    }
+    writeFileSync(yaml, texto.replace("Nota sintética.", "Cambio sustancial."));
+    expect(publicar().stderr).toContain("RE-051");
+    writeFileSync(yaml, texto);
+    for (const cambio of [
+      { verificadaPor: null },
+      { fechaVerificacion: null },
+    ]) {
+      writeFileSync(registro, JSON.stringify({ ...fuente, ...cambio }));
+      expect(publicar().stderr).toContain("RE-021");
+    }
+    writeFileSync(registro, JSON.stringify(fuente));
+    expect(publicar().status).toBe(0);
+    expect(leerArchivo(ficha)).toMatchObject({ estado: "publicado" });
+    expect(leerArchivo(yaml)).toEqual({ ...aprobada, estado: "publicado" });
+  }, 30000);
 
   it("valida archivos reales de la fixture y señala archivo, campo, regla y corrección", () => {
     const raiz = repoFixture();

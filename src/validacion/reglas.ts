@@ -94,11 +94,11 @@ export function fuente(
       "RE-021/RD-013",
       `Registra la fuente «${id}» o corrige su identificador.`,
     );
-  else if (revisada && !entrada.verificadaPor) {
+  else if (revisada && (!entrada.verificadaPor || !entrada.fechaVerificacion)) {
     informar(
       campo,
       "RE-021",
-      `Registra quién verificó la fuente «${id}» antes de aprobar la pieza.`,
+      `Registra quién verificó la fuente «${id}» y la fecha antes de aprobar la pieza.`,
     );
   }
 }

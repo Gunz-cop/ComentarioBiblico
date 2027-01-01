@@ -1,0 +1,54 @@
+# Borrador de la presentación de Génesis 1. Pendiente de revisión humana.
+versionEsquema: 1
+estado: borrador
+revisadoPor: null
+fechaRevision: null
+huellaRevisada: null
+tipo: capitulo
+ancla: Gen.1
+asistidoPorIA: true
+fuentes:
+  - nabre-2011
+secciones:
+  explicacion:
+    - tipo: literaria
+      subtitulo: "De qué trata"
+      texto: "Dios crea el mundo en seis días. Primero, la luz, el cielo y la tierra seca con sus plantas. Después, los astros, los peces y las aves, los animales de la tierra y el ser humano."
+      refs:
+        [
+          "Gen.1.3",
+          "Gen.1.8",
+          "Gen.1.10-Gen.1.12",
+          "Gen.1.16",
+          "Gen.1.21",
+          "Gen.1.25-Gen.1.27",
+        ]
+    - tipo: literaria
+      subtitulo: "Qué se repite"
+      texto: "Cada día se cierra con una tarde y una mañana. Y siete veces Dios mira lo que ha hecho y ve que es bueno. La última vez abarca todo lo creado."
+      refs:
+        [
+          "Gen.1.4",
+          "Gen.1.5",
+          "Gen.1.8",
+          "Gen.1.10",
+          "Gen.1.12",
+          "Gen.1.13",
+          "Gen.1.18",
+          "Gen.1.19",
+          "Gen.1.21",
+          "Gen.1.23",
+          "Gen.1.25",
+          "Gen.1.31",
+        ]
+    - tipo: interpretativa
+      subtitulo: "Dos series de tres días"
+      texto: "Las notas de la NABRE, una Biblia católica en inglés, ven dos grupos de tres días que se corresponden: la luz con los astros, el cielo y las aguas con las aves y los peces, y la tierra con los animales y el ser humano."
+      atribucion: "Las notas de la NABRE"
+      fuentes:
+        - id: nabre-2011
+          localizador: "nota a 1:1-2:3"
+    - tipo: literaria
+      subtitulo: "Dónde termina"
+      texto: "El relato no acaba con el capítulo. El séptimo día, en el que Dios reposa, está al comienzo de Génesis 2."
+      refs: ["Gen.2.1-Gen.2.3"]

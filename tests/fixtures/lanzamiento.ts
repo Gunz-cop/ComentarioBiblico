@@ -9,8 +9,8 @@ import { leerArchivo } from "../../src/validacion/archivos.ts";
 import { fuente, revisada } from "./f1a/datos.ts";
 
 const articulos = ["Gen.1.1", "Gen.1.2", "Gen.1.3", "Gen.1.4", "Gen.1.5"];
-const textos = ["metodologia", "fuentes", "acercaDe"];
-const fichas = ["inicio", "antiguo", "Gen", "Gen.1", ...articulos, ...textos];
+const textos = ["inicio", "antiguo", "metodologia", "fuentes", "acercaDe"];
+const fichas = ["Gen", "Gen.1", ...articulos, ...textos];
 
 export async function prepararLanzamiento(
   raiz: string,
@@ -40,12 +40,12 @@ export async function prepararLanzamiento(
       revisada(esquemaPortada.parse(leerArchivo(archivo)), estado),
     );
   }
-  for (let v = 1; v <= articulos.length; v++) {
-    const archivo = join(
-      raiz,
-      "content/comentarios/genesis/1/versiculos",
-      v + ".yaml",
-    );
+  for (const ruta of [
+    "libro.yaml",
+    "1/capitulo.yaml",
+    ...articulos.map((_, i) => `1/versiculos/${i + 1}.yaml`),
+  ]) {
+    const archivo = join(raiz, "content/comentarios/genesis", ruta);
     await guardar(
       archivo,
       revisada(esquemaComentario.parse(leerArchivo(archivo)), estado),

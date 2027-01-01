@@ -1,0 +1,35 @@
+{
+  "pagina": "inicio",
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null,
+  "fuentes": ["rv1909", "nabre-2011"],
+  "afirmaciones": [
+    {
+      "tipo": "institucional",
+      "subtitulo": "Qué hay aquí",
+      "texto": "El texto de la Reina-Valera 1909, el hebreo palabra por palabra y comentarios por versículo con sus fuentes a la vista. El recorrido empieza en Génesis 1."
+    },
+    {
+      "tipo": "institucional",
+      "subtitulo": "Cómo se comenta",
+      "texto": "Cuando un versículo se entiende de varias maneras, se cuenta cada una y quién la sostiene. La conclusión queda para el lector."
+    },
+    {
+      "tipo": "historica",
+      "subtitulo": "Qué es la Biblia",
+      "texto": "Es una colección de libros. La Reina-Valera 1909 reúne 66: 39 en el Antiguo Testamento y 27 en el Nuevo. La NABRE, una Biblia católica en inglés, tiene 73.",
+      "fuentes": [
+        {
+          "id": "rv1909",
+          "localizador": "índice de libros"
+        },
+        {
+          "id": "nabre-2011",
+          "localizador": "índice de libros"
+        }
+      ]
+    }
+  ]
+}

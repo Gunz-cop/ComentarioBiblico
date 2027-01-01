@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Estado | v0.1 — base oficial aprobada por el propietario |
-| Alcance | MVP: Génesis 1–5 (138 versículos) |
+| Alcance | MVP: Génesis 1–5. Primer lanzamiento: Génesis 1 y los artículos de 1:1 a 1:5 ([DEC-033](decisiones/registro.md#dec-033)) |
 | Fase SDD | 1. Requisitos (no es plan, ni especificación técnica, ni código) |
 | Fuente | Registro de decisiones aprobado tras dos auditorías |
 
@@ -43,7 +43,7 @@ El proyecto se aleja de teorías sin fundamento y de la polémica. Donde existan
 | Canon de 66 libros, ampliable | Deuterocanónicos |
 | Español | Otros idiomas |
 
-**RF-001** El MVP DEBE permitir navegar desde la Home hasta cada uno de los 138 versículos de Gn 1–5 sin usar JavaScript.
+**RF-001** El MVP DEBE permitir navegar desde la Home hasta cada uno de los 138 versículos de Gn 1–5 sin usar JavaScript. En cada lanzamiento, hasta cada versículo publicado.
 
 **RF-002** El sistema DEBE poder incorporar nuevos capítulos y libros solo añadiendo datos y contenido, sin modificar componentes ni rutas.
 
@@ -300,7 +300,7 @@ Por ejemplo, `בְּרֵאשִׁית` es un token con dos segmentos: la preposic
 
 **RE-011** Una afirmación lingüística, histórica o interpretativa sin fuente DEBE hacer fallar la validación. Las afirmaciones literarias pueden apoyarse solo en referencias del propio texto. Estas reglas también rigen las respuestas a las preguntas frecuentes.
 
-**Excepción a RE-011.** Solo en Metodología, Fuentes y Acerca de, las afirmaciones sobre el propio sitio pueden usar el tipo `institucional` sin fuente ni cita bíblica. Las afirmaciones sobre el texto bíblico conservan las exigencias de RE-010 y RE-011 incluso en esas páginas.
+**Excepción a RE-011.** Solo en Inicio, Metodología, Fuentes y Acerca de, las afirmaciones sobre el propio sitio pueden usar el tipo `institucional` sin fuente ni cita bíblica. Las afirmaciones sobre el texto bíblico conservan las exigencias de RE-010 y RE-011 incluso en esas páginas.
 
 **RE-012** Lecturas distintas: cuando haya interpretaciones diferentes conocidas, se mencionan **brevemente** (orientación: una o dos frases cada una), atribuidas a quien las sostiene, sin argumentar ni concluir cuál es la correcta. La orientación de extensión puede superarse cuando simplificar daría una idea falsa (por ejemplo, Gn 1:1, 1:26 o 2:4).
 
@@ -428,7 +428,7 @@ borrador ──(revisión humana)──▶ aprobado ──(despliegue)──▶ 
 
 **RL-002** Se DEBE verificar la licencia de la **edición digital concreta** (texto, notas, correcciones y morfología), no solo la de la obra. Que una obra esté en dominio público no implica que lo esté su digitalización.
 
-**RL-003** Traducción base: **Reina-Valera 1909**. Se DEBE documentar la edición digital usada y cotejar Gn 1–5 con una edición impresa o escaneada antes de publicar.
+**RL-003** Traducción base: **Reina-Valera 1909**. Se DEBE documentar la edición digital usada y cotejar cada capítulo con una edición impresa o escaneada antes de publicarlo.
 
 **RL-004** Las atribuciones exigidas por las licencias (por ejemplo, CC BY) DEBEN aparecer en "Acerca de" y, si la licencia lo pide, junto al dato.
 
@@ -444,11 +444,11 @@ borrador ──(revisión humana)──▶ aprobado ──(despliegue)──▶ 
 |---|---|---|---|
 | PEND-01 | **Cerrada**. Texto hebreo y morfología de OSHB. [DEC-015](decisiones/registro.md#dec-015) | — | 2026-12-27 |
 | PEND-02 | **Cerrada**. SBL académica, con YHWH. [DEC-016](decisiones/registro.md#dec-016) | — | 2026-12-27 |
-| PEND-03 | **Guía de lectura**: convención didáctica (sílabas, acento, pronunciación sefardí o israelí moderna como base) | No (puede cerrarse en paralelo) | Antes de implementar el interlineal |
+| PEND-03 | **Guía de lectura**: convención didáctica (sílabas, acento, pronunciación sefardí o israelí moderna como base) | No (puede cerrarse en paralelo) | Antes de implementar el interlineal. No bloquea el primer lanzamiento (propuesta) |
 | PEND-04 | **Cerrada**. Se conservan en datos y se ocultan en pantalla. [DEC-018](decisiones/registro.md#dec-018) | — | 2026-12-27 |
 | PEND-05 | **Cerrada**. RV1909 de eBible.org, ortografía actualizada. [DEC-017](decisiones/registro.md#dec-017) | — | 2026-12-27 |
 | PEND-06 | Licencia del contenido propio (CC BY-SA, CC BY-NC, todos los derechos reservados…) | No | Antes de publicar |
-| PEND-07 | Contenido de la página del Nuevo Testamento en el MVP: introducción completa o mínima | No | Durante la redacción |
+| PEND-07 | Contenido de la página del Nuevo Testamento en el MVP: introducción completa o mínima | No | Durante la redacción. No bloquea el primer lanzamiento (propuesta) |
 | PEND-08 | **Cerrada**. 77 artículos para los 138 versículos, con Gn 2:4 entero al inicio del segundo relato. [DEC-022](decisiones/registro.md#dec-022) | — | 2026-12-28 |
 | PEND-09 | Límite exacto de archivos por despliegue de Cloudflare (Pages o Workers) | No en el MVP | Antes de pasar de unos pocos libros |
 | PEND-10 | **Cerrada**. Versículo Interlineal en https://versiculointerlineal.com. [DEC-020](decisiones/registro.md#dec-020) | — | 2026-12-28 |
@@ -457,22 +457,22 @@ borrador ──(revisión humana)──▶ aprobado ──(despliegue)──▶ 
 
 ## 13. Criterios de aceptación del MVP
 
-Cada criterio debe poder comprobarse con una prueba automática (**A**) o con una revisión manual documentada (**M**).
+El primer lanzamiento se evalúa según [DEC-033](decisiones/registro.md#dec-033). Cada criterio debe poder comprobarse con una prueba automática (**A**) o con una revisión manual documentada (**M**).
 
 | # | Criterio | Tipo |
 |---|---|---|
 | CA-01 | Existen 138 entradas de texto RV1909 para Gn 1–5 y coinciden con el número de versículos del canon | A |
-| CA-02 | Los 138 versículos tienen interlineal completo; toda palabra tiene origen, etiqueta, transliteración y glosa aprobada, y el lema es obligatorio solo en los segmentos base | A |
+| CA-02 | Los 138 versículos tienen interlineal completo; toda palabra tiene origen, etiqueta, transliteración y glosa, y el lema es obligatorio solo en los segmentos base. Las glosas se aprueban antes de publicar cada capítulo. En el primer lanzamiento se exigen aprobadas en los 31 versículos de Génesis 1 y completas en borrador en Génesis 2–5 | A |
 | CA-03 | Ninguna etiqueta morfológica de Gn 1–5 carece de traducción al español | A |
 | CA-04 | Toda referencia OSIS, id de fuente e id de lema se resuelve | A |
-| CA-05 | Ningún comentario en `borrador` o `aprobado` aparece en el HTML ni en el sitemap | A |
+| CA-05 | Ningún comentario en `borrador` o `aprobado` aparece en el HTML ni en el sitemap. En el primer lanzamiento se excluyen también de «Citado en» los comentarios de Gn 2–5 y de Gn 1:6, 1:9, 1:26 y 1:27 | A |
 | CA-06 | Toda afirmación lingüística, histórica o interpretativa tiene al menos una fuente | A |
 | CA-07 | Las referencias inversas ("citado en") coinciden con las directas | A |
 | CA-08 | No hay enlaces internos rotos | A |
 | CA-09 | Todas las páginas pasan la auditoría automática de accesibilidad sin errores | A |
-| CA-10 | Toda la navegación de la Home a cada versículo funciona con JavaScript desactivado | A |
+| CA-10 | Sin JavaScript se llega desde Inicio a cada versículo publicado en producción (31 en el primer lanzamiento) y a los 138 en modo de prueba | A |
 | CA-11 | Cada página tiene title, descripción, URL canónica y migas de pan con datos estructurados válidos | A |
-| CA-12 | El texto de Gn 1–5 ha sido cotejado con una edición de referencia de la RV1909 | M |
+| CA-12 | Se coteja cada capítulo con una edición de referencia de la RV1909 antes de publicarlo. Para el primer lanzamiento corresponde Génesis 1 (RL-003). El plan de lanzamiento informa de un cotejo sin diferencias, pendiente de confirmación del propietario | M |
 | CA-13 | Cada comentario publicado tiene la revisión humana registrada | A (metadatos) + M |
 | CA-14 | Las licencias y atribuciones de todos los recursos externos están documentadas y visibles | M |
 | CA-15 | Los ejemplos de los Anexos A y B se pueden representar con el modelo de datos sin excepciones ni campos ad hoc | M |
