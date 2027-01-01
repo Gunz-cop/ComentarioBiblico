@@ -141,8 +141,8 @@
       "sentido": "sexto"
     }
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "a26f5308c25fdaaeb6660fe8053e06162457189c42188b97567eaf6cbc381812"
 }

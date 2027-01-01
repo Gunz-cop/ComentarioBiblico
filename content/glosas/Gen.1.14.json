@@ -207,8 +207,8 @@
       "flexion": true
     }
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "8f1fa44e4a2bd4ff7d8ed69d1daaacf3b20ae9f260ce2d9131ec9e7571d545e5"
 }

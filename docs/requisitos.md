@@ -432,7 +432,7 @@ borrador ──(revisión humana)──▶ aprobado ──(despliegue)──▶ 
 
 **RL-004** Las atribuciones exigidas por las licencias (por ejemplo, CC BY) DEBEN aparecer en "Acerca de" y, si la licencia lo pide, junto al dato.
 
-**RL-005** La licencia del contenido propio del sitio es [PENDIENTE] (PEND-06).
+**RL-005** El contenido propio del sitio, es decir, los comentarios y las glosas, lleva todos los derechos reservados. Se pueden citar fragmentos con un enlace a la página ([DEC-034](decisiones/registro.md#dec-034)). Los recursos externos conservan su propia licencia.
 
 **RL-006** El cambio futuro a una traducción con licencia (por ejemplo, la RVR1960) DEBE requerir solo añadir una edición y cambiar la edición por defecto. Si esa licencia impone límites de uso, se añadirá una validación de conteo de versículos.
 
@@ -447,7 +447,7 @@ borrador ──(revisión humana)──▶ aprobado ──(despliegue)──▶ 
 | PEND-03 | **Guía de lectura**: convención didáctica (sílabas, acento, pronunciación sefardí o israelí moderna como base) | No (puede cerrarse en paralelo) | Antes de implementar el interlineal. No bloquea el primer lanzamiento (propuesta) |
 | PEND-04 | **Cerrada**. Se conservan en datos y se ocultan en pantalla. [DEC-018](decisiones/registro.md#dec-018) | — | 2026-12-27 |
 | PEND-05 | **Cerrada**. RV1909 de eBible.org, ortografía actualizada. [DEC-017](decisiones/registro.md#dec-017) | — | 2026-12-27 |
-| PEND-06 | Licencia del contenido propio (CC BY-SA, CC BY-NC, todos los derechos reservados…) | No | Antes de publicar |
+| PEND-06 | **Cerrada**. Todos los derechos reservados, con permiso para citar fragmentos con enlace. [DEC-034](decisiones/registro.md#dec-034) | — | 2026-12-31 |
 | PEND-07 | Contenido de la página del Nuevo Testamento en el MVP: introducción completa o mínima | No | Durante la redacción. No bloquea el primer lanzamiento (propuesta) |
 | PEND-08 | **Cerrada**. 77 artículos para los 138 versículos, con Gn 2:4 entero al inicio del segundo relato. [DEC-022](decisiones/registro.md#dec-022) | — | 2026-12-28 |
 | PEND-09 | Límite exacto de archivos por despliegue de Cloudflare (Pages o Workers) | No en el MVP | Antes de pasar de unos pocos libros |

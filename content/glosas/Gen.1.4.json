@@ -125,8 +125,8 @@
       "sentido": "oscuridad"
     }
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "883832d6c4267ca3087b740d7bd9e56aa207f7fc9ccf049c6d17dbc39c8102d0"
 }

@@ -133,8 +133,8 @@
       "sentido": "uno"
     }
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "4f5b6c80426724e444e44aa710937cc10c92e5fd1df92c3435d519aa05d9c632"
 }

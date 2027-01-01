@@ -118,7 +118,10 @@ test("CT-13: llms.txt enlaza todos los libros y capítulos, y nada que no exista
   assert.ok(llms.startsWith(`# ${NOMBRE_SITIO}\n\n> `));
   assert.match(llms, /\n## Metodología\n/);
   assert.match(llms, /\n## Licencias\n/);
-  assert.match(llms, /pendiente de decisión/);
+  assert.match(
+    llms,
+    /- Todos los derechos reservados sobre los comentarios y las glosas\./,
+  );
   const enlaces = [...llms.matchAll(/\]\((.*?)\)/g)].map(([, e]) => e);
   assert.equal(new Set(enlaces).size, enlaces.length);
   const rutas = new Set(paginas.map(({ ruta }) => url(ruta)));

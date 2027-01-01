@@ -243,8 +243,8 @@
       "sentido": "alimento"
     }
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "8306ad56e241af6f14f4ddf583755b4b7bbcb0c46cb22dbfede8f50b26270720"
 }

@@ -150,7 +150,7 @@ describe("CT-13, llms.txt", () => {
 ## Licencias
 
 - Texto en dominio público.
-- La licencia del contenido editorial está pendiente de decisión.
+- Todos los derechos reservados sobre los comentarios y las glosas. Se pueden citar fragmentos con un enlace a la página. La Reina-Valera 1909 es de dominio público y los datos hebreos conservan su licencia CC BY 4.0.
 `);
   });
 
