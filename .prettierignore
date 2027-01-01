@@ -3,3 +3,7 @@
 docs/
 # Archivo generado por npm.
 package-lock.json
+
+# Estado e informes locales de infraestructura.
+.sdi/
+.wrangler/

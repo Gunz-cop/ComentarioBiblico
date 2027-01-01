@@ -51,7 +51,7 @@
 | `@astrojs/sitemap` | 3.7.4 | Sitemap filtrado | Genera `sitemap-0.xml`, el nombre que espera SDI |
 | `vitest` | 5.0.4 | Pruebas unitarias y de integración | |
 | `@playwright/test` / `@axe-core/playwright` | 1.64.0 / 4.13.0 | E2E, JS desactivado, axe | |
-| `wrangler` | 4.150.0 | Despliegue (F5) | ⟂ INFRA-001 |
+| `wrangler` | 4.177.0 | Static Assets local y despliegue (F5) | Fijada en F5a |
 | `sdi-cli` | 0.1.0 | Paso posterior al despliegue (F5) | Entrypoint `node node_modules/sdi-cli/dist/cli.js` |
 | Node | 24 LTS | `.nvmrc` + `engines` | Astro exige `>=22.12` |
 
@@ -101,8 +101,8 @@
 /
 ├── astro.config.ts           # output: "static", trailingSlash: "always", site por entorno
 ├── package.json · package-lock.json · .nvmrc · tsconfig.json (strict)
-├── wrangler.jsonc            # F5, ⟂ INFRA-001
-├── sdi.config.mjs            # F5, ⟂ INFRA-001
+├── wrangler.jsonc            # F5a
+├── sdi.config.mjs            # F5a
 ├── data/                     # RNF-040: datos
 │   ├── canon/                # libros.json (66 libros), versificacion/ ⟂ INV-001 (Q-06)
 │   ├── ediciones/<id>/       # meta.json + texto normalizado por libro ⟂ INV-001 (PEND-05)
@@ -420,8 +420,8 @@ Formato Markdown: propósito, metodología resumida (enlace a `/metodologia/`), 
 - `/agentes/v1/indice.json` contiene un array con un objeto por artículo. Campos de texto: `osis`, `cita` en español, `titulo`, `descripcion`, `html` y `markdown` (URL absolutas). Además incluye `versiculos` (array OSIS expandido) y `fechaRevision` (AAAA-MM-DD o `null`). Para Génesis 1:13 se busca `Gen.1.13` en `osis` y, si no hay artículo individual, en `versiculos`. CT-11 permanece reservado.
 - Sin artículos visibles o en `preview` se omiten ambas salidas y sus enlaces. Cuando existen, `llms.txt` explica la consulta y enlaza el índice y un Markdown de ejemplo. `robots.txt` declara `Content-Signal: search=yes, ai-input=yes, ai-train=no`.
 - El sitemap excluye Markdown e índice. Cada página usa para `lastmod` la última revisión visible de su ficha, redacción y glosas, compartida con CT-12. Se omite sin revisión y nunca se toma del reloj de compilación.
-- F5 debe configurar `_headers` para cada Markdown con `Content-Type: text/markdown; charset=utf-8`, `X-Robots-Tag: noindex` y `Link: <URL canónica HTML>; rel="canonical"`. Véase el [recorrido de consulta](../seo.md#buscar-leer-y-citar).
-- Opción por probar en F5: como todos están bajo `/agentes/` y conservan la ruta del artículo, una sola regla `/agentes/*index.md` puede formar la canónica con `:splat`. `_headers` admite 100 reglas, y una por artículo casi las agota ([SDD-002 §6](SDD-002-panel.md#6-copia-para-ia-bajo-agentes)).
+- F5a configura `_headers` para cada Markdown con `Content-Type: text/markdown; charset=utf-8`, `X-Robots-Tag: noindex` y `Link: <URL canónica HTML>; rel="canonical"`. Véase el [recorrido de consulta](../seo.md#buscar-leer-y-citar).
+- Probado con Wrangler local en F5a: como todos están bajo `/agentes/` y conservan la ruta del artículo, una sola regla `/agentes/*index.md` forma la canónica con `:splat`. `_headers` admite 100 reglas, y una por artículo casi las agota ([SDD-002 §6](SDD-002-panel.md#6-copia-para-ia-bajo-agentes)).
 
 ### 3.14 CT-15 — Artefacto y manifiesto
 
@@ -492,7 +492,7 @@ DEC-018 adopta las portadas de Inicio, Antiguo Testamento y Génesis y los dos H
 - Acciones de terceros fijadas por SHA, con Dependabot o Renovate agrupado mensualmente (ADR-001).
 - `npm ci` con lockfile. Se audita qué paquetes ejecutan scripts de instalación y se documenta cualquier excepción.
 - Los secretos (token de Cloudflare, `INDEXNOW_KEY`) solo existen en el environment `production` de GitHub, con el propietario como revisor obligatorio y habilitado para autorizar el despliegue aunque su fusión haya iniciado el workflow. **Nunca** están disponibles para PR de forks.
-- CSP estricta en `_headers`: sin JS de terceros, `default-src 'self'`. ⟂ INFRA-001 para el resto de cabeceras.
+- CSP estricta en `_headers`: sin JS de terceros, `default-src 'self'`. Cabeceras verificadas en local en F5a (§7.1).
 
 ### 6.2 Checks requeridos (contrato CT-16)
 
@@ -505,13 +505,15 @@ Flujo en `main` (F5): el mismo flujo → `deploy` (environment `production`, **a
 
 ## 7. Infraestructura ⟂ INFRA-001
 
-Esta sección solo fija las **invariantes** que vienen de ADR-001 y del contrato de SDI. Los mecanismos concretos los decide INFRA-001 (#9).
+**Resuelto en F5a en local** ([#9](https://github.com/Gunz-cop/ComentarioBiblico/issues/9)). Static Assets, barra final, 404, CSP con tema externo síncrono, cabeceras de seguridad, caché, canónicas Markdown y `noindex` de preview. SDI detecta las 12 URL del lanzamiento simulado con `run --dry-run`, sin clave ni estado. Los dos workflows son manuales. Preview solo prueba la rama interna. Deploy valida y prueba un único artefacto de main, sin solicitar el entorno. El trabajo inhabilitado volvería a comprobar Inicio, modo, SHA y huella antes de desplegar y compararía el manifiesto público antes de SDI.
+
+**Abierto para F5b y lanzamiento.** Autorización, recursos y permisos, aislamiento y acceso a previews por PR, protección de production con Gonzalo, ensayo remoto, confirmación y reintentos, persistencia, recuperación y primer aviso. Véase la [propuesta operativa](../infraestructura.md). El issue sigue abierto.
 
 ### 7.1 Cloudflare Workers Static Assets (DEC-011)
 
 - Worker solo con assets: sin `main`, sin adaptador `@astrojs/cloudflare`, sin `run_worker_first` (evita coste y respeta «sin SSR»).
 - **Excepción:** el panel privado y su contador son otro Worker, con código y una base D1, aparte del sitio (DEC-027, [SDD-002](SDD-002-panel.md)). El Worker del sitio no cambia.
-- `_headers` (caché inmutable en `/_astro/*`, seguridad y CSP) y `_redirects` (RF-012) en `public/`.
+- `_headers` (caché inmutable en `/_astro/*`, seguridad y CSP) en `public/`. Se añadirá `_redirects` solo si cambia una URL publicada (RF-012). HSTS espera a la puesta en línea.
 - 404 propia. El manejo de barras finales debe coincidir con `trailingSlash: "always"`.
 - **Invariantes:** solo se despliega `main` con la aprobación del propietario. Es posible volver atrás a la versión anterior. ⟂ INFRA-001 decide el procedimiento y su efecto sobre el estado de SDI.
 
@@ -525,7 +527,7 @@ Invariantes, tomadas del repositorio oficial de SDI y de ADR-001:
 
 1. `sdi-cli` como `devDependency` fijada. Se invoca con `node node_modules/sdi-cli/dist/cli.js` mientras no se verifique la 0.1.1.
 2. Se ejecuta **solo** tras un despliegue de producción confirmado (CT-15), contra el **mismo** `dist/` del artefacto.
-3. `sdi.config.mjs`: `source.distDir: "./dist"`, `sitemapPath: "./dist/sitemap-0.xml"` (confirmar en F0), `trailingSlash: "always"`, `keyEnv: "INDEXNOW_KEY"` y `siteUrl` = `SITIO_URL` de producción (DEC-020).
+3. `sdi.config.mjs`: `source.distDir: "./dist"`, `sitemapPath: "./dist/sitemap-0.xml"` con `fallbackToHtmlScan: false`, `trailingSlash: "always"`, `keyEnv: "INDEXNOW_KEY"` y `siteUrl` = `SITIO_URL` de producción (DEC-020).
 4. Estado en una **rama dedicada**, que según la propuesta de ADR-001 debe ser huérfana, quedar fuera de los disparadores de CI y no contener secretos. El job se serializa con `concurrency` sin cancelar ejecuciones en curso. El push se hace sin `--force`. Se comprueba que `.sdi/state.json` existe en disco, nunca mediante `cache-hit`.
 5. Orden: primero un `baseline --confirm` único (sin notificar), autorizado por el propietario. Después, `run` en cada despliegue. El estado solo se guarda si la ejecución termina bien.
 6. ⟂ INFRA-001: el nombre de la rama, el manejo de conflictos, los fallos parciales, los reintentos, la política tras volver atrás y la retención de los reportes.
@@ -632,7 +634,7 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 
 - El despliegue debe rechazar cualquier artefacto sin Inicio (`dist/index.html`), aunque la compilación sea válida.
 
-- **F5a (sin recursos):** puede hacerse en paralelo desde F0, cuando INFRA-001 tenga propuesta. Incluye `wrangler.jsonc`, `_headers`, `_redirects`, workflows `preview` y `deploy` desactivados o en modo de prueba, `sdi.config.mjs` y `sdi run --dry-run` local contra `dist/`.
+- **F5a (sin recursos):** incluye `wrangler.jsonc`, `_headers`, workflows `preview` y `deploy` desactivados o en modo de prueba, `sdi.config.mjs` y `sdi run --dry-run` local contra `dist/`.
 - **F5b (con recursos):** **depende de la resolución de INFRA-001 y de una autorización explícita del propietario** para crear el token, el Worker, Access y los secretos. Incluye la primera vista previa y el ensayo de despliegue fuera de producción si INFRA-001 lo define.
 - **Aceptación F5:** una vista previa protegida y `noindex`; despliegue confirmado por `build.json`; vuelta atrás ensayada; `sdi run --dry-run` correcto contra el artefacto; ningún secreto en logs ni en la rama de estado. **El despliegue de producción y el `baseline --confirm` no forman parte de F5**, sino del lanzamiento (F6b).
 - **Panel (DEC-027):** el contador y las pantallas se construyen en esta fase, en PR propios y con sus propias autorizaciones ([SDD-002 §9](SDD-002-panel.md#9-fases)). Deben estar listos al lanzar, porque las visitas que no se cuentan no se recuperan.

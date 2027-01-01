@@ -1,0 +1,65 @@
+name: deploy
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+env:
+  SITIO_MODO: produccion
+  SITIO_URL: https://versiculointerlineal.com
+
+concurrency:
+  group: produccion-sdi
+  cancel-in-progress: false
+
+jobs:
+  artefacto:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/verificar/produccion.ts
+      # Las pruebas que recompilan fixtures o presuponen borradores quedan en CI.
+      - run: node --test tests/dist/seo.test.ts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:infra
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          include-hidden-files: true
+
+  deploy:
+    # F5a. No solicitar entorno, credenciales ni aprobación hasta F5b.
+    if: ${{ false }}
+    needs: artefacto
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: dist
+          path: dist/
+      - run: node scripts/verificar/produccion.ts
+      - run: npx --no-install wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - run: node scripts/verificar/produccion.ts --confirmar
+      - run: node node_modules/sdi-cli/dist/cli.js run --dry-run

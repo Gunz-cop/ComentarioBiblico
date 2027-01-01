@@ -81,6 +81,17 @@ export default defineConfig({
               if (fechas !== xml) await writeFile(archivo, fechas);
             }
           }
+          if (modo === "preview") {
+            // Solo en la copia de salida, antes de sellar el artefacto.
+            const archivo = new URL("_headers", dir);
+            const reglas = await readFile(archivo, "utf8");
+            await writeFile(
+              archivo,
+              reglas
+                .replace(/^  X-Robots-Tag: noindex\r?\n/gm, "")
+                .replace(/^\/\*/, "/*\n  X-Robots-Tag: noindex"),
+            );
+          }
           const commit = execFileSync("git", ["rev-parse", "HEAD"], {
             encoding: "utf8",
           }).trim();
