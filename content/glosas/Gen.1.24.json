@@ -157,8 +157,8 @@
       "sentido": "asi"
     }
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "52d32ac7236c8009d56f23617076dcbe522ee04ccb75fe2b8a0d1362d54cfc0c"
 }

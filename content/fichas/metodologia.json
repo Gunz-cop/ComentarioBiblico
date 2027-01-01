@@ -1,9 +1,9 @@
 {
   "pagina": "metodologia",
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null,
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "d11a8c0779dee65d04ac4dfd7b3a8db510fac597e2ec8d2e2959616d5953b76f",
   "titulo": "Metodología | Versículo Interlineal",
   "principal": "metodología",
   "descripcion": "Cómo se preparan los comentarios, qué fuentes respaldan cada afirmación y cómo se revisan los borradores asistidos por IA."

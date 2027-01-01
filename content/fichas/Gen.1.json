@@ -5,9 +5,9 @@
   "descripcion": "Lee Génesis 1 completo en español, con el hebreo palabra por palabra: los seis días de la creación y el comentario de sus primeros versículos.",
   "principal": "génesis 1",
   "secundarias": ["la creación del mundo", "génesis 1 explicación"],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null,
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "6991d567657064eccac96e9179a39a213c4e5c3c8640cbad79b135488e7eb4ac",
   "rotulo": "La creación"
 }

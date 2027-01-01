@@ -58,8 +58,8 @@
       "sentido": "tercero"
     }
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "2011c548a8a137d867148bef13c84b4d8608b3b76f24247d657c5f438e3ebf1d"
 }

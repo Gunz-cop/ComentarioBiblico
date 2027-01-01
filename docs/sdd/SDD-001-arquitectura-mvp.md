@@ -406,11 +406,11 @@ La ruta queda reservada para después del MVP (Q-08).
 
 ### 3.13 CT-13 — `llms.txt`
 
-Formato Markdown: propósito, metodología resumida (enlace a `/metodologia/`), lista de libros y capítulos publicados y licencia (⟂ PEND-06). Se genera a partir de los mismos datos y no aparece en el modo `preview`.
+Formato Markdown: propósito, metodología resumida (enlace a `/metodologia/`), lista de libros y capítulos publicados y licencia (DEC-034). Se genera a partir de los mismos datos y no aparece en el modo `preview`.
 
 - `src/pages/llms.txt.ts` toma los textos de las fichas visibles: el propósito es la descripción de Inicio y cada enlace lleva la de su página. Un nivel sin página visible queda como texto. Al final enlaza el mapa del sitio, donde están los comentarios por versículo.
 - Sin Inicio publicado no se genera el archivo.
-- La licencia del contenido propio usa la misma frase que Acerca de, «pendiente de decisión», hasta que se resuelva PEND-06.
+- La licencia del contenido propio usa la misma frase que Acerca de, `LICENCIA_PROPIA` en `src/dominio/identidad.ts` ([DEC-034](../decisiones/registro.md#dec-034)).
 - `src/pages/robots.txt.ts` permite rastrear todo el sitio y anuncia `sitemap-index.xml` solo si hay páginas publicadas. En `preview` tampoco bloquea: un buscador necesita leer la página para obedecer `noindex`, y el acceso ya está restringido (§7.2).
 
 #### Lectura estática por cita
@@ -640,7 +640,7 @@ Autorizada por el propietario el 2026-12-27 con DEC-015, DEC-016 y DEC-017.
 #### F6 — Contenido editorial y lanzamiento
 
 - **F6a (puede empezar tras F1a):** [guía editorial](../guia-editorial.md) aprobada (RE-040 cumplido), [agrupación en artículos](../agrupacion-genesis-1-5.md) aprobada (PEND-08 cerrado), registro de fuentes verificadas y páginas institucionales en borrador.
-- **F6b:** contenido y verificación por corte, en el orden de §8.2. Incluye borradores asistidos por IA (RE-031: nunca datos importados o derivados), verificación automática, revisión del propietario por capítulo (RE-053), cotejo RV1909 antes de publicar cada capítulo (CA-12), licencias y atribuciones (CA-14, RL-004). El primer corte verifica en la vista previa un comentario real en YAML (Q-04). PEND-06 se resuelve antes del lanzamiento.
+- **F6b:** contenido y verificación por corte, en el orden de §8.2. Incluye borradores asistidos por IA (RE-031: nunca datos importados o derivados), verificación automática, revisión del propietario por capítulo (RE-053), cotejo RV1909 antes de publicar cada capítulo (CA-12), licencias y atribuciones (CA-14, RL-004). El primer corte verifica en la vista previa un comentario real en YAML (Q-04). PEND-06 está cerrado (DEC-034).
 - **Lanzamiento** (requiere autorización explícita): PR de publicación → fusión por el propietario → clic del propietario en `production` → despliegue → confirmación → `baseline --confirm` (primera vez) → `run` en los siguientes despliegues. Con el sitio ya en línea, se envía el sitemap a Google (§7.4).
 - **Aceptación F6:** CA-01 a CA-15 con el alcance de DEC-033, con evidencia enlazada en el PR de lanzamiento.
 
@@ -702,7 +702,7 @@ Ejemplo seguro con tres agentes después de F1a: carril C (F2, si INV-001 está 
 | BL-03 | Autorizadas las partes 1 y 2 con DEC-018 (propietario, 2026-12-28 para la parte 2) | F3b | Propietario |
 | BL-04 | INFRA-001 (#9) + autorización para crear recursos en Cloudflare | F5b | Propietario |
 | BL-05 | Resuelto. La [guía editorial](../guia-editorial.md) aprobada el 2026-12-28 cumple RE-040 ([DEC-021](../decisiones/registro.md#dec-021)). La [agrupación en artículos](../agrupacion-genesis-1-5.md) cierra PEND-08 ([DEC-022](../decisiones/registro.md#dec-022)). | — | Propietario |
-| BL-06 | PEND-06 (licencia) | Lanzamiento | Propietario |
+| BL-06 | Resuelto. Todos los derechos reservados, con citas permitidas ([DEC-034](../decisiones/registro.md#dec-034)) | — | Propietario |
 
 ---
 

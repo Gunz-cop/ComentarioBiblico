@@ -9,8 +9,8 @@
     "los días de la creación",
     "cuántos días duró la creación"
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "d4ff56a3801ae6b2056169f81705c047c66d725226521ddbaa984a0e6f63442f"
 }

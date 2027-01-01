@@ -144,8 +144,8 @@
       "texto": "a ellos"
     }
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "8948e3787a77067a9768bfd83dd4ef6307d259f902908a2a68fa60fb8288a4f6"
 }

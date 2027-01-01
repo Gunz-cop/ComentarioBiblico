@@ -59,8 +59,8 @@
       "sentido": "luz"
     }
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "c138360f7c1f059f87faba2ded80b2d479888bea5b130932506d63a91e1233a9"
 }

@@ -1,9 +1,9 @@
 {
   "pagina": "fuentes",
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null,
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "d52137f24dd13639272b7dcb25324cf10b3957437dd46eb9477c3a5036e87513",
   "titulo": "Fuentes | Versículo Interlineal",
   "principal": "fuentes",
   "descripcion": "Bibliografía de los comentarios bíblicos con autores, ediciones y enlaces de consulta."

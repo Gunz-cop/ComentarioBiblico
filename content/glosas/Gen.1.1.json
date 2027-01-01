@@ -77,8 +77,8 @@
       "sentido": "tierra"
     }
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "53a2b16bbfe7dee1500a52c5d28ca7e92e081dd9b192cea710acb5d2933733fd"
 }

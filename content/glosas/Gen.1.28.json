@@ -280,8 +280,8 @@
       "sentido": "tierra"
     }
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "484b5f32dd9e3690739c4926e0c504cdd24ed6cdd2f5bdece4d669bd1a4fc7b9"
 }

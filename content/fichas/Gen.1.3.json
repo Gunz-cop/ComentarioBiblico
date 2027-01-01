@@ -5,8 +5,8 @@
   "descripcion": "Qué significa «Sea la luz» en Génesis 1:3, qué dice el hebreo y cómo se explica que haya luz tres días antes de que aparezca el sol.",
   "principal": "génesis 1 3",
   "secundarias": ["qué luz creó Dios el primer día", "sea la luz en hebreo"],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "4440286006a9304bd8f1f8c045e1833a696934ee752536bdf799dfcf241f298d"
 }

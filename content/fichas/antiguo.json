@@ -7,8 +7,8 @@
     "libros del antiguo testamento",
     "cuántos libros tiene el antiguo testamento"
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "b07ec3276e3b35bdc91a2bdc85e225f881d7312efd63e3e6f8814c3ffc0282b5"
 }

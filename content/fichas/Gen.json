@@ -8,8 +8,8 @@
     "quién escribió el libro de génesis",
     "resumen del libro de génesis"
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "4e7238f823334538f4af2e3ef45be78d473e043610041ad95b92317e73d97855"
 }

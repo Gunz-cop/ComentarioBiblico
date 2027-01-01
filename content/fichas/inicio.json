@@ -4,8 +4,8 @@
   "descripcion": "Lee la Biblia versículo por versículo, con el hebreo palabra por palabra y un comentario neutral que cita sus fuentes. Empieza por Génesis 1.",
   "principal": "biblia interlineal",
   "secundarias": ["comentario bíblico", "biblia interlineal hebreo español"],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "a315a293df57ac2cb100ed8a57b1612f817d1fd20540294a1c7c597620ca24d0"
 }

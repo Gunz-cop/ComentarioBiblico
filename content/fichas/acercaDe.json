@@ -1,9 +1,9 @@
 {
   "pagina": "acercaDe",
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null,
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "51ffb3003add6b1e5c959c86eb8d3be7ac02fa74d6a700cca1cac5b732e8a195",
   "titulo": "Acerca de | Versículo Interlineal",
   "principal": "acerca de",
   "descripcion": "Créditos y licencias del texto Reina-Valera 1909, del corpus hebreo OSHB y de las tipografías del sitio."

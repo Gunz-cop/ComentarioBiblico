@@ -1,9 +1,9 @@
 {
   "pagina": "metodologia",
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null,
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "99fffc6877cdfa2c6dfcfca3bc5b16c28a89d98b36384cfbe828c0a8fb83b2b5",
   "fuentes": [],
   "afirmaciones": [
     {

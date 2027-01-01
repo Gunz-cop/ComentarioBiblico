@@ -1,9 +1,9 @@
 {
   "pagina": "acercaDe",
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null,
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "e820e95981cc63d7ee43941515f7278f55f122b674023178ca12c08344af4600",
   "fuentes": [],
   "afirmaciones": [
     {

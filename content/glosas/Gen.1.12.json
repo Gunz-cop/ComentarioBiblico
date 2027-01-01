@@ -191,8 +191,8 @@
       "sentido": "bueno"
     }
   ],
-  "estado": "borrador",
-  "revisadoPor": null,
-  "fechaRevision": null,
-  "huellaRevisada": null
+  "estado": "aprobado",
+  "revisadoPor": "Gonzalo",
+  "fechaRevision": "2026-12-31",
+  "huellaRevisada": "8822882c69949c923a930c7ccfaeee6a519c7e63ac1509e41a2d7d504476a70e"
 }
