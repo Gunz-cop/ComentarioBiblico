@@ -1,6 +1,6 @@
-# Contador local
+# Contador y panel privado
 
-Implementa la fase 2 de [SDD-002](../docs/sdd/SDD-002-panel.md). El sitio se compila y se sirve por separado. No hay pantallas.
+Implementa las fases 2 y 3 de [SDD-002](../docs/sdd/SDD-002-panel.md). El sitio se compila y se sirve por separado.
 
 Desde esta carpeta, con la versión de Node de la raíz, ejecutar `npm ci`, `npm run check`, `npm test` y `npm run migrate`. La migración solo toca D1 local. Las pruebas usan datos ficticios, claves efímeras y reloj simulado. La de integración usa los bindings locales de Wrangler en memoria y simula el sitemap. No requiere credenciales. `npm run dev` inicia el Worker local. Una petición directa a localhost no es una visita válida porque se verifica el dominio HTTPS.
 
@@ -25,3 +25,11 @@ Antes de crear recursos, confirmar Workers Paid y obtener las autorizaciones de 
 - Para apagar el contador se pueden retirar las tres rutas. No hace falta volver a compilar el sitio.
 
 La ficha y el texto de Privacidad siguen en borrador. Confirmar el buzón y marcar `buzonComprobado` antes de la revisión humana, ya que el campo forma parte de la huella editorial.
+
+## Pantallas
+
+El Worker sirve Escritorio (`/`), Visitas (`/visitas`), Artículos y ficha (`/articulos`) y Ajustes (`/ajustes`). La misma verificación de Access protege `/panel.css`, `/panel.js`, `/visitas.csv` y la consulta GET de `/exclusiones`. No configurar Static Assets. La cookie Strict se consulta desde Ajustes después de la navegación. Los cambios usan fetch del mismo origen.
+
+Para las pruebas de navegador, instalar también las dependencias de la raíz con `npm ci` y ejecutar allí `npx playwright install --with-deps chromium webkit`. Desde `panel/`, ejecutar `npm run test:navegador`. Reutilizan Playwright y axe de la raíz. La prueba adicional de WebKit verifica el origen de los cambios en Ajustes. Cada prueba de pantalla firma su JWT en memoria, usa datos inventados y escribe las cuatro combinaciones de tamaño y tema en `panel/test-results/capturas/`. El rótulo se añade solo desde la prueba.
+
+Las comparaciones de semana y mes llegan a la misma hora del periodo anterior. Si al mes anterior le falta ese día, la comparación queda sin dato. La media exige siete cierres consecutivos. La función de publicación recibe fechas locales de publicación y demoras de Google en días. Usa el primer plazo que alcanza cada cuartil y redondea hacia arriba para elegir el día. En fase 3 se llama sin datos de Google.

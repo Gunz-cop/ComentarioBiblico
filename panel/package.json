@@ -6,7 +6,8 @@
     "check": "tsc --noEmit",
     "test": "node --test tests/*.test.ts",
     "dev": "wrangler dev --local",
-    "migrate": "wrangler d1 migrations apply DB --local"
+    "migrate": "wrangler d1 migrations apply DB --local",
+    "test:navegador": "node --test tests/navegador.ts"
   },
   "dependencies": {
     "isbot": "5.2.11",
