@@ -1,0 +1,46 @@
+{
+  "pagina": "privacidad",
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fechaRevision": null,
+  "huellaRevisada": null,
+  "buzonComprobado": false,
+  "fuentes": [],
+  "afirmaciones": [
+    {
+      "tipo": "institucional",
+      "subtitulo": "Qué se guarda",
+      "texto": "Cada vez que se abre una página: la hora, qué página es, desde qué sitio se llegó, el país, el tipo de aparato, el navegador y, en los artículos, si se llegó al final. No se guarda la dirección IP ni nada que identifique a una persona."
+    },
+    {
+      "tipo": "institucional",
+      "subtitulo": "Para qué",
+      "texto": "Para saber cuántas veces se lee cada página. El sitio no tiene anuncios y no vende ni comparte estos datos."
+    },
+    {
+      "tipo": "institucional",
+      "subtitulo": "La cookie",
+      "texto": "Hay una sola y es del propio sitio. Guarda el mes de la primera visita y el día de la última. Sirve para distinguir a quien llega por primera vez de quien vuelve. Vence a los 13 meses."
+    },
+    {
+      "tipo": "institucional",
+      "subtitulo": "Cuánto dura",
+      "texto": "El detalle de las visitas se borra a los 13 meses. El recuento de personas, a los 25. Los totales de lecturas se conservan."
+    },
+    {
+      "tipo": "institucional",
+      "subtitulo": "Cómo rechazarla",
+      "texto": "Basta con bloquear las cookies en el navegador o activar la señal Global Privacy Control. El sitio funciona igual."
+    },
+    {
+      "tipo": "institucional",
+      "subtitulo": "Las lecturas de programas",
+      "texto": "También se cuenta cuándo un programa de inteligencia artificial lee la copia preparada para él, con el nombre que declara."
+    },
+    {
+      "tipo": "institucional",
+      "subtitulo": "Quién responde",
+      "texto": "Gonzalo, de Costa Rica. Correo: contacto@versiculointerlineal.com"
+    }
+  ]
+}

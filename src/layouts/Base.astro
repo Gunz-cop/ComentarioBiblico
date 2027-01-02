@@ -53,6 +53,9 @@ const preview = modo === "preview";
       />
     )}
     <script is:inline src="/tema.js"></script>
+    {ficha && process.env.SITIO_MODO === "produccion" && (
+      <script is:inline defer src="/visita.js"></script>
+    )}
   </head>
   <body class:list={{ portal: !lectura }} id="inicio">
     <header>

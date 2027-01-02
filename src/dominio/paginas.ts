@@ -73,6 +73,7 @@ export const nombres = {
   metodologia: "Metodología",
   fuentes: "Fuentes",
   acercaDe: "Acerca de",
+  privacidad: "Privacidad",
   inicio: "Inicio",
   antiguo: "Antiguo Testamento",
   nuevo: "Nuevo Testamento",

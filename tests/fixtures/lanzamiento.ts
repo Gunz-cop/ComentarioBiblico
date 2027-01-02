@@ -9,7 +9,14 @@ import { leerArchivo } from "../../src/validacion/archivos.ts";
 import { fuente, revisada } from "./f1a/datos.ts";
 
 const articulos = ["Gen.1.1", "Gen.1.2", "Gen.1.3", "Gen.1.4", "Gen.1.5"];
-const textos = ["inicio", "antiguo", "metodologia", "fuentes", "acercaDe"];
+const textos = [
+  "inicio",
+  "antiguo",
+  "metodologia",
+  "fuentes",
+  "acercaDe",
+  "privacidad",
+];
 const fichas = ["Gen", "Gen.1", ...articulos, ...textos];
 
 export async function prepararLanzamiento(
@@ -37,7 +44,14 @@ export async function prepararLanzamiento(
     const archivo = join(raiz, "content/portadas", pagina + ".json");
     await guardar(
       archivo,
-      revisada(esquemaPortada.parse(leerArchivo(archivo)), estado),
+      revisada(
+        esquemaPortada.parse(
+          pagina === "privacidad"
+            ? { ...(leerArchivo(archivo) as object), buzonComprobado: true }
+            : leerArchivo(archivo),
+        ),
+        estado,
+      ),
     );
   }
   for (const ruta of [

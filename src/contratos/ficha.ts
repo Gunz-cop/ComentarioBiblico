@@ -4,7 +4,12 @@ import { idLibro } from "./canon.ts";
 
 export const portadas = ["inicio", "antiguo", "nuevo", "apocrifos"] as const;
 
-export const institucionales = ["metodologia", "fuentes", "acercaDe"] as const;
+export const institucionales = [
+  "metodologia",
+  "fuentes",
+  "acercaDe",
+  "privacidad",
+] as const;
 export const fijas = [...portadas, ...institucionales] as const;
 const comunes = {
   ...metadatosRevision,
