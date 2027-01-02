@@ -698,13 +698,20 @@ test("presupuesto por página y estimación de Génesis 1, HTML y CSS con paisaj
       .filter((a) => a.endsWith(".html"))
       .map((a) => readFile(join("dist", a), "utf8")),
   );
+  const tema = await readFile("dist/tema.js");
+  assert.ok(tema.length < 1024);
   for (const pagina of htmls) {
+    assert.match(
+      pagina,
+      /<head>.*<script src="\/tema.js"><\/script>.*<\/head>/s,
+    );
+    assert.doesNotMatch(pagina, /<script>/);
     const recursos = await Promise.all(
       [...pagina.matchAll(/rel="stylesheet" href="([^"]+)"/g)].map((m) =>
         readFile(join("dist", m[1])),
       ),
     );
-    const archivos = [Buffer.from(pagina), ...recursos];
+    const archivos = [Buffer.from(pagina), tema, ...recursos];
     const gzip = archivos.reduce((t, b) => t + gzipSync(b).length, 0);
     if (pagina.includes('class="pieza"'))
       console.log(
@@ -718,9 +725,6 @@ test("presupuesto por página y estimación de Génesis 1, HTML y CSS con paisaj
     assert.ok(gzip < 200000);
   }
   const html = htmls.find((h) => h.includes('data-osis="Gen.1.1"'))!;
-  const scripts = [...html.matchAll(/<script>(.*?)<\/script>/gs)];
-  assert.equal(scripts.length, 1);
-  assert.ok(Buffer.byteLength(scripts[0][1]) < 1024);
   const css = await readFile(
     join("dist", html.match(/rel="stylesheet" href="([^"]+)"/)![1]),
   );
@@ -729,13 +733,13 @@ test("presupuesto por página y estimación de Génesis 1, HTML y CSS con paisaj
   const base = html.replace(/<section popover.*?<\/section>/gs, "");
   assert.ok(!base.includes("<section popover"));
   const peso = (texto: string) => gzipSync(texto).length;
-  const total = peso(html) + peso(css.toString());
-  const sinFichas = peso(base) + peso(css.toString());
+  const total = peso(html) + peso(css.toString()) + gzipSync(tema).length;
+  const sinFichas = peso(base) + peso(css.toString()) + gzipSync(tema).length;
   const fichas = articulos.filter((a) => a.includes("<section popover")).length;
   const estimacion =
     sinFichas + ((total - sinFichas) * articulos.length) / fichas;
   console.log({
-    bytesSinComprimir: Buffer.byteLength(html) + css.length,
+    bytesSinComprimir: Buffer.byteLength(html) + css.length + tema.length,
     gzip: total,
     fichas,
     bloque1a5: peso(muestra),

@@ -21,7 +21,8 @@
     "editorial:aprobar": "node scripts/editorial/aprobar.ts",
     "editorial:publicar": "node scripts/editorial/publicar.ts",
     "editorial:verificar-fuentes": "node scripts/editorial/verificar-fuentes.ts",
-    "importar": "node scripts/importar/index.ts"
+    "importar": "node scripts/importar/index.ts",
+    "test:infra": "playwright test --config playwright.infra.config.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
@@ -37,8 +38,10 @@
     "eslint-plugin-astro": "3.2.3",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
+    "sdi-cli": "0.1.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
   }
 }

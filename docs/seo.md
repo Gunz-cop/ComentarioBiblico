@@ -72,7 +72,7 @@ El HTML y el Markdown comparten la preparación del artículo, incluidos los enc
 
 El sitemap solo incluye páginas HTML indexables. Su `lastmod` usa la revisión más reciente de las piezas visibles de la página (ficha, redacción y glosas), igual que `Article.dateModified` y el índice. Si falta revisión se omite. La compilación nunca aporta una fecha.
 
-**Pendiente para F5.** Generar en `_headers` las reglas para cada `.md` con `Content-Type: text/markdown; charset=utf-8`, `X-Robots-Tag: noindex` y `Link: <URL absoluta del artículo HTML>; rel="canonical"`. Verificar las cabeceras servidas. Opción por probar: una sola regla `/agentes/*index.md`, con la canónica formada por `:splat`.
+**Verificado en F5a.** Una sola regla `/agentes/*index.md` en `public/_headers` sirve todos los artículos. Wrangler local sustituye `:splat` por la ruta entre el prefijo y `index.md`, incluida la barra final. El resultado es `Link: <https://versiculointerlineal.com/:splat>; rel="canonical"` con la URL del HTML, junto con `Content-Type: text/markdown; charset=utf-8` y `X-Robots-Tag: noindex`. La prueba `npm run test:infra` comprueba la respuesta de Génesis 1:1 y el `noindex` del índice.
 
 ## Borradores iniciales
 
