@@ -40,7 +40,8 @@ async function estado(boton) {
       const cambio = await fetch("/exclusiones?tipo=" + boton.dataset.tipo, {
         method:
           boton.getAttribute("aria-pressed") === "true" ? "DELETE" : "POST",
-        mode: "same-origin",
+        // Con no-referrer, el modo same-origin produce Origin: null en WebKit.
+        // El modo predeterminado conserva Origin. CSP limita el destino al panel.
         redirect: "error",
       });
       if (!cambio.ok) throw Error();

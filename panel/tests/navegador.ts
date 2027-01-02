@@ -1,7 +1,7 @@
 // Datos inventados. El navegador habla exclusivamente con el Worker en memoria.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "@playwright/test";
+import { chromium, webkit } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { ejemplo, origen, poblar } from "./ejemplo.ts";
 
@@ -144,3 +144,38 @@ for (const [nombre, ruta] of Object.entries({
     assert.deepEqual(errores, []);
   });
 }
+
+// Con Referrer-Policy: no-referrer, WebKit distingue el modo por defecto
+// de fetch del modo same-origin al construir la cabecera Origin.
+test("P-CA13 · WebKit conserva Origin sin enviar Referer", async (t) => {
+  const { pedir } = await ejemplo(t);
+  const browser = await webkit.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const cambios = [];
+  await page.route("**/*", async (route) => {
+    const r = route.request(),
+      headers = await r.allHeaders();
+    const res = await pedir(r.url(), headers, r.method());
+    if (r.method() !== "GET")
+      cambios.push([r.method(), headers.origin, headers.referer, res.status]);
+    await route.fulfill({
+      status: res.status,
+      headers: Object.fromEntries(res.headers),
+      body: await res.text(),
+    });
+  });
+  await page.goto(origen + "/ajustes");
+  const boton = page.locator('[data-tipo="conexion"]');
+  for (const activo of [true, false]) {
+    await boton.click();
+    await page.waitForSelector(
+      '[data-tipo="conexion"][aria-pressed="' + activo + '"]',
+      { timeout: 5000 },
+    );
+  }
+  assert.deepEqual(
+    cambios,
+    ["POST", "DELETE"].map((m) => [m, origen, undefined, 204]),
+  );
+});
