@@ -9,6 +9,7 @@ export const rutasFijas = {
   metodologia: "/metodologia/",
   fuentes: "/fuentes/",
   acercaDe: "/acerca-de/",
+  privacidad: "/privacidad/",
   noEncontrado: "/404.html",
 } as const;
 

@@ -3,7 +3,7 @@ import { prepararPagina } from "./src/dominio/preparar-pagina.ts";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import { execFileSync } from "node:child_process";
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { copyFile, readFile, readdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { calcularHuellaDist } from "./scripts/verificar/huella-dist.ts";
 import {
@@ -92,6 +92,8 @@ export default defineConfig({
                 .replace(/^\/\*/, "/*\n  X-Robots-Tag: noindex"),
             );
           }
+          if (process.env.SITIO_MODO === "produccion")
+            await copyFile("src/visita.js", new URL("visita.js", dir));
           const commit = execFileSync("git", ["rev-parse", "HEAD"], {
             encoding: "utf8",
           }).trim();

@@ -69,6 +69,17 @@ async function construir(
         stdio: "inherit",
       },
     );
+    assert.equal(
+      (await readdir(directorio)).includes("visita.js"),
+      modo === "produccion",
+    );
+    for (const { html } of await leerPaginas(directorio)) {
+      assert.equal(html.includes('src="/visita.js"'), modo === "produccion");
+      assert.doesNotMatch(
+        html,
+        /<script(?![^>]*(?:src=|application\/ld\+json))[^>]*>/i,
+      );
+    }
     await verificar(directorio);
   } finally {
     await rm(directorio, { recursive: true, force: true });
@@ -263,6 +274,7 @@ test("lanzamiento de Génesis 1 sin JavaScript", async (t) => {
     "/metodologia/",
     "/fuentes/",
     "/acerca-de/",
+    "/privacidad/",
     ...articulos.values(),
   ];
   const { referencias, lectura } = cargarRepositorio(raiz);
@@ -277,6 +289,8 @@ test("lanzamiento de Génesis 1 sin JavaScript", async (t) => {
       paginas.set("/404.html", await readFile(join(dir, "404.html"), "utf8"));
       const archivos = await readdir(dir, { recursive: true });
       for (const [ruta, html] of paginas) {
+        assert.equal(html.includes('src="/visita.js"'), ruta !== "/404.html");
+        assert.match(html, /href="\/privacidad\/"/);
         for (const [, href] of html.matchAll(/\bhref="([^"]*)"/g)) {
           const url = new URL(decodificar(href), URL_CANONICA + ruta);
           if (url.origin !== URL_CANONICA) continue;

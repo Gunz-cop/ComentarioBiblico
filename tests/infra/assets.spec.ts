@@ -73,6 +73,8 @@ test("Wrangler sirve las cabeceras, la barra final y la 404 propia", async ({
 test("el tema sigue al sistema y recuerda la elección sin bloqueos CSP", async ({
   page,
 }) => {
+  // En este ensayo local solo está el Worker estático. La CSP sigue activa.
+  await page.route("**/api/visita", (route) => route.fulfill({ status: 204 }));
   const errores: string[] = [];
   page.on("pageerror", (e) => errores.push(e.message));
   page.on("console", (msg) => {

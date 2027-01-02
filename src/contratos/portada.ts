@@ -20,8 +20,19 @@ export const esquemaPortada = z.discriminatedUnion("pagina", [
   }),
   z.strictObject({
     ...comunes,
-    pagina: z.enum(["inicio", ...institucionales]),
+    pagina: z.enum(["inicio", ...institucionales]).exclude(["privacidad"]),
     afirmaciones: z.array(afirmacionInstitucional).min(1),
   }),
+  z
+    .strictObject({
+      ...comunes,
+      pagina: z.literal("privacidad"),
+      buzonComprobado: z.boolean().default(false),
+      afirmaciones: z.array(afirmacionInstitucional).min(1),
+    })
+    .refine(
+      (p) => p.estado !== "publicado" || p.buzonComprobado,
+      "Comprueba el buzón antes de publicar Privacidad.",
+    ),
 ]);
 export type Portada = z.infer<typeof esquemaPortada>;
