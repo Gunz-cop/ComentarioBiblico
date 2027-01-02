@@ -5,7 +5,8 @@ import {
   base64url,
   type JWTVerifyGetKey,
 } from "jose";
-import { cookie } from "./tiempo.ts";
+import { pantalla } from "./pantallas.ts";
+import { cookie, dia } from "./tiempo.ts";
 import type { Env } from "./index.ts";
 
 let remoto: { emisor: string; claves: JWTVerifyGetKey } | undefined;
@@ -104,6 +105,9 @@ export async function panel(
     "Cache-Control": "private, no-store",
     "X-Robots-Tag": "noindex, nofollow",
     "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy":
+      "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
   });
   const responder = (status: number) => new Response(null, { status, headers });
   const url = new URL(r.url);
@@ -112,6 +116,34 @@ export async function panel(
     !(await autorizado(r, env, ahora, claves).catch(() => false))
   )
     return responder(403);
+  if (r.method === "GET") {
+    if (url.pathname !== "/exclusiones")
+      return pantalla(url, env, ahora, headers);
+    try {
+      const id = await aparato(r, env),
+        red = await conexion(r, env);
+      const {
+        results: [estado],
+      } = await env.DB.prepare(
+        `
+        SELECT EXISTS(SELECT 1 FROM exclusiones WHERE tipo='aparato' AND clave=?) aparato,
+        EXISTS(SELECT 1 FROM exclusiones WHERE tipo='conexion' AND clave=?) conexion,
+        (SELECT coalesce(sum(total),0) FROM excluidas WHERE dia=?) total`,
+      )
+        .bind(id ?? null, red ?? null, dia(ahora))
+        .all<{ aparato: number; conexion: number; total: number }>();
+      return Response.json(
+        {
+          aparato: !!estado.aparato,
+          conexion: red ? !!estado.conexion : null,
+          total: dia(ahora) >= env.DESDE ? estado.total : null,
+        },
+        { headers },
+      );
+    } catch {
+      return responder(503);
+    }
+  }
   if (url.pathname !== "/exclusiones") return responder(404);
   if (
     r.headers.get("Origin") !== url.origin ||
